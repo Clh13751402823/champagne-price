@@ -342,7 +342,7 @@ const D = [
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-grand-brut.png",
  cn:{p:324.8, ch:"京东全球购 · 香槟及起泡酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"6×750ml 整箱", note:"整箱 ¥1,949，折合 ¥324.8/瓶；须整箱；非直达商品页"},
- hk:{p:280, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/", date:"2026-12-01", spec:"750ml", note:"原价 HK$358，现价 HK$280；非直达商品页（首页在售列表）"},
+ hk:{p:318, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/perrier-jouet-grand-brut-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 280→318（+13.6%）"},
  cn_offers:[
    {p:"¥324.8 /瓶", ch:"京东全球购 · 香槟及起泡酒自营旗舰店", spec:"6×750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"整箱价 ¥1,949，非单瓶；平台搜索页为来源页"},
    {p:"¥339", ch:"京东 单支参考价", spec:"750ml", tax:"含税", stock:"需确认", url:"https://dir.jd.com/guide/jd-geo-guide-ya-ke-bin-sai-si-xiang-bin-v1", date:"2026-12-01", note:"京东消费决策页标注参考价，非实时报价"}
@@ -365,7 +365,7 @@ const D = [
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-yellow-label.png",
  cn:{p:305, ch:"京东", url:"https://item.jd.com/10100795969031.html", date:"2026-12-09", spec:"750ml", note:"券后 ¥305（到手价 ¥325，满21减20）；搜索卡 DOM，建议复核 "},
- hk:{p:285, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/", date:"2026-12-01", spec:"750ml", note:"原价 HK$340，现价 HK$285；非直达商品页"},
+ hk:{p:284, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/veuve-clicquot-yellow-label-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 285→284（-0.4%）"},
  cn_offers:[
    {p:"¥358", ch:"天猫 · kuajingcom 海外专营店", spec:"750ml", tax:"含税，跨境运费按店铺", stock:"有货", url:"https://s.taobao.com/search?q=%E5%87%AF%E6%AD%8C%E7%9A%87%E7%89%8C%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"平台搜索页为来源页"},
    {p:"¥339", ch:"京东 单支参考价", spec:"750ml", tax:"含税", stock:"需确认", url:"https://dir.jd.com/guide/jd-geo-guide-kai-ge-huang-pai-xiang-bin-v1", date:"2026-12-01", note:"京东决策页参考价；极干型 ¥329、有码磨码版 ¥325"},
@@ -388,7 +388,7 @@ const D = [
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.png",
  cn:{p:278, ch:"京东", url:"https://item.jd.com/10025068560187.html", date:"2026-12-09", spec:"750ml", note:"平台补贴价 ¥278（已补31元，未见券）；搜索卡 DOM，建议复核 "},
- hk:{p:268, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/", date:"2026-12-01", spec:"750ml", note:"原价 HK$380，现价 HK$268；非直达商品页"},
+ hk:{p:295, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/moet-chandon-imperial-brut-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 268→295（+10.1%）"},
  cn_offers:[
    {p:"¥369（券后 ¥329）", ch:"京东 · 京东超市葡萄酒自营", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E9%85%A9%E6%82%A6%E7%BB%8F%E5%85%B8%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"满 300 减 40 为普通可用券，已在备注注明；平台搜索页为来源页"},
    {p:"¥388", ch:"酒窝网 95bd.com", spec:"750ml", tax:"满 ¥150 免邮", stock:"有货", url:"http://www.95bd.com/", date:"2026-12-01", note:"非直达商品页（首页限时特惠位）"}
@@ -413,7 +413,7 @@ const D = [
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/taittinger-brut-reserve.png",
  cn:{p:344, ch:"京东 · 名庄酒", url:"https://item.jd.com/5875744.html", date:"2026-12-09", spec:"750ml", note:"搜索卡 DOM 价，非详情页，建议下单前复核 "},
- hk:{p:325, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/", date:"2026-12-01", spec:"750ml", note:"原价 HK$360，现价 HK$325；非直达商品页（首页在售列表）"},
+ hk:{p:325, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/taittinger-brut-reserve", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核，价格未变"},
  cn_offers:[
    {p:"¥369", ch:"京东 · 泰亭哲香槟礼盒装", spec:"750ml 礼盒", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E6%B3%B0%E4%BA%AD%E5%93%B2%E7%8F%8D%E8%97%8F%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"京东决策页标注参考价；平台搜索页为来源页"},
    {p:"¥316（历史）", ch:"cdf 会员购（中免）", spec:"750ml", tax:"包邮包税", stock:"历史促销", url:"https://pinpai.smzdm.com/439296/youhui", date:"2026-12-01", note:"2024 年促销记录，非当日可核验报价，未计入最低价"},
@@ -487,7 +487,7 @@ const D = [
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/charles-heidsieck-brut-reserve.png",
  cn:{p:425, ch:"京东 · 白雪保税仓", url:"https://item.jd.com/10047791159959.html", date:"2026-12-09", spec:"750ml NV 单支", note:"京东·白雪保税仓 NV 单支；搜索卡 DOM 价，建议复核 "},
- hk:{p:314, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/", date:"2026-12-01", spec:"750ml", note:"原价 HK$400，现价 HK$314；非直达商品页"},
+ hk:{p:348, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/charles-heidsieck-brut-reserve-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 314→348（+10.8%）"},
  cn_offers:[
    {p:"¥538", ch:"天猫 · 酒云网旗舰店", spec:"750ml", tax:"含税，运费按店铺", stock:"有货", url:"https://s.taobao.com/search?q=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"},
    {p:"¥598", ch:"京东 · 威爵酒类专营店", spec:"750ml", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"常卖价与现价一致"},
@@ -773,7 +773,7 @@ variants:{other_years:[
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-la-grande-dame.png",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到可核验现货一手零售页"},
- hk:{p:1550, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/collections/veuve-clicquot", date:"2026-12-01", spec:"750ml · 2015", note:"有货；满 HK$1,000 免运；直达系列页"},
+ hk:{p:1550, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/veuve-clicquot-la-grande-dame-2015", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 2015 年份，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫；仅见葡萄酒资讯网 1998 年参考价 ¥1,689，非售卖页"}
  ],
@@ -820,7 +820,7 @@ variants:{other_years:[
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/laurent-perrier-grand-siecle.png",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到"},
- hk:{p:1440, m:"Two More Glasses", url:"https://www.twomoreglasses.com/products/laurent-perrier-grand-siecle-n25-nv-1x75cl", date:"2026-12-01", spec:"750ml · N°25", note:"原价 HK$1,680，现价 HK$1,440；含税；直达商品页；price.com.hk 聚合价 HK$1,120（2026-12-10），Iteration 未标注待核，暂未更新主价"},
+ hk:{p:1440, m:"twomoreglasses.com", url:"https://twomoreglasses.com/products/laurent-perrier-grand-siecle-n25-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 N25，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫、酒窝网，无 Grand Siècle 现货页"}
  ],
@@ -917,7 +917,7 @@ variants:{other_years:[
  styleTags:["混酿"], producerType:"RM", bottleSize:750, special:"",
  image:"images/egly-ouriet-les-premices.png",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到 Les Prémices 现货页（京东仅见 Les Vignes de Bisseuil ¥1,599，非同一酒款）"},
- hk:{p:530, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/zh/collections/egly-ouriet/products/egly-ouriet-les-premices-brut", date:"2026-12-01", spec:"750ml", note:"有货；满 HK$1,000 免运；直达商品页"},
+ hk:{p:530, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/egly-ouriet-les-premices-brut", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东第三方所售 ¥1,599 为 Les Vignes de Bisseuil 一级园，非 Les Prémices，不可混用"}
  ],
@@ -1123,7 +1123,7 @@ variants:{other_years:[
  styleTags:["混酿"], producerType:"RM", bottleSize:750, special:"",
  image:"images/roger-coulon-heri-hodie.png", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：本次未取得可核验的内地现货商品页"},
- hk:{p:450, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/zh/collections/champagne/products/roger-coulon-heri-hodie-1er-cru-extra-brut", date:"2026-12-01", spec:"750ml", note:"RP 89；满 HK$1,000 免运；直达商品页"},
+ hk:{p:450, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/roger-coulon-heri-hodie-1er-cru-extra-brut", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],
@@ -1295,4 +1295,4 @@ variants:{other_years:[
 ];
 
 /* EDIT_LOG：历史编辑备注留档（必修3 从展示字段迁出，不参与渲染） */
-const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"}];
+const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"}];
