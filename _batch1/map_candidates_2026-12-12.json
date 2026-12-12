@@ -1,0 +1,643 @@
+[
+ {
+  "site": "ginsbergchan.com",
+  "title": "Dom Perignon P2 1999",
+  "price": "5050.00",
+  "url": "https://ginsbergchan.com/products/dom-perignon-p2-2001",
+  "cands": []
+ },
+ {
+  "site": "ginsbergchan.com",
+  "title": "Egly Ouriet Grand Cru Extra Brut Millesime 2016",
+  "price": "3050.00",
+  "url": "https://ginsbergchan.com/products/egly-ouriet-grand-cru-extra-brut-millesime-2016",
+  "cands": []
+ },
+ {
+  "site": "ginsbergchan.com",
+  "title": "Egly Ouriet Grand Cru Extra Brut NV",
+  "price": "850.00",
+  "url": "https://ginsbergchan.com/products/egly-ouriet-grand-cru-brut-nv-6",
+  "cands": [
+   [
+    4,
+    2,
+    "egly-ouriet-les-crayeres",
+    "Les Crayères"
+   ],
+   [
+    2,
+    2,
+    "egly-ouriet-les-premices",
+    "Les Prémices Extra Brut"
+   ]
+  ]
+ },
+ {
+  "site": "ginsbergchan.com",
+  "title": "Egly Ouriet Les Crayeres Blanc de Noirs Grand Cru Extra Brut NV",
+  "price": "2050.00",
+  "url": "https://ginsbergchan.com/products/egly-ouriet-les-crayeres-blanc-de-noirs-grand-cru-extra-brut-nv-1",
+  "cands": [
+   [
+    6,
+    4,
+    "egly-ouriet-les-crayeres",
+    "Les Crayères"
+   ],
+   [
+    3,
+    3,
+    "egly-ouriet-les-premices",
+    "Les Prémices Extra Brut"
+   ]
+  ]
+ },
+ {
+  "site": "ginsbergchan.com",
+  "title": "Jacques Selosse Extra Brut Premier Cru Millesime 2013",
+  "price": "12690.00",
+  "url": "https://ginsbergchan.com/products/jacques-selosse-extra-brut-premier-cru-millesime-2014",
+  "cands": [
+   [
+    5,
+    3,
+    "jacques-selosse",
+    "Extra Brut Millésimé"
+   ]
+  ]
+ },
+ {
+  "site": "ginsbergchan.com",
+  "title": "Salon 2015",
+  "price": "7500.00",
+  "url": "https://ginsbergchan.com/products/salon-2031",
+  "cands": []
+ },
+ {
+  "site": "twomoreglasses.com",
+  "title": "CHAMPAGNE LOUIS ROEDERER Brut Blanc de Blancs 2016 (1x75cl)",
+  "price": "980.00",
+  "url": "https://twomoreglasses.com/products/champagne-louis-roederer-brut-blanc-de-blancs-2016-1x75cl",
+  "cands": [
+   [
+    3,
+    3,
+    "louis-roederer-cristal",
+    "Cristal"
+   ]
+  ]
+ },
+ {
+  "site": "twomoreglasses.com",
+  "title": "Salon 2013 (1x75cl)",
+  "price": "8730.00",
+  "url": "https://twomoreglasses.com/products/salon-2013-1x75cl",
+  "cands": [
+   [
+    3,
+    1,
+    "salon-le-mesnil",
+    "Le Mesnil"
+   ]
+  ]
+ },
+ {
+  "site": "twomoreglasses.com",
+  "title": "Charles Heidsieck Brut Reserve NV (6x75cl)",
+  "price": "1980.00",
+  "url": "https://twomoreglasses.com/products/charles-heidsieck-brut-reserve-nv-6x75cl-1",
+  "cands": [
+   [
+    5,
+    3,
+    "charles-heidsieck-brut-reserve",
+    "Brut Réserve"
+   ]
+  ]
+ },
+ {
+  "site": "twomoreglasses.com",
+  "title": "Krug Grande Cuvee 173 eme Edition Brut NV (1x75cl)",
+  "price": "1580.00",
+  "url": "https://twomoreglasses.com/products/krug-grande-cuvee-173-eme-edition-brut-nv-1x75cl",
+  "cands": [
+   [
+    6,
+    4,
+    "krug-grande-cuvee",
+    "Grande Cuvée"
+   ]
+  ]
+ },
+ {
+  "site": "twomoreglasses.com",
+  "title": "Taittinger Vintage Brut 2018 (1x75cl)",
+  "price": "585.00",
+  "url": "https://twomoreglasses.com/products/taittinger-vintage-brut-2018-1x75cl",
+  "cands": []
+ },
+ {
+  "site": "hkonlinewineshop.com",
+  "title": "Salon 2013 (1x75cl)",
+  "price": "7440.00",
+  "url": "https://hkonlinewineshop.com/products/salon-2013-1x75cl",
+  "cands": [
+   [
+    3,
+    1,
+    "salon-le-mesnil",
+    "Le Mesnil"
+   ]
+  ]
+ },
+ {
+  "site": "hkonlinewineshop.com",
+  "title": "Piper Heidsieck Brut NV (1x75cl)",
+  "price": "269.00",
+  "url": "https://hkonlinewineshop.com/products/piper-heidsieck-brut-nv-1x75cl",
+  "cands": []
+ },
+ {
+  "site": "hkonlinewineshop.com",
+  "title": "Charles Heidsieck Brut Reserve NV (6x75cl)",
+  "price": "1979.00",
+  "url": "https://hkonlinewineshop.com/products/charles-heidsieck-brut-reserve-nv-6x75cl",
+  "cands": [
+   [
+    5,
+    3,
+    "charles-heidsieck-brut-reserve",
+    "Brut Réserve"
+   ]
+  ]
+ },
+ {
+  "site": "hkonlinewineshop.com",
+  "title": "Krug Grande Cuvee 173 eme Edition Brut NV (1x75cl)",
+  "price": "1458.00",
+  "url": "https://hkonlinewineshop.com/products/krug-grande-cuvee-173-eme-edition-brut-nv-1x75cl",
+  "cands": [
+   [
+    4,
+    4,
+    "krug-grande-cuvee",
+    "Grande Cuvée"
+   ]
+  ]
+ },
+ {
+  "site": "kingswine.hk",
+  "title": "Louis Roederer Collection 245 Brut Gift Box",
+  "price": "390.00",
+  "url": "https://kingswine.hk/products/louis-roederer-collection-245-brut-gift-box-nv-330475610075",
+  "cands": [
+   [
+    3,
+    3,
+    "louis-roederer-collection-242",
+    "Collection 242"
+   ],
+   [
+    2,
+    2,
+    "delta-louis-roederer-vintage-2015",
+    "Vintage Brut 2015"
+   ]
+  ]
+ },
+ {
+  "site": "kingswine.hk",
+  "title": "Moet & Chandon Imperial Brut GP End of Year 2026",
+  "price": "370.00",
+  "url": "https://kingswine.hk/products/moet-chandon-imperial-brut-gp-end-of-year-2026-2026-330487310075",
+  "cands": []
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Taittinger Vintage Brut 2018",
+  "price": "580.00",
+  "url": "https://lyndhurstwine.com/products/taittinger-vintage-brut-2018",
+  "cands": []
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Mareuil-sur-Ay 1er Cru Extra Brut 2014",
+  "price": "1370.00",
+  "url": "https://lyndhurstwine.com/products/philipponnat-mareuil-sur-ay-1er-cru-extra-brut-2014",
+  "cands": []
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Larmandier-Bernier Chemin d'Avize Grand Cru Extra Brut 2016",
+  "price": "1380.00",
+  "url": "https://lyndhurstwine.com/products/larmandier-bernier-chemin-davize-grand-cru-extra-brut-2016",
+  "cands": []
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Jacquesson Dizy Terres Rouges Extra Brut Millesime 2015",
+  "price": "1320.00",
+  "url": "https://lyndhurstwine.com/products/jacquesson-dizy-terres-rouges-2015",
+  "cands": []
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Taittinger Champagne Comtes de Champagne Blanc de Blancs 2015",
+  "price": "1200.00",
+  "url": "https://lyndhurstwine.com/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015",
+  "cands": [
+   [
+    5,
+    3,
+    "taittinger-comtes-de-champagne",
+    "Comtes de Champagne Blanc de Blanc"
+   ]
+  ]
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Blanc de Noirs 2019",
+  "price": "590.00",
+  "url": "https://lyndhurstwine.com/products/philipponnat-blanc-de-noirs-2019",
+  "cands": []
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Krug Grande Cuvée 174eme",
+  "price": "1450.00",
+  "url": "https://lyndhurstwine.com/products/krug-grande-cuvee-174eme",
+  "cands": [
+   [
+    3,
+    3,
+    "krug-grande-cuvee",
+    "Grande Cuvée"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug  Clos du Mesnil Blanc de Blancs Brut (Gift-Box) 2009 (1*75cl)",
+  "price": "10800.00",
+  "url": "https://burgundycave.com/products/krug-clos-du-mesnil-blanc-de-blancs-brut-gift-box-2009-1-75cl-1",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Louis Roederer  Cristal (Gift Box) 1999 (1*75cl)",
+  "price": "3300.00",
+  "url": "https://burgundycave.com/products/louis-roederer-cristal-gift-box-1999-1-75cl-1",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Dom Perignon Vintage (Gift-box) 1999 (1*75cl)",
+  "price": "2400.00",
+  "url": "https://burgundycave.com/products/dom-perignon-vintage-gift-box-1999-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug Vintage Brut 2013 (1*75cl)",
+  "price": "2395.00",
+  "url": "https://burgundycave.com/products/krug-vintage-brut-2013-1-75cl-1",
+  "cands": [
+   [
+    2,
+    2,
+    "krug-vintage",
+    "Vintage"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug Vintage Brut (Gift box) 2011  (1*75cl)",
+  "price": "2390.00",
+  "url": "https://burgundycave.com/products/krug-vintage-brut-gift-box-2011-1-75cl",
+  "cands": [
+   [
+    2,
+    2,
+    "krug-vintage",
+    "Vintage"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Cristal (Gift Box) 2008 (1*75cl)",
+  "price": "0.00",
+  "url": "https://burgundycave.com/products/louis-roederer-cristal-gift-box-2008-1-75cl-1",
+  "cands": [
+   [
+    4,
+    4,
+    "louis-roederer-cristal",
+    "Cristal"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Vignoble de la Riviere Vintage Brut Rose (Late Release) (Individual Gift Box) 1995  (1*75cl)",
+  "price": "2680.00",
+  "url": "https://burgundycave.com/products/louis-roederer-vignoble-de-la-riviere-vintage-brut-rose-late-release-individual-gift-box-1995-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Vignoble de la Riviere Vintage Brut Rose (Late Release) (Individual Gift Box) 1996  (1*75cl)",
+  "price": "2780.00",
+  "url": "https://burgundycave.com/products/louis-roederer-vignoble-de-la-riviere-vintage-brut-rose-late-release-individual-gift-box-1996-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Vignoble de la Riviere Vintage Brut Rose (Late Release) (Individual Gift Box) 1998 (1*75cl)",
+  "price": "2480.00",
+  "url": "https://burgundycave.com/products/louis-roederer-vignoble-de-la-riviere-vintage-brut-rose-late-release-individual-gift-box-1998-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Dom Perignon Vintage 2008(1*75cl)",
+  "price": "1880.00",
+  "url": "https://burgundycave.com/products/dom-perignon-vintage-20081-75cl",
+  "cands": [
+   [
+    5,
+    3,
+    "dom-perignon-p2",
+    "P2 · Plénitude 2"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Dom Perignon Vintage 2002 (1*75cl)",
+  "price": "1890.00",
+  "url": "https://burgundycave.com/products/dom-perignon-vintage-2002-1-75cl-1",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug  Grande Cuvee 169 eme Edition Brut NV (1*75cl)",
+  "price": "1650.00",
+  "url": "https://burgundycave.com/products/krug-grande-cuvee-169-eme-edition-brut-nv-1-75cl",
+  "cands": [
+   [
+    3,
+    3,
+    "krug-grande-cuvee",
+    "Grande Cuvée"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Dom Perignon x Lady Gaga Brut (Gift-Box) 2010 (1*75cl)",
+  "price": "1680.00",
+  "url": "https://burgundycave.com/products/dom-perignon-x-lady-gaga-brut-gift-box-2010-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Cristal 2005  (1*75cl)",
+  "price": "2050.00",
+  "url": "https://burgundycave.com/products/louis-roederer-cristal-2005-1-75cl-2",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug  Vintage Brut 2006 (1*75cl)",
+  "price": "2650.00",
+  "url": "https://burgundycave.com/products/krug-vintage-brut-2006-1-75cl-2",
+  "cands": [
+   [
+    2,
+    2,
+    "krug-clos-dambonnay",
+    "Clos d'Ambonnay"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug \"Les Creations Assortment Case 2004 3*Vintage Brut 2004 3*Grand Cuvee 160eme Edition (2004 base) 2004 (6*75cl)\"",
+  "price": "16500.00",
+  "url": "https://burgundycave.com/products/krug-les-creations-assortment-case-2004-3-vintage-brut-2004-3-grand-cuvee-160eme-edition-2004-base-2004-6-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Veuve Clicquot Ponsardin Yellow Label Brut (Released in 2000s) NV  (1*Mag)",
+  "price": "2000.00",
+  "url": "https://burgundycave.com/products/veuve-clicquot-ponsardin-yellow-label-brut-released-in-2000s-nv-1-mag",
+  "cands": [
+   [
+    4,
+    4,
+    "veuve-clicquot-yellow-label",
+    "Yellow Label Brut"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Veuve Clicquot Ponsardin Brut (Released in 1990s) NV (1*Mag)",
+  "price": "2000.00",
+  "url": "https://burgundycave.com/products/veuve-clicquot-brut-released-in-1990s-nv-1-mag",
+  "cands": [
+   [
+    2,
+    2,
+    "veuve-clicquot-yellow-label",
+    "Yellow Label Brut"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug Grande Cuvee (Released b/w 2004-2011) NV (1*Mag)",
+  "price": "7900.00",
+  "url": "https://burgundycave.com/products/krug-grande-cuvee-released-b-w-2004-2011-nv-1-mag",
+  "cands": [
+   [
+    2,
+    2,
+    "krug-vintage",
+    "Vintage"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Veuve Clicquot Ponsardin Brut SPB Cuvee (Old Disgorged) NV  (1*75cl)",
+  "price": "980.00",
+  "url": "https://burgundycave.com/products/veuve-clicquot-ponsardin-brut-spb-cuvee-old-disgorged-nv-1-75cl",
+  "cands": [
+   [
+    2,
+    2,
+    "veuve-clicquot-yellow-label",
+    "Yellow Label Brut"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Veuve Clicquot Ponsardin Yellow Label Brut (Released in 2000s) NV  (1*75cl)",
+  "price": "980.00",
+  "url": "https://burgundycave.com/products/veuve-clicquot-ponsardin-yellow-label-brut-released-in-2000s-nv-1-75cl-1",
+  "cands": [
+   [
+    4,
+    4,
+    "veuve-clicquot-yellow-label",
+    "Yellow Label Brut"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Veuve Clicquot Ponsardin Yellow Label Brut (1990 Release) NV  (1*75cl)",
+  "price": "980.00",
+  "url": "https://burgundycave.com/products/veuve-clicquot-ponsardin-yellow-label-brut-released-in-2000s-nv-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Dom Perignon Vintage 2018 (1*75cl)",
+  "price": "1480.00",
+  "url": "https://burgundycave.com/products/dom-perignon-vintage-2018-1-75cl",
+  "cands": [
+   [
+    3,
+    3,
+    "dom-perignon-vintage",
+    "Vintage"
+   ]
+  ]
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Jacques Selosse Extra Brut Blanc de Blancs Grand Cru (Disgorged 2004, Imperfect Label) NV  (1*75cl)",
+  "price": "8500.00",
+  "url": "https://burgundycave.com/products/jacques-selosse-extra-brut-blanc-de-blancs-grand-cru-disgorged-2004-imperfect-label-nv-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug  Grande Cuvee 165eme Edition (2009 Base) NV (1*75cl)",
+  "price": "2400.00",
+  "url": "https://burgundycave.com/products/krug-grande-cuvee-165eme-edition-2009-base-nv-1-75cl",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Krug  Grande Cuvee 170eme Edition Brut (2014 Base) NV (1*Mag)",
+  "price": "3680.00",
+  "url": "https://burgundycave.com/products/krug-grande-cuvee-170eme-edition-brut-2014-base-nv-1-mag",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Cristal 2006 (1*75cl)",
+  "price": "1850.00",
+  "url": "https://burgundycave.com/products/louis-roederer-cristal-2006-1-75cl-4",
+  "cands": []
+ },
+ {
+  "site": "burgundycave.com",
+  "title": "Bollinger La Grande Annee 1992 (1*75cl)",
+  "price": "2280.00",
+  "url": "https://burgundycave.com/products/bollinger-la-grande-annee-19921-75cl",
+  "cands": []
+ },
+ {
+  "site": "millesima.com.hk",
+  "title": "krug-clos-dambonnay",
+  "price": "HK$24,528.00",
+  "url": "https://www.millesima.com.hk/champagne-krug-clos-d-ambonnay-2006.html",
+  "cands": [
+   [
+    99,
+    9,
+    "krug-clos-dambonnay",
+    "exact-id"
+   ]
+  ]
+ },
+ {
+  "site": "millesima.com.hk",
+  "title": "krug-clos-du-mesnil",
+  "price": "HK$15,920.00",
+  "url": "https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2008.html",
+  "cands": [
+   [
+    99,
+    9,
+    "krug-clos-du-mesnil",
+    "exact-id"
+   ]
+  ]
+ },
+ {
+  "site": "millesima.com.hk",
+  "title": "louis-roederer-collection-242",
+  "price": "HK$3,969.00",
+  "url": "https://www.millesima.com.hk/producer-louis-roederer.html?page=2",
+  "cands": [
+   [
+    99,
+    9,
+    "louis-roederer-collection-242",
+    "exact-id"
+   ]
+  ]
+ },
+ {
+  "site": "solera.com.hk",
+  "title": "krug-grande-cuvee",
+  "price": "HKD 1,550",
+  "url": "https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52",
+  "cands": [
+   [
+    99,
+    9,
+    "krug-grande-cuvee",
+    "exact-id"
+   ]
+  ]
+ },
+ {
+  "site": "eastpowerhk.com",
+  "title": "krug-vintage",
+  "price": "HK$3,780.00",
+  "url": "http://www.eastpowerhk.com/product_detail.php?id=3425",
+  "cands": [
+   [
+    99,
+    9,
+    "krug-vintage",
+    "exact-id"
+   ]
+  ]
+ },
+ {
+  "site": "cuvees.com",
+  "title": "georges-laval-les-chenes",
+  "price": "HK$2,280.00",
+  "url": "https://www.cuvees.com/shop/wine-sparkling-5/laval04-nv-0750-georges-laval-premier-cru-brut-nature-les-chenes-2018-5258",
+  "cands": [
+   [
+    99,
+    9,
+    "georges-laval-les-chenes",
+    "exact-id"
+   ]
+  ]
+ }
+]

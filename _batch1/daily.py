@@ -185,7 +185,7 @@ def main():
                    "gaps": gaps, "products": products,
                    "disclaimer": "公开一手零售价快照；整箱/老年份标待核；价格与库存以平台页为准"},
                   f, ensure_ascii=False, indent=2)
-    print(f"\n[1/3] 采集完成：{len(products)} 条 / 缺口 {len(gaps)} / {secs:.0f}s → {os.path.basename(out)}", flush=True)
+    print(f"\n[1/4] 采集完成：{len(products)} 条 / 缺口 {len(gaps)} / {secs:.0f}s → {os.path.basename(out)}", flush=True)
 
     # diff
     prev_path, prev_day = find_prev(day, args.tier)
@@ -196,14 +196,24 @@ def main():
         dmd = os.path.join(HERE, f"diff_{day}.md")
         write_diff_md(dmd, day, prev_day, rows, len(today_l), len(prev_l))
         up, down, new, gone, flat = rows
-        print(f"[2/3] diff vs {prev_day}：涨{len(up)} 跌{len(down)} 新增{len(new)} 消失{len(gone)} → diff_{day}.md", flush=True)
+        print(f"[2/4] diff vs {prev_day}：涨{len(up)} 跌{len(down)} 新增{len(new)} 消失{len(gone)} → diff_{day}.md", flush=True)
     else:
-        print(f"[2/3] 无 {args.tier} 档历史基线，跳过对比（下次即可对比）", flush=True)
+        print(f"[2/4] 无 {args.tier} 档历史基线，跳过对比（下次即可对比）", flush=True)
+
+    # 回写 data.js（HTML 数据源）——按 map_collect.json 只写口径一致的卡
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(HERE, "apply_prices.py"),
+                        "--date", day, "--tier", args.tier, "--write"],
+                       capture_output=True, text=True, timeout=120)
+    tail = [x for x in r.stdout.strip().split("\n") if x.strip()][-1:] or ["无输出"]
+    print(f"[3/4] data.js 回写：{tail[0]}", flush=True)
+    if r.returncode != 0:
+        print(f"      ⚠ 回写失败：{r.stderr.strip()[:160]}", flush=True)
 
     # 日报
     dpath = os.path.join(ROOT, f"每日采集_{day}.md")
     write_daily_md(dpath, day, args.tier, label, products, gaps, secs, prev_day, rows)
-    print(f"[3/3] 日报 → {os.path.basename(dpath)}", flush=True)
+    print(f"[4/4] 日报 → {os.path.basename(dpath)}", flush=True)
     print(f"\n完成。总耗时 {secs:.0f}s", flush=True)
 
 

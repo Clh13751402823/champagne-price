@@ -1,0 +1,55 @@
+{
+ "_note": "采集↔data.js 卡 的固化映射。by=title 时按采集 title 精确匹配，取当天 JSON 的价格写回 hk.p/date/note。只收录口径完全一致的卡（年份/版本/瓶型对得上）；口径不符的（如 6x75cl 整箱、174ème 版、Magnum）不映射，宁可不更新也不写错。",
+ "version": 1,
+ "confirmed_at": "2026-12-12",
+ "mapping": {
+  "krug-clos-dambonnay": {
+   "by": "title", "key": "krug-clos-dambonnay", "site": "millesima.com.hk",
+   "reason": "C类通用支 title 即卡 id，精确命中"
+  },
+  "krug-clos-du-mesnil": {
+   "by": "title", "key": "krug-clos-du-mesnil", "site": "millesima.com.hk",
+   "reason": "精确命中"
+  },
+  "louis-roederer-collection-242": {
+   "by": "title", "key": "louis-roederer-collection-242", "site": "millesima.com.hk",
+   "reason": "精确命中（卡为 Collection 242，采集页也是 242）"
+  },
+  "georges-laval-les-chenes": {
+   "by": "title", "key": "georges-laval-les-chenes", "site": "cuvees.com",
+   "reason": "精确命中（Cuvees 直达页，标题 4/4 校验通过）"
+  },
+  "krug-vintage": {
+   "by": "title", "key": "krug-vintage", "site": "eastpowerhk.com",
+   "reason": "精确命中；无年份标注但与卡 2008 主价 3780 一致"
+  },
+  "egly-ouriet-les-crayeres": {
+   "by": "title", "key": "Egly Ouriet Les Crayeres Blanc de Noirs Grand Cru Extra Brut NV", "site": "ginsbergchan.com",
+   "reason": "house+cuvee 4词+NV，与卡 NV 一致；同站另有 850(Extra Brut NV 非 Crayeres) 不采"
+  },
+  "taittinger-comtes-de-champagne": {
+   "by": "title", "key": "Taittinger Champagne Comtes de Champagne Blanc de Blancs 2015", "site": "lyndhurstwine.com",
+   "reason": "house+cuvee+年份 2015 与卡 vhk 2015 一致"
+  },
+  "jacques-selosse": {
+   "by": "title", "key": "Jacques Selosse Extra Brut Premier Cru Millesime 2013", "site": "ginsbergchan.com",
+   "reason": "卡为 Millésimé 2013，年份一致"
+  },
+  "krug-grande-cuvee": {
+   "by": "title", "key": "Krug Grande Cuvee 173 eme Edition Brut NV (1x75cl)", "site": "hkonlinewineshop.com",
+   "reason": "卡为 NV·173ème，仅采 173 版；174ème/169ème 版本不符不采"
+  },
+  "salon-le-mesnil": {
+   "by": "title", "key": "Salon 2013 (1x75cl)", "site": "hkonlinewineshop.com",
+   "reason": "卡 vhk=2013，年份一致；优先 hkonlinewineshop（与卡现价同源）"
+  }
+ },
+ "excluded": {
+  "charles-heidsieck-brut-reserve": "采集为 6x75cl 整箱 1980/1979，卡为单瓶 314，口径不符",
+  "dom-perignon-vintage": "卡主口径 2017（现价 1309），采集到 2018（1480）年份不符，另 2008 那条误配到 P2",
+  "louis-roederer-cristal": "采集到的是 Brut Blanc de Blancs 2016，非 Cristal；Cristal 2008 那条价格为 0",
+  "veuve-clicquot-yellow-label": "采集到 Released in 1990s 老酒 2000，卡为现售 NV 285，口径不符",
+  "krug-vintage-2011-2013": "卡主口径 2008，采集 2013(2395)/2011(2390)/2006(2650) 年份不符",
+  "dom-perignon-p2": "采集 Vintage 2008 1480 误配 P2；P2 实为 Watsons 4970（已手工更新）"
+ }
+}
