@@ -646,7 +646,7 @@ const D = [
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.png",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到有货报价：亿点免税 ¥3,052.37（礼盒）标注无货，¥3,385 库存待确认"},
- hk:{p:0, m:"屈臣氏酒窖 Watson's Wine（已下架）", url:"https://www.watsonswine.com/en/wine/dom-perignon-p2-vintage-2006-with-gift-box-/p/BP_337943", date:"2026-12-07", spec:"750ml · 2006 礼盒", note:"2026-12-07 复核：商品页显示 Item No Longer Available，已下架；Millesima 仅有 2006+2008 双支装 HK$7,229（折 3,614.5/支），无单支现货，暂记未查到。主价暂记 0（已下架），第三方 Burgundy Cave 2008 礼盒 HK$4,080 见明细"},
+ hk:{p:4970, m:"Watson's Wine", url:"https://www.watsonswine.com/zh-hk/wine/dom-perignon-p2-vintage-2008-with-gift-box/p/BP_401846", date:"2026-12-12", spec:"750ml · 2008 礼盒", note:"2026-12-12 实测 P2 Vintage 2008 带礼盒 HK$4,970（标题校验 2/2）；原 2006 页面已下架"},
  cn_offers:[
    {p:"¥3,052.37（无货）", ch:"亿点免税 billiondf（跨境保税）", spec:"750ml 礼盒 · P2", tax:"包邮包税", stock:"无货", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-01", note:"无货，不计入最低价"},
    {p:"¥3,385", ch:"亿点免税 billiondf", spec:"750ml · P2", tax:"包邮包税", stock:"库存待确认", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-01", note:"页面未明确现货，需人工确认后使用"},
