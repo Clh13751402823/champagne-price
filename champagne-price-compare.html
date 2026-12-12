@@ -859,6 +859,13 @@ function daysSince(d){
   _dayCache.set(k, v);
   return v;
 }
+/* 2026-12-12：日期旁标注"N 天前"。原来只显示 2026-12-01，用户得自己算今天几号。 */
+function dateAge(d){
+  if(!d) return "";
+  const n = daysSince(d);
+  return n === 0 ? "（今天）" : "（" + n + " 天前）";
+}
+
 /* 价差说明：百分比与币种无关；绝对差额按当前显示币种输出，避免 HKD 模式下仍标“¥” */
 function diffHTML(it){
   /* D 组放在年份判断之前：D 组单项无香港报价，若先走 vintageMismatch 会显示“香港未标年份”，
@@ -999,7 +1006,7 @@ function priceRows(it){
       : '';
     cnHTML = '<div class="'+rowCls("cn")+'"><span class="lbl">'+cnLbl+'</span><span class="amt'+(primary==='cn'?' gold':'')+'">'+cnMain+(packCn?'*':'')+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
       (cnAlt?'<span class="conv">'+cnAlt+'</span>':'')+ cnShip + (it.cn.sourceType==="user"?'<span class="srcbadge">未核验</span>':'') + expBtn("cn") +
-      '<div class="pmore" id="'+pid("cn")+'">'+cnBtn+'<span class="pdate">'+esc(it.cn.date)+'</span></div>'+
+      '<div class="pmore" id="'+pid("cn")+'">'+cnBtn+'<span class="pdate">'+esc(it.cn.date)+dateAge(it.cn.date)+'</span></div>'+
       '<div class="ch">'+esc(it.cn.ch)+'</div>'+
       (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else {
@@ -1018,7 +1025,7 @@ function priceRows(it){
       '<div class="pmore" id="'+pid("hk")+'">'+
         '<a class="btn sec" href="'+hkHref+'" target="_blank" rel="noopener noreferrer" aria-label="'+(hkDirect?'查看酒商':'查看来源')+'（'+hkHost+'）">'+
         (hkDirect?'查看酒商 ↗':'查看来源 ↗')+'</a>'+
-        '<span class="dom">'+hkHost+'</span><span class="pdate">'+esc(it.hk.date)+'</span>'+
+        '<span class="dom">'+hkHost+'</span><span class="pdate">'+esc(it.hk.date)+dateAge(it.hk.date)+'</span>'+
         '<a class="btn sec" href="'+priceSearchUrl+'" target="_blank" rel="noopener noreferrer">price.com.hk 更多报价 ↗</a>'+
       '</div>'+
       offSummary(it) +
@@ -1046,7 +1053,7 @@ function priceRows(it){
       : '<span class="btn sec" style="cursor:default">渠道报价</span>';
     moHTML = '<div class="'+rowCls("mo")+'"><span class="lbl">澳门报价</span><span class="amt'+(primary==='mo'?' gold':'')+'">'+moMain+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
       '<span class="conv">'+moAlt+'</span>'+ expBtn("mo") +
-      '<div class="pmore" id="'+pid("mo")+'">'+moBtn+'<span class="pdate">'+esc(mo.date)+'</span></div>'+
+      '<div class="pmore" id="'+pid("mo")+'">'+moBtn+'<span class="pdate">'+esc(mo.date)+dateAge(mo.date)+'</span></div>'+
       '<div class="ch">'+esc(mo.m)+'</div>'+
       (mo.note?'<div class="dnote">'+esc(mo.note)+'</div>':'')+'</div>';
   } else {
@@ -1263,8 +1270,10 @@ function cardHTML(it){
   const onlyHk = !it.cn.p && it.hk.p > 0;
   const onlyCn = it.cn.p > 0 && !it.hk.p;
   const isD = it.group === "D";
-  const stale = daysSince(it.cn.date) > 30 || (it.hk.p && daysSince(it.hk.date) > 30) ||
-    (it.mo && it.mo.p && daysSince(it.mo.date) > 30);
+  /* 2026-12-12：阈值 30 天 → 7 天。实测 16 张卡的港价是 11 天前的，页面毫无提示。
+     香槟价格波动快，7 天以上就该让用户知道"这是旧价"。 */
+  const stale = daysSince(it.cn.date) > 7 || (it.hk.p && daysSince(it.hk.date) > 7) ||
+    (it.mo && it.mo.p && daysSince(it.mo.date) > 7);
   /* D 组按设计只有内地预售报价，不打 .dim（半透明）也不挂“数据不足”，否则会被误读成缺数据 */
   const cls = "card" + ((both||isD)?"":" dim") + (stale?" stale":"");
   const cid = esc(it.id);
