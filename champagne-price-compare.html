@@ -974,7 +974,8 @@ function priceRows(it){
       const ps = vy.map(v => v.p);
       const lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
       const labels = vy.map(v => String(v.label || "")).filter(Boolean).sort();
-      return '<div class="dnote">另有 ' + vy.length + ' 个年份 · HK$' + money(lo) + '–' + money(hi) +
+      const range = lo === hi ? money(lo) : money(lo) + '–' + money(hi);
+      return '<div class="dnote">另有 ' + vy.length + ' 个年份 · HK$' + range +
              ' · 含 ' + labels.join("/") + '（点「明细」看逐年报价与来源）</div>';
     }
     const arr = it.hk_offers;
@@ -991,8 +992,8 @@ function priceRows(it){
     });
     yrs.sort();
     const yrTxt = yrs.length > 1 ? " · 含 " + yrs.join("/") + " 年份" : "";
-    return '<div class="dnote">另有 ' + (valid.length - 1) + ' 个报价 · ' + "HK$" + money(lo) +
-           '–' + money(hi) + yrTxt + '（点「明细」看全部）</div>';
+    const range = lo === hi ? money(lo) : money(lo) + '–' + money(hi);
+    return '<div class="dnote">另有 ' + (valid.length - 1) + ' 个报价 · HK$' + range + yrTxt + '（点「明细」看全部）</div>';
   };
 
   /* MO: 三地最低价地区（仅用于移动端默认展开，不生成跨地价差结论）
