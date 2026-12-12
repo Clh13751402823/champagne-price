@@ -384,8 +384,8 @@ const D = [
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-collection-242.svg",
- cn:{p:460, ch:"Delta Cellar（上海）· 经 Wine-Searcher 收录", url:"https://www.wine-searcher.com/find/Louis+Roederer+Collection+242", date:"2026-12-01", spec:"750ml", note:"标价 ¥460 已含 13% 增值税；有货；不含运费；非直达商品页"},
- hk:{p:3969, m:"Millesima Hong Kong（242 整箱已下架）", url:"https://www.millesima.com.hk/producer-louis-roederer.html?page=2", date:"2026-12-12", spec:"6×750ml 整箱", note:"2026-12-07 复核：242 六支装已下架，原 HK$3,203（533.83/瓶）无法下单；现售 Collection 245 单支 HK$559.5、243 三支礼盒 HK$1,670，均为不同版本，暂记未查到"},
+ cn:{p:460, ch:"Delta Cellar（上海）· 经 Wine-Searcher 收录", url:"https://www.wine-searcher.com/find/Louis+Roederer+Collection+242", date:"2026-12-01", spec:"750ml", note:"标价 ¥460 已含 13% 增值税；有货；不含运费；非直达商品页。该价仅为香港 HK$3,969（约¥3,380）的 1/7，疑为标价单位或容量不符，下单前须向商家核实"},
+ hk:{p:3969, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/producer-louis-roederer.html?page=2", date:"2026-12-12", spec:"750ml · 242 单瓶", note:"2026-12-07 复核：六支装已下架（原 HK$3,203/瓶）；单瓶 HK$3,969 有货。现售 Collection 245 单支 HK$559.5、243 三支礼盒 HK$1,670，均为不同版本"},
  cn_offers:[
    {p:"¥460", ch:"Delta Cellar（上海）· Wine-Searcher 收录", spec:"750ml", tax:"含 13% 增值税，运费未计", stock:"有货", url:"https://www.wine-searcher.com/find/Louis+Roederer+Collection+242", date:"2026-12-01", note:"非直达商品页；Wine-Searcher 页面标注 China: Shanghai"},
    {p:"约 ¥500+", ch:"京东 / 天猫 搜索页（未逐店核价）", spec:"750ml", tax:"含税，多为包邮", stock:"需自行确认", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20242", date:"2026-12-01", note:"平台搜索页，非直达商品页；价格区间波动大，未纳入最低价"}

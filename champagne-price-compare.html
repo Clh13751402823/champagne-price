@@ -622,10 +622,12 @@ const COVERAGE_NOTE = "复核记录：<b>6 款有变</b>（Krug Vintage 2008 HK$
 
 /* ---------- helpers ---------- */
 const GROUPS = {
-  D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"},
+  /* 2026-12-13：D 组原排第一，导致首屏全是"首付款 ¥356 / 尾款 ¥606"的平台预售信息。
+     A 组（大厂标准款）才是最该先看的，D 组挪到最后。 */
   A:{name:"A · 大厂标准款", tag:"11款", desc:"各名庄的无年份/入门标准款，风格与价格带最可比。"},
   B:{name:"B · 大厂进阶 / 顶级特酿", tag:"12款", desc:"Prestige Cuvée 与晚除渣稀有款。年份差异极大，多个年份分别列出，不合并最低价。"},
-  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne）。按第一/第二/第三梯队分三层展示，梯队仅为展示标签，不改变比价逻辑；受批次、除渣日与配额影响大，可比性弱。"}
+  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne）。按第一/第二/第三梯队分三层展示，梯队仅为展示标签，不改变比价逻辑；受批次、除渣日与配额影响大，可比性弱。"},
+  D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"}
 };
 /* tag 计数动态化：不再写死"5款/11款…"，按 D 数组分组实时计算，扩条目后自动跟随 */
 Object.keys(GROUPS).forEach(gk => { GROUPS[gk].tag = D.filter(x => x.group === gk).length + "款"; });
@@ -920,6 +922,14 @@ function diffHTML(it){
   const g = gapPct(it);
   if(g === null) return '<div class="diff"><span class="pill nil">数据不足 · 不生成价差结论</span>'+packNote(it)+'</div>';
 
+  /* 2026-12-13：整箱折算价不能与单支比价。louis-roederer-collection-242 曾显示
+     "内地更便宜 高86.4%"——实际是单支 ¥460 vs 六支装 HK$3,969，结论完全错。
+     检测到整箱（6×750ml 整箱）时直接不生成结论。 */
+  if(isPack(it)) {
+    return '<div class="diff"><span class="pill nil">整箱折算 · 不生成价差结论</span>'+
+      '<div class="dnote">* 有一侧为整箱折算价（须整箱购买），与单支价不可直接比较</div></div>';
+  }
+
   const batchHint = it.batchDiff
     ? '<span class="pill nil" title="小农香槟受除渣日/批次影响，价格可比性弱">批次可能不同</span>'
     : '';
@@ -1034,7 +1044,8 @@ function priceRows(it){
     const noCnCh = /无正规零售渠道/.test((it.cn && it.cn.note) || "");
     cnHTML = '<div class="prow cn"><span class="lbl">国内最低</span><span class="na">'+
       (noCnCh ? '无正规零售渠道' : '未查到可点击购买链接')+'</span>'+
-      (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>';
+      /* 2026-12-13：标题行已写"无正规零售渠道"，note 去掉同样前缀，避免一句说两遍 */
+      (it.cn.note?'<div class="dnote">'+esc(String(it.cn.note).replace(/^无正规零售渠道\s*[·•]\s*/, ""))+'</div>':'')+'</div>';
   }
 
   if(it.hk.p){
@@ -1398,8 +1409,13 @@ function sortList(list){
      规则：同 house_en 的卡连续；品牌之间按该品牌最低港价升序（无价的排最后）。
      用户主动选了价格排序（cn/hk/mo/gap）时不聚合——那是全局价格视角，聚合会破坏排序语义。 */
   if(s==="default"){
+    /* 2026-12-13：先按 A→B→C→D 分组排序。原来直接用 data.js 顺序，D 组（平台预售 7 款）
+       恰好排在文件最前，导致首屏全是"首付款 ¥356 / 尾款 ¥606"这种复杂信息，
+       而用户最关心的常规零售价被挤到下面。sort 稳定，同组内顺序不变。 */
+    const GRP = {A:0, B:1, C:2, D:3};
+    const base = list.slice().sort((a,b)=>(GRP[a.group]||9)-(GRP[b.group]||9));
     const g = {}, order = [];
-    list.forEach(x=>{
+    base.forEach(x=>{
       const h = x.house_en || String(x.id).split("-")[0];
       if(!g[h]){ g[h] = []; order.push(h); }
       g[h].push(x);
@@ -1558,7 +1574,8 @@ function render(){
     return;
   }
 
-  const groups = ["D","A","B","C"];
+  /* 2026-12-13：原为 ["D","A","B","C"]，D 组（平台预售）占首屏。改成 A→B→C→D。 */
+  const groups = ["A","B","C","D"];
   let html = state.f==="gap"
     ? '<div class="gapnote">价差参考：仅列出两地均有报价且年份对等的酒款，在各自 A/B/C 组内按价差比例排序。跨组不作优劣比较。</div>'
     : "";
@@ -1816,7 +1833,7 @@ document.getElementById("upd").textContent = UPDATED;
 /* 页头条数动态化：总条数与 D 组（平台预售）条数均由 D 数组实时计算，扩条目后自动跟随 */
 document.getElementById("cnt-total").textContent = D.length;
 document.getElementById("cnt-d").textContent = D.filter(x => x.group === "D").length;
-document.title = "香槟价格对比 · 中国内地 × 香港 × 澳门（" + D.length + "款）";
+document.title = "香槟价格对比 · 中国内地 × 香港（" + D.length + "款）";
 document.getElementById("updfoot").textContent = UPDATED;
 /* 覆盖动态统计（必修6）：按 D 数组实时算三地覆盖，不再写死"本次复核 14 款" */
 const cnN=D.filter(x=>x.cn&&x.cn.p>0).length,
