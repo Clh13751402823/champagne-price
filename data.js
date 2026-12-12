@@ -110,7 +110,7 @@ const D = [
  mo_offers:[],
  notes:"L.V. 为 Long Vieillissement 长陈年版，与普通年份分开列示；Millesima 2014 HK$2,288.50 / 2015 HK$2,273.50 为备选，未计入最低价；2012 Millesima 页面为 Jeroboam 3L 容量门不过，RNG HK$2,350 已售罄。2008/2003 全渠道无货。"},
  {id:"salon-le-mesnil", group:"B", status:"ok", house_en:"Salon", house_cn:"沙龙",
-  cuvee_en:"Le Mesnil", cuvee_cn:"梅斯尼尔白中白", vintage:"NV", image:"images/salon-le-mesnil.svg",
+  cuvee_en:"Le Mesnil 2013", cuvee_cn:"梅斯尼尔白中白 2013", vintage:"2013", image:"images/salon-le-mesnil.svg",
   bottleSize:750, producerType:"RM", special:"", styleTags:[], tier:"",
   vcn:"", vhk:"2013",
   cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
@@ -118,19 +118,12 @@ const D = [
   cn_offers:[],
   hk_offers:[
    {p:"HK$7,440", ch:"hkonlinewineshop.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/salon-2013", date:"2026-12-11", note:"主价：当前有货年份中最低"},
-   {p:"HK$7,500", ch:"ginsbergchan.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/salon-2031", date:"2026-12-11", note:"2015 年份，非主价（主价取 2013 HK$7,440）"},
-   {p:"HK$9,190", ch:"twomoreglasses.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://www.twomoreglasses.com/products/salon-2015-1x75cl", date:"2026-12-11", note:"2015 备选"},
-   {p:"HK$74,700", ch:"twomoreglasses.com", spec:"750ml · 1959", tax:"按页面运费规则", stock:"有货", url:"https://www.twomoreglasses.com/products/salon-1959-1x75cl", date:"2026-12-11", note:"老年份"},
    {p:"HK$8,350", ch:"twomoreglasses.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/salon-2013-1x75cl", date:"2026-12-11", note:"2013 备选渠道；高于主价 HK$7,440，主价不动"}
   ],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
   ws_vintages:[],
   variants:{ /* VARIANT: salon-le-mesnil 年份 */
    other_years:[
-    {kind:"year",label:"2015", p:7500, currency:"HKD", ch:"ginsbergchan.com", url:"https://ginsbergchan.com/products/salon-2031",urlType:"product", date:"2026-12-11", note:""},
-    {kind:"year",label:"2013", p:7440, currency:"HKD", ch:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/salon-2013",urlType:"product", date:"2026-12-11", note:"主价"},
-    {kind:"year",label:"1959", p:74700, currency:"HKD", ch:"twomoreglasses.com", url:"https://www.twomoreglasses.com/products/salon-1959-1x75cl",urlType:"product", date:"2026-12-11", note:""},
-    {kind:"year",label:"1971", p:31350, currency:"HKD", ch:"twomoreglasses.com", url:"https://www.twomoreglasses.com/products/salon-1971-low-level-1x75cl",urlType:"product", date:"2026-12-11", note:"低水位（Low Level）", defect:"低水位"},
     {kind:"year",label:"2008", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
     {kind:"year",label:"2007", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
     {kind:"year",label:"2006", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
@@ -191,6 +184,109 @@ const D = [
   notes:"2008 主价 Millesima HK$15,920；ginsbergchan URL 含 -2010 为 Shopify 遗留 slug，页面实际为 2008。2026-12-11 VGC 补入 1989/1996/2002/2003 四个年份单瓶现货（均 Bottle/Normal condition/ADD TO CART 三关通过，评分与库存见各行 note）；1985/1998/2000/2004/2006 仍无现货故 p:0 显示无（ginsbergchan/kingswine 历史售罄留档）；price.com.hk/Enoteca/RNG 年份分类页均无该款现货。"},
 
 /* ================= A. 大厂标准款 ================= */
+{
+ id:"dom-perignon-vintage-2018", group:"A", tier:"", status:"ok",
+ house_en:"Dom Pérignon", house_cn:"唐培里侬",
+ cuvee_en:"Vintage 2018", cuvee_cn:"年份香槟 2018", vintage:"2018",
+ vcn:"2018", vcnSource:"unconfirmed", vhk:"2018", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/dom-perignon-vintage.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 独立卡；内地无该年份一手零售报价"},
+ hk:{p:1398, m:"twomoreglasses.com", url:"https://twomoreglasses.com/products/dom-perignon-2018-1x75cl", date:"2026-12-13", spec:"750ml · 2018", note:"2026-12-13 拆卡自 dom-perignon-vintage"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$1,747", ch:"Millesima Hong Kong", spec:"750ml · 2018", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-dom-perignon-set.html", date:"2026-12-01", note:"2015 年 HK$1,891；2012 年 HK$2,04"},
+   {p:"HK$1,398", ch:"twomoreglasses.com", spec:"750ml · 2018", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/dom-perignon-2018-1x75cl", date:"2026-12-11", note:"2018 备选渠道"},
+   {p:"HK$1,480", ch:"burgundycave.com", spec:"750ml · 2018", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/dom-perignon-vintage-2018-1-75cl", date:"2026-12-10", note:"来自原卡 variants"}
+ ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"唐培里侬 年份香槟 2018 独立卡（2026-12-13 从 dom-perignon-vintage 拆出，原卡见同系列）。"
+},
+{
+ id:"dom-perignon-vintage-2015", group:"A", tier:"", status:"ok",
+ house_en:"Dom Pérignon", house_cn:"唐培里侬",
+ cuvee_en:"Vintage 2015", cuvee_cn:"年份香槟 2015", vintage:"2015",
+ vcn:"2015", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/dom-perignon-vintage.png",
+ cn:{p:1445.86, ch:"亿点免税 billiondf（跨境保税）", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-13", spec:"750ml · 2015", note:"2026-12-13 拆自 dom-perignon-vintage 的 cn_offers"},
+ hk:{p:1270, m:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-13", spec:"750ml · 2015", note:"2026-12-13 拆卡自 dom-perignon-vintage"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$1,270", ch:"price.com.hk 聚合", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-10", note:"来自原卡 variants"}
+ ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"唐培里侬 年份香槟 2015 独立卡（2026-12-13 从 dom-perignon-vintage 拆出，原卡见同系列）。"
+},
+{
+ id:"salon-le-mesnil-2015", group:"B", tier:"", status:"ok",
+ house_en:"Salon", house_cn:"沙龙",
+ cuvee_en:"Le Mesnil 2015", cuvee_cn:"梅斯尼尔白中白 2015", vintage:"2015",
+ vcn:"2015", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
+ styleTags:[], producerType:"RM", bottleSize:750, special:"",
+ image:"images/salon-le-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 独立卡；与 2013 同为常规年份"},
+ hk:{p:7500, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/salon-2031", date:"2026-12-13", spec:"750ml · 2015", note:"2026-12-13 拆卡自 salon-le-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$7,500", ch:"ginsbergchan.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/salon-2031", date:"2026-12-11", note:"2015 年份，非主价（主价取 2013 HK$7,440）"},
+   {p:"HK$9,190", ch:"twomoreglasses.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://www.twomoreglasses.com/products/salon-2015-1x75cl", date:"2026-12-11", note:"2015 备选"}
+ ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"沙龙 梅斯尼尔白中白 2015 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。"
+},
+{
+ id:"salon-le-mesnil-1959", group:"B", tier:"", status:"ok",
+ house_en:"Salon", house_cn:"沙龙",
+ cuvee_en:"Le Mesnil 1959", cuvee_cn:"梅斯尼尔白中白 1959", vintage:"1959",
+ vcn:"1959", vcnSource:"unconfirmed", vhk:"1959", vhkSource:"product-page",
+ styleTags:[], producerType:"RM", bottleSize:750, special:"",
+ image:"images/salon-le-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 独立卡；收藏级老年份，单条报价"},
+ hk:{p:74700, m:"twomoreglasses.com", url:"https://www.twomoreglasses.com/products/salon-1959-1x75cl", date:"2026-12-13", spec:"750ml · 1959", note:"2026-12-13 拆卡自 salon-le-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$74,700", ch:"twomoreglasses.com", spec:"750ml · 1959", tax:"按页面运费规则", stock:"有货", url:"https://www.twomoreglasses.com/products/salon-1959-1x75cl", date:"2026-12-11", note:"老年份"}
+ ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"沙龙 梅斯尼尔白中白 1959 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。"
+},
+{
+ id:"salon-le-mesnil-1971", group:"B", tier:"", status:"ok",
+ house_en:"Salon", house_cn:"沙龙",
+ cuvee_en:"Le Mesnil 1971", cuvee_cn:"梅斯尼尔白中白 1971", vintage:"1971",
+ vcn:"1971", vcnSource:"unconfirmed", vhk:"1971", vhkSource:"product-page",
+ styleTags:[], producerType:"RM", bottleSize:750, special:"",
+ image:"images/salon-le-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 独立卡；收藏级老年份，低水位（Low Level），品质存疑"},
+ hk:{p:31350, m:"twomoreglasses.com", url:"https://www.twomoreglasses.com/products/salon-1971-low-level-1x75cl", date:"2026-12-13", spec:"750ml · 1971", note:"2026-12-13 拆卡自 salon-le-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$31,350", ch:"twomoreglasses.com", spec:"750ml · 1971", tax:"按页面运费规则", stock:"有货", url:"https://www.twomoreglasses.com/products/salon-1971-low-level-1x75cl", date:"2026-12-11", note:"来自原卡 variants"}
+ ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"沙龙 梅斯尼尔白中白 1971 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。"
+},
 {
  id:"louis-roederer-collection-242", group:"A", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
@@ -290,7 +386,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
 {
  id:"dom-perignon-vintage", group:"A", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
- cuvee_en:"Vintage", cuvee_cn:"年份香槟", vintage:"2017（另有 2015 / 2018）",
+ cuvee_en:"Vintage 2017", cuvee_cn:"年份香槟 2017", vintage:"2017",
  vcn:"2017", vcnSource:"product-page", vhk:"2017", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.png",
@@ -302,19 +398,13 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {p:"¥1,719", ch:"京东 · 名庄葡萄酒京东自营旗舰店", spec:"750ml 单支", tax:"含税，满 ¥1,000 减 ¥80", stock:"有货", url:"https://item.jd.com/10240547682767.html", date:"2026-12-09", note:"券后 ¥1,719（到手价 ¥1,799，满 1000 减 80）"} /* FIX: 补京东券后价 2026-12-10 */ ],
  hk_offers:[
    {p:"HK$1,598", ch:"崇光 Freshmart（SOGO）", spec:"750ml · 2017", tax:"门店自取/送货", stock:"有货", url:"https://www.sogo.com.hk/tc/catalog/freshmart/wine-sake/champagne-and-sparkling-wine/champagne", date:"2026-12-01", note:"非直达商品页"},
-   {p:"HK$1,747", ch:"Millesima Hong Kong", spec:"750ml · 2018", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-dom-perignon-set.html", date:"2026-12-01", note:"2015 年 HK$1,891；2012 年 HK$2,043"},
    {p:"HK$1,615 起", ch:"Maison One Hong Kong", spec:"750ml · 2017", tax:"按页面规则", stock:"有货", url:"https://hk.maisonone.com/", date:"2026-12-01", note:"非直达商品页（首页在售列表）"},
- {p:"HK$1,309", ch:"price.com.hk 聚合（Wine Galaxy / 燕子皇 / Alcove）", spec:"750ml · 2017", tax:"按页面运费规则", stock:"庫存：少量/查詢", url:"https://www.price.com.hk/product.php?p=689900", date:"2026-12-04", note:"聚合价，具体商户需在 price.com.hk 页内查看；低于主价 HK$1,598（-18.1%） "},
-   {p:"HK$1,398", ch:"twomoreglasses.com", spec:"750ml · 2018", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/dom-perignon-2018-1x75cl", date:"2026-12-11", note:"2018 备选渠道"}
+   {p:"HK$1,309", ch:"price.com.hk 聚合（Wine Galaxy / 燕子皇 / Alcove）", spec:"750ml · 2017", tax:"按页面运费规则", stock:"庫存：少量/查詢", url:"https://www.price.com.hk/product.php?p=689900", date:"2026-12-04", note:"聚合价，具体商户需在 price.com.hk 页内查看；低于主价 HK$1,598（-18.1%） "}
   ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
   variants:{ /* VARIANT: dom-perignon-vintage 其他年份 */ 
-   other_years:[
-    {kind:"year",label:"2018", p:1480, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/dom-perignon-vintage-2018-1-75cl", urlType:"product", date:"2026-12-10", note:"P1"},
-    {kind:"year",label:"2017", p:1309, currency:"HKD", ch:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=689900", urlType:"channel", sourceType:"platform", date:"2026-12-10", note:"主价；P1；主卡片 hk.p 即此版"},
-    {kind:"year",label:"2015", p:1270, currency:"HKD", ch:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=656013", urlType:"channel", sourceType:"platform", date:"2026-12-10", note:"P1；已核实 2015；p=656013 为 DP 2015 750ml"},
-   ],
+   other_years:[],
    other_editions:[
     {kind:"edition",label:"P3（各年份）", p:0, currency:"HKD", ch:"", url:"", date:"", note:"P3 版次，未采集"},
    ],
@@ -1373,4 +1463,4 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
 ];
 
 /* EDIT_LOG：历史编辑备注留档（必修3 从展示字段迁出，不参与渲染） */
-const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"},{"id":"krug-rose","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"taittinger-comtes-de-champagne","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"bollinger-rd","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"savart-louverture","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 换渠道 1190→1330（hkairportshop 验证码→Lyndhurst）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 补 2014/2017 offers（主价 2004 未复核）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 标注该年份市面无货"},{"id":"jacques-selosse-initial","edit":"2026-12-13 标注该年份市面无货"},{"id":"cedric-bouchard-roses-de-jeanne","edit":"2026-12-13 标注该年份市面无货"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 variants 补 N°26 批次（从现有 offers 生成）"},{"id":"louis-roederer-collection-242","edit":"2026-12-13 variants 补 Collection 245/246（750ml 已核验；247 半瓶/244 Magnum 排除）"},{"id":"krug-vintage-2004","edit":"2026-12-13 新增（7站实测 HK$3,180，拆独立卡）"},{"id":"krug-vintage-2006","edit":"2026-12-13 新增（7站实测 HK$2,650，拆独立卡）"}];
+const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"},{"id":"krug-rose","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"taittinger-comtes-de-champagne","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"bollinger-rd","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"savart-louverture","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 换渠道 1190→1330（hkairportshop 验证码→Lyndhurst）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 补 2014/2017 offers（主价 2004 未复核）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 标注该年份市面无货"},{"id":"jacques-selosse-initial","edit":"2026-12-13 标注该年份市面无货"},{"id":"cedric-bouchard-roses-de-jeanne","edit":"2026-12-13 标注该年份市面无货"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 variants 补 N°26 批次（从现有 offers 生成）"},{"id":"louis-roederer-collection-242","edit":"2026-12-13 variants 补 Collection 245/246（750ml 已核验；247 半瓶/244 Magnum 排除）"},{"id":"krug-vintage-2004","edit":"2026-12-13 新增（7站实测 HK$3,180，拆独立卡）"},{"id":"krug-vintage-2006","edit":"2026-12-13 新增（7站实测 HK$2,650，拆独立卡）"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2018）"},{"id":"dom-perignon-vintage-2015","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2015）"},{"id":"salon-le-mesnil-2015","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 2015）"},{"id":"salon-le-mesnil-1959","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1959）"},{"id":"salon-le-mesnil-1971","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1971）"}];
