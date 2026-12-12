@@ -1203,7 +1203,7 @@ function variantHTML(it){
 
   /* 跨版本最低统一折 CNY 后展示（多币种可比） */
   /* 必修2：按 kind 分组 year/edition/cuvee/base；head 只统计 year+edition */
-  const KIND_ED = /P2|P3|除渣|礼盒|Vinothèque|Late Release|Collection|L\.?V\.?|Édition|Edition/i;
+  const KIND_ED = /P2|P3|除渣|礼盒|Vinothèque|Late Release|Collection|L\.?V\.?|Édition|Edition|It[ée]ration/i;
   const classify = o => {
     const L = String(o.label||'');
     if(/Base\s*20\d{2}/i.test(L)) return 'base';

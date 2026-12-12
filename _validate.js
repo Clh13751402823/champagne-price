@@ -65,7 +65,7 @@ D.forEach(it=>{
   }
  });
  /* kind 护栏：每个 variant（含 pending）必须显式 kind，且与渲染层 classify(label) 严格同构 */
- const KIND_ED=/P2|P3|除渣|礼盒|Vinothèque|Late Release|Collection|L\.?V\.?|Édition|Edition/i;
+ const KIND_ED=/P2|P3|除渣|礼盒|Vinothèque|Late Release|Collection|L\.?V\.?|Édition|Edition|It[ée]ration/i;
  const kindOf=o=>{const L=String(o.label||'');
   if(/Base\s*20\d{2}/i.test(L))return 'base';
   if(KIND_ED.test(L))return 'edition';
