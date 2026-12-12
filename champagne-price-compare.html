@@ -1365,7 +1365,31 @@ function match(it){
 
 function sortList(list){
   const s = state.f==="gap" ? "gap" : state.sort;
-  if(s==="default") return list;
+  /* 2026-12-12：默认视图按品牌聚合。原来按 data.js 顺序，同酒庄（如 Krug 6 款 / Veuve 5 款）
+     被拆散在各处，用户看不出"这个牌子有几款、价差多少"。
+     规则：同 house_en 的卡连续；品牌之间按该品牌最低港价升序（无价的排最后）。
+     用户主动选了价格排序（cn/hk/mo/gap）时不聚合——那是全局价格视角，聚合会破坏排序语义。 */
+  if(s==="default"){
+    const g = {}, order = [];
+    list.forEach(x=>{
+      const h = x.house_en || String(x.id).split("-")[0];
+      if(!g[h]){ g[h] = []; order.push(h); }
+      g[h].push(x);
+    });
+    const minOf = h => {
+      const ps = g[h].map(x => x.hk.p || 0).filter(v => v > 0);
+      return ps.length ? Math.min.apply(null, ps) : Infinity;
+    };
+    /* 品牌之间保持 data.js 首次出现顺序（A 组每品牌仅 1 款，顺序完全不变；避免打乱原有设计）。
+       品牌内部按港价升序，无价排最后。 */
+    order.forEach(h=>{
+      g[h].sort((a,b)=>{
+        const pa = a.hk.p || Infinity, pb = b.hk.p || Infinity;
+        return pa - pb;
+      });
+    });
+    return order.reduce((acc,h)=> acc.concat(g[h]), []);
+  }
   const arr = list.slice();
   if(s==="cn") arr.sort((a,b)=>(a.cn.p||1e9)-(b.cn.p||1e9));
   if(s==="hk") arr.sort((a,b)=>(a.hk.p||1e9)-(b.hk.p||1e9));
