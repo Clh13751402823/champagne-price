@@ -97,6 +97,62 @@ def write_diff_md(path, day, prev_day, rows, today_n, prev_n):
         f.write("\n".join(L) + "\n")
 
 
+def load_cards_meta():
+    """从 data.js 读卡元信息（用 node 解析，避免 js 语法）"""
+    import subprocess
+    js = ("const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);"
+          "vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';globalThis.__D=D;',c);"
+          "console.log(JSON.stringify(c.__D.map(x=>({id:x.id,h:x.house_en||'',c:x.cuvee_en||''}))));")
+    try:
+        out = subprocess.run(["node", "-e", js, os.path.join(ROOT, "data.js")],
+                             capture_output=True, text=True, timeout=60).stdout
+        return json.loads(out)
+    except Exception:
+        return []
+
+
+def detect_new_items(products):
+    """找"有货 + 已知酒庄 + 未收录"的款。等货自动补卡的入口。"""
+    cards = load_cards_meta()
+    if not cards:
+        return []
+    houses = {c["h"] for c in cards if c["h"]}
+    STOP = {"grande", "vintage", "collection", "blanc", "brut", "rose", "cuvee", "extra", "premier"}
+    out = []
+    for p in products:
+        if not p.get("available"):
+            continue
+        t = (p.get("title") or "").lower()
+        hh = next((h for h in houses if h.lower() in t), None)
+        if not hh:                      # 非关注酒庄，不报
+            continue
+        matched = False
+        for c in cards:
+            if c["h"] != hh:
+                continue
+            words = [w for w in re.split(r"[\-\s]+", c["id"].lower())
+                     if len(w) >= 4 and w not in STOP]
+            if words and sum(1 for w in words if w in t) >= max(1, len(words) - 1):
+                matched = True
+                break
+        if not matched:
+            out.append({"house": hh, "title": p.get("title", ""), "price": p.get("price"),
+                        "site": p.get("site", ""), "url": p.get("url", "")})
+    # 同款去重（保留最低价那条）
+    best = {}
+    for o in out:
+        k = re.sub(r"\s+", " ", o["title"].lower())[:40]
+        if k not in best or (o["price"] and best[k]["price"] and
+                             _num(o["price"]) < _num(best[k]["price"])):
+            best[k] = o
+    return list(best.values())
+
+
+def _num(v):
+    m = re.search(r"[\d,]+(?:\.\d+)?", str(v))
+    return float(m.group(0).replace(",", "")) if m else 1e9
+
+
 def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, rows):
     """日报（七节，对齐 每日采集_2026-12-11.md 结构）"""
     up, down, new, gone, flat = rows if rows else ([], [], [], [], [])
@@ -156,10 +212,28 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
           f"| 文件 | 内容 |", "|---|---|",
           f"| `collect_scrapling_{day}_{tier}.json` | 今日 {len(products)} 条原始数据（次日基线） |",
           f"| `diff_{day}.md` | 涨跌对比完整清单 |",
-          "", "## 七、待人工复核", "",
+          "", ]
+    # 第七节：未收录但有货（等货自动补卡的入口）
+    try:
+        _new = detect_new_items(products)
+    except Exception:
+        _new = []
+    L += [f"## 七、未收录但有货（{len(_new)}）", "",
+          "> 已知酒庄的新款/新批次，有货但 data.js 还没有对应卡。要加卡按 `改酒款提示词_给自己.md` 走。",
+          ""]
+    if _new:
+        L += ["| 酒庄 | 采集价 | 渠道 | 商品 |", "|---|---|---|---|"]
+        for o in _new[:20]:
+            L.append(f"| {o['house']} | {o['price']} | {o['site']} | [{o['title'][:42]}]({o['url']}) |")
+        if len(_new) > 20:
+            L.append(f"| … | | | 另有 {len(_new)-20} 条 |")
+    else:
+        L.append("无（所有有货的款都已在 data.js 里）")
+    L += ["", "## 八、待人工复核", "",
           "1. 第四节的「消失/疑似下架」逐条核实（是下架还是采集失败）",
           "2. `regex` 兜底提取的价格（note 已标注）下单前复核",
-          "3. C 类缺口（price.com.hk Turnstile 等）如需补采，见 SOP §八",
+          "3. 第七节列出的新款，有货且有一手商品页的，按改酒款提示词加卡",
+          "4. C 类缺口（price.com.hk Turnstile 等）如需补采，见 SOP §八",
           ]
     with open(path, "w", encoding="utf8") as f:
         f.write("\n".join(L) + "\n")
