@@ -6,6 +6,19 @@
 
 ---
 
+## 每日耗时总览
+
+| 环节 | 时间 | 谁做 |
+|---|---|---|
+| 脚本（`daily.py`：采集+diff+回写+日报） | **约 1 分钟**（56-70 秒） | 自动化 08:00 自己跑 |
+| 看日报 + 人工收尾（第七节待复核项） | **5-10 分钟** | 你 |
+| 隔天/周末补 B 类（`--tier all`） | 约 2 分 40 秒 | 你手动 |
+| **日常合计** | **约 6-11 分钟** | |
+
+> 全流程无需手动开浏览器。失败会如实记入 gaps 并在日报第五节列出，不编造数据。
+
+---
+
 ## 〇、为什么换 Scrapling（一句话）
 
 旧方案 A 类走 `products.json` 直 fetch（33 秒，够快）、B/C 类必须开 Edge CDP（会掉线、要手动重启）。**Scrapling 用一套 Python 工具统一执行**：实测静态 `Fetcher` 对 ginsbergchan 会被 403，**统一用 `StealthyFetcher`**（隐身浏览器 + 过 Cloudflare + 自适应元素定位抗改版），A/B/C 三类一套代码跑完，不再依赖手动开 Edge。**主收益**：① A 类破了旧方案限流的两站（hkonlinewineshop/kingswine）；② B/C 类不用再维护 Edge CDP。
@@ -20,7 +33,7 @@
 | Scrapling + 依赖 | ✅ **系统 Python 里完整可用**（scrapling 0.5.3 + curl_cffi + patchright + browserforge + playwright-blocker + apify + msgspec + anyio + protego，import 实测 OK） |
 | ⚠️ 别用 venv | `envs\default\Scripts\python.exe` 那个 venv **缺依赖**（import 报 `playwright_blocker`/`curl_cffi` 缺失），别用它 |
 | 浏览器二进制 | 已在 `C:\Users\123\AppData\Local\ms-playwright\`（chromium 1248/1259），无需重下 |
-| 参考实现 | 拍立得项目 `_batch1/jd_collect_all.py`（`StealthyFetcher.fetch` 真实跑通过） |
+| 参考实现 | 本项目 `_batch1/scrap_collect.py`（A/B/C 三档均已真实跑通）；拍立得项目的 `jd_collect_all.py` 可参考登录态用法 |
 
 **2026-12-12 实测抓取验证**（系统 Python）：
 - ginsbergchan products.json：`StealthyFetcher` → 200，579KB，含 dom-perignon，43 秒
@@ -57,10 +70,14 @@ from scrapling.fetchers import StealthyFetcher
 import json
 
 # 本站统一入口：StealthyFetcher（A/B/C 通吃；实测静态 Fetcher 对 ginsbergchan 403）
-# 基础参数：headless + network_idle（等 JS 网络空闲）+ wait（再等 2.5s）+ solve_cloudflare（过挑战）
-def fetch(url, wait=2500):
-    return StealthyFetcher.fetch(url, headless=True, network_idle=True,
-                                 wait=wait, timeout=90000, solve_cloudflare=True)
+# fast 参数（脚本实际用这套，实测单页 150s→32s）：
+#   disable_resources 拦图片/CSS/字体 ｜ block_ads 拦广告 ｜ 不等 network_idle（wait=800）
+#   DOM 结构不受影响（拦的是资源不是 HTML）
+# ⚠️ 参数名是 useragent，不是 user_agent —— 传错会被静默忽略
+def fetch(url, wait=800, timeout=60000):
+    return StealthyFetcher.fetch(url, headless=True, timeout=timeout, wait=wait,
+                                 useragent=UA, solve_cloudflare=True,
+                                 disable_resources=True, block_ads=True)
 
 # A 类：products.json 是标准 JSON，直接 json.loads（不是 HTML 解析）
 data = json.loads(fetch('https://ginsbergchan.com/products.json?limit=250').body)
@@ -102,7 +119,9 @@ for el in page.css('.product-row'):
 | price.com.hk | `product.php?p=<id>` 已知 id 直接取；新 id 用 `StealthyFetcher` | platform |
 | millesima.com.hk | 商品详情页 | product |
 | burgundycave.com | `/products/<slug>` | product |
-| kerrywines.com / rngwine.com | 店铺首页/搜索（非直达） | channel |
+| kerrywines.com | 分类页（HTTP 403 反爬，在 `C_SKIP`） | channel |
+| rngwine.com | **直达商品页**（慢站 50-265s，仅 `--tier all` 跑；原分类页会误采菜单价区间） | product |
+| cuvees.com | 商品详情页（Georges Laval 的替代渠道，2026-12-12 接入） | product |
 | solera.com.hk | 部分是 blog 内容页 | user 待核 |
 | **lyndhurstwine.com**（8 url） | **Shopify：`/products.json` 一次拿 250 产品**（4-10s，不逐页） | product |
 | **burgundycave.com** | **Shopify：`/products.json`**（同上） | product |
@@ -116,6 +135,8 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 ---
 
 ## 四、核心酒款清单（按优先级，沿用）
+
+> `data.js` 46 卡的实际分布是 A 组 11 / B 组 16 / C 组 12 / D 组 7。下面是按**酒庄重要性**排的采集优先级，与 data.js 的 `group` 字段不是同一维度——采集不看 group，看的是这款酒值不值得每天盯。
 
 **顶级/高频（每天必采）**：
 - **Dom Pérignon**：Vintage(2015/2017/2018)、P2(2000/2006/2008)、P3、Rosé、Vinothèque
@@ -133,10 +154,10 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 
 1. **开工**：跑 §一 的 import 验证；确认今天日期
 2. **一键完成（推荐）**：`"$SYS" daily.py`
-   - 自动做 4 件事：采集（默认 `ac` 档）→ 找上一份同档基线 → diff 涨跌 → **回写 data.js（页面数据源）** → 生成日报
+   - 自动做 4 步：采集（默认 `ac` 档）→ diff 涨跌（自动找同档基线）→ **回写 data.js（页面数据源）** → 生成日报
    - 回写规则见 §八 `apply_prices.py`：只按 `map_collect.json` 里 10 张已确认口径的卡写 `hk.p`/`hk.date`，口径不符（整箱/别的年份/别的版本）一律不写
    - 产出：`_batch1/collect_scrapling_<日期>_ac.json`（次日基线）、`_batch1/diff_<日期>.md`（涨跌清单）、`每日采集_<日期>.md`（日报七节）
-   - 实测：**56-70 秒**跑完三步，58 条
+   - 实测：**56-70 秒**跑完 4 步，58 条
    - 变体：`daily.py --tier all`（含 B 类）、`--date 2026-12-13`、`--max-urls 24`、`--force-c`
 
    **B 类渠道参考价隔天或周末补**：`"$SYS" daily.py --tier all`（A+B+C 并行约 2 分 40 秒）。B 类 78 条多为渠道参考价（不入库），不必每天跑
@@ -145,7 +166,6 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 
 > 采集脚本 `scrap_collect.py` 输出 `collect_scrapling_<日期>_<tier>.json`；对比脚本 `diff_collect.py` 输出涨跌清单（见 §八）。参考 `每日采集_2026-12-11.md` 为报告格式基准（含变动清单/新增/下架/缺口/留档/待拍板七节）。
 >
-> **C 类（price.com.hk / millesima / burgundycave 等）**：逐商品页抽查、量小，暂不在 `scrap_collect.py` 自动批量内，按 §三 C 类用一次性 StealthyFetcher 脚本手采。
 
 ---
 
@@ -188,7 +208,7 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 "$SYS" scrap_collect.py --tier ac      # ★每日主价快档：A+C 并行，约 1 分钟（跳过 B 渠道参考价）
 "$SYS" scrap_collect.py --tier A       # A 类 4 站 Shopify，约 50-75 秒
 "$SYS" scrap_collect.py --tier B       # B 类 VGC 6 页，并发3 约 93 秒
-"$SYS" scrap_collect.py --tier C       # C 类全量 24 url，约 1 分 45 秒
+"$SYS" scrap_collect.py --tier C       # C 类全量 24 url，约 1 分 45 秒（含 rngwine 慢站约 6 分钟）
 "$SYS" scrap_collect.py --tier all     # A+B+C 三档并行，约 2 分 40 秒（隔天或周末跑一次）
 # 可选 --date YYYY-MM-DD / --out 自定义输出
 ```
@@ -198,7 +218,7 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 |---|---|---|---|
 | A 类 | 4 站全 200（含旧方案限流的 hkonlinewineshop/kingswine），命中 **17 条**（KW 已修勃艮第误命中） | 50-75 秒 | 0 |
 | B 类 | VGC 6 页全采，命中 **78 条**（老年份/OWC 全标待核） | **93 秒**（并发3；串行 3.5 分钟） | 0 |
-| C 类 | **全部 24 个 url，命中 41 条**（Shopify 支 35 + 通用支 6） | **1 分 44 秒** | 6（见下） |
+| C 类 | **全部 24 个 url，命中 41 条**（Shopify 支 35 + 通用支 6） | **1 分 44 秒** | 6（`C_SKIP` 跳过）+ rngwine 2 + hkairportshop 1 |
 | **`--tier ac`** ★ | **58 条**（A17+C41，跳过 B） | **70 秒** | 9 |
 | `--tier all` | **136 条**（A17+B78+C41） | **2 分 42 秒**（三档并行；串行 5-6 分钟） | 9 |
 
@@ -247,6 +267,7 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 | `_batch1/collect_scrapling_<日期>_<tier>.json` | 原始数据（次日基线） |
 | `_batch1/diff_<日期>.md` | 涨/跌/新增/消失四段完整清单 |
 | `每日采集_<日期>.md` | 日报七节（概览/变动/新增/下架/缺口/留档/待复核） |
+| `../data.js`（根目录） | **页面数据源，按 `map_collect.json` 回写 `hk.p`/`hk.date`** |
 
 基线自动找：`_batch1/` 下最近一份**同档**采集 JSON（排除当天）。首次运行无基线只出当日快照，次日自动开始对比。
 日报第二节变动清单直接来自 diff；第五节缺口来自采集 gaps（含 `C_SKIP` 跳过原因）；第七节列出需人工复核项。
@@ -294,7 +315,70 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 
 ## 九、配套文档
 
-- `每日采集_2026-12-11.md` — 最近一次采集报告（格式基准）
-- `交接提示词_豆包.md` — 项目规则纪律
+**根目录**
+- 本文件 — 采集 SOP
+- `每日采集_<日期>.md` — 日报（daily.py 自动写，格式基准见 `每日采集_2026-12-11.md`）
 - `sources.md` — 已核验来源清单
-- 本文件 — 采集 SOP（Scrapling 版，替代旧 `采集流程_豆包.md`）
+
+**`docs/`**
+- `交接提示词_豆包.md` — 项目规则纪律
+- `_deprecated_采集流程_豆包.md` — 旧版采集流程（已被本文件取代，仅存档）
+- `Batch2简报.md` / `UI评审_像素君.md` / `流程优化执行方案_豆包.md` / `润色执行提示词.md`
+
+**`_archive/`**（一次性脚本与备份，仅供追溯，不要执行）
+- `scripts/` — bench/probe/diag 类探测脚本 + 旧 Edge CDP 方案
+- `backup/` — 旧快照与页面备份
+
+---
+
+## 十、排障与回滚
+
+### 常见故障对照
+
+| 现象 | 先查 | 处置 |
+|---|---|---|
+| 采集 0 条 | 跑 §一 import 验证；`collect_scrapling_<日期>_ac.json` 的 `gaps` | 全 gaps → 大概率 IP 被限或网络断，隔 30 分钟重跑 |
+| 某个站全失败 | 单独 `--tier C --force-c` 试；看 gaps 里的 reason | 站点级限制（见 §八 `C_SKIP` 表）就不用再试 |
+| 单页卡住 60s+ | 日志里的 `Page.goto: Timeout` | 该站是慢站 → 加进 `C_SLOW`，改串行 + 120s |
+| 价格明显不对（如 Bollinger RD 报 $500） | 点开 url 看上下文 | 多半采到菜单价区间/推荐位；`extract_price` 已过滤"以下/under/起"，仍错就加 `C_SKIP` |
+| 抓到别的酒款的价格 | `verify_title` 是否通过 | 失败会进 gaps；若误放行，说明 id 关键词太弱，补 `SITE_NOTE` 或换 url |
+| data.js 页面打不开 | `node _validate.js` | 报错就回滚，见下方 git 命令 |
+| diff 把整批判成"新增/消失" | 基线档位是否一致 | `ac` 只能对 `ac`、`all` 只能对 `all`，混档必错 |
+
+### 回滚（改坏了立刻执行）
+
+```bash
+cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站"
+
+# 1) 只回滚数据文件（最常见）
+git checkout -- data.js
+
+# 2) 回滚到上一个提交（含脚本改动）
+git log --oneline -5          # 先看要回哪
+git reset --hard <commit>
+
+# 3) 只回滚某一次提交的文件
+git checkout <commit> -- data.js
+
+# 回滚后必须验证
+node _validate.js                      # 期望 OK 46 items
+python _batch1/test_price_pick.py      # 期望 9/9 通过
+```
+
+### 加新卡到自动回写
+
+1. 先在 `data.js` 加卡，确认 `vintage`/`vhk`/`bottleSize` 写准（这是回写的口径依据）
+2. 跑一次 `daily.py`，在 `_batch1/collect_scrapling_<日期>_ac.json` 里找到该款的 title 和 site
+3. 往 `_batch1/map_collect.json` 的 `mapping` 加一条：
+   ```json
+   "你的卡id": {"by": "title", "key": "采集里的完整标题", "site": "渠道域名", "reason": "为什么口径一致"}
+   ```
+4. 下次 `daily.py` 自动回写。**口径不确定就先别加**，宁可不动价。
+
+### 判断"这条采集能不能回写"的三条硬标准
+
+1. **年份对得上**：卡 `vhk: 2015`，采集标题必须是 2015（NV 卡除外）
+2. **瓶型对得上**：`6x75cl`/`Magnum`/`1.5L` 一律不回写单瓶卡
+3. **版本对得上**：Krug GC 卡是 173ème，174ème/169ème 不回写
+
+三条全过才写；有一条不符就进 `map_collect.json` 的 `excluded` 并写明原因。
