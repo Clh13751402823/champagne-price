@@ -133,7 +133,8 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 
 1. **开工**：跑 §一 的 import 验证；确认今天日期
 2. **一键完成（推荐）**：`"$SYS" daily.py`
-   - 自动做 4 件事：采集（默认 `ac` 档）→ 找上一份同档基线 → diff 涨跌 → 生成日报
+   - 自动做 4 件事：采集（默认 `ac` 档）→ 找上一份同档基线 → diff 涨跌 → **回写 data.js（页面数据源）** → 生成日报
+   - 回写规则见 §八 `apply_prices.py`：只按 `map_collect.json` 里 10 张已确认口径的卡写 `hk.p`/`hk.date`，口径不符（整箱/别的年份/别的版本）一律不写
    - 产出：`_batch1/collect_scrapling_<日期>_ac.json`（次日基线）、`_batch1/diff_<日期>.md`（涨跌清单）、`每日采集_<日期>.md`（日报七节）
    - 实测：**56-70 秒**跑完三步，58 条
    - 变体：`daily.py --tier all`（含 B 类）、`--date 2026-12-13`、`--max-urls 24`、`--force-c`
@@ -251,6 +252,25 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 日报第二节变动清单直接来自 diff；第五节缺口来自采集 gaps（含 `C_SKIP` 跳过原因）；第七节列出需人工复核项。
 
 **实测（2026-12-12）**：ac 档 56-70 秒，58 条，日报 + diff 同时生成；diff 分支已验证（涨0/跌0/新增0/消失0/持平58）。
+
+### 价格回写脚本 `apply_prices.py`（采集 → 页面）
+
+采集只产 JSON，页面读的是 `data.js`，中间靠这个脚本打通。
+
+```bash
+"$SYS" apply_prices.py --date 2026-12-12           # dry-run 看差异
+"$SYS" apply_prices.py --date 2026-12-12 --write   # 实际写入
+```
+
+**只改 `hk` 对象的 `p` 和 `date`**，url/m/spec/note/offers 一律不动。
+
+匹配靠 `_batch1/map_collect.json` 固化映射（10 张卡，`confirmed_at: 2026-12-12`）：
+- `by: "title"` + `key` = 采集条目标题，`site` = 渠道 → 当天 JSON 里精确找
+- **口径不符的卡不映射**，列在 `excluded` 里并写明原因：6x75cl 整箱、别的年份（DP 2018 vs 卡 2017）、别的版本（Krug GC 174/169 vs 卡 173）、老酒（Veuve 1990s）
+
+`daily.py` 已内置这一步（第 3 步），每天自动跑，无需手动。
+
+新增卡要能自动更新时，往 `map_collect.json` 的 `mapping` 里加一条（先确认年份/版本/瓶型与卡一致）。
 
 ### 变动对比脚本 `diff_collect.py`
 
