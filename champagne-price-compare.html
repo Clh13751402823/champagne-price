@@ -254,6 +254,13 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .dom{font-size:11px;color:var(--dim);letter-spacing:.2px}
 .pdate{font-size:11px;color:var(--dim);margin-left:auto;flex:0 0 auto}
 .card.stale .pdate::after{content:" ⏱";color:var(--red);font-size:11px}
+/* 价格历史 sparkline（涨红跌绿，中国习惯） */
+.spark{display:inline-flex;align-items:center;gap:5px;margin-left:7px;font-size:11px;
+  color:var(--dim);font-variant-numeric:tabular-nums;vertical-align:middle}
+.spark svg{display:block;overflow:visible}
+.spark em{font-style:normal}
+.spark.up{color:#c0392b}
+.spark.down{color:#1e8449}
 
 .diff{
   margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -553,6 +560,7 @@ footer .fnote{margin:0}
 <button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <script src="data.js"></script>
+<script src="history.js"></script>
 <script>
 /* ================================================================
  * D 数组字段说明（更新价格前请先读这段）
@@ -902,6 +910,26 @@ function diffHTML(it){
     (hkCheap?'低 ':'高 ')+abs.toFixed(1)+'% · 差 '+absTxt+'</span>'+batchHint+packHint+packNote(it)+'</div>';
 }
 
+function spark(it){
+  const h = (typeof H !== "undefined" && H && H[it.id]) || null;
+  if(!h || h.length < 2) return "";
+  const ps = h.map(x=>x[1]);
+  const mn = Math.min.apply(null,ps), mx = Math.max.apply(null,ps);
+  const rng = (mx - mn) || 1, W = 54, HH = 15;
+  const pts = ps.map(function(p,i){
+    const x = (i/(ps.length-1)*W).toFixed(1);
+    const y = (HH - 1 - (p-mn)/rng*(HH-2)).toFixed(1);
+    return x+","+y;
+  }).join(" ");
+  const last = ps[ps.length-1], first = ps[0], chg = (last-first)/first*100;
+  const cls = chg > 0.05 ? "up" : (chg < -0.05 ? "down" : "flat");
+  const tip = "价格历史 "+ps.length+" 次采集：" + first + " → " + last + "（区间 " + mn + "–" + mx + "）";
+  return '<span class="spark '+cls+'" title="'+esc(tip)+'">'+
+    '<svg viewBox="0 0 '+W+' '+HH+'" width="'+W+'" height="'+HH+'" aria-hidden="true">'+
+    '<polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>'+
+    '</svg><em>'+(chg>0?"+":"")+chg.toFixed(1)+'%</em></span>';
+}
+
 function priceRows(it){
   const c = state.cur;
   const priceSearchUrl = "https://www.price.com.hk/search.php?q=" +
@@ -954,7 +982,7 @@ function priceRows(it){
     const hkDirect = isProduct(it.hk);
     const hkHref = esc(safeUrl(it.hk.url) || "#");
     const hkHost = esc(host(it.hk.url));
-    hkHTML = '<div class="'+rowCls("hk")+'"><span class="lbl">香港最低</span><span class="amt'+(primary==='hk'?' gold':'')+'">'+hkMain+(packHk?'*':'')+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
+    hkHTML = '<div class="'+rowCls("hk")+'"><span class="lbl">香港最低</span><span class="amt'+(primary==='hk'?' gold':'')+'">'+hkMain+(packHk?'*':'')+'</span>'+ spark(it) + /* F2-fix2: 金色指向真实最低价，不再固定内地 */
       (hkAlt?'<span class="conv">'+hkAlt+'</span>':'')+ expBtn("hk") +
       '<div class="pmore" id="'+pid("hk")+'">'+
         '<a class="btn sec" href="'+hkHref+'" target="_blank" rel="noopener noreferrer" aria-label="'+(hkDirect?'查看酒商':'查看来源')+'（'+hkHost+'）">'+
