@@ -45,7 +45,7 @@ def run_collect(tier, day, max_urls, force_c):
     if tier in ("all", "ac"):
         with ThreadPoolExecutor(max_workers=3) as ex:
             fa = ex.submit(sc.collect_a, day)
-            fc = ex.submit(sc.collect_c, day, max_urls, force_c)
+            fc = ex.submit(sc.collect_c, day, max_urls, force_c, tier == "all" or force_c)
             fb = ex.submit(sc.collect_b, day) if tier == "all" else None
             a, ga = fa.result(); c, gc = fc.result()
             b, gb = fb.result() if fb else ([], [])
@@ -55,7 +55,7 @@ def run_collect(tier, day, max_urls, force_c):
     elif tier == "B":
         p, g = sc.collect_b(day)
     else:
-        p, g = sc.collect_c(day, max_urls, force_c)
+        p, g = sc.collect_c(day, max_urls, force_c, tier == "all" or force_c)
     return p, g, time.time() - t0
 
 

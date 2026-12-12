@@ -623,7 +623,7 @@ const D = [
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-rd.png",
  cn:{p:2269, ch:"京东", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"新人价（¥2,399−首购礼金10−每500减30）；搜索卡 DOM，建议复核 "},
- hk:{p:2350, m:"RNG Wine", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", spec:"750ml · 2008", note:"非直达商品页；The Club 特价 HK$1,968 需指定信用卡会员，未计入"},
+ hk:{p:2350, m:"RNG Wine", url:"https://www.rngwine.com/products/bollinger-rd-extra-brut-2008-rp98", date:"2026-12-01", spec:"750ml · 2008", note:"直达商品页（2026-12-12 核实）；The Club 特价 HK$1,968 需指定信用卡会员，未计入"},
  cn_offers:[
  {p:"¥2,269", ch:"京东", spec:"750ml · 2008 单支", tax:"含税包邮", stock:"有货", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", note:"新人价（¥2,399−首购礼金10−每500减30）；搜索卡 DOM，建议复核 "}
  ],
@@ -790,7 +790,7 @@ const D = [
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/lanson-black-label.png",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到"},
- hk:{p:1280, m:"RNG Wine", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", spec:"750ml · 2008", note:"有货；非直达商品页"},
+ hk:{p:1280, m:"RNG Wine", url:"https://www.rngwine.com/products/lanson-noble-cuvee-brut-millesime-2008-rp93", date:"2026-12-01", spec:"750ml · 2008", note:"有货；直达商品页（2026-12-12 核实）"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Noble Cuvée 现货页"}
  ],

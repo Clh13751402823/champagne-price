@@ -61,9 +61,10 @@ C_SKIP = {
     "vynluna.com": "HTTP 404 url 失效，需在 data.js 更新",
     "y18.hk": "HTTP 404 url 失效",
     "kerrywines.com": "HTTP 403 反爬（Magento 站）",
-    # 分类/列表页（不是商品页），正则会误采菜单文案里的价格区间（实测 $500 来自"95分精選·$500以下"导航）
-    "rngwine.com": "data.js 里是分类页 /categories/2008，非商品页；正则误采菜单价区间，需换成具体商品 url",
 }
+
+# 慢站：并发池里 60s 必超时（实测 rngwine 商品页单独抓 200 但并发超时），单独串行 + 120s
+C_SLOW = {"rngwine.com"}
 
 DATA_JS = os.path.join(HERE, "..", "data.js")
 # 货币价格正则（兜底：从页面文本抓）
@@ -356,17 +357,48 @@ def collect_c_generic(day, urls, concurrency=4):
     return out, gaps
 
 
-def collect_c(day, max_urls, force=False):
-    """C 类总入口：Shopify 支（products.json 秒采）+ 通用支（并发逐页，跳过已知不可采）"""
+def collect_c(day, max_urls, force=False, include_slow=False):
+    """C 类总入口：Shopify 支（products.json 秒采）+ 通用支（并发逐页）+ 慢站串行（仅 all 档）"""
     out, gaps = collect_c_shopify(day)
     all_urls = [u for u in load_c_urls(max_urls) if u["host"] not in C_SHOPIFY]
     skipped = [u for u in all_urls if u["host"] in C_SKIP and not force]
-    urls = [u for u in all_urls if u["host"] not in C_SKIP or force]
+    live = [u for u in all_urls if u["host"] not in C_SKIP or force]
     for u in skipped:  # 跳过的也记入 gaps，报告里可见
         gaps.append({"channel": u["host"], "tier": "C", "url": u["url"],
                      "reason": "默认跳过（站点级限制）：" + C_SKIP[u["host"]]})
-    print(f"  [C] 通用支 {len(urls)} 页并发4（跳过 {len(skipped)} 个已知不可采）", flush=True)
-    o2, g2 = collect_c_generic(day, urls)
+    # 慢站：实测 rngwine 两页要 317s（占全流程 88%），每日快档不跑，仅 all 档串行补
+    slow = [u for u in live if u["host"] in C_SLOW] if include_slow else []
+    if not include_slow:
+        for u in [x for x in live if x["host"] in C_SLOW]:
+            gaps.append({"channel": u["host"], "tier": "C", "url": u["url"],
+                         "reason": "慢站（单页 50-265s），每日快档跳过；用 --tier all 或 --force-c 补采"})
+    fast = [u for u in live if u["host"] not in C_SLOW]
+    print(f"  [C] 并发支 {len(fast)} 页（跳过 {len(skipped)} 个不可采）｜慢站串行 {len(slow)} 页", flush=True)
+    o2, g2 = collect_c_generic(day, fast)
+    for u in slow:
+        t0 = time.time()
+        try:
+            r = stealth(u["url"], timeout=120000, wait=1000, fast=True)
+            if r.status != 200:
+                gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "reason": f"HTTP {r.status}"})
+                continue
+            body = r.body.decode("utf8", "ignore") if isinstance(r.body, bytes) else r.body
+            ok, why = verify_title(u["id"], body)
+            if not ok:
+                gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "reason": why})
+                continue
+            price, method = extract_price(body)
+            if not price:
+                gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "reason": "页面无可靠价格"})
+                continue
+            extra = ("；" + SITE_NOTE[u["host"]]) if u["host"] in SITE_NOTE else ""
+            o2.append({"site": u["host"], "title": u["id"], "price": price, "url": u["url"],
+                       "available": True, "sourceType": "product", "date": day,
+                       "note": f"C类商品页价格({method})；{why}；慢站串行；下单前复核币种/口径{extra}"})
+            print(f"  [C慢] {u['host']}: {price} ({time.time()-t0:.0f}s)", flush=True)
+        except Exception as e:
+            gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "reason": str(e)[:110]})
+            print(f"  [C慢] {u['host']}: FAIL {str(e)[:60]}", flush=True)
     return out + o2, gaps + g2
 
 
@@ -392,7 +424,7 @@ def main():
         t0 = time.time()
         with ThreadPoolExecutor(max_workers=3) as ex:
             fa = ex.submit(collect_a, day)
-            fc = ex.submit(collect_c, day, args.max_urls, args.force_c)
+            fc = ex.submit(collect_c, day, args.max_urls, args.force_c, args.tier == "all")
             fb = ex.submit(collect_b, day) if args.tier == "all" else None
             a, ga = fa.result(); c, gc = fc.result()
             b, gb = fb.result() if fb else ([], [])
@@ -405,7 +437,7 @@ def main():
         elif args.tier == "B":
             b, g = collect_b(day); products += b; gaps += g
         else:
-            c, g = collect_c(day, args.max_urls, args.force_c); products += c; gaps += g
+            c, g = collect_c(day, args.max_urls, args.force_c, args.tier == "all"); products += c; gaps += g
 
     out = args.out or os.path.join(HERE, f"collect_scrapling_{day}_{args.tier}.json")
     payload = {
