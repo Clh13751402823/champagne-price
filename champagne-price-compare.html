@@ -595,7 +595,20 @@ footer .fnote{margin:0}
 const FX_SOURCE = "欧洲央行参考价 2026-12-04（最近交易日，HKD→CNY 0.85151）";
 const FX = 0.8515;               // 1 HKD -> CNY，来源见 sources.md（2026-12-04 ECB 0.85151）
 const FX_DATE = "2026-12-04";    // 汇率取价日（ECB 最近交易日），别写死在文案里
-const UPDATED = "2026-12-11";    // 采集/更新日
+const UPDATED = (() => {
+  /* 2026-12-13：不再硬编码。原来写死 "2026-12-11"，数据更新到 12-13 了页头还显示 11 号。
+     改为从 D 里取三地报价的最大 date。 */
+  let m = "";
+  try {
+    (typeof D !== "undefined" ? D : []).forEach(it => {
+      ["cn", "hk", "mo"].forEach(k => {
+        const d = it && it[k] && it[k].date;
+        if(d && String(d) > m) m = String(d);
+      });
+    });
+  } catch(e) {}
+  return m || "2026-12-11";
+})();    // 采集/更新日（自动取最新）
 /* ASTRA: WS 均价换算常量，欧洲央行参考价 2026-12-08 */
 /* REVIEW: 11 将上一轮同行相邻的两段注释拆为独立行，便于维护 */
 /* FIX: P2-1 MOP 与 HKD 在零售场景按 1:1 近似，因此 MOP→CNY 直接复用 HKD→CNY 的 FX */
