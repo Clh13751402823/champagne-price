@@ -143,7 +143,7 @@ const D = [
   notes:"Salon 仅单一年份单一 cuvée，老年份主要在拍卖/二手流通；1964/1976 为 Magnum 容量不符未收录；1983/1988/1996/1997/1999/2002/2004/2006/2007 有售罄报价留档；1990/1995 全渠道查无。1971 为 Low Level 瑕疵品，单列瑕疵块不参与比价。"},
 
  {id:"krug-clos-du-mesnil", group:"B", status:"ok", house_en:"Krug", house_cn:"库克",
-  cuvee_en:"Clos du Mesnil", cuvee_cn:"梅斯尼尔园白中白", vintage:"2008", image:"images/krug-clos-du-mesnil.svg",
+  cuvee_en:"Clos du Mesnil 2008", cuvee_cn:"梅斯尼尔园白中白 2008", vintage:"2008", image:"images/krug-clos-du-mesnil.svg",
   bottleSize:750, producerType:"NM", special:"", styleTags:[], tier:"",
   vcn:"", vhk:"2008",
   cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
@@ -152,31 +152,20 @@ const D = [
   hk_offers:[
    {p:"HK$15,920", ch:"Millesima Hong Kong", spec:"750ml · 2008（礼盒）", tax:"按页面运费规则", stock:"有货", url:"https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2008.html", date:"2026-12-11", note:"2008 主价"},
    {p:"HK$17,300", ch:"ginsbergchan.com", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货（仅 2 瓶）", url:"https://ginsbergchan.com/products/krug-clos-du-mesnil-2010", date:"2026-12-11", note:"ginsbergchan URL 含 -2010 为 Shopify 遗留 slug，页面实际为 2008"},
-   {p:"HK$11,400", ch:"ginsbergchan.com", spec:"750ml · 2009", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/krug-clos-de-mesnil-2009", date:"2026-12-11", note:"2009 最低"},
-   {p:"HK$11,446", ch:"Millesima Hong Kong", spec:"750ml · 2009（礼盒）", tax:"按页面运费规则", stock:"有货", url:"https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2009.html", date:"2026-12-11", note:"2009 备选"},
    {p:"HK$17,888", ch:"twomoreglasses.com", spec:"750ml · 2008（礼盒）", tax:"按页面运费规则", stock:"有货", url:"https://www.twomoreglasses.com/products/krug-clos-du-mesnil-brut-blanc-de-blancs-2008-with-gift-box-1x75cl", date:"2026-12-11", note:"2008 备选"},
    {p:"HK$18,800", ch:"lyndhurstwine.com", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/krug-clos-du-mesnil-2008", date:"2026-12-11", note:"2008 备选"}
-  ,
-   {p:"HK$19,760", ch:"Vintage Grand Cru", spec:"750ml · 1989", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1989", date:"2026-12-12", note:"不同年份 1989；渠道参考价"},
-   {p:"HK$23,480", ch:"Vintage Grand Cru", spec:"750ml · 1996", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1996", date:"2026-12-12", note:"不同年份 1996；渠道参考价"},
-   {p:"HK$14,870", ch:"Vintage Grand Cru", spec:"750ml · 2002", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2002", date:"2026-12-12", note:"不同年份 2002；渠道参考价"},
-   {p:"HK$10,090", ch:"Vintage Grand Cru", spec:"750ml · 2003", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2003", date:"2026-12-12", note:"不同年份 2003；渠道参考价"}],
+  ],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
   ws_vintages:[],
   variants:{ /* VARIANT: krug-clos-du-mesnil 年份 */
    other_years:[
-    {kind:"year",label:"2009", p:11400, currency:"HKD", ch:"ginsbergchan.com", url:"https://ginsbergchan.com/products/krug-clos-de-mesnil-2009",urlType:"product", date:"2026-12-11", note:""},
-    {kind:"year",label:"2008", p:15920, currency:"HKD", ch:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2008.html",urlType:"product", date:"2026-12-11", note:"主价"},
-    {kind:"year",label:"2006", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
-    {kind:"year",label:"2004", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
-    {kind:"year",label:"2003", p:10090, currency:"HKD", ch:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2003",urlType:"product", date:"2026-12-11", note:"VGC 产品页三关通过（Bottle/Normal condition/库存 12/ADD TO CART）；CT97"},
-    {kind:"year",label:"2002", p:14870, currency:"HKD", ch:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2002",urlType:"product", date:"2026-12-11", note:"VGC 产品页三关通过（Bottle/Normal condition/库存 3/ADD TO CART）；RP98"},
-    {kind:"year",label:"2000", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
-    {kind:"year",label:"1998", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
-    {kind:"year",label:"1996", p:23480, currency:"HKD", ch:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1996",urlType:"product", date:"2026-12-11", note:"VGC 产品页三关通过（Bottle/Normal condition/库存 3/ADD TO CART）；RP99"},
-    {kind:"year",label:"1989", p:19760, currency:"HKD", ch:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1989",urlType:"product", date:"2026-12-11", note:"VGC 产品页三关通过（Bottle/Normal condition/库存 3/ADD TO CART）；RP96"},
-    {kind:"year",label:"1985", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"}
-   ],
+   {kind:"year",label:"2008", p:15920, currency:"HKD", ch:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2008.html",urlType:"product", date:"2026-12-11", note:"主价"},
+   {kind:"year",label:"2006", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
+   {kind:"year",label:"2004", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
+   {kind:"year",label:"2000", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
+   {kind:"year",label:"1998", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"},
+   {kind:"year",label:"1985", p:0, currency:"HKD", ch:"", url:"", date:"", note:"未采集"}
+  ],
    other_editions:[], related:[]
   },
   mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -184,6 +173,107 @@ const D = [
   notes:"2008 主价 Millesima HK$15,920；ginsbergchan URL 含 -2010 为 Shopify 遗留 slug，页面实际为 2008。2026-12-11 VGC 补入 1989/1996/2002/2003 四个年份单瓶现货（均 Bottle/Normal condition/ADD TO CART 三关通过，评分与库存见各行 note）；1985/1998/2000/2004/2006 仍无现货故 p:0 显示无（ginsbergchan/kingswine 历史售罄留档）；price.com.hk/Enoteca/RNG 年份分类页均无该款现货。"},
 
 /* ================= A. 大厂标准款 ================= */
+{
+ id:"krug-clos-du-mesnil-1989", group:"B", tier:"", status:"ok",
+ house_en:"Krug", house_cn:"库克",
+ cuvee_en:"Clos du Mesnil 1989", cuvee_cn:"梅斯尼尔园白中白 1989", vintage:"1989",
+ vcn:"1989", vcnSource:"product-page", vhk:"1989", vhkSource:"product-page",
+ styleTags:[], producerType:"NM", bottleSize:750, special:"",
+ image:"images/krug-clos-du-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:19760, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1989", date:"2026-12-11", spec:"750ml · 1989", note:"2026-12-13 拆卡自 krug-clos-du-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$19,760", ch:"Vintage Grand Cru", spec:"750ml · 1989", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1989", date:"2026-12-12", note:"不同年份 1989；渠道参考价"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"库克 梅斯尼尔园白中白 1989 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
+},
+{
+ id:"krug-clos-du-mesnil-1996", group:"B", tier:"", status:"ok",
+ house_en:"Krug", house_cn:"库克",
+ cuvee_en:"Clos du Mesnil 1996", cuvee_cn:"梅斯尼尔园白中白 1996", vintage:"1996",
+ vcn:"1996", vcnSource:"product-page", vhk:"1996", vhkSource:"product-page",
+ styleTags:[], producerType:"NM", bottleSize:750, special:"",
+ image:"images/krug-clos-du-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:23480, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1996", date:"2026-12-11", spec:"750ml · 1996", note:"2026-12-13 拆卡自 krug-clos-du-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$23,480", ch:"Vintage Grand Cru", spec:"750ml · 1996", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1996", date:"2026-12-12", note:"不同年份 1996；渠道参考价"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"库克 梅斯尼尔园白中白 1996 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
+},
+{
+ id:"krug-clos-du-mesnil-2002", group:"B", tier:"", status:"ok",
+ house_en:"Krug", house_cn:"库克",
+ cuvee_en:"Clos du Mesnil 2002", cuvee_cn:"梅斯尼尔园白中白 2002", vintage:"2002",
+ vcn:"2002", vcnSource:"product-page", vhk:"2002", vhkSource:"product-page",
+ styleTags:[], producerType:"NM", bottleSize:750, special:"",
+ image:"images/krug-clos-du-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:14870, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2002", date:"2026-12-11", spec:"750ml · 2002", note:"2026-12-13 拆卡自 krug-clos-du-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$14,870", ch:"Vintage Grand Cru", spec:"750ml · 2002", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2002", date:"2026-12-12", note:"不同年份 2002；渠道参考价"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"库克 梅斯尼尔园白中白 2002 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
+},
+{
+ id:"krug-clos-du-mesnil-2003", group:"B", tier:"", status:"ok",
+ house_en:"Krug", house_cn:"库克",
+ cuvee_en:"Clos du Mesnil 2003", cuvee_cn:"梅斯尼尔园白中白 2003", vintage:"2003",
+ vcn:"2003", vcnSource:"product-page", vhk:"2003", vhkSource:"product-page",
+ styleTags:[], producerType:"NM", bottleSize:750, special:"",
+ image:"images/krug-clos-du-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:10090, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2003", date:"2026-12-11", spec:"750ml · 2003", note:"2026-12-13 拆卡自 krug-clos-du-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$10,090", ch:"Vintage Grand Cru", spec:"750ml · 2003", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2003", date:"2026-12-12", note:"不同年份 2003；渠道参考价"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"库克 梅斯尼尔园白中白 2003 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
+},
+{
+ id:"krug-clos-du-mesnil-2009", group:"B", tier:"", status:"ok",
+ house_en:"Krug", house_cn:"库克",
+ cuvee_en:"Clos du Mesnil 2009", cuvee_cn:"梅斯尼尔园白中白 2009", vintage:"2009",
+ vcn:"2009", vcnSource:"product-page", vhk:"2009", vhkSource:"product-page",
+ styleTags:[], producerType:"NM", bottleSize:750, special:"",
+ image:"images/krug-clos-du-mesnil.svg",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:11400, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/krug-clos-de-mesnil-2009", date:"2026-12-11", spec:"750ml · 2009", note:"2026-12-13 拆卡自 krug-clos-du-mesnil"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$11,400", ch:"ginsbergchan.com", spec:"750ml · 2009", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/krug-clos-de-mesnil-2009", date:"2026-12-11", note:"2009 最低"},
+   {p:"HK$11,446", ch:"Millesima Hong Kong", spec:"750ml · 2009（礼盒）", tax:"按页面运费规则", stock:"有货", url:"https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2009.html", date:"2026-12-11", note:"2009 备选"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"库克 梅斯尼尔园白中白 2009 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
+},
 {
  id:"dom-perignon-vintage-2018", group:"A", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
@@ -601,7 +691,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
 {
  id:"louis-roederer-cristal", group:"B", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
- cuvee_en:"Cristal", cuvee_cn:"水晶香槟", vintage:"2015（另有 2008）",
+ cuvee_en:"Cristal 2015", cuvee_cn:"水晶香槟 2015", vintage:"2015",
  vcn:"2016", vhk:"2015",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-cristal.png",
@@ -616,25 +706,17 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  hk_offers:[
    {p:"HK$2,270", ch:"Millesima Hong Kong", spec:"750ml · 2015", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/bottle-champagne.html?page=4", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$4,850", ch:"RNG Wine", spec:"750ml · 2008 Late Release", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"不同年份，单独列示不与 2015 合并"},
- {p:"HK$1,950", ch:"hkonlinewineshop.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-10", note:"礼盒装；价格低于原普通版记录 HK$2,270（2026-12-01），包装状态待复核（hkonline 429 限流未核实）"} 
- ,
-   {p:"HK$3,300", ch:"Burgundy Cave", spec:"750ml · 1999 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-gift-box-1999", date:"2026-12-12", note:"不同年份 1999"},
-   {p:"HK$2,050", ch:"Burgundy Cave", spec:"750ml · 2005", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2005", date:"2026-12-12", note:"不同年份 2005"},
-   {p:"HK$1,850", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2006", date:"2026-12-12", note:"不同年份 2006"}],
+   {p:"HK$1,950", ch:"hkonlinewineshop.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-10", note:"礼盒装；价格低于原普通版记录 HK$2,270（2026-12-01），包装状态待复核（hkonline 429 限流未核实）"},
+   {p:"HK$3,300", ch:"Burgundy Cave", spec:"750ml · 1999 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-gift-box-1999", date:"2026-12-12", note:"不同年份 1999"}
+  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
   variants:{ /* VARIANT: louis-roederer-cristal 标准/Vinothèque/Late Release */ 
    other_years:[
-    {kind:"year",label:"2016 · 标准", p:0, currency:"HKD", ch:"", url:"", date:"2026-12-11", note:"原 HK$1,780（burgundycave）经核实商品页 404、products.json/suggest 全无，为失效数据，已清"},
-    {kind:"year",label:"2015 · 标准（主价）", p:1950, currency:"HKD", ch:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl",urlType:"product", date:"2026-12-10", note:"主卡片 hk.p 即此版"},
-    {kind:"year",label:"2014 · 标准", p:1890, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2014-1-75cl-1",urlType:"product", date:"2026-12-10", note:""},
-    {kind:"year",label:"2013 · 标准", p:1980, currency:"HKD", ch:"price.com.hk 聚合", url:"https://www.price.com.hk/",urlType:"channel",sourceType:"channel", date:"2026-12-10", note:"渠道页（非直达商品页）"},
-    {kind:"year",label:"2012 · 标准", p:1880, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2012-1-75cl",urlType:"product", date:"2026-12-10", note:""},
-    {kind:"year",label:"2009 · 标准", p:1900, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2009-1-75cl",urlType:"product", date:"2026-12-10", note:""},
-    {kind:"edition",label:"2008 · Late Release", p:4850, currency:"HKD", ch:"RNG Wine", url:"https://www.rngwine.com/",urlType:"channel",sourceType:"channel", date:"2026-12-10", note:"晚除渣；渠道页（非直达商品页）"},
-    {kind:"year",label:"2006 · 标准", p:1850, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2006-1-75cl-4",urlType:"product", date:"2026-12-10", note:""},
-    {kind:"year",label:"2005 · 标准", p:2050, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2005-1-75cl",urlType:"product", date:"2026-12-10", note:""},
-   ],
+   {kind:"year",label:"2016 · 标准", p:0, currency:"HKD", ch:"", url:"", date:"2026-12-11", note:"原 HK$1,780（burgundycave）经核实商品页 404、products.json/suggest 全无，为失效数据，已清"},
+   {kind:"year",label:"2015 · 标准（主价）", p:1950, currency:"HKD", ch:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl",urlType:"product", date:"2026-12-10", note:"主卡片 hk.p 即此版"},
+   {kind:"edition",label:"2008 · Late Release", p:4850, currency:"HKD", ch:"RNG Wine", url:"https://www.rngwine.com/",urlType:"channel",sourceType:"channel", date:"2026-12-10", note:"晚除渣；渠道页（非直达商品页）"}
+  ],
    other_editions:[ /* EDIT: 2026-12-11 Vinothèque 版本按实际采集落地 */
     {kind:"edition",label:"2004 · Vinothèque", p:8413, currency:"HKD", ch:"Millesima HK", url:"https://www.millesima.com.hk/champagne-louis-roederer-cristal-vinotheque-2004.html",urlType:"product", date:"2026-12-11", note:"晚除渣版本，In Stock 750ml"},
     {kind:"edition",label:"2012 · Vinothèque", p:0, currency:"HKD", ch:"", url:"", date:"2026-12-11", note:"无公开零售"},
@@ -647,6 +729,126 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {sourceType:"user", p:"MOP 2,480", currency:"MOP", ch:"ERV Wine", spec:"750ml · 2015 礼盒", tax:"澳门本地配送，运费未计", stock:"有货", url:"", date:"2026-12-09", note:"用户提供样本；澳门本地线上酒商"}
  ],
  notes:"不同年份分别列示，不合并为单一最低价。Vinothèque 为晚除渣版本，与标准版同年份并存；2004 有货，2012/2008 无公开零售。ginsbergchan 2002 Vinothèque Magnum 售罄且 1500ml 容量门不过，未收录。"},
+{
+ id:"louis-roederer-cristal-2014", group:"B", tier:"", status:"ok",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Cristal 2014", cuvee_cn:"水晶香槟 2014", vintage:"2014",
+ vcn:"2014", vcnSource:"product-page", vhk:"2014", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-cristal.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:1890, m:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2014-1-75cl-1", date:"2026-12-10", spec:"750ml · 2014", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$1,890", ch:"burgundycave.com", spec:"750ml · 2014", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2014-1-75cl-1", date:"2026-12-10", note:"来自原卡 variants"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"路易王妃 水晶香槟 2014 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
+},
+{
+ id:"louis-roederer-cristal-2013", group:"B", tier:"", status:"ok",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Cristal 2013", cuvee_cn:"水晶香槟 2013", vintage:"2013",
+ vcn:"2013", vcnSource:"product-page", vhk:"2013", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-cristal.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:1980, m:"price.com.hk 聚合", url:"https://www.price.com.hk/", date:"2026-12-10", spec:"750ml · 2013", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$1,980", ch:"price.com.hk 聚合", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://www.price.com.hk/", date:"2026-12-10", note:"来自原卡 variants"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"路易王妃 水晶香槟 2013 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
+},
+{
+ id:"louis-roederer-cristal-2012", group:"B", tier:"", status:"ok",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Cristal 2012", cuvee_cn:"水晶香槟 2012", vintage:"2012",
+ vcn:"2012", vcnSource:"product-page", vhk:"2012", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-cristal.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:1880, m:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2012-1-75cl", date:"2026-12-10", spec:"750ml · 2012", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$1,880", ch:"burgundycave.com", spec:"750ml · 2012", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2012-1-75cl", date:"2026-12-10", note:"来自原卡 variants"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"路易王妃 水晶香槟 2012 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
+},
+{
+ id:"louis-roederer-cristal-2009", group:"B", tier:"", status:"ok",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Cristal 2009", cuvee_cn:"水晶香槟 2009", vintage:"2009",
+ vcn:"2009", vcnSource:"product-page", vhk:"2009", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-cristal.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:1900, m:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2009-1-75cl", date:"2026-12-10", spec:"750ml · 2009", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$1,900", ch:"burgundycave.com", spec:"750ml · 2009", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2009-1-75cl", date:"2026-12-10", note:"来自原卡 variants"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"路易王妃 水晶香槟 2009 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
+},
+{
+ id:"louis-roederer-cristal-2006", group:"B", tier:"", status:"ok",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Cristal 2006", cuvee_cn:"水晶香槟 2006", vintage:"2006",
+ vcn:"2006", vcnSource:"product-page", vhk:"2006", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-cristal.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:1850, m:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2006-1-75cl-4", date:"2026-12-10", spec:"750ml · 2006", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$1,850", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2006", date:"2026-12-12", note:"不同年份 2006"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"路易王妃 水晶香槟 2006 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
+},
+{
+ id:"louis-roederer-cristal-2005", group:"B", tier:"", status:"ok",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Cristal 2005", cuvee_cn:"水晶香槟 2005", vintage:"2005",
+ vcn:"2005", vcnSource:"product-page", vhk:"2005", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-cristal.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:2050, m:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2005-1-75cl", date:"2026-12-10", spec:"750ml · 2005", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$2,050", ch:"Burgundy Cave", spec:"750ml · 2005", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2005", date:"2026-12-12", note:"不同年份 2005"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"路易王妃 水晶香槟 2005 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
+},
 {
  id:"krug-vintage", group:"B", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
@@ -813,7 +1015,7 @@ variants:{other_years:[{kind:"year", label:"1997", p:2650, currency:"HKD", ch:"V
 {
  id:"dom-perignon-p2", group:"B", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
- cuvee_en:"P2 · Plénitude 2", cuvee_cn:"P2 二度绽放", vintage:"2008（另有 1999 / 2000 / 2003）",
+ cuvee_en:"P2 · Plénitude 2 2008", cuvee_cn:"P2 二度绽放 2008", vintage:"2008",
  vcn:"", vcnSource:"unconfirmed", vhk:"2008", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.png",
@@ -828,20 +1030,75 @@ variants:{other_years:[{kind:"year", label:"1997", p:2650, currency:"HKD", ch:"V
    {p:"已下架", ch:"屈臣氏酒窖 Watson's Wine", spec:"750ml · 2006 礼盒", tax:"—", stock:"已下架（Item No Longer Available）", url:"https://www.watsonswine.com/en/wine/dom-perignon-p2-vintage-2006-with-gift-box-/p/BP_337943", date:"2026-12-07", note:"2026-12-07 复核：商品已停售"},
    {p:"HK$3,855", ch:"Millesima Hong Kong", spec:"750ml · 2008", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-2008.html", date:"2026-12-01", note:"2008 礼盒装 HK$3,939；2000 年 HK$4,432"},
    {p:"HK$3,880", ch:"RNG Wine", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"原价 HK$4,380，现价 HK$3,880"},
- {p:"HK$4,080", ch:"Burgundy Cave", spec:"750ml · 2008 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/dom-perignon-p2-plenitude-brut-gift-box-2008-1-75cl", date:"2026-12-09", note:"2008 礼盒装，补空缺；直达商品页 "},
-   {p:"HK$3,710", ch:"Vintage Grand Cru", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2008", date:"2026-12-12", note:"渠道参考价（B 类）"},
-   {p:"HK$3,300", ch:"Vintage Grand Cru", spec:"750ml · 2003", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2003", date:"2026-12-12", note:"不同年份 2003；渠道参考价"},
-   {p:"HK$3,520", ch:"Vintage Grand Cru", spec:"750ml · 2000", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2000", date:"2026-12-12", note:"不同年份 2000；渠道参考价"},
-   {p:"HK$5,050", ch:"Ginsberg Chan", spec:"750ml · 1999（标题1999 / handle 2001，年份存疑）", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/dom-perignon-p2-2001", date:"2026-12-12", note:"不同年份 1999；标题与 handle 年份不一致，下单前核实"}
- ],
+   {p:"HK$4,080", ch:"Burgundy Cave", spec:"750ml · 2008 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/dom-perignon-p2-plenitude-brut-gift-box-2008-1-75cl", date:"2026-12-09", note:"2008 礼盒装，补空缺；直达商品页 "},
+   {p:"HK$3,710", ch:"Vintage Grand Cru", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2008", date:"2026-12-12", note:"渠道参考价（B 类）"}
+  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
-variants:{other_years:[{kind:"year", label:"2003", p:3300, currency:"HKD", ch:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2003", urlType:"channel", sourceType:"channel", date:"2026-12-12", note:"不同年份 2003；渠道参考价"},
-   {kind:"year", label:"2000", p:3520, currency:"HKD", ch:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2000", urlType:"channel", sourceType:"channel", date:"2026-12-12", note:"不同年份 2000；渠道参考价"},
-   {kind:"year", label:"1999", p:5050, currency:"HKD", ch:"Ginsberg Chan", url:"https://ginsbergchan.com/products/dom-perignon-p2-2001", urlType:"product", sourceType:"channel", date:"2026-12-12", note:"不同年份 1999；标题与 handle 年份不一致，下单前核实"}], other_editions:[], related:[]},
+variants:{other_years:[], other_editions:[], related:[]},
  notes:"P2（Deuxième Plénitude）为唐培里侬的晚除渣系列；库克并无官方 P2 产品线，库克对应款为 Krug Collection。（图为同酒庄相近款示意）"
+},
+{
+ id:"dom-perignon-p2-2003", group:"B", tier:"", status:"ok",
+ house_en:"Dom Pérignon", house_cn:"唐培里侬",
+ cuvee_en:"P2 · Plénitude 2 2003", cuvee_cn:"P2 二度绽放 2003", vintage:"2003",
+ vcn:"2003", vcnSource:"product-page", vhk:"2003", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/dom-perignon-vintage.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:3300, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2003", date:"2026-12-12", spec:"750ml · 2003", note:"2026-12-13 拆卡自 dom-perignon-p2"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$3,300", ch:"Vintage Grand Cru", spec:"750ml · 2003", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2003", date:"2026-12-12", note:"不同年份 2003；渠道参考价"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"唐培里侬 P2 二度绽放 2003 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。"
+},
+{
+ id:"dom-perignon-p2-2000", group:"B", tier:"", status:"ok",
+ house_en:"Dom Pérignon", house_cn:"唐培里侬",
+ cuvee_en:"P2 · Plénitude 2 2000", cuvee_cn:"P2 二度绽放 2000", vintage:"2000",
+ vcn:"2000", vcnSource:"product-page", vhk:"2000", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/dom-perignon-vintage.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:3520, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2000", date:"2026-12-12", spec:"750ml · 2000", note:"2026-12-13 拆卡自 dom-perignon-p2"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$3,520", ch:"Vintage Grand Cru", spec:"750ml · 2000", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2000", date:"2026-12-12", note:"不同年份 2000；渠道参考价"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"唐培里侬 P2 二度绽放 2000 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。"
+},
+{
+ id:"dom-perignon-p2-1999", group:"B", tier:"", status:"ok",
+ house_en:"Dom Pérignon", house_cn:"唐培里侬",
+ cuvee_en:"P2 · Plénitude 2 1999", cuvee_cn:"P2 二度绽放 1999", vintage:"1999",
+ vcn:"1999", vcnSource:"product-page", vhk:"1999", vhkSource:"product-page",
+ styleTags:["混酿", "年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/dom-perignon-vintage.png",
+ cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ hk:{p:5050, m:"Ginsberg Chan", url:"https://ginsbergchan.com/products/dom-perignon-p2-2001", date:"2026-12-12", spec:"750ml · 1999", note:"2026-12-13 拆卡自 dom-perignon-p2"},
+ ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+ ws_vintages:[],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ hk_offers:[
+   {p:"HK$5,050", ch:"Ginsberg Chan", spec:"750ml · 1999（标题1999 / handle 2001，年份存疑）", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/dom-perignon-p2-2001", date:"2026-12-12", note:"不同年份 1999；标题与 handle 年份不"}
+  ],
+ cn_offers:[],
+ mo_offers:[],
+ variants:{other_years:[], other_editions:[], related:[]},
+ notes:"唐培里侬 P2 二度绽放 1999 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。"
 },
 {
  id:"perrier-jouet-belle-epoque", group:"B", tier:"", status:"ok",
@@ -1463,4 +1720,4 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
 ];
 
 /* EDIT_LOG：历史编辑备注留档（必修3 从展示字段迁出，不参与渲染） */
-const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"},{"id":"krug-rose","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"taittinger-comtes-de-champagne","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"bollinger-rd","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"savart-louverture","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 换渠道 1190→1330（hkairportshop 验证码→Lyndhurst）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 补 2014/2017 offers（主价 2004 未复核）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 标注该年份市面无货"},{"id":"jacques-selosse-initial","edit":"2026-12-13 标注该年份市面无货"},{"id":"cedric-bouchard-roses-de-jeanne","edit":"2026-12-13 标注该年份市面无货"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 variants 补 N°26 批次（从现有 offers 生成）"},{"id":"louis-roederer-collection-242","edit":"2026-12-13 variants 补 Collection 245/246（750ml 已核验；247 半瓶/244 Magnum 排除）"},{"id":"krug-vintage-2004","edit":"2026-12-13 新增（7站实测 HK$3,180，拆独立卡）"},{"id":"krug-vintage-2006","edit":"2026-12-13 新增（7站实测 HK$2,650，拆独立卡）"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2018）"},{"id":"dom-perignon-vintage-2015","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2015）"},{"id":"salon-le-mesnil-2015","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 2015）"},{"id":"salon-le-mesnil-1959","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1959）"},{"id":"salon-le-mesnil-1971","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1971）"}];
+const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"},{"id":"krug-rose","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"taittinger-comtes-de-champagne","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"bollinger-rd","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"savart-louverture","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 换渠道 1190→1330（hkairportshop 验证码→Lyndhurst）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 补 2014/2017 offers（主价 2004 未复核）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 标注该年份市面无货"},{"id":"jacques-selosse-initial","edit":"2026-12-13 标注该年份市面无货"},{"id":"cedric-bouchard-roses-de-jeanne","edit":"2026-12-13 标注该年份市面无货"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 variants 补 N°26 批次（从现有 offers 生成）"},{"id":"louis-roederer-collection-242","edit":"2026-12-13 variants 补 Collection 245/246（750ml 已核验；247 半瓶/244 Magnum 排除）"},{"id":"krug-vintage-2004","edit":"2026-12-13 新增（7站实测 HK$3,180，拆独立卡）"},{"id":"krug-vintage-2006","edit":"2026-12-13 新增（7站实测 HK$2,650，拆独立卡）"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2018）"},{"id":"dom-perignon-vintage-2015","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2015）"},{"id":"salon-le-mesnil-2015","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 2015）"},{"id":"salon-le-mesnil-1959","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1959）"},{"id":"salon-le-mesnil-1971","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1971）"},{"id":"krug-clos-du-mesnil-2009","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2009）"},{"id":"krug-clos-du-mesnil-2003","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2003）"},{"id":"krug-clos-du-mesnil-2002","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2002）"},{"id":"krug-clos-du-mesnil-1996","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1996）"},{"id":"krug-clos-du-mesnil-1989","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1989）"},{"id":"louis-roederer-cristal-2005","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2005）"},{"id":"louis-roederer-cristal-2006","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2006）"},{"id":"louis-roederer-cristal-2009","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2009）"},{"id":"louis-roederer-cristal-2012","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2012）"},{"id":"louis-roederer-cristal-2013","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2013）"},{"id":"louis-roederer-cristal-2014","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2014）"},{"id":"dom-perignon-p2-1999","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 1999）"},{"id":"dom-perignon-p2-2000","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2000）"},{"id":"dom-perignon-p2-2003","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2003）"}];
