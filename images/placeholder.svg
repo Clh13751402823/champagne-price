@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 400" width="200" height="400" role="img" aria-label="香槟 示意图 图片待补">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#1b2029"/><stop offset="1" stop-color="#10141a"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f8a7a" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#e8dcc8" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#8f8a7a" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="400" fill="url(#bg)"/>
+  <rect x="8" y="8" width="184" height="384" fill="none" stroke="#8a7343" stroke-opacity=".45"/>
+  <path d="M92 44h16v58c0 12 26 20 26 40v206c0 9-7 16-16 16H82c-9 0-16-7-16-16V142c0-20 26-28 26-40z" fill="url(#glass)" stroke="#d9b46a" stroke-opacity=".5"/>
+  <rect x="92" y="30" width="16" height="18" rx="3" fill="#5a4a2d"/>
+  <rect x="68" y="192" width="64" height="96" rx="3" fill="#12161d" stroke="#8a7343" stroke-opacity=".7"/>
+  <text x="100" y="224" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#d9b46a">CHAMPAGNE</text>
+  <text x="100" y="244" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#cfc7b8">PLACEHOLDER</text>
+  <text x="100" y="272" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#98a1b0">示意图</text>
+  <text x="192" y="384" text-anchor="end" font-family="system-ui,sans-serif" font-size="7" fill="#6f7889">示意图 · 图片待补</text>
+</svg>

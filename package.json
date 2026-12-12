@@ -1,0 +1,15 @@
+{
+  "name": "champagne-price-compare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "香槟三地比价纯前端单文件项目（含本地校验/采集脚本）",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node check.js",
+    "check:quick": "node check.js --quick",
+    "validate": "node _validate.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

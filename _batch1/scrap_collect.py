@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+scrap_collect.py —— 香槟比价站每日采集（Scrapling 版）
+用法（用系统 Python，非 venv）：
+  SYS="C:/Users/123/.workbuddy/binaries/python/versions/3.13.12/python"
+  "$SYS" scrap_collect.py --tier A          # A 类 Shopify（4 站）
+  "$SYS" scrap_collect.py --tier B          # B 类 VGC portfolio（6 页）
+  "$SYS" scrap_collect.py --tier C          # C 类商品页（从 data.js 读 url，--max-urls 限量）
+  "$SYS" scrap_collect.py --tier all        # A+B+C，出一份 JSON
+  "$SYS" scrap_collect.py --tier C --max-urls 6 --date 2026-12-12
+输出：collect_scrapling_<日期>_<tier>.json（默认写本脚本同目录）
+纪律：只采公开一手零售价；Sold/无货标注；整箱/礼盒口径写 note；不编造 url；日期用实际查询日。
+"""
+import argparse, json, os, re, sys, time
+from datetime import date as _date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TODAY = _date.today().isoformat()
+
+# 核心酒款关键词（命中酒名/URL slug 才算；过滤非香槟）
+KW = re.compile(
+    r"dom[ -]?perignon|krug|salon|selosse|cristal|goisses|egly|"
+    r"jacquesson|bollinger|heidsieck|grande dame|comtes de champagne|grand si[eè]cle|"
+    r"noble cuv[eé]e|larmandier|bouchard|ursules|collin|clicquot|mo[eë]t|"
+    r"perrier|roederer|taittinger|laurent-perrier|lanson|philipponnat|veuve",
+    re.I,
+)
+# 明确非香槟的产区/形态（防 Comtes Lafon 勃艮第等误命中）
+NOT_CHAMPAGNE = re.compile(
+    r"magnum|owc|6 x|12 x|gift set|cabinet|glass|flute|opener|"
+    r"meursault|montrachet|bvillaine|gevrey|chambolle|nuits|pommard|"
+    r"barolo|brunello|rioja|bordeaux|pauillac|margaux|sauternes|cognac",
+    re.I,
+)
+
+# A 类：Shopify products.json（实测静态 Fetcher 被 403，统一用 StealthyFetcher）
+SHOPIFY = [
+    ("ginsbergchan.com", "https://ginsbergchan.com/products.json?limit=250"),
+    ("twomoreglasses.com", "https://twomoreglasses.com/products.json?limit=250"),
+    ("hkonlinewineshop.com", "https://hkonlinewineshop.com/products.json?limit=250"),
+    ("kingswine.hk", "https://kingswine.hk/products.json?limit=250"),
+]
+# B 类：VGC portfolio 6 页
+VGC_PAGES = [f"https://www.vintagegrandcru.com/portfolio?region=champagne&page={p}" for p in range(1, 7)]
+
+# C 类：商品页白名单（从 data.js 动态读 url，只采这些域名；京东/微信/A/B 类排除）
+C_DOMAINS = [
+    "price.com.hk", "millesima.com.hk", "burgundycave.com", "lyndhurstwine.com",
+    "eastpowerhk.com", "rngwine.com", "kerrywines.com", "y18.hk",
+    "vynluna.com", "watsonswine.com", "hkairportshop.com", "95bd.com", "solera.com.hk",
+]
+# Shopify 系 C 类站：products.json 一次拿全（实测 lyndhurstwine 250 产品/4.1s，远快于逐页）
+C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com"]
+
+# 已知站点级不可采（每日默认跳过，省掉 5+ 分钟无效重试；--force-c 可强制）
+C_SKIP = {
+    "price.com.hk": "Cloudflare Turnstile managed 挑战，solve_cloudflare 3 次均失败（需本机 Chrome 或人工复核）",
+    "watsonswine.com": "HTTP 410 页面已删除",
+    "vynluna.com": "HTTP 404 url 失效，需在 data.js 更新",
+    "y18.hk": "HTTP 404 url 失效",
+    "kerrywines.com": "HTTP 403 反爬（Magento 站）",
+}
+
+DATA_JS = os.path.join(HERE, "..", "data.js")
+# 货币价格正则（兜底：从页面文本抓）
+MONEY = re.compile(r"(?:HK\$|US\$|¥|\$|HKD)\s*[\d,]+(?:\.\d{1,2})?", re.I)
+
+
+# 标题校验用停用词（这些词几乎所有香槟都有，不能作为匹配依据）
+STOPWORDS = set("""blanc de noirs blancs brut extra grand cru premier nv vintage
+millesime millesimé champagne the and avec gift box 1x75cl 75cl""".split())
+
+
+def verify_title(item_id, body):
+    """校验抓到的页面确实是对应酒款（防 url 失效后跳到别的商品抓到错价）。
+    id 形如 krug-clos-du-mesnil → 关键词 {krug, clos, du, mesnil}，要求 ≥2 个命中且不含排除词。
+    返回 (ok, reason)。"""
+    tokens = [t for t in re.split(r"[-_]", item_id.lower()) if len(t) >= 3 and t not in STOPWORDS]
+    if not tokens:
+        return True, "id 无有效关键词，跳过校验"
+    low = body.lower()
+    hit = sum(1 for t in tokens if t in low)
+    need = min(2, len(tokens))
+    if hit >= need:
+        return True, f"标题校验 {hit}/{len(tokens)}"
+    return False, f"标题校验失败（{hit}/{len(tokens)} 关键词命中，疑似 url 失效跳到别的商品）"
+
+
+def extract_price(body):
+    """C 类商品页价格提取，按可靠性三级：
+    ① JSON-LD Product 的 price（最可靠，实测 millesima @type:Product price:15920）
+    ② 通用 "price":N 内嵌数据
+    ③ 高频货币正则兜底（过滤 <100 的运费/推荐位）
+    返回 (price_str, method) 或 (None, None)。"""
+    from collections import Counter
+
+    # ① JSON-LD Product 块内 price（找 @type:Product 之后的第一个 price）
+    ld = re.search(r'"@type"\s*:\s*"Product"(.*?)(?:</script>|"@type")', body, re.I | re.S)
+    if ld:
+        m = re.search(r'"price"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)', ld.group(1))
+        if m and float(m.group(1)) >= 100:
+            return f"HK${float(m.group(1)):,.2f}", "json-ld"
+
+    # ② 通用内嵌 price 字段
+    m = re.search(r'"price"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)', body)
+    if m and float(m.group(1)) >= 100:
+        return f"HK${float(m.group(1)):,.2f}", "inline-json"
+
+    # ③ 高频货币正则兜底
+    def pv(h):
+        mm = re.search(r"[\d,]+(?:\.\d+)?", h)
+        return float(mm.group(0).replace(",", "")) if mm else 0
+    hits = [h for h in MONEY.findall(body) if pv(h) >= 100]
+    if hits:
+        return Counter(hits).most_common(1)[0][0], "regex"
+    return None, None
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+
+
+def stealth(url, timeout=90000, wait=2500, solve=True, fast=False):
+    """统一隐身抓取。fast=True 用于 C 类商品页：拦图片/CSS/广告 + 不等 network_idle
+    （实测 millesima 单页 150s→32s，快 4.7 倍；DOM 结构不受影响）"""
+    from scrapling.fetchers import StealthyFetcher
+    # 注意：Scrapling 参数名是 useragent（非 user_agent），传错会被静默忽略
+    kw = dict(headless=True, timeout=timeout, wait=wait, useragent=UA)
+    if fast:
+        kw.update(disable_resources=True, block_ads=True)
+    else:
+        kw["network_idle"] = True
+    if solve:
+        kw["solve_cloudflare"] = True
+    return StealthyFetcher.fetch(url, **kw)
+
+
+def json_body(resp):
+    b = resp.body
+    if isinstance(b, bytes):
+        b = b.decode("utf8", "ignore")
+    return json.loads(b)
+
+
+def collect_a(day):
+    """A 类 Shopify：products.json → 命中香槟款（available 过滤 + KW）"""
+    out, gaps = [], []
+    for site, url in SHOPIFY:
+        t = time.time()
+        try:
+            data = json_body(stealth(url))
+            products = data.get("products", [])
+            hits = []
+            for p in products:
+                title = p.get("title", "")
+                if not KW.search(title) or NOT_CHAMPAGNE.search(title):
+                    continue
+                variants = p.get("variants") or []
+                avail = [v for v in variants if v.get("available")]
+                if not avail:
+                    continue  # Sold 不入库
+                handle = p.get("handle", "")
+                hits.append({
+                    "site": site, "title": title,
+                    "price": avail[0].get("price"),
+                    "url": f"https://{site}/products/{handle}",
+                    "available": True, "sourceType": "product",
+                    "date": day,
+                    "note": "products.json 一手零售；整箱/大瓶见标题，按单瓶入库前复核口径",
+                })
+            out.extend(hits)
+            print(f"  [A] {site}: {len(products)} 产品 → 命中 {len(hits)} ({time.time()-t:.0f}s)", flush=True)
+        except Exception as e:
+            gaps.append({"channel": site, "tier": "A", "reason": str(e)[:120]})
+            print(f"  [A] {site}: FAIL {str(e)[:80]}", flush=True)
+        time.sleep(2)  # 防限流
+    return out, gaps
+
+
+def collect_b(day):
+    """B 类 VGC：portfolio 卡片 → href(slug)+price，KW 过滤（fast 模式：实测单页 189s→35s）"""
+    out, gaps = [], []
+    for i, url in enumerate(VGC_PAGES, 1):
+        t = time.time()
+        try:
+            r = stealth(url, timeout=90000, wait=800, fast=True)
+            cards = r.css(".product-row, .tabular-card")
+            hits = []
+            seen = set()
+            for c in cards:
+                links = c.css('a[href^="/wines/"]')
+                if not links:
+                    continue
+                href = links[0].attrib.get("href", "")
+                if href in seen:
+                    continue
+                seen.add(href)
+                slug = href.split("/wines/")[-1]
+                if not KW.search(slug):
+                    continue
+                pe = c.css("[class*=price]")
+                price_txt = " ".join((pe[0].text or "").split()) if pe else ""
+                if not price_txt:
+                    continue
+                note = "VGC 目录页非直达商品页；老年份/OWC 口径待核，不按一手单瓶入库"
+                if re.search(r"owc|magnum|198\d|199\d", slug, re.I):
+                    note += "；疑似整箱/老年份，标待核"
+                clean_slug = re.sub(r"^\d+-", "", slug)  # 去掉 VGC 产品 ID 前缀
+                hits.append({
+                    "site": "vintagegrandcru.com", "title": clean_slug.replace("-", " "),
+                    "price": price_txt,
+                    "url": "https://www.vintagegrandcru.com" + href,
+                    "available": True, "sourceType": "channel",
+                    "date": day, "note": note,
+                })
+            out.extend(hits)
+            print(f"  [B] page {i}: {len(cards)} 卡 → 命中 {len(hits)} ({time.time()-t:.0f}s)", flush=True)
+        except Exception as e:
+            gaps.append({"channel": f"VGC page {i}", "tier": "B", "reason": str(e)[:120]})
+            print(f"  [B] page {i}: FAIL {str(e)[:80]}", flush=True)
+        time.sleep(2)
+    return out, gaps
+
+
+def load_c_urls(max_urls):
+    """从 data.js 提取 C 类商品页 url（白名单域名，去重，限量）"""
+    import subprocess
+    # data.js 是 `const D=[...]`，用 node vm 抽出纯 JSON
+    js = ("const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);"
+          "vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';globalThis.__D=D;',c);"
+          "console.log(JSON.stringify(c.__D.map(x=>({id:x.id,cn:(x.cn||{}).url,hk:(x.hk||{}).url,mo:(x.mo||{}).url}))));")
+    raw = subprocess.run(["node", "-e", js, DATA_JS], capture_output=True, text=True, timeout=30).stdout
+    items = json.loads(raw)
+    urls, seen = [], set()
+    for it in items:
+        for k in ("hk", "cn", "mo"):  # 优先 HK（一手零售主力）
+            u = it.get(k) or ""
+            if not u or u in seen:
+                continue
+            host = ""
+            try:
+                host = re.sub(r"^www\.", "", re.sub(r"^https?://", "", u).split("/")[0])
+            except Exception:
+                continue
+            if any(host == d or host.endswith("." + d) for d in C_DOMAINS):
+                seen.add(u)
+                urls.append({"id": it["id"], "url": u, "host": host, "slot": k})
+                break  # 每条卡只取一个 C 类 url（优先 HK）
+    return urls[:max_urls]
+
+
+def collect_c_shopify(day):
+    """C 类里的 Shopify 站：products.json 一次拿全（实测 250 产品/4s，远快于逐页 8×32s）"""
+    out, gaps = [], []
+    for host in C_SHOPIFY:
+        url = f"https://{host}/products.json?limit=250"
+        t = time.time()
+        try:
+            r = stealth(url, timeout=60000, wait=800, fast=True)
+            if r.status != 200:
+                gaps.append({"channel": host, "tier": "C", "url": url, "reason": f"products.json HTTP {r.status}"})
+                print(f"  [C-S] {host}: HTTP {r.status}", flush=True)
+                continue
+            data = json_body(r)
+            hits = 0
+            for p in data.get("products", []):
+                title = p.get("title", "")
+                if not KW.search(title) or NOT_CHAMPAGNE.search(title):
+                    continue
+                avail = [v for v in (p.get("variants") or []) if v.get("available")]
+                if not avail:
+                    continue
+                out.append({"site": host, "title": title, "price": avail[0].get("price"),
+                            "url": f"https://{host}/products/{p.get('handle','')}",
+                            "available": True, "sourceType": "product", "date": day,
+                            "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"})
+                hits += 1
+            print(f"  [C-S] {host}: {len(data.get('products', []))} 产品 → 命中 {hits} ({time.time()-t:.0f}s)", flush=True)
+        except Exception as e:
+            gaps.append({"channel": host, "tier": "C", "url": url, "reason": str(e)[:120]})
+            print(f"  [C-S] {host}: FAIL {str(e)[:60]}", flush=True)
+    return out, gaps
+
+
+def collect_c_generic(day, urls, concurrency=4):
+    """C 类非 Shopify 站：逐页 fast 模式 + 并发（AsyncStealthySession）"""
+    import asyncio
+    from scrapling.fetchers import AsyncStealthySession
+    if not urls:
+        return [], []
+
+    async def worker(session, item):
+        try:
+            r = await session.fetch(item["url"], timeout=60000)
+            if r.status != 200:
+                return None, {"channel": item["host"], "tier": "C", "url": item["url"],
+                              "reason": f"HTTP {r.status}（价不作数）"}
+            body = r.body.decode("utf8", "ignore") if isinstance(r.body, bytes) else r.body
+            ok, why = verify_title(item["id"], body)   # 防 url 失效跳到别的商品
+            if not ok:
+                return None, {"channel": item["host"], "tier": "C", "url": item["url"], "reason": why}
+            price, method = extract_price(body)
+            if not price:
+                return None, {"channel": item["host"], "tier": "C", "url": item["url"],
+                              "reason": "页面无可靠价格"}
+            return ({"site": item["host"], "title": item["id"], "price": price,
+                     "url": item["url"], "available": True, "sourceType": "product", "date": day,
+                     "note": f"C类商品页价格({method})；{why}；多为HKD，下单前复核币种/口径"}, None)
+        except Exception as e:
+            return None, {"channel": item["host"], "tier": "C", "url": item["url"], "reason": str(e)[:110]}
+
+    async def run():
+        async with AsyncStealthySession(headless=True, max_pages=concurrency, solve_cloudflare=True,
+                                        disable_resources=True, block_ads=True, useragent=UA) as s:
+            return await asyncio.gather(*(worker(s, it) for it in urls))
+
+    out, gaps = [], []
+    for rec, gap in asyncio.run(run()):
+        if rec:
+            out.append(rec); print(f"  [C] {rec['site']}: {rec['price']} ✓", flush=True)
+        if gap:
+            gaps.append(gap); print(f"  [C] {gap['channel']}: ✗ {gap['reason'][:50]}", flush=True)
+    return out, gaps
+
+
+def collect_c(day, max_urls, force=False):
+    """C 类总入口：Shopify 支（products.json 秒采）+ 通用支（并发逐页，跳过已知不可采）"""
+    out, gaps = collect_c_shopify(day)
+    all_urls = [u for u in load_c_urls(max_urls) if u["host"] not in C_SHOPIFY]
+    skipped = [u for u in all_urls if u["host"] in C_SKIP and not force]
+    urls = [u for u in all_urls if u["host"] not in C_SKIP or force]
+    for u in skipped:  # 跳过的也记入 gaps，报告里可见
+        gaps.append({"channel": u["host"], "tier": "C", "url": u["url"],
+                     "reason": "默认跳过（站点级限制）：" + C_SKIP[u["host"]]})
+    print(f"  [C] 通用支 {len(urls)} 页并发4（跳过 {len(skipped)} 个已知不可采）", flush=True)
+    o2, g2 = collect_c_generic(day, urls)
+    return out + o2, gaps + g2
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tier", default="A", choices=["A", "B", "C", "all"], help="采集类别")
+    ap.add_argument("--date", default=TODAY, help="查询日期 YYYY-MM-DD（默认今天）")
+    ap.add_argument("--out", default=None, help="输出 JSON 路径")
+    ap.add_argument("--max-urls", type=int, default=12, help="C 类最多采几个商品页（默认12）")
+    ap.add_argument("--force-c", action="store_true", help="C 类强制采已知不可采域名（price.com.hk 等，会慢很多）")
+    args = ap.parse_args()
+    day = args.date
+
+    print(f"香槟采集 Scrapling 版 · {day} · tier={args.tier}", flush=True)
+    from scrapling.fetchers import Fetcher, StealthyFetcher  # 环境自检
+    print("  scrapling import OK", flush=True)
+
+    products, gaps = [], []
+    if args.tier in ("A", "all"):
+        a, g = collect_a(day); products += a; gaps += g
+    if args.tier in ("B", "all"):
+        b, g = collect_b(day); products += b; gaps += g
+    if args.tier in ("C", "all"):
+        c, g = collect_c(day, args.max_urls, args.force_c); products += c; gaps += g
+
+    out = args.out or os.path.join(HERE, f"collect_scrapling_{day}_{args.tier}.json")
+    payload = {
+        "date": day, "source": f"scrapling_{args.tier}",
+        "count": len(products), "gaps": gaps, "products": products,
+        "disclaimer": "公开一手零售价快照；整箱/老年份标待核；价格与库存以平台页为准",
+    }
+    with open(out, "w", encoding="utf8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"\n完成：{len(products)} 条 → {out}（缺口 {len(gaps)}）", flush=True)
+
+
+if __name__ == "__main__":
+    main()

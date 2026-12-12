@@ -1,0 +1,137 @@
+{
+  "textStats": {
+    "sampled": 900,
+    "pass": 900,
+    "fail": 0
+  },
+  "targets": [
+    {
+      "sel": ".chip",
+      "label": "筛选chip",
+      "count": 35,
+      "visible": 35,
+      "minW": 43,
+      "minH": 24,
+      "avgW": 65,
+      "avgH": 27
+    },
+    {
+      "sel": ".fclear",
+      "label": "清除筛选",
+      "count": 1,
+      "visible": 1,
+      "minW": 91,
+      "minH": 27,
+      "avgW": 91,
+      "avgH": 27
+    },
+    {
+      "sel": ".btn",
+      "label": "按钮",
+      "count": 242,
+      "visible": 242,
+      "minW": 64,
+      "minH": 23,
+      "avgW": 85,
+      "avgH": 25
+    },
+    {
+      "sel": ".pexp",
+      "label": "展开更多",
+      "count": 22,
+      "visible": 22,
+      "minW": 40,
+      "minH": 24,
+      "avgW": 40,
+      "avgH": 24
+    },
+    {
+      "sel": "footer summary",
+      "label": "页脚折叠",
+      "count": 8,
+      "visible": 8,
+      "minW": 772,
+      "minH": 24,
+      "avgW": 772,
+      "avgH": 24
+    },
+    {
+      "sel": ".ext-presale summary",
+      "label": "预售折叠",
+      "count": 1,
+      "visible": 1,
+      "minW": 770,
+      "minH": 45,
+      "avgW": 770,
+      "avgH": 45
+    },
+    {
+      "sel": ".var-defect>summary",
+      "label": "瑕疵折叠",
+      "count": 2,
+      "visible": 2,
+      "minW": 746,
+      "minH": 24,
+      "avgW": 746,
+      "avgH": 24
+    },
+    {
+      "sel": "select",
+      "label": "下拉",
+      "count": 2,
+      "visible": 2,
+      "minW": 128,
+      "minH": 32,
+      "avgW": 141,
+      "avgH": 32
+    },
+    {
+      "sel": ".wslink",
+      "label": "WS链接",
+      "count": 46,
+      "visible": 46,
+      "minW": 84,
+      "minH": 27,
+      "avgW": 84,
+      "avgH": 27
+    },
+    {
+      "sel": ".seg button",
+      "label": "分段按钮",
+      "count": 4,
+      "visible": 4,
+      "minW": 47,
+      "minH": 28,
+      "avgW": 48,
+      "avgH": 29
+    }
+  ],
+  "fails": [],
+  "overflow": {
+    "360": {
+      "docSW": 360,
+      "innerW": 360,
+      "over": false
+    },
+    "390": {
+      "docSW": 390,
+      "innerW": 390,
+      "over": false
+    },
+    "768": {
+      "docSW": 768,
+      "innerW": 768,
+      "over": false
+    },
+    "1080": {
+      "docSW": 1080,
+      "innerW": 1080,
+      "over": false
+    },
+    "1280": {
+      "docSW": 1280,
+      "innerW": 1280,
+      "over": false
+    }
+  }
+}

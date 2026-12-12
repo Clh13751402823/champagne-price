@@ -1,0 +1,955 @@
+[
+ {
+  "id": "krug-clos-dambonnay",
+  "group": "B",
+  "title": "库克 安博奈园",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 24528,
+   "date": "2026-12-11",
+   "url": "https://www.millesima.com.hk/champagne-krug-clos-d-ambonnay-2006.html"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "jacques-selosse",
+  "group": "C",
+  "title": "雅克·瑟洛斯 年份特干",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 11850,
+   "date": "2026-12-11",
+   "url": "https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "egly-ouriet-les-crayeres",
+  "group": "C",
+  "title": "欧格丽 克雷耶尔园",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 2050,
+   "date": "2026-12-11",
+   "url": "https://ginsbergchan.com/products/egly-ouriet-les-crayeres-blanc-de-noirs-grand-cru-extra-brut-nv"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "philipponnat-clos-des-goisses",
+  "group": "B",
+  "title": "菲丽宝娜 高士园",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 2050,
+   "date": "2026-12-11",
+   "url": "https://lyndhurstwine.com/products/philipponnat-clos-des-goisses-extra-brut-2015"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "salon-le-mesnil",
+  "group": "B",
+  "title": "沙龙 梅斯尼尔白中白",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 7440,
+   "date": "2026-12-11",
+   "url": "https://hkonlinewineshop.com/products/salon-2013"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "krug-clos-du-mesnil",
+  "group": "B",
+  "title": "库克 梅斯尼尔园白中白",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 15920,
+   "date": "2026-12-11",
+   "url": "https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2008.html"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "louis-roederer-collection-242",
+  "group": "A",
+  "title": "路易王妃 珍藏系列 242",
+  "cn": {
+   "p": 460,
+   "ch": "Delta Cellar（上海）· 经 Wine-Searcher 收录",
+   "date": "2026-12-01",
+   "url": "https://www.wine-searcher.com/find/Louis+Roederer+Collection+242"
+  },
+  "hk": {
+   "p": 0,
+   "date": "2026-12-07",
+   "url": "https://www.millesima.com.hk/producer-louis-roederer.html?page=2"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "krug-grande-cuvee",
+  "group": "A",
+  "title": "库克 陈年香槟（大特调）",
+  "cn": {
+   "p": 1980,
+   "ch": "酒窝网 95bd.com",
+   "date": "2026-12-07",
+   "url": "https://www.95bd.com/product-827.html"
+  },
+  "hk": {
+   "p": 1375,
+   "date": "2026-12-07",
+   "url": "https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "bollinger-special-cuvee",
+  "group": "A",
+  "title": "堡林爵 特酿香槟",
+  "cn": {
+   "p": 548,
+   "ch": "京东 · 堡林爵自营旗舰店",
+   "date": "2026-12-01",
+   "url": "https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F"
+  },
+  "hk": {
+   "p": 400,
+   "date": "2026-12-10",
+   "url": "https://lyndhurstwine.com/products/bollinger-special-cuvee"
+  },
+  "mo": {
+   "p": 440,
+   "date": "2026-12-09"
+  },
+  "variants": 0
+ },
+ {
+  "id": "dom-perignon-vintage",
+  "group": "A",
+  "title": "唐培里侬 年份香槟",
+  "cn": {
+   "p": 1719,
+   "ch": "京东 · 名庄葡萄酒京东自营旗舰店",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/10240547682767.html"
+  },
+  "hk": {
+   "p": 1309,
+   "date": "2026-12-10",
+   "url": "https://www.price.com.hk/product.php?p=689900"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "perrier-jouet-grand-brut",
+  "group": "A",
+  "title": "巴黎之花 特级干型香槟",
+  "cn": {
+   "p": 324.8,
+   "ch": "京东全球购 · 香槟及起泡酒自营旗舰店",
+   "date": "2026-12-01",
+   "url": "https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F"
+  },
+  "hk": {
+   "p": 280,
+   "date": "2026-12-01",
+   "url": "https://hkonlinewineshop.com/"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "veuve-clicquot-yellow-label",
+  "group": "A",
+  "title": "凯歌 黄牌皇牌香槟",
+  "cn": {
+   "p": 305,
+   "ch": "京东",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/10100795969031.html"
+  },
+  "hk": {
+   "p": 285,
+   "date": "2026-12-01",
+   "url": "https://hkonlinewineshop.com/"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "moet-imperial",
+  "group": "A",
+  "title": "酩悦 帝国香槟",
+  "cn": {
+   "p": 278,
+   "ch": "京东",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/10025068560187.html"
+  },
+  "hk": {
+   "p": 268,
+   "date": "2026-12-01",
+   "url": "https://hkonlinewineshop.com/"
+  },
+  "mo": {
+   "p": 320,
+   "date": "2026-12-09"
+  },
+  "variants": 0
+ },
+ {
+  "id": "taittinger-brut-reserve",
+  "group": "A",
+  "title": "泰亭哲 珍藏干型香槟",
+  "cn": {
+   "p": 344,
+   "ch": "京东 · 名庄酒",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/5875744.html"
+  },
+  "hk": {
+   "p": 325,
+   "date": "2026-12-01",
+   "url": "https://lyndhurstwine.com/"
+  },
+  "mo": {
+   "p": 395,
+   "date": "2026-12-09"
+  },
+  "variants": 0
+ },
+ {
+  "id": "laurent-perrier-la-cuvee",
+  "group": "A",
+  "title": "罗兰百悦 特酿香槟",
+  "cn": {
+   "p": 344,
+   "ch": "京东 · 名庄酒",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/100125088662.html"
+  },
+  "hk": {
+   "p": 315,
+   "date": "2026-12-10",
+   "url": "https://www.price.com.hk/product.php?p=555857"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "lanson-black-label",
+  "group": "A",
+  "title": "朗颂 黑标香槟",
+  "cn": {
+   "p": 402,
+   "ch": "京东 · 西隐葡萄酒官方旗舰店",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/10135645539508.html"
+  },
+  "hk": {
+   "p": 315,
+   "date": "2026-12-10",
+   "url": "https://www.price.com.hk/product.php?p=240071"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "charles-heidsieck-brut-reserve",
+  "group": "A",
+  "title": "哈雪 珍藏干型香槟",
+  "cn": {
+   "p": 425,
+   "ch": "京东 · 白雪保税仓",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/10047791159959.html"
+  },
+  "hk": {
+   "p": 314,
+   "date": "2026-12-01",
+   "url": "https://hkonlinewineshop.com/"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "louis-roederer-cristal",
+  "group": "B",
+  "title": "路易王妃 水晶香槟",
+  "cn": {
+   "p": 2688,
+   "ch": "京东 · 名庄葡萄酒自营旗舰店（2016 礼盒）",
+   "date": "2026-12-01",
+   "url": "https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F"
+  },
+  "hk": {
+   "p": 1950,
+   "date": "2026-12-10",
+   "url": "https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl"
+  },
+  "mo": {
+   "p": 2480,
+   "date": "2026-12-09"
+  }
+ },
+ {
+  "id": "krug-vintage",
+  "group": "B",
+  "title": "库克 年份香槟",
+  "cn": {
+   "p": 4499,
+   "ch": "京东",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/10239082325739.html"
+  },
+  "hk": {
+   "p": 3780,
+   "date": "2026-12-07",
+   "url": "http://www.eastpowerhk.com/product_detail.php?id=3425"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "krug-collection",
+  "group": "B",
+  "title": "库克 窖藏系列（晚除渣）",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 8420,
+   "date": "2026-12-11",
+   "url": "https://www.vintagegrandcru.com/wines/809-krug-collection-1995"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "bollinger-la-grande-annee",
+  "group": "B",
+  "title": "堡林爵 伟大年份香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 1190,
+   "date": "2026-12-01",
+   "url": "https://hkairportshop.com/eshop_en/mgs_bollinger"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "bollinger-rd",
+  "group": "B",
+  "title": "堡林爵 晚除渣年份香槟",
+  "cn": {
+   "p": 2269,
+   "ch": "京东",
+   "date": "2026-12-09",
+   "url": "https://item.jd.com/10136065567947.html"
+  },
+  "hk": {
+   "p": 2350,
+   "date": "2026-12-01",
+   "url": "https://www.rngwine.com/categories/2008"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "dom-perignon-p2",
+  "group": "B",
+  "title": "唐培里侬 P2 二度绽放",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 0,
+   "date": "2026-12-07",
+   "url": "https://www.watsonswine.com/en/wine/dom-perignon-p2-vintage-2006-with-gift-box-/p/BP_337943"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "perrier-jouet-belle-epoque",
+  "group": "B",
+  "title": "巴黎之花 美丽时光年份香槟",
+  "cn": {
+   "p": 1680,
+   "ch": "京东 · 樾熠旗舰店",
+   "date": "2026-12-01",
+   "url": "https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89"
+  },
+  "hk": {
+   "p": 1249,
+   "date": "2026-12-10",
+   "url": "https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "veuve-clicquot-la-grande-dame",
+  "group": "B",
+  "title": "凯歌 贵妇年份香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 1550,
+   "date": "2026-12-01",
+   "url": "https://lyndhurstwine.com/collections/veuve-clicquot"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "taittinger-comtes-de-champagne",
+  "group": "B",
+  "title": "泰亭哲 香槟伯爵白中白",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 1200,
+   "date": "2026-12-07",
+   "url": "https://lyndhurstwine.com/collections/taittinger/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "laurent-perrier-grand-siecle",
+  "group": "B",
+  "title": "罗兰百悦 盛世香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 1440,
+   "date": "2026-12-01",
+   "url": "https://www.twomoreglasses.com/products/laurent-perrier-grand-siecle-n25-nv-1x75cl"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "charles-heidsieck-blanc-des-millenaires",
+  "group": "B",
+  "title": "哈雪 千年白中白年份香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 1680,
+   "date": "2026-12-01",
+   "url": "https://lyndhurstwine.com/"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "lanson-noble-cuvee",
+  "group": "B",
+  "title": "朗颂 贵族特酿年份香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 1280,
+   "date": "2026-12-01",
+   "url": "https://www.rngwine.com/categories/2008"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "jacques-selosse-initial",
+  "group": "C",
+  "title": "雅克·瑟洛斯 初始白中白香槟",
+  "cn": {
+   "p": 4999,
+   "ch": "京东 · 名庄葡萄酒自营旗舰店",
+   "date": "2026-12-01",
+   "url": "https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F"
+  },
+  "hk": {
+   "p": 3650,
+   "date": "2026-12-01",
+   "url": "http://www.eastpowerhk.com?lang_id=2/"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "egly-ouriet-les-premices",
+  "group": "C",
+  "title": "欧格丽 初酿特干型香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 530,
+   "date": "2026-12-01",
+   "url": "https://lyndhurstwine.com/zh/collections/egly-ouriet/products/egly-ouriet-les-premices-brut"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "larmandier-bernier-latitude",
+  "group": "C",
+  "title": "拉芒迪-贝尼耶 纬度白中白特干型香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 490,
+   "date": "2026-12-07",
+   "url": "https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "georges-laval-les-chenes",
+  "group": "C",
+  "title": "乔治拉瓦 橡树园一级园自然干型",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 2470,
+   "date": "2026-12-01",
+   "url": "https://www.vynluna.com/champagne-sparkling/p/georges-laval-les-chenes-cumieres-premier-cru-brut-nature-2018-bt"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "cedric-bouchard-roses-de-jeanne",
+  "group": "C",
+  "title": "珍妮玫瑰 薇莱园黑中白",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 1620,
+   "date": "2026-12-01",
+   "url": "https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "savart-louverture",
+  "group": "C",
+  "title": "赛万 开端一级园",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 490,
+   "date": "2026-12-01",
+   "url": "https://burgundycave.com/products/frederic-savart-louverture-blanc-de-noirs-premier-cru-brut-nv-1-75cl"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "pierre-peters-reserve-oger",
+  "group": "C",
+  "title": "皮埃尔·皮特 珍藏奥热白中白特级园香槟",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 0,
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "ulysse-collin-les-pierrieres",
+  "group": "C",
+  "title": "尤利西斯·科林 皮埃里耶园白中白特干型",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 2890,
+   "date": "2026-12-01",
+   "url": "https://www.y18.hk/Ulysse-Collin-Les-Pierrieres-Blanc-de-Blancs-Extra-Brut-2019-y18"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "jacquesson-cuvee-743",
+  "group": "C",
+  "title": "雅克松 743 号特酿",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 850,
+   "date": "2026-12-07",
+   "url": "https://www.kerrywines.com/catalog/category/view/id/1521/?wine_winery=6652"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "roger-coulon-heri-hodie",
+  "group": "C",
+  "title": "罗杰古龙 埃里-奥迪一级园特干型",
+  "cn": {
+   "p": 0,
+   "ch": "",
+   "date": "2026-12-01",
+   "url": ""
+  },
+  "hk": {
+   "p": 450,
+   "date": "2026-12-01",
+   "url": "https://lyndhurstwine.com/zh/collections/champagne/products/roger-coulon-heri-hodie-1er-cru-extra-brut"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "delta-delamotte-blanc-de-blancs",
+  "group": "D",
+  "title": "德乐梦 白中白极干型香槟",
+  "cn": {
+   "p": 476,
+   "ch": "德而塔酒窖 · 有赞预售",
+   "date": "2026-12-02",
+   "url": ""
+  },
+  "hk": {
+   "p": 0,
+   "date": "",
+   "url": ""
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "delta-deutz-brut-classic",
+  "group": "D",
+  "title": "蒂姿 经典干型起泡葡萄酒",
+  "cn": {
+   "p": 412,
+   "ch": "德而塔酒窖 · 有赞预售",
+   "date": "2026-12-02",
+   "url": ""
+  },
+  "hk": {
+   "p": 329,
+   "date": "2026-12-10",
+   "url": "https://hkonlinewineshop.com/products/deutz-brut-classic-champagne-nv-1x75cl"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "delta-ruinart-r-brut",
+  "group": "D",
+  "title": "汝纳特 R 香槟",
+  "cn": {
+   "p": 485,
+   "ch": "德而塔酒窖 · 有赞预售",
+   "date": "2026-12-02",
+   "url": ""
+  },
+  "hk": {
+   "p": 458,
+   "date": "2026-12-10",
+   "url": "https://hkonlinewineshop.com/products/r-de-ruinart-brut-nv-1x75cl"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "delta-perrier-jouet-blanc-de-blancs",
+  "group": "D",
+  "title": "巴黎之花 白中白香槟",
+  "cn": {
+   "p": 652,
+   "ch": "德而塔酒窖 · 有赞预售",
+   "date": "2026-12-02",
+   "url": ""
+  },
+  "hk": {
+   "p": 500,
+   "date": "2026-12-10",
+   "url": "https://www.price.com.hk/product.php?p=617293"
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "delta-louis-roederer-vintage-2015",
+  "group": "D",
+  "title": "路易王妃 年份香槟 2015",
+  "cn": {
+   "p": 712,
+   "ch": "德而塔酒窖 · 有赞预售",
+   "date": "2026-12-02",
+   "url": ""
+  },
+  "hk": {
+   "p": 0,
+   "date": "",
+   "url": ""
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  },
+  "variants": 0
+ },
+ {
+  "id": "pjf-charles-dufour-13",
+  "group": "D",
+  "title": "夏尔·杜福 布斯德孔图尔 #13",
+  "cn": {
+   "p": 799,
+   "ch": "品酒坊 PJFWines · 全款预售",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 0,
+   "date": "",
+   "url": ""
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ },
+ {
+  "id": "pjf-bruno-paillard-2012",
+  "group": "D",
+  "title": "布鲁诺·帕亚尔 年份特干型",
+  "cn": {
+   "p": 1269,
+   "ch": "品酒坊 PJFWines · 全款预售",
+   "date": "2026-12-11",
+   "url": ""
+  },
+  "hk": {
+   "p": 0,
+   "date": "",
+   "url": ""
+  },
+  "mo": {
+   "p": 0,
+   "date": ""
+  }
+ }
+]

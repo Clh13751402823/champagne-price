@@ -1,0 +1,396 @@
+{
+  "FX_TODAY_HKD": 0.85652,
+  "FX_PAGE": 0.8515,
+  "MOP_TODAY": 0.8316,
+  "items": [
+    {
+      "id": "louis-roederer-collection-242",
+      "title": "Louis Roederer Collection 242",
+      "baseline_cny": 460,
+      "base_region": "cn",
+      "vintYears": [
+        "2017"
+      ],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "krug-grande-cuvee",
+      "title": "Krug Grande Cuvée",
+      "baseline_cny": 1177.7,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "bollinger-special-cuvee",
+      "title": "Bollinger Special Cuvée Brut",
+      "baseline_cny": 365.9,
+      "base_region": "mo",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "dom-perignon-vintage",
+      "title": "Dom Pérignon Vintage",
+      "baseline_cny": 1368.7,
+      "base_region": "hk",
+      "vintYears": [
+        "2017",
+        "2015",
+        "2018"
+      ],
+      "vhk": "2017",
+      "vcn": ""
+    },
+    {
+      "id": "perrier-jouet-grand-brut",
+      "title": "Perrier-Jouët Grand Brut",
+      "baseline_cny": 239.8,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "veuve-clicquot-yellow-label",
+      "title": "Veuve Clicquot Yellow Label Brut",
+      "baseline_cny": 244.1,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "moet-imperial",
+      "title": "Moët & Chandon Impérial Brut",
+      "baseline_cny": 229.5,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "taittinger-brut-reserve",
+      "title": "Taittinger Brut Réserve",
+      "baseline_cny": 278.4,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "laurent-perrier-la-cuvee",
+      "title": "Laurent-Perrier La Cuvée Brut",
+      "baseline_cny": 340.9,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "lanson-black-label",
+      "title": "Lanson Le Black Label Brut",
+      "baseline_cny": 402,
+      "base_region": "cn",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "charles-heidsieck-brut-reserve",
+      "title": "Charles Heidsieck Brut Réserve",
+      "baseline_cny": 268.9,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "louis-roederer-cristal",
+      "title": "Louis Roederer Cristal",
+      "baseline_cny": 1944.3,
+      "base_region": "hk",
+      "vintYears": [
+        "2016",
+        "2015",
+        "2008"
+      ],
+      "vhk": "2015",
+      "vcn": "2016"
+    },
+    {
+      "id": "krug-vintage",
+      "title": "Krug Vintage",
+      "baseline_cny": 3237.6,
+      "base_region": "hk",
+      "vintYears": [
+        "2008",
+        "2011",
+        "2013"
+      ],
+      "vhk": "2008",
+      "vcn": ""
+    },
+    {
+      "id": "krug-collection",
+      "title": "Krug Collection",
+      "baseline_cny": 0,
+      "base_region": null,
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "bollinger-la-grande-annee",
+      "title": "Bollinger La Grande Année",
+      "baseline_cny": 1019.3,
+      "base_region": "hk",
+      "vintYears": [
+        "2015",
+        "2018"
+      ],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "bollinger-rd",
+      "title": "Bollinger R.D. (Récemment Dégorgé)",
+      "baseline_cny": 2012.8,
+      "base_region": "hk",
+      "vintYears": [
+        "2008"
+      ],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "dom-perignon-p2",
+      "title": "Dom Pérignon P2 · Plénitude 2",
+      "baseline_cny": 0,
+      "base_region": null,
+      "vintYears": [
+        "2006",
+        "2008",
+        "2000"
+      ],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "perrier-jouet-belle-epoque",
+      "title": "Perrier-Jouët Belle Époque",
+      "baseline_cny": 1619.7,
+      "base_region": "hk",
+      "vintYears": [
+        "2014",
+        "2013"
+      ],
+      "vhk": "2013",
+      "vcn": "2014"
+    },
+    {
+      "id": "veuve-clicquot-la-grande-dame",
+      "title": "Veuve Clicquot La Grande Dame",
+      "baseline_cny": 1327.6,
+      "base_region": "hk",
+      "vintYears": [
+        "2015",
+        "2018",
+        "2008"
+      ],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "taittinger-comtes-de-champagne",
+      "title": "Taittinger Comtes de Champagne Blanc de Blancs",
+      "baseline_cny": 1027.8,
+      "base_region": "hk",
+      "vintYears": [
+        "2015",
+        "2013",
+        "2012"
+      ],
+      "vhk": "2015",
+      "vcn": ""
+    },
+    {
+      "id": "laurent-perrier-grand-siecle",
+      "title": "Laurent-Perrier Grand Siècle",
+      "baseline_cny": 1233.4,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "N°25",
+      "vcn": ""
+    },
+    {
+      "id": "charles-heidsieck-blanc-des-millenaires",
+      "title": "Charles Heidsieck Blanc des Millénaires",
+      "baseline_cny": 1439,
+      "base_region": "hk",
+      "vintYears": [
+        "2004",
+        "2017"
+      ],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "lanson-noble-cuvee",
+      "title": "Lanson Noble Cuvée Brut Millésimé",
+      "baseline_cny": 1096.3,
+      "base_region": "hk",
+      "vintYears": [
+        "2008"
+      ],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "jacques-selosse-initial",
+      "title": "Jacques Selosse Initial Blanc de Blancs Brut",
+      "baseline_cny": 3126.3,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "egly-ouriet-les-premices",
+      "title": "Egly-Ouriet Les Prémices Extra Brut",
+      "baseline_cny": 454,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "larmandier-bernier-latitude",
+      "title": "Larmandier-Bernier Latitude Blanc de Blancs Extra Brut",
+      "baseline_cny": 419.7,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "georges-laval-les-chenes",
+      "title": "Georges Laval Les Chênes Brut Nature 1er Cru",
+      "baseline_cny": 2115.6,
+      "base_region": "hk",
+      "vintYears": [
+        "2018"
+      ],
+      "vhk": "2018",
+      "vcn": ""
+    },
+    {
+      "id": "cedric-bouchard-roses-de-jeanne",
+      "title": "Cédric Bouchard Roses de Jeanne · Val Vilaine",
+      "baseline_cny": 1387.6,
+      "base_region": "hk",
+      "vintYears": [
+        "2018"
+      ],
+      "vhk": "2018",
+      "vcn": ""
+    },
+    {
+      "id": "savart-louverture",
+      "title": "Savart L'Ouverture 1er Cru Brut",
+      "baseline_cny": 419.7,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "pierre-peters-reserve-oger",
+      "title": "Pierre Péters Réserve Oger Blanc de Blancs Grand Cru",
+      "baseline_cny": 0,
+      "base_region": null,
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "ulysse-collin-les-pierrieres",
+      "title": "Ulysse Collin Les Pierrières Blanc de Blancs Extra Brut",
+      "baseline_cny": 2475.3,
+      "base_region": "hk",
+      "vintYears": [
+        "2019"
+      ],
+      "vhk": "2019",
+      "vcn": ""
+    },
+    {
+      "id": "jacquesson-cuvee-743",
+      "title": "Jacquesson Cuvée 743 Extra Brut",
+      "baseline_cny": 728,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "743",
+      "vcn": ""
+    },
+    {
+      "id": "roger-coulon-heri-hodie",
+      "title": "Roger Coulon Heri-Hodie 1er Cru Extra Brut",
+      "baseline_cny": 385.4,
+      "base_region": "hk",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "delta-delamotte-blanc-de-blancs",
+      "title": "Delamotte Blanc de Blancs Brut",
+      "baseline_cny": 476,
+      "base_region": "cn",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "delta-deutz-brut-classic",
+      "title": "Deutz Brut Classic",
+      "baseline_cny": 412,
+      "base_region": "cn",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "delta-ruinart-r-brut",
+      "title": "Ruinart R de Ruinart Brut",
+      "baseline_cny": 485,
+      "base_region": "cn",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "delta-perrier-jouet-blanc-de-blancs",
+      "title": "Perrier-Jouët Blanc de Blancs Brut",
+      "baseline_cny": 652,
+      "base_region": "cn",
+      "vintYears": [],
+      "vhk": "",
+      "vcn": ""
+    },
+    {
+      "id": "delta-louis-roederer-vintage-2015",
+      "title": "Louis Roederer Vintage Brut 2015",
+      "baseline_cny": 712,
+      "base_region": "cn",
+      "vintYears": [
+        "2015"
+      ],
+      "vhk": "",
+      "vcn": "2015"
+    }
+  ]
+}

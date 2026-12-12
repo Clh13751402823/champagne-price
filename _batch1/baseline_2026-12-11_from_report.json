@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "source": "每日采集_2026-12-11.md 报告中的真实记录价（非当日原始采集JSON）",
+  "note": "从 12-11 报告第二节变动清单 + 第三节渠道参考价提取，仅取能对上今日采集条目的项；其余今日条目在基线中缺失，diff 会记为新增在售",
+  "products": [
+    {"site": "ginsbergchan.com", "title": "Egly Ouriet Les Crayeres Blanc de Noirs Grand Cru Extra Brut NV", "price": "2050.00", "url": "https://ginsbergchan.com/products/egly-ouriet-les-crayeres", "available": true, "sourceType": "product", "date": "2026-12-11"},
+    {"site": "ginsbergchan.com", "title": "Salon 2015", "price": "7500.00", "url": "https://ginsbergchan.com/products/salon-2015", "available": true, "sourceType": "product", "date": "2026-12-11"},
+    {"site": "twomoreglasses.com", "title": "Krug Grande Cuvee 173 eme Edition Brut NV (1x75cl)", "price": "1580.00", "url": "https://twomoreglasses.com/products/krug-gc-173", "available": true, "sourceType": "product", "date": "2026-12-11"},
+    {"site": "twomoreglasses.com", "title": "Salon 2013 (1x75cl)", "price": "8350.00", "url": "https://twomoreglasses.com/products/salon-2013", "available": true, "sourceType": "product", "date": "2026-12-11"},
+    {"site": "hkonlinewineshop.com", "title": "Salon 2013 (1x75cl)", "price": "7440.00", "url": "https://hkonlinewineshop.com/products/salon-2013", "available": true, "sourceType": "product", "date": "2026-12-11"},
+    {"site": "hkonlinewineshop.com", "title": "Krug Grande Cuvee 173 eme Edition Brut NV (1x75cl)", "price": "1458.00", "url": "https://hkonlinewineshop.com/products/krug-gc-173", "available": true, "sourceType": "product", "date": "2026-12-11"}
+  ]
+}

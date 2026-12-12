@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<!-- 零外部资源，采用白名单策略；img-src/script-src 额外放行 file: 以兼容本地双击打开与同目录 data.js -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- 评审基线（apple-design SKILL.md）：本页为 Web 单页，非 iOS/macOS App；按 Step 1 仅适用
+     principles + foundations，Lens 2「Platform conventions」不适用。已加载并核验 11 个：
+     accessibility / layout / typography / color / writing / buttons / motion /
+     focus-and-selection / liquid-glass / cross-platform（companion，非 HIG 页）/
+     dark-mode（on-screen：暗色外观）。 -->
+<title>香槟价格对比 · 中国内地 × 香港 × 澳门</title>
+<style>
+/* dark-mode.md›Best practices："In rare cases, consider using only a dark appearance in the interface."
+   本页品牌单暗色、未跟随系统 light appearance——记为 Low / 接受偏差；未提供 app 内外观开关
+   （同页 "Avoid offering an app-specific appearance setting." 已满足），不新增 light 主题 */
+:root{
+  --bg:#0f1115; --bg2:#141821; --card:#171b24; --card2:#1c212c;
+  --line:#272d3a; --txt:#e9e7e3; --muted:#98a1b0; --dim:#828c9e;
+  /* UI: #1 --dim #6f7889→#828c9e，card2 背景上 3.62:1→4.75:1，bg/card/card2 三档全部 ≥4.5:1 */
+  --gold:#d9b46a; --gold-dim:#8a7343; --green:#5fbf8a; --red:#e07a6f;
+  --radius:14px; --maxw:1120px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* HIG: A4 尊重系统"减少动态"设置——WCAG 2.3.3；accessibility.md›Cognitive："People who are prone to these effects can turn on the Reduce Motion accessibility setting. When this setting is active, ensure your app or game responds by reducing automatic and repetitive animations" */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none!important; }
+}
+/* HIG: H2 尊重系统"减少透明度"设置——liquid-glass.md›Review checklist #5 给毛玻璃一个不透明兜底 */
+@media (prefers-reduced-transparency: reduce){
+  header{ backdrop-filter:none!important; -webkit-backdrop-filter:none!important; background:var(--bg)!important; } /* P2: 加 !important 防被 header 基础样式覆盖 (2026-12-10) */
+}
+/* F3: 高对比兜底——color.md›Best practices 要求配色 "work well in light, dark, and increased contrast
+   contexts"；liquid-glass.md›Cross-platform translation 要求 Web 端响应 prefers-contrast: more。
+   color.md 原文无更具体的 media query 指引，按通用 increased-contrast 要求执行：仅提亮分隔线变量 */
+@media (prefers-contrast: more){
+  :root{ --line:#3a4252; }
+}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- header ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(15,17,21,.94);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hd-top{padding:12px 14px 8px;max-width:var(--maxw);margin:0 auto}
+.hd-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hd-title h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.3px}
+.hd-title .sub{font-size:11px;color:var(--dim);letter-spacing:.5px}
+.hd-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.hd-meta b{color:var(--muted);font-weight:700} /* F2: 金色收敛——非交互数值文本；color.md›Best practices："using the same or similar color to stylize noninteractive text is confusing" */ /* EDIT: font-weight 600→700（judgment，无 skill 条款指向；验证最小改动链路用） */
+
+.search-wrap{position:relative;margin-top:9px}
+.search-wrap input{
+  width:100%;padding:10px 34px 10px 34px;border-radius:11px;min-height:44px;
+  background:var(--card);border:1px solid var(--line);color:var(--txt);
+  font-size:16px; /* P1: 移除 outline:none，焦点环由分组规则 #q:focus-visible 提供 (2026-12-10) */
+}
+.search-wrap input:focus{border-color:var(--gold-dim)}
+.search-wrap .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px}
+.search-wrap .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--dim);font-size:16px;padding:4px 6px;width:44px;min-height:44px;display:none;cursor:pointer} /* P1: 触控目标 44px (2026-12-10) */
+.search-wrap.has .clr{display:block}
+
+.chips{display:flex;gap:7px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none;-ms-overflow-style:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  position:relative;flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font-size:12.5px;padding:6px 11px;border-radius:999px;
+  cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.chip::after{content:"";position:absolute;inset:-6px;border-radius:inherit}
+.chip.on{background:rgba(217,180,106,.14);border-color:var(--gold-dim);color:var(--gold)}
+
+/* 多维分类筛选 */
+.facets{border-top:1px dashed var(--line);margin-top:3px;padding-top:4px}
+.frow{display:flex;gap:8px;align-items:flex-start;padding:3px 0;min-width:0}
+.flabel{flex:0 0 54px;font-size:11px;color:var(--dim);padding-top:7px;letter-spacing:.4px}
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex:1 1 auto;min-width:0;padding-bottom:2px}
+.fchips::-webkit-scrollbar{display:none}
+.facets .chip{font-size:11.5px;padding:5px 9px}
+.fclear{border:1px solid var(--line);background:none;color:var(--gold);border-radius:999px;font-size:11.5px;padding:5px 10px;cursor:pointer;flex:0 0 auto}
+.fclear:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
+
+.hd-ctrls{display:flex;gap:8px;align-items:center;padding:8px 0 10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{
+  border:0;background:none;color:var(--muted);font-size:12.5px;padding:7px 11px;cursor:pointer;
+}
+.seg button.on{background:rgba(217,180,106,.16);color:var(--gold)}
+select{
+  background:var(--card);border:1px solid var(--line);color:var(--muted);
+  border-radius:10px;padding:7px 9px;font-size:12.5px;outline:none;max-width:190px;
+}
+.hd-count{font-size:12px;color:var(--dim);margin-left:auto;padding-right:2px}
+/* Lens 4: 价差视图下 #sort 被禁用，原因不能只靠 title（仅悬停可见、读屏不保证播报），补常显说明；
+   display 交给 [hidden]，此处不设 display，避免覆盖 UA 的 [hidden]{display:none} */
+.sort-note{font-size:11px;color:var(--dim);margin-left:6px}
+/* B1: 移动端筛选折叠开关与面板——默认 display:none，仅 ≤719px 启用（桌面现状不变） */
+.filter-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:9px 0 0;padding:0 14px;border-radius:999px;border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);color:var(--gold);font-size:12.5px;font-weight:600;cursor:pointer}
+.filter-toggle:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
+.filter-panel{overflow:hidden;max-height:780px;transition:max-height .2s ease}
+header.folded .filter-panel{max-height:0;visibility:hidden}
+header:not(.filter-ready) .filter-panel{transition:none}
+
+/* ---------- main ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
+
+.group-head{margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.group-head h2{font-size:14px;margin:0;font-weight:650;letter-spacing:.4px;display:flex;align-items:center;gap:8px}
+/* HIG: H1 最小字号 10/10.5px→11px——typography.md›Ensuring legibility 表格原文 "iOS, iPadOS | 17 pt | 11 pt"；
+   单位口径：HIG 的 pt 是 iOS 逻辑点（@1x 渲染与 CSS px 1:1），11px 即 11pt 当量，不做排版 pt 的 0.75 换算；
+   同时满足 WCAG 对比度要求。审计勘误：此前注释写作 "Platform table"，该章名不存在，已改为真实章节名（共 14 条规则） */
+.group-head h2 .tag{
+  font-size:11px;color:var(--gold);background:rgba(217,180,106,.13);
+  border:1px solid var(--gold-dim);border-radius:5px;padding:1px 6px;font-weight:500;letter-spacing:.5px;
+}
+.group-head p{margin:5px 0 0;font-size:11.5px;color:var(--dim);line-height:1.5}
+
+/* layout.md›Adaptability："Design a layout that adapts gracefully and consistently."
+   1/2/3 列跟随可用宽度（720/1080），不按设备类型
+   cross-platform.md›Vocabulary：Size classes → CSS media queries（本页 720/1080 断点即此翻译） */
+.grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- card ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:border-color .18s;
+}
+.card.open{border-color:var(--gold-dim);grid-column:1/-1}
+/* UI: #10 卡片 hover 反馈（transition border-color 原本就位） */
+.card:hover{border-color:var(--gold-dim)}
+/* UI: #6 整卡 opacity:.55 会让 dim 文字掉到约 2.1:1 不可读，改只灰度化图片，文字层保持原样 */
+.card.dim{opacity:1}
+.card.dim .thumb img{filter:grayscale(1);opacity:.65}
+.card-main{display:flex;gap:12px;padding:12px;cursor:pointer;align-items:flex-start}
+/* B4 卡片按压反馈（桌面已有 hover，移动端补 active）——buttons.md›Best practices："Always include a press state for a custom button. Without a press state, a button can feel unresponsive, making people wonder if it's accepting its input." */
+.card-main:active{ background:rgba(255,255,255,.02); }
+/* ASTRA: 缩略图 + Wine-Searcher 酒标图深链接 */
+.thumbwrap{flex:0 0 84px;width:84px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.thumb{
+  /* FIX: P1-2 高度 105→120，竖长瓶有更多空间；.card-main 本就是 align-items:flex-start，对齐不受影响 */
+  flex:none;width:84px;height:120px;border-radius:9px;overflow:hidden;
+  background:var(--card2);border:1px solid var(--line);
+}
+/* FIX: P1-2 cover→contain + 4px 内边距，保留整瓶不裁头尾（全局 border-box，padding 不撑破容器） */
+.thumb img{width:100%;height:100%;object-fit:contain;padding:4px;background:var(--card2)}
+.info{flex:1;min-width:0}
+.name-cn{font-size:14.5px;font-weight:600;line-height:1.35;margin:0}
+.name-en{font-size:11.5px;color:var(--dim);margin:2px 0 0;word-break:break-word}
+.badges{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.badge{font-size:11px;padding:1.5px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);letter-spacing:.3px}
+/* F2-fix2: badge 非交互文本金色收敛（color.md›Best practices："using the same or similar color to stylize noninteractive text is confusing"；liquid-glass.md›Review checklist item 4 品牌色留给主操作与状态；边框/底色保留金色识别，仅降文字） */
+.badge.v{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.1)}
+/* UI: #6附 badge.none 加极淡底色确保"数据不足"状态可见（审计：1711/1728 行同条件渲染，dim 卡必挂此 badge；文字用 muted 保证新底色上 5.9:1） */
+.badge.none{color:var(--muted);background:rgba(111,120,137,.12)}
+
+/* price rows */
+.prices{margin-top:9px;display:flex;flex-direction:column;gap:8px}
+.prow{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  font-size:12.5px;line-height:1.45;
+  background:var(--card2);border-radius:8px;padding:6px 8px;border:1px solid transparent;
+}
+/* UI: #7 三地色条 2px→3px，增强扫视区分（不动布局） */
+.prow.cn{border-left:3px solid #6f8fbf}
+.prow.hk{border-left:3px solid #bf7f6f}
+.prow .lbl{color:var(--dim);font-size:11px;letter-spacing:.4px;flex:0 0 auto}
+.prow .dom{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* UI: #4 价格层级——非 primary 降 13.5px；primary 行 16.5px 让"最低价"跳出来 */
+.prow .amt{font-weight:700;font-size:13.5px;color:var(--txt);font-variant-numeric:tabular-nums}
+.prow.primary .amt{font-size:16.5px}
+.prow .amt.gold{color:var(--gold)}
+.prow .conv{color:var(--dim);font-size:11px}
+.prow .ch{flex:1 1 100%;min-width:0;color:var(--muted);font-size:11.5px;line-height:1.38;white-space:normal;overflow-wrap:anywhere}
+.prow .na{color:var(--dim);font-size:12px}
+/* ASTRA: WS 均价行（弱于三地报价） */
+.wsrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;color:var(--dim);
+  background:rgba(255,255,255,.02);border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:2px}
+.wsrow .lbl{font-size:11px;letter-spacing:.4px}
+/* UI: #3 中文小字下限 9px→10.5px，避免移动端笔画粘连 */
+.srcbadge{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+/* UI: #3 9px→10px */
+.wslink{font-size:11px;line-height:1.2;text-align:center;color:var(--gold);text-decoration:none;
+  border-bottom:1px dotted var(--gold-dim);display:inline-flex;align-items:center;justify-content:center;
+  max-width:100%;min-width:0;overflow-wrap:anywhere}
+.wslink:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
+/* MO: 澳门列配色与三地布局 */
+/* UI: #7 三地色条 2px→3px（续） */
+.prow.mo{border-left:3px solid #8f9fbf}
+.pmore{display:flex;flex-wrap:wrap;align-items:center;gap:5px;flex:1 1 100%}
+.pexp{display:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+  font-size:11px;padding:3px 8px;border-radius:6px;cursor:pointer;margin-left:auto}
+.prow .btn:focus-visible,.pexp:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
+/* 窄屏：只展开最低价地区，其余折叠成摘要行 */
+@media(max-width:1079px){
+  .prow .pmore{display:none}
+  .prow.primary .pmore{display:flex}
+  .prow.open .pmore{display:flex}
+  .pexp{display:inline-flex;align-items:center;justify-content:center}
+  .prow.primary .pexp{display:none}
+}
+/* 桌面 ≥1080：三地并排三列 */
+@media(min-width:1080px){
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;align-items:start} /* P2: auto-fit 防列宽过窄溢出 (2026-12-10) */
+  .prow{flex-direction:column;align-items:flex-start;gap:6px}
+  .prow .pdate{margin-left:0}
+  /* ASTRA: 窄列内按钮允许换行，避免 price.com.hk 链接撑破卡片 */
+  .prow .btn{white-space:normal;text-align:center;overflow-wrap:anywhere}
+  .pmore>.btn{flex:1 1 100%;justify-content:center}
+}
+.btn{
+  display:inline-flex;align-items:center;gap:3px;
+  background:rgba(217,180,106,.12);border:1px solid var(--gold-dim);color:var(--gold);
+  font-size:11.5px;padding:3px 8px;border-radius:6px;text-decoration:none;white-space:nowrap;
+}
+.btn:hover{background:rgba(217,180,106,.2)}
+.btn.sec{color:var(--muted);border-color:var(--line);background:rgba(255,255,255,.03)}
+.dom{font-size:11px;color:var(--dim);letter-spacing:.2px}
+.pdate{font-size:11px;color:var(--dim);margin-left:auto;flex:0 0 auto}
+.card.stale .pdate::after{content:" ⏱";color:var(--red);font-size:11px}
+
+.diff{
+  margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.diff .pill{
+  font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);
+}
+.pill.cheap{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.1)}
+.pill.cheap,.pill.near{font-size:15px;padding:3px 8px;border-left:3px solid var(--gold)}
+.pill.near{color:var(--muted)}
+.pill.nil{color:var(--dim)}
+
+/* details */
+/* HIG: B5 展开淡入——motion.md›Providing feedback："Aim for brevity and precision in feedback animations"；
+   @starting-style+allow-discrete 渐进增强，旧浏览器自动保持瞬显；受 A4 的 prefers-reduced-motion 兜底 */
+.details{display:none;border-top:1px dashed var(--line);padding:11px 12px 13px;background:rgba(255,255,255,.012);
+  transition:opacity .18s ease;transition-behavior:allow-discrete}
+.card.open .details{display:block;opacity:1}
+@starting-style{.card.open .details{opacity:0}}
+/* F2: 金色收敛——明细区标题为非交互文本（color.md›Best practices：同色不可既表交互又作强调） */
+.details h4{font-size:11.5px;margin:0 0 7px;color:var(--muted);letter-spacing:.6px;font-weight:600}
+/* F2-fix: 恢复地区色，非金色不降级（#c9907f/#8f9fbf 与 .prow.hk/.prow.mo 左色条同编码，承载港/澳区分） */
+.details h4.hk{color:#c9907f}
+.details h4.mo{color:#8f9fbf}
+.offer{
+  border:1px solid var(--line);border-radius:9px;padding:8px 9px;margin-bottom:7px;background:var(--card);
+}
+.offer .ol1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.offer .op{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.offer .os{font-size:11px;color:var(--dim);text-align:right;flex:0 0 auto}
+.offer .om{font-size:11.5px;color:var(--muted);margin-top:2px}
+.offer .on{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.45}
+.offer .oa{margin-top:6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.notes{font-size:11px;color:var(--dim);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.5}
+
+/* ---------- table ---------- */
+.table-wrap{overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;min-width:1120px;width:100%;font-size:11.5px}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card2);color:var(--muted);font-weight:600;font-size:11px;position:sticky;top:0;z-index:2;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+td .tname{font-weight:600;font-size:12px}
+td .ten{color:var(--dim);font-size:11px}
+td a.lk{color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold-dim);font-size:11px}
+td .na{color:var(--dim)}
+.tar{text-align:right}
+tr:last-child td{border-bottom:0}
+
+/* ---------- footer ---------- */
+footer{max-width:var(--maxw);margin:26px auto 0;padding:16px 14px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--dim);font-size:11px;line-height:1.65}
+footer b{color:var(--muted);font-weight:600}
+footer .fnote{margin:0 0 7px}
+footer .fnote:last-child{margin-bottom:0}
+/* UI: #2 footer 链接 gold-dim(bg 上 4.15:1 不达标)→gold(约9.6:1) */
+footer a{color:var(--gold);text-decoration:none}
+
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:40px 10px}
+/* 空态「清空全部筛选」按钮：复用 .fclear 金色药丸 + 焦点环；块内居中、与说明文案留 14px */
+.empty .empty-clear{display:inline-flex;align-items:center;justify-content:center;margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.tsub{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:15px 0 9px;padding-left:9px;border-left:2px solid var(--gold-dim)}
+.tsub .tname{font-size:13px;font-weight:650;color:var(--gold);letter-spacing:.5px} /* F2-fix: 组标签语义位，与 .group-head .tag 一致 */
+.tsub .tdesc{font-size:11px;color:var(--dim)}
+.tsub .tcount{font-size:11px;color:var(--dim);margin-left:auto}
+/* F2-fix2: badge 非交互文本金色收敛（同上：仅降文字，保留金框+淡金底） */
+.badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
+/* 可访问性：键盘焦点 */
+.card-main:focus-visible{outline:2px solid var(--gold-dim);outline-offset:-3px;border-radius:10px}
+/* HIG: A5 品牌焦点环统一——WCAG 2.4.7；focus-and-selection.md›Best practices："In general, use a focus ring for a text or search field…"（macOS 语境转译到 Web 键盘导航）。
+   （.btn/.pexp/.fclear/.wslink/.card-main 原已覆盖，此处补齐其余可交互元素） */
+.chip:focus-visible,.seg button:focus-visible,select:focus-visible,.clr:focus-visible,
+footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-visible,
+#q:focus-visible,td a.lk:focus-visible,.offer .oa .btn:focus-visible{
+  outline:2px solid var(--gold-dim);outline-offset:2px;
+}
+/* 价差区补充说明行 */
+.dnote{flex:1 1 100%;font-size:11px;color:var(--dim);line-height:1.45;margin-top:2px}
+/* 梯队说明 & 价差视图提示 */
+.tnote{font-size:11px;color:var(--dim);line-height:1.5;margin:-2px 0 9px;padding-left:11px}
+.gapnote{font-size:11.5px;color:var(--muted);background:rgba(217,180,106,.07);border:1px solid var(--gold-dim);
+  border-radius:9px;padding:8px 10px;margin:14px 0 4px;line-height:1.5}
+/* 回到顶部 */
+#toTop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;background:var(--card);color:var(--gold);
+  border:1px solid var(--gold-dim);box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:60;cursor:pointer;font-size:17px}
+#toTop.on{display:flex}
+#toTop:active{transform:scale(.94)}
+/* 页脚折叠 */
+footer details{border-top:1px dashed var(--line);padding:8px 0}
+footer details:first-of-type{border-top:0;padding-top:0}
+footer summary{cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:600;list-style:none;
+  display:flex;align-items:center;gap:6px}
+footer summary::-webkit-details-marker{display:none}
+footer summary::before{content:"＋";color:var(--gold-dim);font-size:11px}
+footer details[open] summary::before{content:"－"}
+footer details[open] summary{color:var(--gold);margin-bottom:3px}
+footer .fnote{margin:0}
+/* 手机端不提供表格视图，避免 980px 强制横滚 */
+@media(max-width:719px){
+  #viewseg{display:none}
+  /* B1: 折叠开关（search 与 chips 之间）+ 折叠面板（facets+ctrls，max-height 过渡 0.2s，受 A4 reduce-motion 兜底） */
+  /* .filter-toggle 与 .filter-panel 已提升为全局规则，桌面端同样可折叠 */
+}
+/* P1: 触控目标 ≥44px 改为指针类型判定——720px+ 触屏设备（iPad 等）此前不达标 (2026-12-10)
+   HIG: A3——accessibility.md›Mobility 控件尺寸表原文 "iOS, iPadOS | 44×44 pt | 28×28 pt" */
+@media (pointer: coarse){
+  .chip,.fclear,.clr,select,footer summary{min-height:44px}
+  .prow .btn,.pexp,.seg button,.wslink{min-height:44px;display:inline-flex;align-items:center}
+  .prow .btn,.pexp{justify-content:center}
+}
+@media(max-width:420px){
+  .chips{ flex-wrap:wrap; overflow-x:visible; row-gap:6px; }
+  /* B3 facets 行同样换行——390px 下预算/生产商行此前被右缘裁切；
+     judgment：HIG 无 "Affordance" 条款可引（此前标注有误，按 SKILL.md 规则改标为判断） */
+  .fchips{ flex-wrap:wrap; overflow-x:visible; row-gap:6px; }
+  .prow .dom{ flex:1 1 auto; max-width:100%; }
+  .prow .pdate{ margin-left:0; flex:1 1 100%; }
+  .prow .btn{ flex:1 1 auto; justify-content:center; }
+  .chip{ padding:8px 13px; }
+  .prow .btn{ padding:6px 10px; }
+  .seg button{ padding:9px 12px; }
+}
+/* E 区：其他平台预售参考 */
+.ext-presale{margin:26px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ext-presale summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:650;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px} /* F2: 金色收敛——对齐 footer summary 的 muted+＋/－ 模式；color.md›Best practices（同 hd-meta b 引文） */
+.ext-presale summary::-webkit-details-marker{display:none}
+.ext-presale summary::before{content:"＋";color:var(--gold-dim);font-size:12px}
+.ext-presale[open] summary::before{content:"－"}
+.ext-presale[open] summary{border-bottom:1px solid var(--line)}
+.ext-presale .ep-body{padding:12px 14px}
+.ext-presale .ep-note{font-size:11.5px;color:var(--dim);line-height:1.6;margin:0 0 10px}
+.ext-presale .ep-item{border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;background:var(--card2)}
+.ext-presale .ep-item:last-child{margin-bottom:0}
+.ext-presale .ep-name{font-size:12.5px;font-weight:650;color:var(--txt)}
+.ext-presale .ep-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.ext-presale .ep-meta b{color:var(--muted);font-weight:600} /* F2: 金色收敛——非交互价格强调；color.md›Best practices（同 hd-meta b 引文） */
+/* ---- DEFECT: 瑕疵品区块（不参与比价与主价判定） ---- */
+.var-defect{margin-top:10px}
+.var-defect>summary{cursor:pointer;font-weight:600;color:var(--dim);list-style:none}
+.var-defect>summary::-webkit-details-marker{display:none}
+.var-defect>summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+.var-defect[open]>summary::before{transform:rotate(90deg)}
+.var-link{padding:4px 6px;margin:-4px -6px}
+.var-defect .var-row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;
+  padding:6px 0;border-top:1px dashed rgba(128,128,128,.25)}
+.var-defect .var-label{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.var-defect .var-price{white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.85}
+.var-defect .var-ch{font-size:.85em;opacity:.66;min-width:0;overflow-wrap:anywhere}
+.var-defect .var-link{white-space:nowrap;font-size:.9em;margin-left:auto}
+.defect-badge{font-size:.78em;font-weight:600;border-radius:999px;padding:0 6px;
+  border:1px dashed var(--muted);color:var(--muted);white-space:nowrap}
+.var-clean .var-row{padding:5px 0;border-top:1px dashed rgba(128,128,128,.25);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.var-clean .var-label{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.var-clean .var-ch{font-size:.85em;opacity:.72;min-width:0;overflow-wrap:anywhere}
+.var-clean .var-row.no-price{opacity:.6}
+@media(max-width:480px){
+  .var-defect .var-row{gap:2px 6px}
+  .var-defect .var-ch{flex:1 1 100%;order:3}
+  .var-defect .var-link{order:4}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-top">
+    <div class="hd-title">
+      <h1>香槟价格对比</h1>
+      <span class="sub" id="cnt-sub">中国内地 × 香港 × 澳门 · <b id="cnt-total">—</b>款（含平台预售 <b id="cnt-d">—</b>款）</span>
+    </div>
+    <div class="hd-meta">更新 <b id="upd">2026-12-11</b> · 汇率 <b id="fxline">1 HKD = 0.8515 CNY</b> · 公开一手零售报价</div>
+
+    <div class="search-wrap" id="sw">
+      <span class="ico">⌕</span>
+      <input id="q" type="search" placeholder="搜索酒庄 / 酒款（Krug、库克…）" autocomplete="off" aria-label="搜索酒庄或酒款">
+      <button class="clr" id="clr" aria-label="清除">×</button>
+    </div>
+
+    <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="true" aria-controls="filterPanel">筛选 ▾</button>
+
+    <div class="chips" id="chips" role="group" aria-label="筛选"></div>
+    <div class="filter-panel" id="filterPanel">
+    <div class="facets" id="facets" aria-label="多维分类筛选"></div>
+
+    <div class="hd-ctrls">
+      <div class="seg" id="viewseg">
+        <button data-view="card" class="on">卡片</button>
+        <button data-view="table">表格</button>
+      </div>
+      <div class="seg" id="curseg">
+        <button data-cur="CNY" class="on">CNY</button>
+        <button data-cur="HKD">HKD</button>
+      </div>
+      <select id="scope" aria-label="报价范围">
+        <!-- FIX: P3-1 重排选项顺序并改“两地均有”文案；value 未改，JS 过滤按 value 匹配不受影响 -->
+        <option value="">报价范围：不限</option>
+        <option value="cn">仅有国内价</option>
+        <option value="hk">仅有香港价</option>
+        <option value="mo">仅有澳门价</option>
+        <option value="both">内地+香港均有</option>
+        <option value="three">三地均有</option>
+        <option value="moany">澳门有报价</option>
+      </select>
+      <select id="sort" aria-label="排序">
+        <option value="default">组内：默认顺序</option>
+        <option value="cn">组内：国内价低→高</option>
+        <option value="hk">组内：香港价低→高</option>
+        <option value="mo">组内：澳门价低→高</option>
+        <option value="gap">组内：价差大→小</option>
+      </select>
+      <span class="sort-note" id="sortNote" hidden>价差视图下不可排序</span>
+      <span class="hd-count" id="cnt" role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="cardview"></div>
+  <div id="tableview" style="display:none"></div>
+
+  <details class="ext-presale">
+    <summary>E · 其他平台预售参考（不参与比价）</summary>
+    <div class="ep-body">
+      <p class="ep-note">以下平台也有香槟“预售/预购”模式，但与德而塔的“首付款制跨境在途”资金占用方式不同，<b>不并入 D 组、不参与价差计算</b>，仅作模式参考。</p>
+
+      <div class="ep-item">
+        <div class="ep-name">品酒坊 PJFWines</div>
+        <div class="ep-meta">模式：跨境直邮短周期预售，全款支付，部分商品标“预售7天发货”。<br>
+        示例：Charles Dufour Bulles de Comptoir #13 NV，<b>¥799</b>；Bruno Paillard Brut Millésime 2012，<b>¥1,269</b>（库存1件）。</div>
+      </div>
+
+      <div class="ep-item">
+        <div class="ep-name">酒云网 Vinehoo</div>
+        <div class="ep-meta">模式：闪购即短周期预售，明确标注“预计发货时间”。<br>
+        示例：Barons de Rothschild Rare Collection Rosé 2013，价格保密，预计 <b>2026-02-18</b> 发货。</div>
+      </div>
+
+      <div class="ep-item">
+        <div class="ep-name">上酒中心 winex-hk.com</div>
+        <div class="ep-meta">模式：跨境电商“预购”，定向采购，下单后不支持退款；可选未税价（分两次付款）或完税价。<br>
+        示例：蒂隆至尊年份香槟 2010、亨利吉罗黑皮诺干型香槟；具体价格需登录查看。</div>
+      </div>
+
+      <div class="ep-item">
+        <div class="ep-name">挖酒网 / 槟客生活馆 / 大搜酒 / 寻酿</div>
+        <div class="ep-meta">模式：B2B 批发预售、VIP 配额优先购、勃艮第期酒为主；香槟公开预售产品信息极少，<b>不建议纳入比价</b>。</div>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <p class="fnote">来源标识：<b>待核验</b> = 未独立核验 · <b>渠道页</b> = 非直达商品页 · <b>平台可核验</b> = 平台聚合报价 · <b>官方可核验</b> = 官方页</p>
+  <details open>
+    <summary>重要澄清：库克没有 P2</summary>
+    <p class="fnote">库克（Krug）并无官方“P2”产品线；P2（Deuxième Plénitude）属唐培里侬（Dom Pérignon）。库克对应的晚除渣稀有款为 <b>Krug Collection</b>。</p>
+  </details>
+  <details>
+    <summary>覆盖范围（未穷尽所有酒商）</summary>
+    <p class="fnote">内地覆盖京东 / 天猫 / 淘宝 / 跨境保税平台及可在线查价的酒商；香港覆盖屈臣氏酒窖、崇光 Freshmart、Millesima HK、HK Liquor Store、HK Online Wine Shop、Lyndhurst、RNG Wine、The Club、Ginsberg+Chan、Ten Cellars、East Power、Solera、友和 YOHO、Burgundy Cave、y18.hk 等公开查价渠道。</p>
+  </details>
+  <details>
+    <summary>数据规则</summary>
+    <p class="fnote">仅收录有现货、可立即下单的一手零售页；D 组平台预售单列，按预售状态标注；已排除拍卖价、二手回收价与询价页面。缺失显示“未查到”，不显示 0，不参与最低价比较。<br>
+    <!-- FIX: P2-1 MOP 折算口径表述更正 -->
+    澳门报价仅作三地参考，不并入内地与香港的价差结论；MOP 与 HKD 按 1:1 近似，折 CNY 复用 HKD 汇率，仅作参考。</p>
+  </details>
+  <details>
+    <summary>免责声明</summary>
+    <p class="fnote">价格实时变动，链接可能失效，本页仅供参考，不构成购买建议，购买前请以商家页面为准。顶级款与小农香槟受年份、批次、进口商、配额影响极大，此处价格为查询日公开一手零售报价，不代表市场公允价。A/B/C 三组仅作比较组，跨组不作“谁更便宜”的结论；D 组为内地预售参考，不参与两地比价。</p>
+  </details>
+  <details>
+    <summary>汇率与更新时间</summary>
+    <p class="fnote">汇率 <b id="fxfoot">1 HKD = 0.8515 CNY</b>；来源 <span id="fxsrc"></span>。页面更新日 <b id="updfoot"></b>，各条报价另标自身查询日期。更新数据时请同步修改 UPDATED / FX / FX_SOURCE 三个常量。</p>
+  </details>
+  <details>
+    <summary>ASTRA · WS 均价与换算口径</summary>
+    <p class="fnote">WS 均价为 Wine-Searcher 的 <b>ex-tax 指示性均价</b>，仅按 750ml 展示，<b>不参与三地最低价与内地/香港价差</b>。USD→CNY 取 <b>6.6735</b>、EUR→CNY 取 <b>7.2381</b>（欧洲央行参考价 2026-12-08）；<!-- FIX: P2-1 MOP 折算口径表述更正；P3-2 追加 WS 未采集说明 -->HKD→CNY 沿用页面 FX，MOP 与 HKD 按 1:1 近似，折 CNY 复用 HKD 汇率，仅作参考。<br>当前 WS 均价尚未采集（avg 全为 0），字段与换算逻辑已预留；数据填入后该行自动显示，不显示时为“未收录”而非“0”。</p>
+  </details>
+  <details>
+    <summary>2026-12-11 核价覆盖说明</summary>
+    <p class="fnote" id="coverageNote"></p>
+  </details>
+  <details>
+    <summary>图片来源</summary>
+    <!-- FIX: P1-1 说明与实际图片状态对齐（32 张真实产品图 + 3 张 SVG 占位 + 3 款复用同酒庄图） -->
+    <p class="fnote">A/B/C/D 组大部分采用 Lyndhurst、Two More Glasses、Ginsberg+Chan、Burgundy Cave、Callmewine 等公开渠道的产品图，仅作个人非商业对比展示。Louis Roederer Collection 242、Georges Laval Les Chênes、Ulysse Collin Les Pierrières 三款仍为自制 SVG 占位图；Krug Collection、Dom Pérignon P2、Lanson Noble Cuvée 借用同酒庄相近款图，已在各自 notes 标注。部分图片年份与页面标注年份不完全一致（如 Dom Pérignon 2018 图配 2017 款），仅作示意。</p>
+  </details>
+</footer>
+
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script src="data.js"></script>
+<script>
+/* ================================================================
+ * D 数组字段说明（更新价格前请先读这段）
+ *   id        唯一标识，同时对应 images/<id>.svg 占位图
+ *   group     比较组：D 平台预售 / A 大厂标准 / B 大厂顶级 / C 小农（跨组不比价）
+ *             D 组为内地有赞预售（首付款制），无香港报价，不参与两地价差
+ *   tier      C 组梯队：第一梯队 / 第二梯队 / 第三梯队（仅展示用）
+ *   house_en / house_cn    酒庄英文名 / 中文名（必填，不得为空）
+ *   cuvee_en / cuvee_cn    酒款英文名 / 中文名（必填，不得为空）
+ *   vintage   展示用年份描述（可含“另有”说明）
+ *   vcn/vhk   两地报价各自对应年份，vintageMismatch() 据此判断能否比价
+ *   styleTags 风格标签（可多选）：混酿 / 白中白 / 桃红 / 黑中白 / 年份；年份为附加标签
+ *   producerType 生产商类型：NM 大厂酒商 / RM 独立酒农 / CM 合作社 / UNKNOWN 未标注
+ *   bottleSize 单瓶容量 ml（375 / 750 / 1500）
+ *   special   特色酒款："" / 静态红 / 静态白 / Ratafia / 其他
+ *   image     相对路径占位图；加载失败回退 initials 占位
+ *   status    ok / data_insufficient
+ *   cn / hk   {p 价格, ch|m 渠道, url, date 查询日, spec 规格, note 备注,
+ *              direct 可选(true=直达商品页,false=来源页,缺省按 URL 推断),
+ *              presale 可选(true=预售，价格按“服务费+尾款”的到手价),
+ *              shipCostRange 可选(运费区间字符串，如 "17-36"；卡片显示含运费总价区间)}
+ *   mo        澳门报价，结构对齐 hk，另加 currency("MOP"|"HKD")；p:0 表示未查到，
+ *             不参与内地/香港最低价与价差计算；MOP 与 HKD 按 1:1 近似，折 CNY 复用 HKD 汇率（FIX: P2-1）
+ *   mo_offers 澳门渠道明细，字段同 cn_offers；sourceType:"official"|"platform"|"user"
+ *   ws        Wine-Searcher 均价：{avg,currency,volume_ml,date,source}；avg:0 表示未查到
+ *   ws_vintages 其他年份均价 [{vintage,avg,currency}]，仅在卡片详情内按需展开
+ *             ASTRA: WS 均价仅参考，不参与价差 / gap 排序 / pill.cheap / 三地最低价
+ *   cn_offers / hk_offers  展开明细，字段同上；可分项加 type:"source" 标为来源页
+ *   notes     卡片底部备注
+ * 改价流程：改 p → 改 date → 同步 UPDATED；改汇率 → 同步 FX 与 FX_SOURCE。
+ * ================================================================ */
+const FX_SOURCE = "欧洲央行参考价 2026-12-04（最近交易日，HKD→CNY 0.85151）";
+const FX = 0.8515;               // 1 HKD -> CNY，来源见 sources.md（2026-12-04 ECB 0.85151）
+const FX_DATE = "2026-12-04";    // 汇率取价日（ECB 最近交易日），别写死在文案里
+const UPDATED = "2026-12-11";    // 采集/更新日
+/* ASTRA: WS 均价换算常量，欧洲央行参考价 2026-12-08 */
+/* REVIEW: 11 将上一轮同行相邻的两段注释拆为独立行，便于维护 */
+/* FIX: P2-1 MOP 与 HKD 在零售场景按 1:1 近似，因此 MOP→CNY 直接复用 HKD→CNY 的 FX */
+const USD_TO_CNY = 6.6735;
+const EUR_TO_CNY = 7.2381;
+const MOP_TO_CNY = FX;
+/* ASTRA: WS 均价仅参考，不参与价差；只按币种换算，不跨瓶型折算 */
+const wsRate = cur => cur === "USD" ? USD_TO_CNY : cur === "EUR" ? EUR_TO_CNY : cur === "HKD" ? FX : 1;
+const wsCNY = it => (it.ws && it.ws.avg) ? it.ws.avg * wsRate(it.ws.currency) : 0;
+/* 核价覆盖说明：数据更新时只改这里，页脚自动引用 */
+const COVERAGE_NOTE = "复核记录：<b>6 款有变</b>（Krug Vintage 2008 HK$3,680→3,780；Taittinger Comtes 2015 HK$1,498→1,200；Larmandier-Bernier HK$395→490；Jacquesson 743 HK$400→850；Dom Pérignon P2 2006 与 Louis Roederer Collection 242 整箱已下架），<b>8 款同价</b>（Krug Grande Cuvée、Taittinger Brut Réserve、Egly-Ouriet、Roger Coulon、Savart、Veuve Clicquot La Grande Dame、Laurent-Perrier Grand Siècle、Bollinger R.D.）。其余 30 款（含 D 组 5 款预售）因渠道需登录、页面动态渲染或链接失效，未取到公开现价，沿用各自原查询日期报价，不冒充今日价。"
+  + "2026-12-10 复核：批次 1（Shopify 9 站）+ 批次 2（price.com.hk）新增/更新 10 款香港报价，其中 5 款降价（Bollinger 478→400、DP 1598→1309、LP 398→315、Cristal 2270→1950、Pelle 1891→1249）、4 款补香港空缺（Lanson/Deutz/Ruinart/PJ BdB）、1 款仅记 note（LP Grand Siècle 聚合 1120 待核）。京东/酒窝网反爬或无价放弃，Solera OOD 暂缓，Millesima 待下一轮。";
+
+
+
+/* ---------- helpers ---------- */
+const GROUPS = {
+  D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"},
+  A:{name:"A · 大厂标准款", tag:"11款", desc:"各名庄的无年份/入门标准款，风格与价格带最可比。"},
+  B:{name:"B · 大厂进阶 / 顶级特酿", tag:"12款", desc:"Prestige Cuvée 与晚除渣稀有款。年份差异极大，多个年份分别列出，不合并最低价。"},
+  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne）。按第一/第二/第三梯队分三层展示，梯队仅为展示标签，不改变比价逻辑；受批次、除渣日与配额影响大，可比性弱。"}
+};
+/* tag 计数动态化：不再写死"5款/11款…"，按 D 数组分组实时计算，扩条目后自动跟随 */
+Object.keys(GROUPS).forEach(gk => { GROUPS[gk].tag = D.filter(x => x.group === gk).length + "款"; });
+const TIERS = ["第一梯队","第二梯队","第三梯队"];
+const TIER_DESC = {
+  "第一梯队":"硬通货 / 蓝筹股",
+  "第二梯队":"八仙过海，各显神通",
+  "第三梯队":"潜力概念股"
+};
+const FILTERS = [
+  {k:"all", t:"全部"},
+  {k:"D", t:"平台预售"},
+  {k:"A", t:"大厂标准"},
+  {k:"B", t:"大厂顶级"},
+  {k:"C", t:"小农香槟"},
+  {k:"gap", t:"价差最大"}
+];
+
+let state = {
+  f:"all", q:"", scope:"", sort:"default", view:"card", cur:"CNY",
+  facets:{ styles:[], price:"", producer:"", bottle:"", special:"", region:"" }
+};
+
+/* 深度链接白名单：只放行下列枚举值，其余一律回退默认，避免脏 hash 打乱状态。
+   键=hash 参数名，值=[合法值集合, state 字段名, 默认值]
+   P0+P1 (2026-12-10)：hash 值做合法值校验/白名单，非法值回退默认。 */
+const HASH_WHITELIST = {
+  viewseg: [["card","table"], "view", "card"],
+  curseg:  [["CNY","HKD"],    "cur",  "CNY"],
+  scope:   [["","cn","hk","mo","both","three","moany"], "scope", ""],
+  sort:    [["default","cn","hk","mo","gap"], "sort", "default"],
+  /* P0+P1 补全 (2026-12-10)：q=搜索词。自由文本无固定枚举，vals=null 表示"非空即合法"，
+     空值回退默认 ""。解析后由 syncSegUI 回填 qEl.value。 */
+  q:       [null, "q", ""]
+};
+
+/* 把 state 的 view/cur/q 同步回头部控件选中态（卡片/表格、CNY/HKD、搜索框）。
+   初始化与 hash 变化时都调用，保证 UI 永远跟随 state 权威值。 */
+function syncSegUI(){
+  document.querySelectorAll("#viewseg button").forEach(b=>{
+    const on = b.dataset.view === state.view;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("#curseg button").forEach(b=>{
+    const on = b.dataset.cur === state.cur;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const $scope = document.getElementById("scope"), $sort = document.getElementById("sort");
+  if($scope) $scope.value = state.scope;
+  if($sort)  $sort.value  = state.sort;
+  /* q 参数：回填搜索框 + 同步清除按钮可见性（qEl/sw 声明在下方，调用时机已在其后） */
+  if(typeof qEl !== "undefined" && qEl){
+    if(qEl.value !== state.q) qEl.value = state.q;
+    if(typeof sw !== "undefined" && sw) sw.classList.toggle("has", !!state.q);
+  }
+}
+
+/* 解析 location.hash → 应用到 state（仅白名单内合法值生效，非法值回退默认）。
+   返回是否有任何字段发生变化。 */
+function applyHash(){
+  let raw = "";
+  try{ raw = (location.hash || "").replace(/^#/, ""); }catch(e){ return false; }
+  if(!raw) return false;
+  let changed = false;
+  raw.split("&").forEach(pair=>{
+    const i = pair.indexOf("=");
+    if(i < 0) return;
+    const key = pair.slice(0, i), val = decodeURIComponent(pair.slice(i + 1));
+    const rule = HASH_WHITELIST[key];
+    if(!rule) return;                                  /* 未知参数：忽略 */
+    const vals = rule[0], field = rule[1], dflt = rule[2];
+    /* vals=null（q 自由文本）：非空即合法，空值回退默认；否则按枚举校验 */
+    const next = vals === null
+      ? (val ? val : dflt)
+      : (vals.indexOf(val) >= 0 ? val : dflt);
+    if(state[field] !== next){ state[field] = next; changed = true; }
+  });
+  return changed;
+}
+
+/* 把当前 state（view/cur/scope/sort/q）写回 location.hash，便于分享链接。
+   只写非默认值，保持 URL 干净；用 replaceState 避免每次按键塞满历史记录。
+   文件协议下 replaceState 可能抛错，降级为直接改 hash。 */
+let _hashTimer = 0;
+function writeHash(){
+  const parts = [];
+  if(state.view !== "card") parts.push("viewseg=" + state.view);
+  if(state.cur  !== "CNY")  parts.push("curseg="  + state.cur);
+  if(state.scope)           parts.push("scope="   + state.scope);
+  if(state.sort !== "default") parts.push("sort=" + state.sort);
+  if(state.q)               parts.push("q=" + encodeURIComponent(state.q));
+  const h = parts.join("&");
+  try{
+    history.replaceState(null, "", h ? ("#" + h) : ("#" + location.pathname.replace(/^.*\//,"")));
+    /* replaceState 不触发 hashchange，无需抑制；仅记录以待极老浏览器降级路径比对 */
+    _lastWrittenHash = null;
+    return;
+  }catch(e){
+    /* 降级：直接改 hash 会触发 hashchange，靠 _lastWrittenHash 抑制多余往返 */
+    _lastWrittenHash = h ? ("#" + h) : "";
+    try{ location.hash = h; }catch(e2){}
+  }
+}
+/* 搜索词写入 hash 走 200ms 防抖：连续输入不抖动、不刷历史 */
+function writeHashSoon(delay){
+  clearTimeout(_hashTimer);
+  _hashTimer = setTimeout(writeHash, delay == null ? 200 : delay);
+}
+
+/* 多维分类筛选项：风格多选，其余单选 */
+const STYLE_KEYS = ["混酿","白中白","桃红","黑中白","年份"];
+const PRICE_BANDS = [
+  {k:"0-500", t:"≤¥500", min:0, max:500},
+  {k:"500-1000", t:"¥500–1,000", min:500, max:1000},
+  {k:"1000-2000", t:"¥1,000–2,000", min:1000, max:2000},
+  {k:"2000-5000", t:"¥2,000–5,000", min:2000, max:5000},
+  {k:"5000+", t:"¥5,000+", min:5000, max:Infinity}
+];
+const PRODUCER_KEYS = [
+  {k:"RM", t:"小农精选（RM）"}, {k:"NM", t:"大厂酒商（NM）"},
+  {k:"CM", t:"合作社（CM）"}, {k:"UNKNOWN", t:"未标注"}
+];
+const BOTTLE_KEYS = [
+  {k:"375", t:"375ml 小瓶"}, {k:"750", t:"750ml 标准"}, {k:"1500", t:"1.5L 大瓶"}
+];
+const SPECIAL_KEYS = [
+  {k:"静态红", t:"静态红"}, {k:"静态白", t:"静态白"},
+  {k:"Ratafia", t:"Ratafia"}, {k:"其他", t:"其他"}
+];
+/* MO: 地区筛选（全部/内地/香港/澳门/三地均有） */
+const REGION_KEYS = [
+  {k:"", t:"全部"}, {k:"cn", t:"内地"}, {k:"hk", t:"香港"},
+  {k:"mo", t:"澳门"}, {k:"three", t:"三地均有"}
+];
+
+/* 价格区间统一按 CNY 基准价计算，切换显示币种不影响筛选结果 */
+function priceCNYForFilter(it){
+  if(it.group === "D") return it.cn.p || 0;
+  if(it.cn.p) return it.cn.p;
+  if(it.hk.p) return it.hk.p * FX;
+  return 0;
+}
+
+/* 多维筛选：风格之间 AND，不同维度之间 AND；与原有 state.f/q/scope 叠加 */
+function matchesFacets(it){
+  const f = state.facets;
+  const tags = it.styleTags || [];
+  if(f.styles.length && !f.styles.every(s => tags.indexOf(s) >= 0)) return false;
+
+  if(f.price){
+    const band = PRICE_BANDS.find(b => b.k === f.price);
+    const p = priceCNYForFilter(it);
+    if(!band || !p) return false;
+    if(p < band.min || p >= band.max) return false;
+  }
+  if(f.producer && (it.producerType || "UNKNOWN") !== f.producer) return false;
+  if(f.bottle && String(it.bottleSize) !== f.bottle) return false;
+  if(f.special){
+    if(f.special === "any"){ if(!it.special) return false; }
+    else if(it.special !== f.special) return false;
+  }
+  /* MO: 地区筛选，与现有 scope 叠加 */
+  if(f.region){
+    const moP = it.mo && it.mo.p;
+    if(f.region === "cn" && !it.cn.p) return false;
+    if(f.region === "hk" && !it.hk.p) return false;
+    if(f.region === "mo" && !moP) return false;
+    if(f.region === "three" && !(it.cn.p && it.hk.p && moP)) return false;
+  }
+  return true;
+}
+
+/* 分类筛选是否处于激活状态 */
+const facetsActive = () => {
+  const f = state.facets;
+  return !!(f.styles.length || f.price || f.producer || f.bottle || f.special || f.region);
+};
+
+const hkCNY = it => it.hk.p ? it.hk.p * FX : 0;
+// 返回 null 表示可比较；返回字符串表示不可比较的原因
+function vintageMismatch(it){
+  const norm = v => { const s = String(v || "").trim(); return /^NV$/i.test(s) ? "" : s; };
+  const a = norm(it.vcn), b = norm(it.vhk);
+  if(!a && !b) return null;          // 两边都 NV/未标，视为对等
+  if(a && b && a !== b) return "年份/批次不同";
+  if(a && !b) return "香港报价未锁定年份";
+  if(!a && b) return "国内报价未锁定年份";
+  return null;
+}
+const gapPct = it => (it.cn.p && it.hk.p) ? (it.cn.p - hkCNY(it)) / hkCNY(it) * 100 : null;
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e){ return ""; } };
+/* 非零售页（媒体参考价 / 电商决策页 / 二级市场 / 媒体稿）：按钮改为“查看来源”，不作为购买入口 */
+const SRC_HOSTS = new Set(["winesinfo.com","wines-info.com","dir.jd.com","pinpai.smzdm.com","m.smzdm.com","smzdm.com","am730.com.hk","sovy-net.com","hk.ackerwines.com"]);
+const isSrc = u => SRC_HOSTS.has(host(u));
+const initials = en => (String(en).replace(/[^A-Za-z ]/g," ").split(/\s+/)
+  .filter(Boolean).slice(0,2).map(w=>w[0]).join("") || "CH").toUpperCase();
+/* ASTRA: 有本地 PNG 时先回退同名 SVG，仍失败再用首字母占位图 */
+const phFor = it => (/\.png$/i.test(it.image || "") ? String(it.image).replace(/\.png$/i, ".svg") :
+  "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="84" height="105">' +
+  '<rect width="84" height="105" fill="#171b24"/>' +
+  '<rect x=".5" y=".5" width="83" height="104" fill="none" stroke="#8a7343" stroke-opacity=".55"/>' +
+  '<text x="42" y="54" fill="#d9b46a" font-family="Georgia,serif" font-size="26" text-anchor="middle">' + initials(it.house_en) + '</text>' +
+  '<text x="42" y="76" fill="#6f7889" font-family="sans-serif" font-size="8" text-anchor="middle">图片待补</text>' +
+  '</svg>'
+));
+/* 是否直达商品页：数据里 direct 优先，否则按 URL 商品路径推断 */
+const PRODUCT_RE = /\/products?\/|product_detail|product\.php|\/p\/|product-|\/item\/|sku=/i;
+const isProduct = side => (typeof side.direct === "boolean") ? side.direct : PRODUCT_RE.test(side.url || "");
+const isPack = it => /整箱|6\s*[×x]\s*750|箱装/i.test((it.hk.spec||"") + (it.cn.spec||""));
+const packNote = it => isPack(it) ? '<div class="dnote">* 整箱折算价，单瓶不可直接购买</div>' : '';
+/* cleanText：去掉注释残留与多余空格，展示字段统一兜底（必修3） */
+const cleanText = s => String(s).replace(/\/\*[\s\S]*?\*\//g,"").replace(/[ \t]{2,}/g," ").replace(/\s+([；;，,])/g,"$1").trim();
+const esc = s => (s === null || s === undefined) ? "" : cleanText(s).replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+/* 只放行 http(s)：防止数据外部化后出现 javascript: / data: 伪协议链接 */
+const safeUrl = u => {
+  if(!u) return "";
+  try {
+    const x = new URL(String(u), document.baseURI);
+    return (x.protocol === "http:" || x.protocol === "https:") ? x.href : "";
+  } catch(e){ return ""; }
+};
+const money = n => n.toLocaleString("zh-CN",{
+  minimumFractionDigits: 0,
+  maximumFractionDigits: n % 1 ? 1 : 0
+});
+/* 距更新日天数：以真实当前时间计算（原先用 UPDATED 当“今天”，stale 永不触发） */
+const _dayCache = new Map();
+function daysSince(d){
+  const k = d ? String(d) : "";
+  if(_dayCache.has(k)) return _dayCache.get(k);
+  const t = Date.parse(k + "T00:00:00");
+  const n = new Date();
+  const today = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+  const v = isNaN(t) ? 0 : Math.max(0, Math.round((today - t) / 86400000));
+  _dayCache.set(k, v);
+  return v;
+}
+/* 价差说明：百分比与币种无关；绝对差额按当前显示币种输出，避免 HKD 模式下仍标“¥” */
+function diffHTML(it){
+  /* D 组放在年份判断之前：D 组单项无香港报价，若先走 vintageMismatch 会显示“香港未标年份”，
+     掩盖“预售 · 首付款制”这一更重要的口径说明。此处只影响 group==="D"。 */
+  if(it.group === "D"){
+    const ps = it.cn.presale || {};
+    const MODE_CN = {deposit:"首付款制", full:"全款预付", "tax-opt":"未税/完税"};
+    const modeTxt = MODE_CN[ps.mode] || "预售";
+    const plat = ps.platform || it.platform || "平台";
+    const R = v => typeof v === "number" ? "¥" + v.toLocaleString() : "";
+    let pay;
+    if(ps.mode === "deposit"){
+      pay = "首付 "+R(ps.payNow)+"（服务费 "+R(ps.serviceFee)+" + 可退预付款 "+R(ps.prepayment)+"）+ 尾款 "+R(ps.balance);
+    } else if(ps.mode === "full"){
+      pay = "全款预付 "+R(ps.payNow);
+    } else if(ps.mode === "tax-opt"){
+      pay = "完税到手价 "+R(ps.payNow)+"（note 标未税价）";
+    } else {
+      pay = "到手价以卡片价格为准";
+    }
+    const ship = (typeof ps.shipCostMin === "number" && typeof ps.shipCostMax === "number")
+      ? "；顺丰运费约 "+R(ps.shipCostMin)+"–"+R(ps.shipCostMax)
+      : (ps.shipNote ? "；" + ps.shipNote : "");
+    const arrive = ps.arrive ? "；" + ps.arrive : "";
+    const refund = ps.orderRefundable === false ? "；整单不可退" : (ps.orderRefundable ? "；支持退款" : "");
+    return '<div class="diff"><span class="pill nil">预售 · '+esc(modeTxt)+' · '+esc(plat)+'</span>'+
+      '<div class="dnote">'+esc(pay)+esc(ship)+esc(arrive)+esc(refund)+'；不参与两地价差比较</div></div>';
+  }
+
+  const vm = vintageMismatch(it);
+  if(vm) return '<div class="diff"><span class="pill nil">'+vm+' · 不生成价差结论</span>'+
+    '<div class="dnote">年份/批次不同：国内 '+(/^NV$/i.test(it.vcn||"")?"NV":(it.vcn||"未标"))+' / 香港 '+(/^NV$/i.test(it.vhk||"")?"NV":(it.vhk||"未标"))+'，价格不可直接比较</div></div>';
+
+  const g = gapPct(it);
+  if(g === null) return '<div class="diff"><span class="pill nil">数据不足 · 不生成价差结论</span>'+packNote(it)+'</div>';
+
+  const batchHint = it.batchDiff
+    ? '<span class="pill nil" title="小农香槟受除渣日/批次影响，价格可比性弱">批次可能不同</span>'
+    : '';
+  const packHint = isPack(it)
+    ? '<span class="pill nil" title="有一侧为整箱折算价，须整箱购买">整箱折算</span>'
+    : '';
+  const abs = Math.abs(g);
+  const absCNY = Math.abs(it.cn.p - hkCNY(it));
+  const absTxt = state.cur === "HKD" ? "HK$" + money(absCNY / FX) : "¥" + money(absCNY);
+  if(abs <= 5) return '<div class="diff"><span class="pill near">内地 / 香港 接近</span><span>价差 '+(g>0?'+':'')+g.toFixed(1)+'%</span>'+batchHint+packHint+packNote(it)+'</div>';
+  const hkCheap = g > 0;
+  return '<div class="diff"><span class="pill cheap">'+(hkCheap?'香港更便宜':'内地更便宜')+'</span><span>'+
+    (hkCheap?'低 ':'高 ')+abs.toFixed(1)+'% · 差 '+absTxt+'</span>'+batchHint+packHint+packNote(it)+'</div>';
+}
+
+function priceRows(it){
+  const c = state.cur;
+  const priceSearchUrl = "https://www.price.com.hk/search.php?q=" +
+    encodeURIComponent(it.house_en + " " + it.cuvee_en);
+  const packCn = /整箱|6×|6 x|箱/.test(it.cn.spec||"");
+  const packHk = /整箱|6×|6 x|箱/.test(it.hk.spec||"");
+  const mo = it.mo || { p:0, currency:"MOP" };
+  const moCNY = mo.p ? mo.p * FX : 0;
+
+  /* MO: 三地最低价地区（仅用于移动端默认展开，不生成跨地价差结论）
+     FIX: P2-2 已符合，此处补注释说明——primary 只在 p>0 中选最低，p===0 不参与；三地全为 0 时 primary 为空串，三行均不带 primary 类 */
+  const vals = { cn: it.cn.p || 0, hk: hkCNY(it), mo: moCNY };
+  let primary = "", min = Infinity;
+  ["cn","hk","mo"].forEach(k=>{ if(vals[k] > 0 && vals[k] < min){ min = vals[k]; primary = k; } });
+  const rowCls = k => "prow " + k + (primary === k ? " primary" : "");
+  const pid = k => "pm-" + esc(it.id) + "-" + k;
+  const expBtn = k => '<button class="pexp" type="button" aria-expanded="false" aria-controls="'+pid(k)+'">明细</button>';
+
+  let cnHTML, hkHTML, moHTML;
+
+  if(it.cn.p){
+    const isPresale = !!it.cn.presale;
+    const cnLbl = isPresale ? "预售到手" : "国内最低";
+    const cnMain = c==="CNY" ? "¥"+money(it.cn.p) : "HK$"+money(it.cn.p/FX);
+    const cnAlt  = c==="CNY" ? "" : " · 约¥"+money(it.cn.p);
+    const cnDirect = isProduct(it.cn);
+    const cnHref = esc(safeUrl(it.cn.url) || "#");
+    const cnHost = esc(host(it.cn.url));
+    const cnBtn = (isPresale && !it.cn.url)
+      ? '<span class="btn sec" style="cursor:default" role="note">微信小程序内查看</span>'
+      : '<a class="btn" href="'+cnHref+'" target="_blank" rel="noopener noreferrer" aria-label="'+(cnDirect?'去购买':'查看来源')+'（'+cnHost+'）">'+
+        (cnDirect?'去购买 ↗':'查看来源 ↗')+'</a><span class="dom">'+cnHost+'</span>';
+    const [shipLo, shipHi] = String(it.cn.shipCostRange||"").split("-").map(Number);
+    const cnShip = (isPresale && shipLo && shipHi)
+      ? '<span class="conv"> · 含运费约¥'+money(it.cn.p + shipLo)+'–¥'+money(it.cn.p + shipHi)+'（运费 ¥'+shipLo+'–'+shipHi+'）</span>'
+      : '';
+    cnHTML = '<div class="'+rowCls("cn")+'"><span class="lbl">'+cnLbl+'</span><span class="amt'+(primary==='cn'?' gold':'')+'">'+cnMain+(packCn?'*':'')+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
+      (cnAlt?'<span class="conv">'+cnAlt+'</span>':'')+ cnShip + (it.cn.sourceType==="user"?'<span class="srcbadge">未核验</span>':'') + expBtn("cn") +
+      '<div class="pmore" id="'+pid("cn")+'">'+cnBtn+'<span class="pdate">'+esc(it.cn.date)+'</span></div>'+
+      '<div class="ch">'+esc(it.cn.ch)+'</div>'+
+      (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
+  } else {
+    cnHTML = '<div class="prow cn"><span class="lbl">国内最低</span><span class="na">未查到可点击购买链接</span>'+
+      (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>';
+  }
+
+  if(it.hk.p){
+    const hkMain = "HK$"+money(it.hk.p);
+    const hkAlt  = c==="CNY" ? " · 约¥"+money(hkCNY(it)) : "";
+    const hkDirect = isProduct(it.hk);
+    const hkHref = esc(safeUrl(it.hk.url) || "#");
+    const hkHost = esc(host(it.hk.url));
+    hkHTML = '<div class="'+rowCls("hk")+'"><span class="lbl">香港最低</span><span class="amt'+(primary==='hk'?' gold':'')+'">'+hkMain+(packHk?'*':'')+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
+      (hkAlt?'<span class="conv">'+hkAlt+'</span>':'')+ expBtn("hk") +
+      '<div class="pmore" id="'+pid("hk")+'">'+
+        '<a class="btn sec" href="'+hkHref+'" target="_blank" rel="noopener noreferrer" aria-label="'+(hkDirect?'查看酒商':'查看来源')+'（'+hkHost+'）">'+
+        (hkDirect?'查看酒商 ↗':'查看来源 ↗')+'</a>'+
+        '<span class="dom">'+hkHost+'</span><span class="pdate">'+esc(it.hk.date)+'</span>'+
+        '<a class="btn sec" href="'+priceSearchUrl+'" target="_blank" rel="noopener noreferrer">price.com.hk 更多报价 ↗</a>'+
+      '</div>'+
+      '<div class="ch">'+esc(it.hk.m)+'</div>'+
+      (it.hk.note?'<div class="dnote">'+esc(it.hk.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
+  } else {
+    if(it.group === "D"){
+      hkHTML = '<div class="prow hk"><span class="lbl">香港报价</span><span class="na">内地预售商品，不适用香港比价</span></div>';
+    } else {
+      hkHTML = '<div class="prow hk"><span class="lbl">香港最低</span><span class="na">未查到稳定公开报价</span>'+
+        (it.hk.note?'<div class="dnote">'+esc(it.hk.note)+'</div>':'')+
+        '<div class="ch"><a class="btn sec" href="'+priceSearchUrl+'" target="_blank" rel="noopener noreferrer">在 price.com.hk 搜索报价 ↗</a></div></div>';
+    }
+  }
+
+  /* MO: 澳门报价列；不并入内地/香港最低价与价差 */
+  if(mo.p){
+    const isMOP = mo.currency !== "HKD";
+    const moMain = (isMOP ? "MOP " : "HK$") + money(mo.p);
+    const moAlt = c==="CNY" ? " · 约¥"+money(moCNY) : " · ≈HK$"+money(mo.p);
+    const moDirect = isProduct(mo);
+    const moBtn = mo.url
+      ? '<a class="btn sec" href="'+esc(safeUrl(mo.url)) +'" target="_blank" rel="noopener noreferrer" aria-label="'+(moDirect?'查看酒商':'查看来源')+'">'+
+        (moDirect?'查看酒商 ↗':'查看来源 ↗')+'</a><span class="dom">'+esc(host(mo.url))+'</span>'
+      : '<span class="btn sec" style="cursor:default">渠道报价</span>';
+    moHTML = '<div class="'+rowCls("mo")+'"><span class="lbl">澳门报价</span><span class="amt'+(primary==='mo'?' gold':'')+'">'+moMain+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
+      '<span class="conv">'+moAlt+'</span>'+ expBtn("mo") +
+      '<div class="pmore" id="'+pid("mo")+'">'+moBtn+'<span class="pdate">'+esc(mo.date)+'</span></div>'+
+      '<div class="ch">'+esc(mo.m)+'</div>'+
+      (mo.note?'<div class="dnote">'+esc(mo.note)+'</div>':'')+'</div>';
+  } else {
+    moHTML = '<div class="prow mo"><span class="lbl">澳门报价</span><span class="na">未查到</span></div>';
+  }
+
+  /* ASTRA: WS 均价仅参考，不参与价差 / gap 排序 / pill.cheap / 三地最低价 */
+  const ws = it.ws || { avg:0, currency:"USD", volume_ml:750 };
+  /* FIX: P3-2 WS 行守卫：仅 wsCNY>0 才渲染 .wsrow，否则整行不输出（不显示“未查到”占位）；
+     ws.avg>0 且 ws_vintages 非空时，其他年份均价走详情折叠懒渲染（detailsHTML 处已有实现，无需重复加） */
+  const wsHTML = wsCNY(it) > 0
+    ? '<div class="wsrow"><span class="lbl">WS 均价</span><span>≈ ¥'+money(wsCNY(it))+
+      '（'+esc(ws.currency)+' '+money(ws.avg)+'，ex-tax，'+(ws.volume_ml||750)+'ml）</span>'+
+      (ws.date?'<span>· '+esc(ws.date)+'</span>':'')+'</div>'
+    : '';
+
+  /* ASTRA: ≥1080px 按有报价地区数动态 1/2/3 列 */
+  const cols = [it.cn.p, it.hk.p, mo.p].filter(Boolean).length || 1;
+  return '<div class="prices" style="--price-cols:'+cols+'">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>';
+}
+
+function offerHTML(o, kind){
+  /* ASTRA: sourceType 徽章：user=待核验，platform/official=平台可核验 */
+  const srcTxt = o.sourceType === "user" ? "待核验"
+    : o.sourceType === "platform" ? "平台可核验"
+    : o.sourceType === "official" ? "官方可核验" : "";
+  return '<div class="offer"><div class="ol1"><span class="op">'+esc(o.p)+'</span><span class="os">'+esc(o.spec)+'</span>'+
+    (srcTxt?'<span class="srcbadge">'+srcTxt+'</span>':'')+'</div>'+
+    '<div class="om">'+esc(o.ch)+'</div>'+
+    '<div class="on">税费/运费：'+esc(o.tax)+' ｜ 库存：'+esc(o.stock)+' ｜ 查询：'+esc(o.date)+'</div>'+
+    (o.note?'<div class="on">备注：'+esc(o.note)+'</div>':'')+
+    (o.url?'<div class="oa"><a class="btn '+(kind==='hk'||kind==='mo'||isSrc(o.url)?'sec':'')+'" href="'+esc(safeUrl(o.url)||"#")+'" target="_blank" rel="noopener noreferrer">'+(isSrc(o.url)?'查看来源':(kind==='hk'||kind==='mo'?'查看酒商':'去购买'))+' ↗</a><span class="dom">'+esc(host(o.url))+'</span></div>':'')+
+    '</div>';
+}
+
+/* ASTRA: 详情与 ws_vintages 首次展开时才生成，避免 iPhone 一次性挂载 38 份 offer DOM */
+function detailsHTML(it){
+  const moOffers = it.mo_offers || [];
+  const wsv = it.ws_vintages || [];
+  return '<h4>国内渠道 offer（'+it.cn_offers.length+'）</h4>'+
+    (it.cn_offers.length?it.cn_offers.map(o=>offerHTML(o,'cn')).join(''):'<div class="on">未查到</div>')+
+    '<h4 class="hk">香港酒商 offer（'+it.hk_offers.length+'）</h4>'+
+    (it.hk_offers.length?it.hk_offers.map(o=>offerHTML(o,'hk')).join(''):
+      (it.group==="D"?'<div class="on">内地预售商品，不适用香港比价</div>':'<div class="on">未查到</div>'))+
+    '<h4 class="mo">澳门渠道 offer（'+moOffers.length+'）</h4>'+
+    (moOffers.length?moOffers.map(o=>offerHTML(o,'mo')).join(''):'<div class="on">未查到</div>')+
+    variantHTML(it)+
+    (wsv.length?'<details class="wsv"><summary>WS 其他年份均价（'+wsv.length+'）</summary><div class="wsv-body"></div></details>':'')+
+    (it.notes?'<div class="notes">备注：'+esc(it.notes)+'</div>':'');
+}
+
+/* VARIANT: 同款不同版本折叠块（跨版本参考价，不参与三地比价）
+   DEFECT: 数据层单数组 + defect 字段；渲染分 var-clean（干净品）/ var-defect（瑕疵品，默认收起）
+   硬规则：瑕疵品区块只逐个列，不算最低价、不显参考区间、不做任何 summary；primary/min 只从干净品算 */
+function variantHTML(it){
+  const v = it.variants; if(!v) return '';
+  const oy = v.other_years||[], oe = v.other_editions||[], rl = v.related||[];
+  const total = oy.length + oe.length + rl.length;
+  if(total === 0) return '';
+  if(total < 2) return '<div class="notes">版本数据不足，下一轮补采</div>';
+  const pn = o => typeof o.p === 'number' ? o.p : (parseFloat(String(o.p||'').replace(/[^0-9.]/g,''))||0);
+  const flagged = o => /待核/.test(o.note||'');
+  const isDefect = o => !!(o.defect && String(o.defect).trim());
+  const isPresale = o => /预售|首付款|全款预付/.test((o.note||'')+(o.ch||''));
+  /* 币种：原价 o.currency 缺省按 HKD（历史数据）；MOP 与 HKD 1:1 */
+  const curOf = o => (o.currency || 'HKD');
+  const toCNY = o => { const c=curOf(o), v=pn(o); return c==='HKD'||c==='MOP' ? v*FX : c==='USD' ? v*USD_TO_CNY : c==='EUR' ? v*EUR_TO_CNY : v; };
+  const SYM = {CNY:'¥', HKD:'HK$', MOP:'MOP$', USD:'US$', EUR:'€'};
+  const fmtCur = o => SYM[curOf(o)] + pn(o).toLocaleString();
+  /* 非 CNY 追加 ≈¥ 折算；CNY 原生不追加 */
+  const priceText = o => {
+    if(pn(o) <= 0) return '无';
+    const base = fmtCur(o);
+    return curOf(o)==='CNY' ? base : base + ' <span style="opacity:.7">≈¥'+Math.round(toCNY(o)).toLocaleString()+'</span>';
+  };
+  const all = oy.concat(oe).concat(rl);
+
+  /* 瑕疵品完全不参与 primary / min 判定；预售/首付款款也不参与 min */
+  const clean = all.filter(o => !isDefect(o));
+  const defects = all.filter(o => isDefect(o));
+  const valid = clean.filter(o => pn(o) > 0 && !flagged(o) && !isPresale(o));
+  /* 跨版本最低统一折 CNY 比较 */
+  const minObj = valid.length ? valid.reduce((a,b)=> toCNY(a)<=toCNY(b)?a:b) : null;
+
+  /* 排序：other_years 按年份降序；other_editions 按 label 数字降序；无价置底；不再按价格排 */
+  const yearOf = o => { const m=String(o.label||'').match(/(19|20)\d{2}/); return m?+m[0]:-Infinity; };
+  const numIn = o => { const m=String(o.label||'').replace(/(19|20)\d{2}/,'').match(/\d+/); return m?+m[0]:-Infinity; };
+  const byNumDesc = key => (a,b) => {
+    const pa=pn(a)>0, pb=pn(b)>0;
+    if(pa!==pb) return pa?-1:1;          // 有价优先
+    const va=key(a), vb=key(b);
+    if(va!==vb) return vb-va;
+    return String(a.label||'').localeCompare(String(b.label||''));
+  };
+  const desc = byNumDesc(yearOf);          // 兼容既有 grp 调用
+  /* 瑕疵块排序：按年份/版次降序（有价按价降序，无价置底），刻意不强调"最便宜" */
+  const descDefect = arr => arr.slice().sort((a,b)=>{
+    const pa = pn(a), pb = pn(b);
+    if(pa>0 && pb>0) return pb-pa;
+    if(pa>0) return -1;
+    if(pb>0) return 1;
+    return String(b.label||'').localeCompare(String(a.label||''));
+  });
+
+  const dateTxt = o => o.date ? '<span style="opacity:.55;font-size:.9em">'+esc(o.date)+'</span>' : '';
+  /* 来源徽标：user→待核验 channel→渠道页 platform→平台可核验 official→官方可核验；urlType==="product" 不显示 */
+  const SRC_TXT = {user:"待核验", channel:"渠道页", platform:"平台可核验", official:"官方可核验"};
+  const srcbadge = o => {
+    if(o.urlType === "product") return "";
+    const t = SRC_TXT[o.sourceType];
+    return t ? ' <span class="srcbadge">'+esc(t)+'</span>' : "";
+  };
+  const row = o => {
+    const hasP = pn(o) > 0;
+    const isMain = /主价/.test(o.note||'');
+    return '<div class="var-row'+(hasP?'':' no-price')+'">'
+      + '<span class="var-label">'+esc(o.label||'')
+      + (isMain?' <span style="font-size:.82em;color:var(--gold);border:1px solid var(--gold-dim);border-radius:999px;padding:0 6px;font-weight:600">主价</span>':'')+'</span>'
+      + '<span class="var-price" style="white-space:nowrap;font-variant-numeric:tabular-nums">'+priceText(o)+'</span>'
+      + (hasP?'<span class="var-ch">'+esc(o.ch||'')+(o.note&&!isMain?'（'+esc(o.note)+'）':'')+'</span>'+srcbadge(o)+dateTxt(o):'')
+      + (hasP&&o.url?'<a class="var-link" href="'+esc(o.url)+'" target="_blank" rel="noopener">查看来源</a>':'')
+      + '</div>';
+  };
+
+  /* 瑕疵行：版次·瑕疵简称 | 价格 | 渠道 | [瑕疵] 徽标 | 链接 —— 逐行，无汇总 */
+  const drow = o => {
+    const hasP = pn(o) > 0;
+    const short = String(o.defect||'').trim();
+    return '<div class="var-row">'
+      + '<span class="var-label">'+esc(o.label||'')
+      + ' <span class="defect-badge">'+esc(short)+'</span></span>'
+      + '<span class="var-price">'+priceText(o)+'</span>'
+      + '<span class="var-ch">'+esc(o.ch||'')+'</span>'+srcbadge(o)+dateTxt(o)
+      + (o.url?'<a class="var-link" href="'+esc(o.url)+'" target="_blank" rel="noopener">查看来源</a>':'')
+      + '</div>';
+  };
+
+  const cap = t => '<div style="margin:7px 0 2px;font-weight:600;opacity:.85">'+t+'</div>';
+  const grp = (t,arr,key) => arr.length ? cap(t+'（'+arr.length+'）') + arr.slice().sort(byNumDesc(key)).map(row).join('') : '';
+
+  /* 跨版本最低统一折 CNY 后展示（多币种可比） */
+  /* 必修2：按 kind 分组 year/edition/cuvee/base；head 只统计 year+edition */
+  const KIND_ED = /P2|P3|除渣|礼盒|Vinothèque|Late Release|Collection|L\.?V\.?|Édition|Edition/i;
+  const classify = o => {
+    const L = String(o.label||'');
+    if(/Base\s*20\d{2}/i.test(L)) return 'base';
+    if(KIND_ED.test(L)) return 'edition';
+    if(/(19|20)\d{2}/.test(L)) return 'year';
+    return 'cuvee';
+  };
+  const nonDef = all.filter(o=>!isDefect(o));
+  const gYear = nonDef.filter(o=>classify(o)==='year');
+  const gEd   = nonDef.filter(o=>classify(o)==='edition');
+  const gCuv  = nonDef.filter(o=>classify(o)==='cuvee');
+  const gBase = nonDef.filter(o=>classify(o)==='base');
+  const yearEdValid = gYear.concat(gEd).filter(o=>pn(o)>0 && !flagged(o) && !isPresale(o));
+  const yearEdMin = yearEdValid.length ? yearEdValid.reduce((a,b)=> toCNY(a)<=toCNY(b)?a:b) : null;
+  const hasYE = gYear.length || gEd.length;
+  const head = hasYE
+    ? '<div style="margin:2px 0 6px;font-size:.94em;opacity:.86">跨版本参考最低：'
+      + (yearEdMin ? fmtCur(yearEdMin)+'（'+esc(yearEdMin.label||'')+'）· 约¥'+Math.round(toCNY(yearEdMin)).toLocaleString() : '—')
+      + '</div>'
+    : '';
+
+  const defectBlock = defects.length
+    ? '<details class="var-defect"><summary>瑕疵品参考价（不参与比价与主价判定）</summary>'
+      + '<div style="padding:2px 0 4px">'
+      + descDefect(defects).map(drow).join('')
+      + '</div></details>'
+    : '';
+
+  const sumTitle = hasYE ? '其他版本（跨版本参考价，不参与三地比价）'
+    : gCuv.length ? '同门其他款（参考价，不参与三地比价）'
+    : gBase.length ? '其他基酒年份（参考价，不参与三地比价）'
+    : '其他版本（跨版本参考价，不参与三地比价）';
+  return '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">'+sumTitle
+    + (it.id === 'jacquesson-cuvee-743' ? ' · 主价对应 743 号' : '')+'</summary>'
+    + '<div class="var-clean" style="padding:4px 0 2px">'+head
+    + grp('其他年份', gYear, yearOf)
+    + grp('其他版次/系列', gEd, numIn)
+    + grp('同门其他款', gCuv, yearOf)
+    + grp('其他基酒年份', gBase, yearOf)
+    + '</div>'
+    + defectBlock
+    + '</details>';
+}
+
+/* ASTRA: 卡片首次展开时填充详情，ws_vintages 再按需填充 */
+function fillDetails(card){
+  const box = card.querySelector(".details");
+  if(!box || box.dataset.loaded === "1") return;
+  const it = D.find(x => x.id === card.dataset.id);
+  if(!it) return;
+  box.innerHTML = detailsHTML(it);
+  box.dataset.loaded = "1";
+  box.querySelectorAll(".wsv").forEach(d=>{
+    d.addEventListener("toggle", ()=>{
+      if(!d.open || d.dataset.loaded === "1") return;
+      const src = D.find(x => x.id === card.dataset.id);
+      const body = d.querySelector(".wsv-body");
+      if(!src || !body) return;
+      body.innerHTML = (src.ws_vintages||[]).map(v=>
+        '<div class="on">'+esc(v.vintage)+'：≈ ¥'+money(Number(v.avg||0) * wsRate(v.currency||"USD"))+
+        '（'+esc(v.currency||"USD")+' '+money(v.avg||0)+'）</div>').join('');
+      d.dataset.loaded = "1";
+    });
+  });
+}
+
+function cardHTML(it){
+  const both = it.cn.p && it.hk.p;
+  const isD = it.group === "D";
+  const stale = daysSince(it.cn.date) > 30 || (it.hk.p && daysSince(it.hk.date) > 30) ||
+    (it.mo && it.mo.p && daysSince(it.mo.date) > 30);
+  /* D 组按设计只有内地预售报价，不打 .dim（半透明）也不挂“数据不足”，否则会被误读成缺数据 */
+  const cls = "card" + ((both||isD)?"":" dim") + (stale?" stale":"");
+  const cid = esc(it.id);
+  const altTxt = esc(it.house_cn+" "+it.cuvee_cn+"（"+it.house_en+" "+it.cuvee_en+"）图片待补");
+  /* ASTRA: 仅做 Wine-Searcher 深链接，不下载或嵌入其图片 */
+  const wsParts = String(it.house_en+" "+it.cuvee_en).trim().split(/\s+/).filter(Boolean);
+  const wsUrl = "https://www.wine-searcher.com/find/" + wsParts.map(encodeURIComponent).join("+");
+  return '<article class="'+cls+'" data-id="'+cid+'">'+
+    '<div class="card-main" tabindex="0" role="button" aria-expanded="false" aria-controls="d-'+cid+'" aria-label="'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'">'+
+      '<div class="thumbwrap"><div class="thumb"><img src="'+esc(it.image)+'" alt="'+altTxt+'" loading="lazy" decoding="async"></div>'+
+      '<a class="wslink" href="'+esc(safeUrl(wsUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Wine-Searcher 查酒标图">查酒标图 → Wine-Searcher</a></div>'+
+      '<div class="info">'+
+        '<h3 class="name-cn">'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'</h3>'+
+        '<p class="name-en">'+esc(it.house_en)+' '+esc(it.cuvee_en)+'</p>'+
+        '<div class="badges"><span class="badge v">'+esc(it.vintage)+'</span>'+
+        (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
+         it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
+         '<span class="badge">'+esc(it.group)+' 组</span>')+
+        ((both||isD)?'':'<span class="badge none">数据不足</span>')+'</div>'+
+        priceRows(it)+
+        diffHTML(it)+
+      '</div>'+
+    '</div>'+
+    '<div class="details" id="d-'+cid+'" data-loaded="0"></div></article>';
+}
+
+function tableHTML(list){
+  let h = '<div class="table-wrap"><table><thead><tr>'+
+    '<th scope="col">酒款中文名</th><th scope="col">酒款英文名</th><th scope="col">国内最低价</th><th scope="col">国内渠道</th><th scope="col">国内购买链接</th>'+
+    '<th scope="col">香港最低价</th><th scope="col">香港酒商</th><th scope="col">香港网站链接</th>'+
+    '<th scope="col">澳门（MOP/HKD 1:1）</th><th scope="col">WS 均价</th><th scope="col">价差</th><th scope="col">查询日期</th>'+
+    '</tr></thead><tbody>';
+  list.forEach(it=>{
+    const isD = it.group === "D";
+    const mo = it.mo || { p:0, currency:"MOP" };
+    const moP = mo.p || 0;
+    const moCell = moP
+      ? '<div class="tname">'+(mo.currency === "HKD" ? "HK$" : "MOP ")+money(moP)+'</div>'+
+        '<div class="ten">≈ HK$'+money(moP)+' / ≈ ¥'+money(moP*MOP_TO_CNY)+'</div>'
+      : '<span class="na">未查到</span>';
+    /* ASTRA: WS 均价仅展示，不参与价差 */
+    const w = it.ws || { avg:0, currency:"USD" };
+    const wsCell = w.avg
+      ? '≈ ¥'+money(wsCNY(it))+'<div class="ten">（'+esc(w.currency)+' '+money(w.avg)+'）</div>'
+      : '<span class="na">未查到</span>';
+    const shipR = String(it.cn.shipCostRange||"").split("-").map(Number);
+    const vm = vintageMismatch(it);
+    const g = vm ? null : gapPct(it);
+    let diff = '<span class="na">'+(vm || '数据不足')+'</span>';
+    if(g!==null){
+      const abs=Math.abs(g);
+      diff = abs<=5 ? '接近 '+g.toFixed(1)+'%' : (g>0?'香港便宜 ':'内地便宜 ')+abs.toFixed(1)+'%';
+    }
+    /* D 组没有香港报价，表格里明确写“不适用”，且空 URL 不生成 href="#" 的假链接 */
+    if(isD) diff = '<span class="na">预售 · 不比较</span>';
+    h += '<tr>'+
+      '<td><div class="tname">'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'</div><div class="ten">'+esc(it.vintage)+(it.group==="C"&&it.tier?' · '+esc(it.tier):'')+'</div></td>'+
+      '<td><div class="ten">'+esc(it.house_en)+'<br>'+esc(it.cuvee_en)+'</div></td>'+
+      '<td class="num">'+(it.cn.p?'¥'+money(it.cn.p)+(isD&&shipR[0]&&shipR[1]?'<div class="ten">含运 ¥'+money(it.cn.p+shipR[0])+'–'+money(it.cn.p+shipR[1])+'</div>':''):'<span class="na">未查到</span>')+'</td>'+
+      '<td>'+(it.cn.p?esc(it.cn.ch):'<span class="na">未查到</span>')+'</td>'+
+      '<td>'+(it.cn.p?(isD&&!it.cn.url?'<span class="na" role="note">微信小程序内查看</span>':'<a class="lk" href="'+esc(safeUrl(it.cn.url)||"#")+'" target="_blank" rel="noopener noreferrer">'+(isProduct(it.cn)?'购买':'来源')+' · '+esc(host(it.cn.url))+' ↗</a>'):'<span class="na">未查到</span>')+'</td>'+
+      '<td class="num">'+(it.hk.p?'HK$'+money(it.hk.p):(isD?'<span class="na">不适用</span>':'<span class="na">未查到</span>'))+'</td>'+
+      '<td>'+(it.hk.p?esc(it.hk.m):(isD?'<span class="na">不适用</span>':'<span class="na">未查到</span>'))+'</td>'+
+      '<td>'+(it.hk.p?'<a class="lk" href="'+esc(safeUrl(it.hk.url)||"#")+'" target="_blank" rel="noopener noreferrer">'+(isProduct(it.hk)?'酒商':'来源')+' · '+esc(host(it.hk.url))+' ↗</a>':(isD?'<span class="na">不适用</span>':'<span class="na">未查到</span>'))+'</td>'+
+      '<td>'+moCell+'</td>'+
+      '<td>'+wsCell+'</td>'+
+      '<td>'+diff+'</td>'+
+      '<td><span class="ten">'+esc(it.cn.date)+'</span></td>'+
+    '</tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+
+function match(it){
+  if(state.q){
+    const qs = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const V = it.variants || {};
+    const vAll = (V.other_years || []).concat(V.other_editions || []).concat(V.related || []);
+    const hay = [
+      it.house_cn, it.house_en, it.cuvee_cn, it.cuvee_en, it.vintage, it.notes, it.id,
+      it.cn && it.cn.ch, it.hk && it.hk.m, it.mo && it.mo.m,
+      (it.cn_offers || []).map(o => o.ch).join(" "),
+      (it.hk_offers || []).map(o => o.ch).join(" "),
+      (it.mo_offers || []).map(o => o.ch).join(" "),
+      /* variants 的 label/ch/note 也进索引：搜"174"能命中 Krug GC 174ème，搜"2012"能命中 DP 年份 */
+      vAll.map(o => [o.label, o.ch, o.note].join(" ")).join(" "),
+      it.group === "D" && it.platform ? it.platform : ""
+    ].join(" ").toLowerCase();
+    if(!qs.every(t => hay.includes(t))) return false;
+  }
+  const f = state.f;
+  if(f==="gap" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
+  if((f==="A"||f==="B"||f==="C"||f==="D") && it.group!==f) return false;
+
+  const sc = state.scope;
+  const moP = it.mo && it.mo.p;
+  if(sc==="cn" && !(it.cn.p && !it.hk.p)) return false;
+  if(sc==="hk" && !(!it.cn.p && it.hk.p)) return false;
+  if(sc==="both" && !(it.cn.p && it.hk.p)) return false;
+  /* ASTRA: WS 均价不进入任何价差/筛选计算 */
+  if(sc==="mo" && !(moP && !it.cn.p && !it.hk.p)) return false;
+  if(sc==="three" && !(it.cn.p && it.hk.p && moP)) return false;
+  if(sc==="moany" && !moP) return false;
+  if(!matchesFacets(it)) return false;
+  return true;
+}
+
+function sortList(list){
+  const s = state.f==="gap" ? "gap" : state.sort;
+  if(s==="default") return list;
+  const arr = list.slice();
+  if(s==="cn") arr.sort((a,b)=>(a.cn.p||1e9)-(b.cn.p||1e9));
+  if(s==="hk") arr.sort((a,b)=>(a.hk.p||1e9)-(b.hk.p||1e9));
+  /* MO: 澳门价排序；无澳门价的排最后（MOP/HKD 按 1:1）。ASTRA: ws.avg 不参与排序 */
+  if(s==="mo") arr.sort((a,b)=>((a.mo&&a.mo.p)||1e9)-((b.mo&&b.mo.p)||1e9));
+  if(s==="gap") arr.sort((a,b)=>{
+    const ga=vintageMismatch(a)?null:gapPct(a), gb=vintageMismatch(b)?null:gapPct(b);
+    if(ga===null&&gb===null) return 0;
+    if(ga===null) return 1;
+    if(gb===null) return -1;
+    return Math.abs(gb)-Math.abs(ga);
+  });
+  return arr;
+}
+
+/* ------------------------------------------------------------------
+ * 待办（任务 13，暂未执行）：主价格改为"年份对齐后取最低"
+ * 现状：cn.p / hk.p 是人工从 cn_offers / hk_offers 里挑的最低可下单报价；
+ *       vintageMismatch() 只在展示层拦住不对等的比较，主价格本身没重选。
+ * 方向：给关键 offer 补 vintage 字段后，从 offers 中筛选
+ *       (stock !== "无货" && stock !== "已售出") 且非大瓶装、且年份与对侧一致的
+ *       最低报价作为主价；找不到同年代报价时，主价降级为"无同港年份对齐报价"。
+ * 前置：cn_offers / hk_offers 目前没有逐条 vintage，强行实现会引入更多手工数据。
+ * ------------------------------------------------------------------ */
+/* 视图容器缓存，避免每次渲染重复查询 DOM */
+const $sort = document.getElementById("sort");
+const $sortNote = document.getElementById("sortNote");
+const $cnt  = document.getElementById("cnt");
+const $cv   = document.getElementById("cardview");
+const $tv   = document.getElementById("tableview");
+
+function render(){
+  $sort.disabled = state.f === "gap";
+  $sort.title = state.f === "gap" ? "价差视图已固定按价差排序" : "";
+  /* Lens 4（judgment）：禁用原因常显，不依赖 title 悬停 */
+  if($sortNote) $sortNote.hidden = state.f !== "gap";
+  /* P1 (2026-12-10)：数据 normalize 防白屏——任一字段缺失都补默认对象/值，
+     避免下游 it.cn.p / it.hk.p / it.mo.p / it.ws.avg 等取值抛 TypeError 导致整页崩溃。 */
+  D.forEach(it=>{
+    it.cn = it.cn || {};
+    it.hk = it.hk || {};
+    it.mo = it.mo || {p:0};
+    it.ws = it.ws || {avg:0};
+  });
+  const list = D.filter(match);
+  $cnt.textContent = list.length + " / " + D.length + " 款";
+
+  $cv.style.display = state.view==="card" ? "" : "none";
+  $tv.style.display = state.view==="table" ? "" : "none";
+
+  /* Lens 5（writing.md›Best practices）：空状态要引导下一步，并尽可能给按钮或链接——
+     筛选空态给「清空全部筛选」，搜索空态复用输入框内的 ×；无数据空态保持轻文本 */
+  if(!list.length){
+    const f = state.facets;
+    const noData = (f.bottle && f.bottle !== "750") || f.special ||
+      f.producer === "CM" || f.producer === "UNKNOWN";
+    const text = noData ? "暂未收录，后续补充。"
+      : facetsActive() ? "没有符合当前分类筛选的酒款，试试清空风格/预算。"
+      : "没有匹配的酒款，换个关键词或筛选试试。";
+    let msg = '<div class="empty">' + esc(text);
+    if(!noData && facetsActive()){
+      msg += '<div><button type="button" class="fclear empty-clear">清空全部筛选</button></div>';
+    }else if(!noData && state.q){ /* P2: 纯搜索空态补「清空搜索」按钮 (2026-12-10) */
+      msg += '<div><button type="button" class="fclear empty-qclear">清空搜索</button></div>';
+    }
+    msg += '</div>';
+    $cv.innerHTML = msg;
+    $tv.innerHTML = state.view==="table" ? msg : "";
+    if(!noData && facetsActive()){
+      const ec = $cv.querySelector(".empty-clear"), et = $tv.querySelector(".empty-clear");
+      const reset = ()=>{
+        state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"" };
+        state.f = "all";
+        state.q = ""; state.scope = ""; state.sort = "default";
+        qEl.value = ""; document.getElementById("scope").value = ""; $sort.value = "default";
+        sw.classList.remove("has");
+        [...chipsBox.children].forEach(c=>{
+          const on = c.dataset.k === "all";
+          c.classList.toggle("on", on);
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        syncFacetUI();
+        chipsBox.dispatchEvent(new Event("change"));   // 触发 IIFE 里已挂的 syncBtn
+        render();
+      };
+      if(ec) ec.addEventListener("click", reset);
+      if(et) et.addEventListener("click", reset);
+    }else if(!noData && state.q){ /* P2: 清空搜索并重新渲染 (2026-12-10) */
+      const qc = $cv.querySelector(".empty-qclear"), qt = $tv.querySelector(".empty-qclear");
+      const qclear = ()=>{ state.q=""; qEl.value=""; sw.classList.remove("has"); render(); };
+      if(qc) qc.addEventListener("click", qclear);
+      if(qt) qt.addEventListener("click", qclear);
+    }
+    return;
+  }
+
+  const sorted = sortList(list);
+
+  /* 表格视图：只建表格，不再顺带构建 33 张卡片（原先白做一次全量拼串 + DOM 解析） */
+  if(state.view === "table"){
+    $cv.innerHTML = "";
+    $tv.innerHTML = tableHTML(sorted);
+    return;
+  }
+
+  const groups = ["D","A","B","C"];
+  let html = state.f==="gap"
+    ? '<div class="gapnote">价差参考：仅列出两地均有报价且年份对等的酒款，在各自 A/B/C 组内按价差比例排序。跨组不作优劣比较。</div>'
+    : "";
+  groups.forEach(g=>{
+    const items = g==="all" ? sorted : sorted.filter(i=>i.group===g);
+    if(!items.length) return;
+    const meta = GROUPS[g];
+    html += '<div class="group-head"><h2><span class="tag">'+esc(g)+'</span>'+esc(meta.name.replace(/^[A-Z] · /,""))+
+      '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2><p>'+esc(meta.desc)+'</p></div>';
+    if(g==="C"){
+      TIERS.forEach(t=>{
+        const ti = items.filter(i=>i.tier===t);
+        if(!ti.length) return;
+        html += '<div class="tsub"><span class="tname">'+esc(t)+'</span><span class="tdesc">'+esc(TIER_DESC[t]||"")+
+          '</span><span class="tcount">'+ti.length+' 款</span></div>'+
+          '<div class="tnote">梯队为业内共识分类，反映市场认知与流通性，不代表价格高低或投资建议。</div>';
+        html += '<div class="grid">'+ti.map(cardHTML).join('')+'</div>';
+      });
+      return;
+    }
+    html += '<div class="grid">'+items.map(cardHTML).join('')+'</div>';
+  });
+  $cv.innerHTML = html;
+  $tv.innerHTML = "";
+}
+
+/* ---------- events ---------- */
+const chipsBox = document.getElementById("chips");
+FILTERS.forEach(f=>{
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (f.k==="all"?" on":"");
+  b.textContent = f.t; b.dataset.k = f.k;
+  b.setAttribute("aria-pressed", f.k === "all" ? "true" : "false");
+  b.onclick = ()=>{
+    state.f = f.k;
+    [...chipsBox.children].forEach(c=>{
+      const on = c.dataset.k === f.k;
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    render();
+  };
+  chipsBox.appendChild(b);
+});
+
+/* ---------- 多维分类筛选 UI（快捷入口 + 风格/预算/生产商/瓶型/特色） ---------- */
+const facetsBox = document.getElementById("facets");
+
+function facetOn(type, k){
+  return type === "styles"
+    ? state.facets.styles.indexOf(k) >= 0
+    : state.facets[type] === k;
+}
+function syncFacetUI(){
+  [...facetsBox.querySelectorAll(".chip")].forEach(b=>{
+    const on = facetOn(b.dataset.facet, b.dataset.k);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function setFacet(type, k, multi){
+  const f = state.facets;
+  if(multi){
+    const i = f.styles.indexOf(k);
+    if(i >= 0) f.styles.splice(i, 1); else f.styles.push(k);
+  } else {
+    f[type] = f[type] === k ? "" : k;
+  }
+  syncFacetUI();
+  render();
+}
+function facetChip(type, k, label, multi){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.dataset.facet = type; b.dataset.k = k;
+  b.textContent = label;
+  const on = facetOn(type, k);
+  b.classList.toggle("on", on);
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  b.addEventListener("click", ()=>setFacet(type, k, multi));
+  return b;
+}
+function facetRow(label, nodes){
+  const row = document.createElement("div"); row.className = "frow";
+  const lb = document.createElement("span"); lb.className = "flabel"; lb.textContent = label;
+  const box = document.createElement("div"); box.className = "fchips";
+  box.setAttribute("role", "group"); box.setAttribute("aria-label", label);
+  nodes.forEach(n=>box.appendChild(n));
+  row.append(lb, box);
+  return row;
+}
+(function buildFacets(){
+  facetsBox.innerHTML = "";
+  facetsBox.appendChild(facetRow("快捷", [
+    facetChip("producer", "RM", "小农精选", false),
+    facetChip("bottle", "375", "375ml 小瓶", false),
+    facetChip("special", "any", "特色酒款", false)
+  ]));
+  facetsBox.appendChild(facetRow("地区", REGION_KEYS.map(r=>facetChip("region", r.k, r.t, false))));
+  facetsBox.appendChild(facetRow("风格", STYLE_KEYS.map(s=>facetChip("styles", s, s, true))));
+  facetsBox.appendChild(facetRow("预算", PRICE_BANDS.map(b=>facetChip("price", b.k, b.t, false))));
+  facetsBox.appendChild(facetRow("生产商", PRODUCER_KEYS.map(p=>facetChip("producer", p.k, p.t, false))));
+  facetsBox.appendChild(facetRow("瓶型", BOTTLE_KEYS.map(b=>facetChip("bottle", b.k, b.t, false))));
+  facetsBox.appendChild(facetRow("特色", SPECIAL_KEYS.map(s=>facetChip("special", s.k, s.t, false))));
+
+  const clearRow = document.createElement("div"); clearRow.className = "frow";
+  const lb = document.createElement("span"); lb.className = "flabel";
+  const clear = document.createElement("button");
+  clear.type = "button"; clear.className = "fclear"; clear.textContent = "清空分类筛选";
+  clear.addEventListener("click", ()=>{
+    state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"" };
+    syncFacetUI();
+    render();
+  });
+  clearRow.append(lb, clear);
+  facetsBox.appendChild(clearRow);
+})();
+
+const qEl = document.getElementById("q"), sw = document.getElementById("sw");
+
+/* 输入防抖 120ms + 0ms 合帧：避免每次按键都全量重建 33 张卡片。
+   用 setTimeout 而非按帧回调：后台标签页、headless、部分 webview 下按帧回调不触发。 */
+let _rTimer = 0, _rRaf = 0;
+function renderSoon(delay){
+  clearTimeout(_rTimer);
+  clearTimeout(_rRaf);
+  _rTimer = setTimeout(()=>{
+    _rRaf = setTimeout(()=>{ _rRaf = 0; render(); }, 0);
+  }, delay || 0);
+}
+
+qEl.addEventListener("input", ()=>{
+  state.q = qEl.value.trim();
+  sw.classList.toggle("has", !!state.q);
+  renderSoon(120);
+  /* P1 补全 (2026-12-10)：q 同步写入 hash（防抖 200ms），便于分享/回退。
+     writeHash 为函数声明，已提升，此处调用安全。 */
+  writeHashSoon(200);
+});
+document.getElementById("clr").onclick = ()=>{ clearTimeout(_rTimer); clearTimeout(_rRaf); qEl.value=""; state.q=""; sw.classList.remove("has"); render(); qEl.focus(); writeHash(); };
+
+document.getElementById("viewseg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  state.view = b.dataset.view;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle("on", x===b));
+  render();
+});
+
+/* 窄屏强制卡片视图：桌面切到表格后缩窗，不会停留在无切换入口的表格 */
+const narrowMQ = window.matchMedia("(max-width:719px)");
+function ensureCardOnNarrow(e){
+  if(!(e.matches || narrowMQ.matches)) return;
+  if(state.view === "card") return;
+  state.view = "card";
+  [...document.getElementById("viewseg").children].forEach(x=>{
+    x.classList.toggle("on", x.dataset.view === "card");
+  });
+  render();
+}
+if(narrowMQ.addEventListener) narrowMQ.addEventListener("change", ensureCardOnNarrow);
+else if(narrowMQ.addListener) narrowMQ.addListener(ensureCardOnNarrow);
+ensureCardOnNarrow(narrowMQ);
+document.getElementById("curseg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  state.cur = b.dataset.cur;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle("on", x===b));
+  render();
+});
+document.getElementById("sort").addEventListener("change", e=>{ state.sort = e.target.value; render(); });
+document.getElementById("scope").addEventListener("change", e=>{ state.scope = e.target.value; render(); });
+
+/* 深度链接：初始化时按白名单解析一次 hash（合法值才生效，非法值回退默认），
+   并让控件选中态跟随 state；之后监听 hashchange，支持前进/后退与分享链接。 */
+applyHash();
+syncSegUI();
+/* 记录自己写入的 hash，避免 writeHash 触发的 hashchange（replaceState 失败回退 location.hash 时会触发）
+   造成多余的一次 applyHash+render 往返。外部复制链接/手改 URL 仍正常响应。 */
+let _lastWrittenHash = null;
+window.addEventListener("hashchange", ()=>{
+  const now = location.hash || "";
+  if(_lastWrittenHash !== null && now === _lastWrittenHash){ _lastWrittenHash = null; return; }
+  _lastWrittenHash = null;
+  if(!applyHash()) return;
+  syncSegUI();
+  render();
+});
+
+/* 展开/收起：统一入口，同步 aria-expanded */
+function toggleCard(main){
+  const card = main.closest(".card");
+  if(!card) return;
+  const open = card.classList.toggle("open");
+  main.setAttribute("aria-expanded", open ? "true" : "false");
+  /* ASTRA: 展开时才生成详情 DOM */
+  if(open) fillDetails(card);
+}
+
+/* P0 (2026-12-10)：图片 onerror 全局委托（capture=true，error 事件不冒泡）。
+   取代原先 cardHTML 里的内联 onerror——那会把未转义的 it.image 拼进 JS 字符串字面量，存在 XSS 缺口。
+   现改为在 $cv 上统一捕获 img 加载失败，复用 phFor(it) 生成占位图；phFor 返回 data:URI，不会再失败，无死循环。 */
+document.getElementById("cardview").addEventListener("error", e=>{
+  const img = e.target;
+  if(!img || img.tagName !== "IMG") return;
+  const card = img.closest(".card"); if(!card) return;
+  const it = D.find(x => x.id === card.dataset.id); if(!it) return;
+  img.onerror = null;
+  img.src = phFor(it);
+}, true);
+
+document.getElementById("cardview").addEventListener("click", e=>{
+  /* MO: 窄屏下展开/收起非最低价地区的报价明细 */
+  const exp = e.target.closest(".pexp");
+  if(exp){
+    const row = exp.closest(".prow");
+    if(row){
+      const open = row.classList.toggle("open");
+      exp.setAttribute("aria-expanded", open ? "true" : "false");
+      exp.textContent = open ? "收起" : "明细";
+    }
+    return;
+  }
+  if(e.target.closest("a, button")) return;
+  const main = e.target.closest(".card-main");
+  if(main) toggleCard(main);
+});
+
+/* 键盘：Enter / Space 展开（role=button 的应有行为） */
+document.getElementById("cardview").addEventListener("keydown", e=>{
+  if (e.target.closest("a, button, summary")) return; /* P0 守卫: 焦点在链接/按钮/summary 内时不拦截 Enter/Space (2026-12-10) */
+  if(e.key!=="Enter" && e.key!==" " && e.key!=="Spacebar") return;
+  const main = e.target.closest(".card-main");
+  if(!main) return;
+  e.preventDefault();
+  toggleCard(main);
+});
+
+/* 回到顶部 */
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll", ()=>{
+  toTop.classList.toggle("on", window.scrollY > 600);
+}, {passive:true});
+toTop.addEventListener("click", ()=>{
+  const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:0, behavior: isReduced ? "auto" : "smooth"}); /* P2: 尊重减少动态 (2026-12-10) */
+});
+
+/* 汇率 / 更新日期三处同步 */
+const fxText = "1 HKD = " + FX + " CNY";
+document.getElementById("fxline").textContent = FX_DATE + " ECB · 报价日期见各卡";
+document.getElementById("fxfoot").textContent = fxText;
+document.getElementById("fxsrc").textContent = FX_SOURCE;
+document.getElementById("upd").textContent = UPDATED;
+/* 页头条数动态化：总条数与 D 组（平台预售）条数均由 D 数组实时计算，扩条目后自动跟随 */
+document.getElementById("cnt-total").textContent = D.length;
+document.getElementById("cnt-d").textContent = D.filter(x => x.group === "D").length;
+document.title = "香槟价格对比 · 中国内地 × 香港 × 澳门（" + D.length + "款）";
+document.getElementById("updfoot").textContent = UPDATED;
+/* 覆盖动态统计（必修6）：按 D 数组实时算三地覆盖，不再写死"本次复核 14 款" */
+const cnN=D.filter(x=>x.cn&&x.cn.p>0).length,
+      hkN=D.filter(x=>x.hk&&x.hk.p>0).length,
+      moN=D.filter(x=>x.mo&&x.mo.p>0).length,
+      all3=D.filter(x=>x.cn&&x.cn.p>0&&x.hk&&x.hk.p>0&&x.mo&&x.mo.p>0).length;
+document.getElementById("coverageNote").innerHTML =
+  "覆盖 "+D.length+" 款：内地 "+cnN+" · 香港 "+hkN+" · 澳门 "+moN+" · 三地齐全 "+all3
+  + "。<span style=\"opacity:.75\">"+COVERAGE_NOTE+"</span>";
+
+/* 数据日期一致性自检：有报价晚于 UPDATED 时提示（不阻断渲染） */
+(function(){
+  const dates = [];
+  D.forEach(d => {
+    if(d.cn && d.cn.date) dates.push(d.cn.date);
+    if(d.hk && d.hk.date) dates.push(d.hk.date);
+    [...(d.cn_offers||[]), ...(d.hk_offers||[])].forEach(o => o.date && dates.push(o.date));
+  });
+  dates.sort();
+  const max = dates[dates.length-1] || "";
+  if(max && max > UPDATED) console.warn("[数据] 最新报价日期 " + max + " 晚于 UPDATED=" + UPDATED + "，请同步修改");
+})();
+
+/* 分类待核对清单：数据里带 [分类待核对] 的条目在控制台汇总一次 */
+(function(){
+  const pending = D.filter(it => /\[分类待核对/.test(it.notes || ""));
+  if(pending.length){
+    console.info("[分类] 待核对 " + pending.length + " 款：" + pending.map(it => it.id).join(", "));
+  }
+})();
+
+render();
+</script>
+<script>
+/* B1: 移动端筛选折叠——≤719px 默认收起（sessionStorage 记忆，无记录=收起）；≥720px 桌面不受影响；
+   aria-expanded 标注状态，按钮原生键盘可操作；过渡受 A4 prefers-reduced-motion 兜底 */
+(function(){
+  var KEY = "champFilterFold";
+  var header = document.querySelector("header");
+  var btn = document.getElementById("filterToggle");
+  var mq = window.matchMedia("(max-width:719px)");
+
+  function saved(){
+    try{ return sessionStorage.getItem(KEY); }catch(e){ return null; }
+  }
+  function countActive(){
+    var n = 0, f = state.facets;
+    if(state.f !== "all") n++;
+    if(state.q) n++;
+    if(state.scope) n++;
+    if(state.sort !== "default") n++;
+    if(f.styles.length) n++;
+    ["price","producer","bottle","special","region"].forEach(function(k){ if(f[k]) n++; });
+    return n;
+  }
+  function syncBtn(){
+    var folded = header.classList.contains("folded");
+    btn.setAttribute("aria-expanded", folded ? "false" : "true");
+    var n = countActive();
+    btn.textContent = (folded ? "筛选 ▾" : "筛选 ▴") + (n ? " · " + n : "");
+  }
+  function apply(){
+    header.classList.toggle("folded", saved() !== "open");
+    syncBtn();
+  }
+  btn.addEventListener("click", function(){
+    var toFold = !header.classList.contains("folded");
+    header.classList.toggle("folded", toFold);
+    try{ sessionStorage.setItem(KEY, toFold ? "folded" : "open"); }catch(e){}
+    syncBtn();
+  });
+  ["change","click","input"].forEach(function(evt){
+    ["q","scope","sort","chips","facets"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener(evt, syncBtn);
+    });
+  });
+  if(mq.addEventListener) mq.addEventListener("change", apply); else mq.addListener(apply);
+  apply();
+  /* 首帧不播过渡：初始折叠态生效后再开启 max-height 过渡 */
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ header.classList.add("filter-ready"); }); });
+})();
+</script>
+</body>
+</html>
