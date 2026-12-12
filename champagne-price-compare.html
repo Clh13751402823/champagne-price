@@ -11,7 +11,7 @@
      accessibility / layout / typography / color / writing / buttons / motion /
      focus-and-selection / liquid-glass / cross-platform（companion，非 HIG 页）/
      dark-mode（on-screen：暗色外观）。 -->
-<title>香槟价格对比 · 中国内地 × 香港 × 澳门</title>
+<title>香槟价格对比 · 中国内地 × 香港</title>
 <style>
 /* dark-mode.md›Best practices："In rare cases, consider using only a dark appearance in the interface."
    本页品牌单暗色、未跟随系统 light appearance——记为 Low / 接受偏差；未提供 app 内外观开关
@@ -434,7 +434,7 @@ footer .fnote{margin:0}
   <div class="hd-top">
     <div class="hd-title">
       <h1>香槟价格对比</h1>
-      <span class="sub" id="cnt-sub">中国内地 × 香港 × 澳门 · <b id="cnt-total">—</b>款（含平台预售 <b id="cnt-d">—</b>款）</span>
+      <span class="sub" id="cnt-sub">中国内地 × 香港 · <b id="cnt-total">—</b>款（含平台预售 <b id="cnt-d">—</b>款）</span>
     </div>
     <div class="hd-meta">更新 <b id="upd">2026-12-11</b> · 汇率 <b id="fxline">1 HKD = 0.8515 CNY</b> · 公开一手零售报价</div>
 
@@ -464,16 +464,12 @@ footer .fnote{margin:0}
         <option value="">报价范围：不限</option>
         <option value="cn">仅有国内价</option>
         <option value="hk">仅有香港价</option>
-        <option value="mo">仅有澳门价</option>
         <option value="both">内地+香港均有</option>
-        <option value="three">三地均有</option>
-        <option value="moany">澳门有报价</option>
       </select>
       <select id="sort" aria-label="排序">
         <option value="default">组内：默认顺序</option>
         <option value="cn">组内：国内价低→高</option>
         <option value="hk">组内：香港价低→高</option>
-        <option value="mo">组内：澳门价低→高</option>
         <option value="gap">组内：价差大→小</option>
       </select>
       <span class="sort-note" id="sortNote" hidden>价差视图下不可排序</span>
@@ -532,7 +528,7 @@ footer .fnote{margin:0}
     <summary>数据规则</summary>
     <p class="fnote">仅收录有现货、可立即下单的一手零售页；D 组平台预售单列，按预售状态标注；已排除拍卖价、二手回收价与询价页面。缺失显示“未查到”，不显示 0，不参与最低价比较。<br>
     <!-- FIX: P2-1 MOP 折算口径表述更正 -->
-    澳门报价仅作三地参考，不并入内地与香港的价差结论；MOP 与 HKD 按 1:1 近似，折 CNY 复用 HKD 汇率，仅作参考。</p>
+    本页只对比内地与香港两地报价。澳门维度已下线（当地渠道报价覆盖不足，保留数据但不展示）。</p>
   </details>
   <details>
     <summary>免责声明</summary>
@@ -764,7 +760,7 @@ const SPECIAL_KEYS = [
 /* MO: 地区筛选（全部/内地/香港/澳门/三地均有） */
 const REGION_KEYS = [
   {k:"", t:"全部"}, {k:"cn", t:"内地"}, {k:"hk", t:"香港"},
-  {k:"mo", t:"澳门"}, {k:"three", t:"三地均有"}
+  {k:"three", t:"两地均有"}
 ];
 
 /* 价格区间统一按 CNY 基准价计算，切换显示币种不影响筛选结果 */
@@ -1067,24 +1063,9 @@ function priceRows(it){
     }
   }
 
-  /* MO: 澳门报价列；不并入内地/香港最低价与价差 */
-  if(mo.p){
-    const isMOP = mo.currency !== "HKD";
-    const moMain = (isMOP ? "MOP " : "HK$") + money(mo.p);
-    const moAlt = c==="CNY" ? " · 约¥"+money(moCNY) : " · ≈HK$"+money(mo.p);
-    const moDirect = isProduct(mo);
-    const moBtn = mo.url
-      ? '<a class="btn sec" href="'+esc(safeUrl(mo.url)) +'" target="_blank" rel="noopener noreferrer" aria-label="'+(moDirect?'查看酒商':'查看来源')+'">'+
-        (moDirect?'查看酒商 ↗':'查看来源 ↗')+'</a><span class="dom">'+esc(host(mo.url))+'</span>'
-      : '<span class="btn sec" style="cursor:default">渠道报价</span>';
-    moHTML = '<div class="'+rowCls("mo")+'"><span class="lbl">澳门报价</span><span class="amt'+(primary==='mo'?' gold':'')+'">'+moMain+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
-      '<span class="conv">'+moAlt+'</span>'+ expBtn("mo") +
-      '<div class="pmore" id="'+pid("mo")+'">'+moBtn+'<span class="pdate">'+esc(mo.date)+dateAge(mo.date)+'</span></div>'+
-      '<div class="ch">'+esc(mo.m)+'</div>'+
-      (mo.note?'<div class="dnote">'+esc(mo.note)+'</div>':'')+'</div>';
-  } else {
-    moHTML = '<div class="prow mo"><span class="lbl">澳门报价</span><span class="na">未查到</span></div>';
-  }
+  /* 2026-12-13：澳门维度整体砍掉（46/50 张无价，纯噪音）。data.js 里 mo 数据保留，
+     将来要恢复只需把下面这行改回原来的 if/else 渲染块。 */
+  moHTML = "";
 
   /* ASTRA: WS 均价仅参考，不参与价差 / gap 排序 / pill.cheap / 三地最低价 */
   const ws = it.ws || { avg:0, currency:"USD", volume_ml:750 };
@@ -1097,7 +1078,7 @@ function priceRows(it){
     : '';
 
   /* ASTRA: ≥1080px 按有报价地区数动态 1/2/3 列 */
-  const cols = [it.cn.p, it.hk.p, mo.p].filter(Boolean).length || 1;
+  const cols = [it.cn.p, it.hk.p].filter(Boolean).length || 1;
   return '<div class="prices" style="--price-cols:'+cols+'">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>';
 }
 
@@ -1332,7 +1313,7 @@ function tableHTML(list){
   let h = '<div class="table-wrap"><table><thead><tr>'+
     '<th scope="col">酒款中文名</th><th scope="col">酒款英文名</th><th scope="col">国内最低价</th><th scope="col">国内渠道</th><th scope="col">国内购买链接</th>'+
     '<th scope="col">香港最低价</th><th scope="col">香港酒商</th><th scope="col">香港网站链接</th>'+
-    '<th scope="col">澳门（MOP/HKD 1:1）</th><th scope="col">WS 均价</th><th scope="col">价差</th><th scope="col">查询日期</th>'+
+    '<th scope="col">WS 均价</th><th scope="col">价差</th><th scope="col">查询日期</th>'+
     '</tr></thead><tbody>';
   list.forEach(it=>{
     const isD = it.group === "D";
@@ -1366,7 +1347,7 @@ function tableHTML(list){
       '<td class="num">'+(it.hk.p?'HK$'+money(it.hk.p):(isD?'<span class="na">不适用</span>':'<span class="na">未查到</span>'))+'</td>'+
       '<td>'+(it.hk.p?esc(it.hk.m):(isD?'<span class="na">不适用</span>':'<span class="na">未查到</span>'))+'</td>'+
       '<td>'+(it.hk.p?'<a class="lk" href="'+esc(safeUrl(it.hk.url)||"#")+'" target="_blank" rel="noopener noreferrer">'+(isProduct(it.hk)?'酒商':'来源')+' · '+esc(host(it.hk.url))+' ↗</a>':(isD?'<span class="na">不适用</span>':'<span class="na">未查到</span>'))+'</td>'+
-      '<td>'+moCell+'</td>'+
+      
       '<td>'+wsCell+'</td>'+
       '<td>'+diff+'</td>'+
       '<td><span class="ten">'+esc(it.cn.date)+'</span></td>'+
@@ -1842,7 +1823,7 @@ const cnN=D.filter(x=>x.cn&&x.cn.p>0).length,
       moN=D.filter(x=>x.mo&&x.mo.p>0).length,
       all3=D.filter(x=>x.cn&&x.cn.p>0&&x.hk&&x.hk.p>0&&x.mo&&x.mo.p>0).length;
 document.getElementById("coverageNote").innerHTML =
-  "覆盖 "+D.length+" 款：内地 "+cnN+" · 香港 "+hkN+" · 澳门 "+moN+" · 三地齐全 "+all3
+  "覆盖 "+D.length+" 款：内地 "+cnN+" · 香港 "+hkN+" · 两地齐全 "+all3
   + "。<span>"+COVERAGE_NOTE+"</span>";
 
 /* 数据日期一致性自检：有报价晚于 UPDATED 时提示（不阻断渲染） */
