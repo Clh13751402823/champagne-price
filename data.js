@@ -882,14 +882,14 @@ const D = [
  styleTags:["混酿","年份"], producerType:"RM", bottleSize:750, special:"",
  image:"images/georges-laval-les-chenes.svg", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：本次未取得可核验的内地现货商品页"},
- hk:{p:2470, m:"Vynluna Wines", url:"https://www.vynluna.com/champagne-sparkling/p/georges-laval-les-chenes-cumieres-premier-cru-brut-nature-2018-bt", date:"2026-12-01", spec:"750ml · 2018", note:"原价 HK$2,600，现价 HK$2,470；香港现货（Stock Location: HK）"},
+ hk:{p:2280, m:"Cuvees", url:"https://www.cuvees.com/shop/wine-sparkling-5/laval04-nv-0750-georges-laval-premier-cru-brut-nature-les-chenes-2018-5258", date:"2026-12-12", spec:"750ml · 2018", note:"2026-12-12 实测直达页 HK$2,280；原 Vynluna HK$2,470 已下架（站内搜索无此商品）"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],
  hk_offers:[
-   {p:"HK$2,470", ch:"Vynluna Wines", spec:"750ml · 2018", tax:"按页面运费规则", stock:"香港现货", url:"https://www.vynluna.com/champagne-sparkling/p/georges-laval-les-chenes-cumieres-premier-cru-brut-nature-2018-bt", date:"2026-12-01", note:"直达商品页；原价 HK$2,600"},
+   {p:"HK$2,470", ch:"Vynluna Wines", spec:"750ml · 2018", tax:"按页面运费规则", stock:"香港现货", url:"https://www.vynluna.com/champagne-sparkling/p/georges-laval-les-chenes-cumieres-premier-cru-brut-nature-2018-bt", date:"2026-12-01", note:"已下架·直达商品页；原价 HK$2,600"},
    {p:"HK$2,580", ch:"Cuvees", spec:"750ml · 2018", tax:"满 HK$1,500 免运，否则 HK$90–150", stock:"有货", url:"https://www.cuvees.com/shop/wine-sparkling-5/laval04-nv-0750-georges-laval-premier-cru-brut-nature-les-chenes-2018-5258", date:"2026-12-01", note:"直达商品页"},
-   {p:"HK$5,168 /瓶", ch:"y18.hk（6 支整箱）", spec:"6×750ml · 2015", tax:"预售，2–4 周发货", stock:"预售", url:"https://www.y18.hk/Georges-Laval-Les-Chenes-Brut-Nature-Premier-Cru-Cumieres-2015-(6-x-750ml)-PO-09-0430815", date:"2026-12-01", note:"预售价，按规则排除，不计入最低价"}
+   {p:"HK$5,168 /瓶", ch:"y18.hk（6 支整箱）", spec:"6×750ml · 2015", tax:"预售，2–4 周发货", stock:"预售", url:"https://www.y18.hk/Georges-Laval-Les-Chenes-Brut-Nature-Premier-Cru-Cumieres-2015-(6-x-750ml)-PO-09-0430815", date:"2026-12-01", note:"已下架·预售价，按规则排除，不计入最低价"}
  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
@@ -912,7 +912,7 @@ const D = [
  hk_offers:[
    {p:"HK$1,620", ch:"Vintage Grand Cru", spec:"750ml · 2018", tax:"按页面运费规则", stock:"6 支", url:"https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard", date:"2026-12-01", note:"非直达商品页；2016 年 HK$2,480"},
    {p:"HK$1,850", ch:"Lyndhurst Wine", spec:"750ml · 2023", tax:"满 HK$1,000 免运", stock:"有货", url:"https://lyndhurstwine.com/collections/champagne/products/cedric-bouchard-roses-de-jeanne-vv-cote-de-val-vilaine-blanc-de-noirs-2023", date:"2026-12-01", note:"不同年份，单独列示；直达商品页"},
-   {p:"HK$1,866 /瓶", ch:"y18.hk（6 支整箱）", spec:"6×750ml", tax:"预售，2–4 周发货", stock:"预售", url:"https://www.y18.hk/Cedric-Bouchard-Roses-de-Jeanne-Cote-de-Val-Vilaine-NV-(6-x-750ml)-PO-19-0554689", date:"2026-12-01", note:"预售价，按规则排除"}
+   {p:"HK$1,866 /瓶", ch:"y18.hk（6 支整箱）", spec:"6×750ml", tax:"预售，2–4 周发货", stock:"预售", url:"https://www.y18.hk/Cedric-Bouchard-Roses-de-Jeanne-Cote-de-Val-Vilaine-NV-(6-x-750ml)-PO-19-0554689", date:"2026-12-01", note:"已下架·预售价，按规则排除"}
  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
@@ -972,14 +972,14 @@ const D = [
  styleTags:["白中白","年份"], producerType:"RM", bottleSize:750, special:"",
  image:"images/ulysse-collin-les-pierrieres.svg", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：本次未取得可核验的内地现货商品页"},
- hk:{p:2890, m:"y18.hk", url:"https://www.y18.hk/Ulysse-Collin-Les-Pierrieres-Blanc-de-Blancs-Extra-Brut-2019-y18", date:"2026-12-01", spec:"750ml · 2019", note:"In Stock；原价 HK$3,200；直达商品页"},
+ hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"已下架：2026-12-12 核实 y18.hk / Vynluna 两个 url 均 404，站内搜索无此商品，不作在售价"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],
  hk_offers:[
-   {p:"HK$2,890", ch:"y18.hk", spec:"750ml · 2019", tax:"按页面运费规则", stock:"In Stock", url:"https://www.y18.hk/Ulysse-Collin-Les-Pierrieres-Blanc-de-Blancs-Extra-Brut-2019-y18", date:"2026-12-01", note:"直达商品页；原价 HK$3,200"},
-   {p:"HK$3,808", ch:"y18.hk", spec:"750ml · NV", tax:"按页面运费规则", stock:"In Stock", url:"https://www.y18.hk/Ulysse-Collin-Les-Pierrieres-Blanc-de-Blancs--(750ml)-LC35-X-03695", date:"2026-12-01", note:"NV 无年份版本，单独列示"},
-   {p:"HK$2,375", ch:"Vynluna Wines", spec:"750ml · Les Maillons V19", tax:"按页面运费规则", stock:"香港现货", url:"https://www.vynluna.com/champagne-sparkling/p/georges-laval-les-chenes-cumieres-premier-cru-brut-nature-2018-bt", date:"2026-12-01", note:"不同单一园（Les Maillons 黑中白），不参与本款最低价"}
+   {p:"HK$2,890", ch:"y18.hk", spec:"750ml · 2019", tax:"按页面运费规则", stock:"In Stock", url:"https://www.y18.hk/Ulysse-Collin-Les-Pierrieres-Blanc-de-Blancs-Extra-Brut-2019-y18", date:"2026-12-01", note:"已下架·直达商品页；原价 HK$3,200"},
+   {p:"HK$3,808", ch:"y18.hk", spec:"750ml · NV", tax:"按页面运费规则", stock:"In Stock", url:"https://www.y18.hk/Ulysse-Collin-Les-Pierrieres-Blanc-de-Blancs--(750ml)-LC35-X-03695", date:"2026-12-01", note:"已下架·NV 无年份版本，单独列示"},
+   {p:"HK$2,375", ch:"Vynluna Wines", spec:"750ml · Les Maillons V19", tax:"按页面运费规则", stock:"香港现货", url:"https://www.vynluna.com/champagne-sparkling/p/georges-laval-les-chenes-cumieres-premier-cru-brut-nature-2018-bt", date:"2026-12-01", note:"已下架·不同单一园（Les Maillons 黑中白），不参与本款最低价"}
  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */

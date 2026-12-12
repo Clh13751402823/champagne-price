@@ -50,6 +50,7 @@ C_DOMAINS = [
     "price.com.hk", "millesima.com.hk", "burgundycave.com", "lyndhurstwine.com",
     "eastpowerhk.com", "rngwine.com", "kerrywines.com", "y18.hk",
     "vynluna.com", "watsonswine.com", "hkairportshop.com", "95bd.com", "solera.com.hk",
+    "cuvees.com",
 ]
 # Shopify 系 C 类站：products.json 一次拿全（实测 lyndhurstwine 250 产品/4.1s，远快于逐页）
 C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com"]
