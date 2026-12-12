@@ -61,6 +61,8 @@ C_SKIP = {
     "vynluna.com": "HTTP 404 url 失效，需在 data.js 更新",
     "y18.hk": "HTTP 404 url 失效",
     "kerrywines.com": "HTTP 403 反爬（Magento 站）",
+    # 分类/列表页（不是商品页），正则会误采菜单文案里的价格区间（实测 $500 来自"95分精選·$500以下"导航）
+    "rngwine.com": "data.js 里是分类页 /categories/2008，非商品页；正则误采菜单价区间，需换成具体商品 url",
 }
 
 DATA_JS = os.path.join(HERE, "..", "data.js")
@@ -112,10 +114,25 @@ def extract_price(body):
     def pv(h):
         mm = re.search(r"[\d,]+(?:\.\d+)?", h)
         return float(mm.group(0).replace(",", "")) if mm else 0
-    hits = [h for h in MONEY.findall(body) if pv(h) >= 100]
+    # 排除价格区间导航文案（实测 rngwine "$500以下" 来自菜单「95分精選·$500以下」）
+    hits = []
+    for m in MONEY.finditer(body):
+        v = m.group(0)
+        if pv(v) < 100:
+            continue
+        tail = body[m.end():m.end() + 10].lower()
+        if "以下" in tail or "under" in tail or "起" in tail:
+            continue
+        hits.append(v)
     if hits:
         return Counter(hits).most_common(1)[0][0], "regex"
     return None, None
+
+# 特定站点的价格口径提示（2026-12-12 人工点开 url 确认）
+SITE_NOTE = {
+    "solera.com.hk": "blog 文章报价；实测为 Krug GC 174ème 礼盒价（文中 173 售 1375 / 174 售 1460 / 174 带礼盒 1550）",
+    "eastpowerhk.com": "页面 title 仅公司名，具体年份需人工确认",
+}
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
 
@@ -318,9 +335,10 @@ def collect_c_generic(day, urls, concurrency=4):
             if not price:
                 return None, {"channel": item["host"], "tier": "C", "url": item["url"],
                               "reason": "页面无可靠价格"}
+            extra = ("；" + SITE_NOTE[item["host"]]) if item["host"] in SITE_NOTE else ""
             return ({"site": item["host"], "title": item["id"], "price": price,
                      "url": item["url"], "available": True, "sourceType": "product", "date": day,
-                     "note": f"C类商品页价格({method})；{why}；多为HKD，下单前复核币种/口径"}, None)
+                     "note": f"C类商品页价格({method})；{why}；多为HKD，下单前复核币种/口径{extra}"}, None)
         except Exception as e:
             return None, {"channel": item["host"], "tier": "C", "url": item["url"], "reason": str(e)[:110]}
 
