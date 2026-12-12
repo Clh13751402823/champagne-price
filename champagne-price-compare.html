@@ -1226,6 +1226,10 @@ function fillDetails(card){
 
 function cardHTML(it){
   const both = it.cn.p && it.hk.p;
+  /* 2026-12-12：onlyHk 有价≠数据不足。原来只要缺一边就打"数据不足"，
+     导致 Krug Collection(仅 HK 8420)/Clos du Mesnil(仅 HK 15920) 被误标 */
+  const onlyHk = !it.cn.p && it.hk.p > 0;
+  const onlyCn = it.cn.p > 0 && !it.hk.p;
   const isD = it.group === "D";
   const stale = daysSince(it.cn.date) > 30 || (it.hk.p && daysSince(it.hk.date) > 30) ||
     (it.mo && it.mo.p && daysSince(it.mo.date) > 30);
@@ -1247,7 +1251,9 @@ function cardHTML(it){
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
          it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+
-        ((both||isD)?'':'<span class="badge none">数据不足</span>')+'</div>'+
+        ((both||isD)?'':(onlyHk?'<span class="badge">仅香港有价</span>':
+                          onlyCn?'<span class="badge">仅内地有价</span>':
+                          '<span class="badge none">数据不足</span>'))+'</div>'+
         priceRows(it)+
         diffHTML(it)+
       '</div>'+
