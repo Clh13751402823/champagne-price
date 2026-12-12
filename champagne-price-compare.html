@@ -974,7 +974,7 @@ function priceRows(it){
       const ps = vy.map(v => v.p);
       const lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
       const labels = vy.map(v => String(v.label || "")).filter(Boolean).sort();
-      return '<div class="dnote">另有 ' + (vy.length - 1) + ' 个年份 · HK$' + money(lo) + '–' + money(hi) +
+      return '<div class="dnote">另有 ' + vy.length + ' 个年份 · HK$' + money(lo) + '–' + money(hi) +
              ' · 含 ' + labels.join("/") + '（点「明细」看逐年报价与来源）</div>';
     }
     const arr = it.hk_offers;
