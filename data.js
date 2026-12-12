@@ -30,13 +30,14 @@ const D = [
  house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯", cuvee_en:"Extra Brut Millésimé", cuvee_cn:"年份特干", vintage:"2013", image:"images/jacques-selosse.svg",
  bottleSize:750, producerType:"RM", special:"", styleTags:["小农","年份"], vcn:"", vhk:"2013",
  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"未查到：内地无可核验现货页"},
- hk:{p:12690, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-12", spec:"750ml · 2013", note:"主价取 2013 HK$11,850（VGC）；入库前核实：Bottle 750ml / Normal condition / 8 瓶 In Stock / ADD TO CART"}, 
+ hk:{p:11850, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-12", spec:"750ml · 2013", note:"主价取 2013 HK$11,850（VGC）；入库前核实：Bottle 750ml / Normal condition / 8 瓶 In Stock / ADD TO CART"}, 
  cn_offers:[],
  hk_offers:[
   {p:"HK$11,850", ch:"Vintage Grand Cru", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货（8 瓶）", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-11", note:"主价；Bottle/Normal condition/In Stock；RP96"},
   {p:"HK$12,690", ch:"ginsbergchan.com", spec:"750ml · 2013", tax:"含税", stock:"有货（库存 4）", url:"https://ginsbergchan.com/products/jacques-selosse-extra-brut-premier-cru-millesime-2014", date:"2026-12-11", note:"原主价（2026-12-11 入库），VGC 同年份 HK$11,850 更低，降为备选；原价 HK$14,100 折后"},
   {p:"HK$8,500", ch:"burgundycave.com", spec:"750ml · 2004 除渣 · 标签瑕疵", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/jacques-selosse-extra-brut-blanc-de-blancs-grand-cru-disgorged-2004-imperfect-label-nv-1-75cl", date:"2026-12-11", note:"品相瑕疵（Imperfect Label），进瑕疵块，不参与主价/跨版本最低"}
- ],
+ ,
+   {p:"HK$12,950", ch:"Vintage Grand Cru", spec:"750ml · 2010", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/jacques-selosse-millesime-2010", date:"2026-12-12", note:"不同年份 2010；渠道参考价"}],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"}, ws_vintages:[],
  variants:{ /* VARIANT: jacques-selosse 版次/除渣批次 */
   other_years:[
@@ -162,7 +163,11 @@ const D = [
    {p:"HK$11,446", ch:"Millesima Hong Kong", spec:"750ml · 2009（礼盒）", tax:"按页面运费规则", stock:"有货", url:"https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2009.html", date:"2026-12-11", note:"2009 备选"},
    {p:"HK$17,888", ch:"twomoreglasses.com", spec:"750ml · 2008（礼盒）", tax:"按页面运费规则", stock:"有货", url:"https://www.twomoreglasses.com/products/krug-clos-du-mesnil-brut-blanc-de-blancs-2008-with-gift-box-1x75cl", date:"2026-12-11", note:"2008 备选"},
    {p:"HK$18,800", ch:"lyndhurstwine.com", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/krug-clos-du-mesnil-2008", date:"2026-12-11", note:"2008 备选"}
-  ],
+  ,
+   {p:"HK$19,760", ch:"Vintage Grand Cru", spec:"750ml · 1989", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1989", date:"2026-12-12", note:"不同年份 1989；渠道参考价"},
+   {p:"HK$23,480", ch:"Vintage Grand Cru", spec:"750ml · 1996", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1996", date:"2026-12-12", note:"不同年份 1996；渠道参考价"},
+   {p:"HK$14,870", ch:"Vintage Grand Cru", spec:"750ml · 2002", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2002", date:"2026-12-12", note:"不同年份 2002；渠道参考价"},
+   {p:"HK$10,090", ch:"Vintage Grand Cru", spec:"750ml · 2003", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2003", date:"2026-12-12", note:"不同年份 2003；渠道参考价"}],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
   ws_vintages:[],
   variants:{ /* VARIANT: krug-clos-du-mesnil 年份 */
@@ -201,7 +206,8 @@ const D = [
  ],
  hk_offers:[
    {p:"已下架", ch:"Millesima Hong Kong", spec:"6×75cl · Collection 242", tax:"—", stock:"已下架", url:"https://www.millesima.com.hk/producer-louis-roederer.html?page=2", date:"2026-12-07", note:"2026-12-07 复核：242 整箱已不再列售；现售 245 单支 HK$559.5（不同版本）"}
- ],
+ ,
+   {p:"HK$3,969", ch:"Millesima Hong Kong", spec:"750ml · 242 单瓶", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-louis-roederer-collection-242.html", date:"2026-12-12", note:"主价来源；750ml 单瓶装"}],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -216,7 +222,7 @@ const D = [
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-grande-cuvee.png", /* ASTRA: AI 生成图加载失败时回退同名 SVG */
  cn:{p:1980, ch:"酒窝网 95bd.com", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", spec:"750ml 单支", note:"满 ¥150 免邮；含税；2026-12-07 复核：单支仍为 ¥1,980（6 支装 ¥11,500）"},
- hk:{p:1458, m:"Solera（上环）", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-12", spec:"750ml · 173ème", note:"2026-12-07 复核：173ème 现货 38 支，HK$1,375 未变；174ème HK$1,460；香港送货 HK$100，满 HK$2,000 免；非直达商品页"},
+ hk:{p:1375, m:"Solera（上环）", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-12", spec:"750ml · 173ème", note:"2026-12-07 复核：173ème 现货 38 支，HK$1,375 未变；174ème HK$1,460；香港送货 HK$100，满 HK$2,000 免；非直达商品页"},
  cn_offers:[
    {p:"¥1,980", ch:"酒窝网 95bd.com", spec:"750ml 单支", tax:"满 ¥150 免邮，含税", stock:"有货", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", note:"6 支装 ¥11,500（折合 ¥1,917/瓶）；2026-12-07 复核同价"},
    {p:"参考价 ¥1,690", ch:"葡萄酒资讯网 市场参考价", spec:"750ml", tax:"—", stock:"非售卖页", url:"https://www.winesinfo.com/jiupingV2/DaogouAll.aspx?wid=104833", date:"2026-12-01", note:"媒体参考价，非可下单价格，未纳入最低价"}
@@ -503,7 +509,7 @@ const D = [
 {
  id:"louis-roederer-cristal", group:"B", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
- cuvee_en:"Cristal", cuvee_cn:"水晶香槟", vintage:"2016（另有 2015 / 2008）",
+ cuvee_en:"Cristal", cuvee_cn:"水晶香槟", vintage:"2015（另有 2008）",
  vcn:"2016", vhk:"2015",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-cristal.png",
@@ -519,7 +525,10 @@ const D = [
    {p:"HK$2,270", ch:"Millesima Hong Kong", spec:"750ml · 2015", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/bottle-champagne.html?page=4", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$4,850", ch:"RNG Wine", spec:"750ml · 2008 Late Release", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"不同年份，单独列示不与 2015 合并"},
  {p:"HK$1,950", ch:"hkonlinewineshop.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-10", note:"礼盒装；价格低于原普通版记录 HK$2,270（2026-12-01），包装状态待复核（hkonline 429 限流未核实）"} 
- ],
+ ,
+   {p:"HK$3,300", ch:"Burgundy Cave", spec:"750ml · 1999 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-gift-box-1999", date:"2026-12-12", note:"不同年份 1999"},
+   {p:"HK$2,050", ch:"Burgundy Cave", spec:"750ml · 2005", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2005", date:"2026-12-12", note:"不同年份 2005"},
+   {p:"HK$1,850", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2006", date:"2026-12-12", note:"不同年份 2006"}],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
   variants:{ /* VARIANT: louis-roederer-cristal 标准/Vinothèque/Late Release */ 
@@ -562,7 +571,10 @@ const D = [
    {p:"HK$3,780", ch:"East Power Vins 力東貿易", spec:"750ml · 2008", tax:"按页面规则", stock:"4 支", url:"http://www.eastpowerhk.com/product_detail.php?id=3425", date:"2026-12-07", note:"直达商品页；2026-12-07 复核涨价 HK$100"},
    {p:"HK$3,080 起", ch:"Maison One Hong Kong", spec:"750ml · 2013", tax:"按页面规则", stock:"有货", url:"https://hk.maisonone.com/", date:"2026-12-01", note:"不同年份，单独列示"},
    {p:"HK$2,650", ch:"Millesima Hong Kong", spec:"750ml · 2011", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-krug-oaxaca.html", date:"2026-12-01", note:"不同年份；2006 年 HK$2,801、2008 年 HK$4,242"}
- ],
+ ,
+   {p:"HK$2,395", ch:"Burgundy Cave", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2013", date:"2026-12-12", note:"不同年份 2013；低于现有「3,080 起」"},
+   {p:"HK$2,390", ch:"Burgundy Cave", spec:"750ml · 2011 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011", date:"2026-12-12", note:"不同年份 2011；低于现有 2,650"},
+   {p:"HK$2,650", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2006", date:"2026-12-12", note:"不同年份 2006"}],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -644,7 +656,9 @@ const D = [
    {p:"HK$2,350", ch:"RNG Wine", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$1,968", ch:"The Club（HKTV 会员平台）", spec:"750ml · 2008", tax:"按平台运费", stock:"有货", url:"https://shop.theclub.com.hk/bollinger-r-d-extra-brut-2008-cr-jb-bol-rdeb", date:"2026-12-01", note:"需指定信用卡/The Club 会员资格，属会员价，未计入最低价"},
    {p:"HK$2,980", ch:"HKairport Shop", spec:"750ml · 2008", tax:"机场店自取", stock:"有货", url:"https://hkairportshop.com/eshop_en/mgs_bollinger", date:"2026-12-01", note:"非直达商品页"}
- ],
+ ,
+   {p:"HK$3,400", ch:"Vintage Grand Cru", spec:"750ml · 1996", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/bollinger-rd-1996", date:"2026-12-12", note:"不同年份 1996；渠道参考价"},
+   {p:"HK$2,650", ch:"Vintage Grand Cru", spec:"750ml · 1997", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/bollinger-rd-1997", date:"2026-12-12", note:"不同年份 1997；渠道参考价"}],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -684,7 +698,7 @@ const D = [
 {
  id:"perrier-jouet-belle-epoque", group:"B", tier:"", status:"ok",
  house_en:"Perrier-Jouët", house_cn:"巴黎之花",
- cuvee_en:"Belle Époque", cuvee_cn:"美丽时光年份香槟", vintage:"2014（另有 2013）",
+ cuvee_en:"Belle Époque", cuvee_cn:"美丽时光年份香槟", vintage:"2013",
  vcn:"2014", vhk:"2013",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-belle-epoque.png",
@@ -749,7 +763,7 @@ const D = [
 {
  id:"veuve-clicquot-la-grande-dame", group:"B", tier:"", status:"ok",
  house_en:"Veuve Clicquot", house_cn:"凯歌",
- cuvee_en:"La Grande Dame", cuvee_cn:"贵妇年份香槟", vintage:"2015（另有 2018 / 2008）",
+ cuvee_en:"La Grande Dame", cuvee_cn:"贵妇年份香槟", vintage:"2015（另有 2018）",
  vcn:"", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-la-grande-dame.png",
@@ -772,7 +786,7 @@ const D = [
 {
  id:"taittinger-comtes-de-champagne", group:"B", tier:"", status:"ok",
  house_en:"Taittinger", house_cn:"泰亭哲",
- cuvee_en:"Comtes de Champagne Blanc de Blancs", cuvee_cn:"香槟伯爵白中白", vintage:"2015（另有 2013 / 2012）",
+ cuvee_en:"Comtes de Champagne Blanc de Blancs", cuvee_cn:"香槟伯爵白中白", vintage:"2015（另有 2012 / 2006）",
  vcn:"", vhk:"2015",
  styleTags:["白中白","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/taittinger-comtes-de-champagne.png",
@@ -785,7 +799,8 @@ const D = [
    {p:"HK$1,200", ch:"Lyndhurst Wine", spec:"750ml · 2015", tax:"满 HK$1,000 免运", stock:"有货", url:"https://lyndhurstwine.com/collections/taittinger/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015", date:"2026-12-07", note:"直达商品页；2026-12-07 复核价"},
    {p:"HK$1,380", ch:"Major Cellar", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://majorcellar.com/product/default/lastest?category=5&page=62&per-page=12&show=12", date:"2026-12-01", note:"老年份，单独列示"},
    {p:"HK$9,755", ch:"Millesima Hong Kong", spec:"750ml · 2012", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/bottle-champagne.html?page=4", date:"2026-12-01", note:"2014 年 HK$9,027；该渠道定价显著偏高，仅作参考"}
- ],
+ ,
+   {p:"HK$2,920", ch:"Vintage Grand Cru", spec:"750ml · 1995", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/taittinger-comtes-de-champagne-blanc-de-blanc-1995", date:"2026-12-12", note:"不同年份 1995；渠道参考价"}],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},

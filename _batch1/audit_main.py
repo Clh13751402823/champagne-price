@@ -18,7 +18,7 @@ def valid_offers(arr):
     """排除无货/下架/已停售"""
     out = []
     for o in arr or []:
-        txt = (o.get("stock") or "") + (o.get("p") or "") + (o.get("note") or "")
+        txt = (o.get("stock") or "") + (o.get("p") or "")   # 只看 stock/p，不看 note（note 提到"下架"不代表本条无货）
         if re.search(r"无货|下架|停售|Sold|sold out|out of stock", txt):
             continue
         v = num(o.get("p"))
