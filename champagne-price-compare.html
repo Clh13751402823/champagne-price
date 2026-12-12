@@ -814,6 +814,10 @@ const hkCNY = it => it.hk.p ? it.hk.p * FX : 0;
 // 返回 null 表示可比较；返回字符串表示不可比较的原因
 function vintageMismatch(it){
   const norm = v => { const s = String(v || "").trim(); return /^NV$/i.test(s) ? "" : s; };
+  /* 2026-12-13：一边没报价 ≠ 年份没锁定。原来 25 张无内地价的卡都显示
+     "国内报价未锁定年份（酒款 2013）"，读起来像年份标注问题，实际是没报价。 */
+  if(!it.cn.p && it.hk.p) return "内地无报价";
+  if(it.cn.p && !it.hk.p) return "香港无报价";
   const a = norm(it.vcn), b = norm(it.vhk);
   if(!a && !b) return null;          // 两边都 NV/未标，视为对等
   if(a && b && a !== b) return "年份/批次不同";
@@ -909,8 +913,13 @@ function diffHTML(it){
   }
 
   const vm = vintageMismatch(it);
-  if(vm) return '<div class="diff"><span class="pill nil">'+vm+' · 不生成价差结论</span>'+
-    '<div class="dnote">年份/批次不同：国内 '+(/^NV$/i.test(it.vcn||"")?"NV":(it.vcn||"未标"))+' / 香港 '+(/^NV$/i.test(it.vhk||"")?"NV":(it.vhk||"未标"))+'，价格不可直接比较</div></div>';
+  if(vm) {
+    /* 2026-12-13：无报价时只说"无报价"，不再附加年份说明（原来会拼出
+       "内地无报价，不生成价差结论，不生成价差结论" 这种重复） */
+    const noQuote = /无报价/.test(vm);
+    return '<div class="diff"><span class="pill nil">'+vm+' · 不生成价差结论</span>'+
+      (noQuote ? '' : '<div class="dnote">年份/批次不同：国内 '+(/^NV$/i.test(it.vcn||"")?"NV":(it.vcn||"未标"))+' / 香港 '+(/^NV$/i.test(it.vhk||"")?"NV":(it.vhk||"未标"))+'，价格不可直接比较</div>')+'</div>';
+  }
 
   const g = gapPct(it);
   if(g === null) return '<div class="diff"><span class="pill nil">数据不足 · 不生成价差结论</span>'+packNote(it)+'</div>';
@@ -1023,7 +1032,11 @@ function priceRows(it){
       '<div class="ch">'+esc(it.cn.ch)+'</div>'+
       (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else {
-    cnHTML = '<div class="prow cn"><span class="lbl">国内最低</span><span class="na">未查到可点击购买链接</span>'+
+    /* 2026-12-13：note 标了「无正规零售渠道」时，标题改掉——原来一律显示"未查到"，
+       读起来像我们没查，实际是内地没有该酒款的一手零售。 */
+    const noCnCh = /无正规零售渠道/.test((it.cn && it.cn.note) || "");
+    cnHTML = '<div class="prow cn"><span class="lbl">国内最低</span><span class="na">'+
+      (noCnCh ? '无正规零售渠道' : '未查到可点击购买链接')+'</span>'+
       (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>';
   }
 

@@ -8,7 +8,7 @@ const D = [
 {id:"krug-clos-dambonnay", group:"B", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克", cuvee_en:"Clos d'Ambonnay", cuvee_cn:"安博奈园", vintage:"2006", image:"images/krug-clos-dambonnay.svg",
  bottleSize:750, producerType:"NM", special:"", styleTags:["单一园","年份"], vcn:"", vhk:"2006",
- cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"未查到：内地无可核验现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:24528, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-krug-clos-d-ambonnay-2006.html", date:"2026-12-11", spec:"750ml · 2006（礼盒）", note:"2006 全渠道唯一一手零售；单瓶 75cl In Stock；直达商品页"}, 
  cn_offers:[],
  hk_offers:[
@@ -29,7 +29,7 @@ const D = [
 {id:"jacques-selosse", group:"C", tier:"第三梯队", status:"ok",
  house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯", cuvee_en:"Extra Brut Millésimé", cuvee_cn:"年份特干", vintage:"2013", image:"images/jacques-selosse.svg",
  bottleSize:750, producerType:"RM", special:"", styleTags:["小农","年份"], vcn:"", vhk:"2013",
- cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"未查到：内地无可核验现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:11850, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-12", spec:"750ml · 2013", note:"主价取 2013 HK$11,850（VGC）；入库前核实：Bottle 750ml / Normal condition / 8 瓶 In Stock / ADD TO CART"}, 
  cn_offers:[],
  hk_offers:[
@@ -62,7 +62,7 @@ const D = [
 {id:"egly-ouriet-les-crayeres", group:"C", tier:"第三梯队", status:"ok",
  house_en:"Egly-Ouriet", house_cn:"欧格丽", cuvee_en:"Les Crayères", cuvee_cn:"克雷耶尔园", vintage:"NV", image:"images/egly-ouriet-les-crayeres.svg",
  bottleSize:750, producerType:"RM", special:"", styleTags:["小农","单一园"], vcn:"", vhk:"NV",
- cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"未查到：内地无可核验现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:2050, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-les-crayeres-blanc-de-noirs-grand-cru-extra-brut-nv", date:"2026-12-11", spec:"750ml · NV", note:"此款为 NV 无年份，不同除渣批次/基酒年份见 variants；当前有货最低"}, 
  cn_offers:[],
  hk_offers:[
@@ -81,7 +81,7 @@ const D = [
 {id:"philipponnat-clos-des-goisses", group:"B", tier:"", status:"ok",
  house_en:"Philipponnat", house_cn:"菲丽宝娜", cuvee_en:"Clos des Goisses", cuvee_cn:"高士园", vintage:"2015", image:"images/philipponnat-clos-des-goisses.svg",
  bottleSize:750, producerType:"NM", special:"", styleTags:["单一园","年份"], vcn:"", vhk:"2015",
- cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"未查到：内地无可核验现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:2050, m:"lyndhurstwine.com", url:"https://lyndhurstwine.com/products/philipponnat-clos-des-goisses-extra-brut-2015", date:"2026-12-11", spec:"750ml · 2015", note:"主价取 2015 HK$2,050（lyndhurst，同价年份取较新）；WE96/JS96；直达商品页"}, 
  cn_offers:[],
  hk_offers:[
@@ -113,7 +113,7 @@ const D = [
   cuvee_en:"Le Mesnil", cuvee_cn:"梅斯尼尔白中白", vintage:"NV", image:"images/salon-le-mesnil.svg",
   bottleSize:750, producerType:"RM", special:"", styleTags:[], tier:"",
   vcn:"", vhk:"2013",
-  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"未查到：内地无可核验现货页"},
+  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:7440, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/salon-2013", date:"2026-12-11", spec:"750ml · 2013", note:"主价取 2013 HK$7,440（当前有货年份中最低）；直达商品页"}, 
   cn_offers:[],
   hk_offers:[
@@ -153,7 +153,7 @@ const D = [
   cuvee_en:"Clos du Mesnil", cuvee_cn:"梅斯尼尔园白中白", vintage:"2008", image:"images/krug-clos-du-mesnil.svg",
   bottleSize:750, producerType:"NM", special:"", styleTags:[], tier:"",
   vcn:"", vhk:"2008",
-  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"未查到：内地无可核验现货页"},
+  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
   hk:{p:15920, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2008.html", date:"2026-12-11", spec:"750ml · 2008（礼盒）", note:"2008 全渠道最低；In Stock；直达商品页"},
   cn_offers:[],
   hk_offers:[
@@ -606,7 +606,7 @@ variants:{other_years:[
  vcn:"", vhk:"1995", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-vintage.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
  hk:{p:8420, m:"Vintage Grand Cru（vintagegrandcru.com）", url:"https://www.vintagegrandcru.com/wines/809-krug-collection-1995", date:"2026-12-11", spec:"750ml · Collection 1995", note:"VGC 产品页三关通过：Bottle/Normal condition/库存 1/ADD TO CART；CT94；2026-12-11 复核"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫、酒窝网、亿点免税，均无 Collection 现货页"}
@@ -629,7 +629,7 @@ variants:{other_years:[
  vcn:"", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-la-grande-annee.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到可核验现货一手零售页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 现货一手零售页"},
  hk:{p:1190, m:"HKairport Shop（香港机场店）", url:"https://hkairportshop.com/eshop_en/mgs_bollinger", date:"2026-12-01", spec:"750ml · 2015", note:"折后价 HK$1,190；原价 HK$1,400；机场店需离港/自取"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫、酒窝网，未见表价明确的 LGA 现货"}
@@ -677,7 +677,7 @@ variants:{other_years:[
  vcn:"", vcnSource:"unconfirmed", vhk:"2008", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到有货报价：亿点免税 ¥3,052.37（礼盒）标注无货，¥3,385 库存待确认"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 亿点免税 ¥3,052.37（礼盒）标注无货，¥3,385 库存待确认"},
  hk:{p:3855, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-2008.html", date:"2026-12-12", spec:"750ml · 2008", note:"2026-12-12 主价改真实最低 HK$3,855（原 4,970 为 Watson's 礼盒价，非最低）；其他年份 1999/2000/2003 见 offers"},
  cn_offers:[
    {p:"¥3,052.37（无货）", ch:"亿点免税 billiondf（跨境保税）", spec:"750ml 礼盒 · P2", tax:"包邮包税", stock:"无货", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-01", note:"无货，不计入最低价"},
@@ -729,7 +729,7 @@ variants:{other_years:[
  vintage:"2015", vcn:"", vhk:"2015", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-yellow-label.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"未查到：内地无可核验现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:560, m:"Maison One", url:"https://hk.maisonone.com/products/veuve-clicquot-vintage-2015", date:"2026-12-12", spec:"750ml · 2015", note:"2026-12-12 实测 products.json 有货 HK$560"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -743,7 +743,7 @@ variants:{other_years:[
  vintage:"2015", vcn:"", vhk:"2015", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-yellow-label.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"未查到：内地无可核验现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:605, m:"Maison One", url:"https://hk.maisonone.com/products/veuve-clicquot-vintage-rose-2015", date:"2026-12-12", spec:"750ml · 2015", note:"2026-12-12 实测 products.json 有货 HK$605"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -757,7 +757,7 @@ variants:{other_years:[
  vintage:"2012（另有 2006）", vcn:"", vhk:"2012", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-la-grande-dame.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"未查到：内地无可核验现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:2005, m:"Maison One", url:"https://hk.maisonone.com/products/veuve-clicquot-la-grande-dame-2012-rose", date:"2026-12-12", spec:"750ml · 2012", note:"2026-12-12 实测 products.json 有货 HK$2,005；2006 年份 HK$1,920 见 offers"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -772,7 +772,7 @@ variants:{other_years:[
  vcn:"", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-la-grande-dame.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到可核验现货一手零售页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 现货一手零售页"},
  hk:{p:1550, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/veuve-clicquot-la-grande-dame-2015", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 2015 年份，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫；仅见葡萄酒资讯网 1998 年参考价 ¥1,689，非售卖页"}
@@ -819,7 +819,7 @@ variants:{other_years:[
  vcn:"", vhk:"N°25",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/laurent-perrier-grand-siecle.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
  hk:{p:1440, m:"twomoreglasses.com", url:"https://twomoreglasses.com/products/laurent-perrier-grand-siecle-n25-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 N25，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫、酒窝网，无 Grand Siècle 现货页"}
@@ -842,7 +842,7 @@ variants:{other_years:[
  vcn:"", vcnSource:"unconfirmed", vhk:"2004", vhkSource:"product-page",
  styleTags:["白中白","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/charles-heidsieck-blanc-des-millenaires.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
  hk:{p:1680, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/", date:"2026-12-01", spec:"750ml · 2004", note:"有货；满 HK$1,000 免运；非直达商品页"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Blanc des Millénaires 现货页"}
@@ -868,7 +868,7 @@ variants:{other_years:[
  vcn:"", vcnSource:"unconfirmed", vhk:"2008", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/lanson-black-label.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
  hk:{p:1280, m:"RNG Wine", url:"https://www.rngwine.com/products/lanson-noble-cuvee-brut-millesime-2008-rp93", date:"2026-12-01", spec:"750ml · 2008", note:"有货；直达商品页（2026-12-12 核实）"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Noble Cuvée 现货页"}
@@ -916,7 +916,7 @@ variants:{other_years:[
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"RM", bottleSize:750, special:"",
  image:"images/egly-ouriet-les-premices.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到 Les Prémices 现货页（京东仅见 Les Vignes de Bisseuil ¥1,599，非同一酒款）"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · Les Prémices 现货页（京东仅见 Les Vignes de Bisseuil ¥1,599，非同一酒款）"},
  hk:{p:530, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/egly-ouriet-les-premices-brut", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东第三方所售 ¥1,599 为 Les Vignes de Bisseuil 一级园，非 Les Prémices，不可混用"}
@@ -938,7 +938,7 @@ variants:{other_years:[
  vcn:"", vhk:"",
  styleTags:["白中白"], producerType:"RM", bottleSize:750, special:"",
  image:"images/larmandier-bernier-latitude.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
  hk:{p:490, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut", date:"2026-12-07", spec:"750ml", note:"2026-12-07 复核：Ten Cellars 已缺货且不标价，原 HK$395 无法下单；Lyndhurst 现货 HK$490（WA 91）；满 HK$1,000 免运"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Latitude 现货页"}
@@ -960,7 +960,7 @@ variants:{other_years:[
  vcn:"", vhk:"2018",
  styleTags:["混酿","年份"], producerType:"RM", bottleSize:750, special:"",
  image:"images/georges-laval-les-chenes.svg", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：本次未取得可核验的内地现货商品页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 本次未取得可核验的内地现货商品页"},
  hk:{p:2280, m:"Cuvees", url:"https://www.cuvees.com/shop/wine-sparkling-5/laval04-nv-0750-georges-laval-premier-cru-brut-nature-les-chenes-2018-5258", date:"2026-12-12", spec:"750ml · 2018", note:"2026-12-12 实测直达页 HK$2,280；原 Vynluna HK$2,470 已下架（站内搜索无此商品）"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
@@ -983,7 +983,7 @@ variants:{other_years:[
  vcn:"", vhk:"2018",
  styleTags:["黑中白","年份"], producerType:"RM", bottleSize:750, special:"",
  image:"images/cedric-bouchard-roses-de-jeanne.png", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：内地由红樽坊代理，公开渠道无标价现货页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地由红樽坊代理，公开渠道无标价现货页"},
  hk:{p:1620, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard", date:"2026-12-01", spec:"750ml · 2018", note:"有货 6 支；非直达商品页（酒庄页）"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
@@ -1006,7 +1006,7 @@ variants:{other_years:[
  vcn:"", vhk:"",
  styleTags:["黑中白"], producerType:"RM", bottleSize:750, special:"",
  image:"images/savart-louverture.png", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：酒庄约 70% 产量仅在法国境内销售"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 酒庄约 70% 产量仅在法国境内销售"},
  hk:{p:490, m:"Burgundy Cave", url:"https://burgundycave.com/products/frederic-savart-louverture-blanc-de-noirs-premier-cru-brut-nv-1-75cl", date:"2026-12-01", spec:"750ml", note:"有货 24 支；直达商品页"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
@@ -1029,7 +1029,7 @@ variants:{other_years:[
  vcn:"", vhk:"",
  styleTags:["白中白"], producerType:"RM", bottleSize:750, special:"",
  image:"images/pierre-peters-reserve-oger.png",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到稳定公开一手零售价（仅见限时闪购 5XX 元，无公开商品页）"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 仅见限时闪购 5XX 元，无公开商品页"},
  hk:{p:0, m:"", url:"", date:"2026-12-01", spec:"", note:"未查到单支公开报价；仅见 12 支整箱与 Cuvée de Réserve 混列报价，无法确认单支价"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫；仅见微信闪购文（限时价，无公开商品页），按规则不计入"}
@@ -1050,7 +1050,7 @@ variants:{other_years:[
  vcn:"", vhk:"2019",
  styleTags:["白中白","年份"], producerType:"RM", bottleSize:750, special:"",
  image:"images/ulysse-collin-les-pierrieres.svg", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：本次未取得可核验的内地现货商品页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 本次未取得可核验的内地现货商品页"},
  hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"已下架：2026-12-12 核实 y18.hk / Vynluna 两个 url 均 404，站内搜索无此商品，不作在售价"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
@@ -1083,7 +1083,7 @@ variants:{other_years:[
  vcn:"", vhk:"743",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/jacquesson-cuvee-743.png", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：内地仅见第三方“¥1,650 起”，且为 Dizy Terres Rouges 单一园，非本款"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地仅见第三方“¥1,650 起”，且为 Dizy Terres Rouges 单一园，非本款"},
  hk:{p:850, m:"Kerry Wines", url:"https://www.kerrywines.com/catalog/category/view/id/1521/?wine_winery=6652", date:"2026-12-07", spec:"750ml", note:"2026-12-07 复核：743 Dégorgement Tardif 特价 HK$850（原价 HK$948）；原记录 HK$400 已失效；非直达商品页"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"淘宝第三方“¥1,650 起”为 Dizy Terres Rouges 单一园，非 Cuvée 743，不可核验库存，不采用"}
@@ -1122,7 +1122,7 @@ variants:{other_years:[
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"RM", bottleSize:750, special:"",
  image:"images/roger-coulon-heri-hodie.png", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到：本次未取得可核验的内地现货商品页"},
+ cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 本次未取得可核验的内地现货商品页"},
  hk:{p:450, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/roger-coulon-heri-hodie-1er-cru-extra-brut", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
