@@ -130,8 +130,9 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 ## 五、每日流程
 
 1. **开工**：跑 §一 的 import 验证；确认今天日期
-2. **一键采集**：`"$SYS" scrap_collect.py --tier all`（A+B 自动跑，脚本统一用 StealthyFetcher，站间 2s 防限流）
-3. **出变动对照**：`"$SYS" diff_collect.py --today collect_scrapling_<今天>_all.json --prev collect_scrapling_<昨天>_all.json`（比两份 JSON 得涨跌清单）
+2. **每日采集（主价快档）**：`"$SYS" scrap_collect.py --tier ac`（A+C 并行，**约 70 秒**，采 A 类主价 + C 类商品页）
+   - **B 类渠道参考价隔天或周末补**：`"$SYS" scrap_collect.py --tier all`（A+B+C 并行约 2 分 40 秒）。B 类 78 条多为渠道参考价（不入库），不必每天跑
+3. **出变动对照**：`"$SYS" diff_collect.py --today collect_scrapling_<今天>_ac.json --prev collect_scrapling_<昨天>_ac.json`（比两份 JSON 得涨跌清单）
 4. **出报告**：`每日采集_<日期>.md`（结构见 §六，变动清单直接用 diff 输出）
 5. **留档**：`collect_scrapling_<日期>_<tier>.json`（脚本自动写 `_batch1/`）作次日对比基线
 
@@ -177,10 +178,11 @@ $PIP install playwright patchright browserforge playwright-blocker apify-fingerp
 ```bash
 SYS="C:/Users/123/.workbuddy/binaries/python/versions/3.13.12/python"
 cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
-"$SYS" scrap_collect.py --tier A       # A 类 4 站 Shopify，约 75 秒
+"$SYS" scrap_collect.py --tier ac      # ★每日主价快档：A+C 并行，约 1 分钟（跳过 B 渠道参考价）
+"$SYS" scrap_collect.py --tier A       # A 类 4 站 Shopify，约 50-75 秒
 "$SYS" scrap_collect.py --tier B       # B 类 VGC 6 页，并发3 约 93 秒
 "$SYS" scrap_collect.py --tier C       # C 类全量 24 url，约 1 分 45 秒
-"$SYS" scrap_collect.py --tier all     # A+B+C 三档并行，约 2 分 40 秒
+"$SYS" scrap_collect.py --tier all     # A+B+C 三档并行，约 2 分 40 秒（隔天或周末跑一次）
 # 可选 --date YYYY-MM-DD / --out 自定义输出
 ```
 
@@ -190,7 +192,8 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 | A 类 | 4 站全 200（含旧方案限流的 hkonlinewineshop/kingswine），命中 **17 条**（KW 已修勃艮第误命中） | 50-75 秒 | 0 |
 | B 类 | VGC 6 页全采，命中 **78 条**（老年份/OWC 全标待核） | **93 秒**（并发3；串行 3.5 分钟） | 0 |
 | C 类 | **全部 24 个 url，命中 41 条**（Shopify 支 35 + 通用支 6） | **1 分 44 秒** | 6（见下） |
-| **`--tier all`** | **136 条**（A17+B78+C41） | **2 分 42 秒**（三档并行；串行 5-6 分钟） | 9 |
+| **`--tier ac`** ★ | **58 条**（A17+C41，跳过 B） | **70 秒** | 9 |
+| `--tier all` | **136 条**（A17+B78+C41） | **2 分 42 秒**（三档并行；串行 5-6 分钟） | 9 |
 
 > **并发策略（2026-12-12 实测）**：B 类 `AsyncStealthySession(max_pages=3)` 并发抓 6 页，3.5 分钟→93 秒，卡片数与串行一致；`--tier all` 用 `ThreadPoolExecutor(3)` 让 A/B/C 三档同时跑（不同域名无冲突），总时长取 max 而非 sum。实测 136 条数据完全一致。
 > **已实测不可行**（别再试）：VGC 静态 Fetcher（403）、关 solve_cloudflare（403）、StealthySession 复用（拿不到渲染后 DOM，卡片 0）。

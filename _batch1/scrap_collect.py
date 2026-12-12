@@ -7,6 +7,7 @@ scrap_collect.py —— 香槟比价站每日采集（Scrapling 版）
   "$SYS" scrap_collect.py --tier A          # A 类 Shopify（4 站）
   "$SYS" scrap_collect.py --tier B          # B 类 VGC portfolio（6 页）
   "$SYS" scrap_collect.py --tier C          # C 类商品页（从 data.js 读 url，--max-urls 限量）
+  "$SYS" scrap_collect.py --tier ac         # A+C 并行（每日主价快档，约 1 分钟，跳过 B 渠道参考价）
   "$SYS" scrap_collect.py --tier all        # A+B+C，出一份 JSON
   "$SYS" scrap_collect.py --tier C --max-urls 6 --date 2026-12-12
 输出：collect_scrapling_<日期>_<tier>.json（默认写本脚本同目录）
@@ -353,7 +354,8 @@ def collect_c(day, max_urls, force=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tier", default="A", choices=["A", "B", "C", "all"], help="采集类别")
+    ap.add_argument("--tier", default="A", choices=["A", "B", "C", "all", "ac"],
+                    help="采集类别：ac=A+C 并行（每日主价快档，跳过 B 类渠道参考价）")
     ap.add_argument("--date", default=TODAY, help="查询日期 YYYY-MM-DD（默认今天）")
     ap.add_argument("--out", default=None, help="输出 JSON 路径")
     ap.add_argument("--max-urls", type=int, default=12, help="C 类最多采几个商品页（默认12）")
@@ -366,17 +368,19 @@ def main():
     print("  scrapling import OK", flush=True)
 
     products, gaps = [], []
-    if args.tier == "all":
-        # 三档并行（A/B/C 不同域名无冲突，总时长 = max 而非 sum）
+    if args.tier in ("all", "ac"):
+        # 并行（不同域名无冲突，总时长 = max 而非 sum）；ac 档跳过 B 类渠道参考价
         from concurrent.futures import ThreadPoolExecutor
         t0 = time.time()
         with ThreadPoolExecutor(max_workers=3) as ex:
             fa = ex.submit(collect_a, day)
-            fb = ex.submit(collect_b, day)
             fc = ex.submit(collect_c, day, args.max_urls, args.force_c)
-            a, ga = fa.result(); b, gb = fb.result(); c, gc = fc.result()
+            fb = ex.submit(collect_b, day) if args.tier == "all" else None
+            a, ga = fa.result(); c, gc = fc.result()
+            b, gb = fb.result() if fb else ([], [])
         products += a + b + c; gaps += ga + gb + gc
-        print(f"  [并行] A{len(a)}+B{len(b)}+C{len(c)} 条，总耗时 {time.time()-t0:.0f}s", flush=True)
+        tag = f"A{len(a)}+B{len(b)}+C{len(c)}" if args.tier == "all" else f"A{len(a)}+C{len(c)}（跳过B）"
+        print(f"  [并行] {tag} 条，总耗时 {time.time()-t0:.0f}s", flush=True)
     else:
         if args.tier == "A":
             a, g = collect_a(day); products += a; gaps += g
