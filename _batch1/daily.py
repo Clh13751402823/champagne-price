@@ -30,7 +30,7 @@ def find_prev(day, tier):
     cands = []
     for p in glob.glob(pat):
         m = re.search(r"collect_scrapling_(\d{4}-\d{2}-\d{2})_", os.path.basename(p))
-        if m and m.group(1) != day:
+        if m and m.group(1) < day:  # 只取早于当天的（排除当天重跑 + 未来日期）
             cands.append((m.group(1), p))
     if not cands:
         return None, None
