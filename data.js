@@ -654,12 +654,12 @@ const D = [
 {
  id:"dom-perignon-p2", group:"B", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
- cuvee_en:"P2 · Plénitude 2", cuvee_cn:"P2 二度绽放", vintage:"2006（另有 2008 / 2000）",
- vcn:"", vcnSource:"unconfirmed", vhk:"2006", vhkSource:"product-page",
+ cuvee_en:"P2 · Plénitude 2", cuvee_cn:"P2 二度绽放", vintage:"2008（另有 1999 / 2000 / 2003）",
+ vcn:"", vcnSource:"unconfirmed", vhk:"2008", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.png",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"未查到有货报价：亿点免税 ¥3,052.37（礼盒）标注无货，¥3,385 库存待确认"},
- hk:{p:4970, m:"Watson's Wine", url:"https://www.watsonswine.com/zh-hk/wine/dom-perignon-p2-vintage-2008-with-gift-box/p/BP_401846", date:"2026-12-12", spec:"750ml · 2008 礼盒", note:"2026-12-12 实测 P2 Vintage 2008 带礼盒 HK$4,970（标题校验 2/2）；原 2006 页面已下架"},
+ hk:{p:3855, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-2008.html", date:"2026-12-12", spec:"750ml · 2008", note:"2026-12-12 主价改真实最低 HK$3,855（原 4,970 为 Watson's 礼盒价，非最低）；其他年份 1999/2000/2003 见 offers"},
  cn_offers:[
    {p:"¥3,052.37（无货）", ch:"亿点免税 billiondf（跨境保税）", spec:"750ml 礼盒 · P2", tax:"包邮包税", stock:"无货", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-01", note:"无货，不计入最低价"},
    {p:"¥3,385", ch:"亿点免税 billiondf", spec:"750ml · P2", tax:"包邮包税", stock:"库存待确认", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-01", note:"页面未明确现货，需人工确认后使用"},
@@ -669,7 +669,11 @@ const D = [
    {p:"已下架", ch:"屈臣氏酒窖 Watson's Wine", spec:"750ml · 2006 礼盒", tax:"—", stock:"已下架（Item No Longer Available）", url:"https://www.watsonswine.com/en/wine/dom-perignon-p2-vintage-2006-with-gift-box-/p/BP_337943", date:"2026-12-07", note:"2026-12-07 复核：商品已停售"},
    {p:"HK$3,855", ch:"Millesima Hong Kong", spec:"750ml · 2008", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-2008.html", date:"2026-12-01", note:"2008 礼盒装 HK$3,939；2000 年 HK$4,432"},
    {p:"HK$3,880", ch:"RNG Wine", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"原价 HK$4,380，现价 HK$3,880"},
- {p:"HK$4,080", ch:"Burgundy Cave", spec:"750ml · 2008 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/dom-perignon-p2-plenitude-brut-gift-box-2008-1-75cl", date:"2026-12-09", note:"2008 礼盒装，补空缺；直达商品页 "}
+ {p:"HK$4,080", ch:"Burgundy Cave", spec:"750ml · 2008 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/dom-perignon-p2-plenitude-brut-gift-box-2008-1-75cl", date:"2026-12-09", note:"2008 礼盒装，补空缺；直达商品页 "},
+   {p:"HK$3,710", ch:"Vintage Grand Cru", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2008", date:"2026-12-12", note:"渠道参考价（B 类）"},
+   {p:"HK$3,300", ch:"Vintage Grand Cru", spec:"750ml · 2003", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2003", date:"2026-12-12", note:"不同年份 2003；渠道参考价"},
+   {p:"HK$3,520", ch:"Vintage Grand Cru", spec:"750ml · 2000", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2000", date:"2026-12-12", note:"不同年份 2000；渠道参考价"},
+   {p:"HK$5,050", ch:"Ginsberg Chan", spec:"750ml · 1999（标题1999 / handle 2001，年份存疑）", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/dom-perignon-p2-2001", date:"2026-12-12", note:"不同年份 1999；标题与 handle 年份不一致，下单前核实"}
  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */

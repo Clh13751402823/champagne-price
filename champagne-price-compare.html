@@ -939,6 +939,26 @@ function priceRows(it){
   const mo = it.mo || { p:0, currency:"MOP" };
   const moCNY = mo.p ? mo.p * FX : 0;
 
+  /* 2026-12-12：多报价摘要。原来 hk_offers 只在「明细」展开里，用户以为"其他年份没显示"。
+     现在价格行下面直接给一行：另有 N 个报价 · 最低–最高 · 含哪些年份 */
+  const offSummary = (arr, curLabel) => {
+    if(!arr || arr.length < 2) return "";
+    const valid = arr.filter(o => o.p && !/下架|无货/.test((o.stock||"") + (o.p||"")));
+    if(valid.length < 2) return "";
+    const ps = valid.map(o => parseFloat(String(o.p).replace(/[^\d.]/g, ""))).filter(v => v > 0);
+    if(!ps.length) return "";
+    const lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+    const yrs = [];
+    valid.forEach(o => {
+      const m = String(o.spec||"").match(/(19|20)\d{2}/);
+      if(m && yrs.indexOf(m[0]) < 0) yrs.push(m[0]);
+    });
+    yrs.sort();
+    const yrTxt = yrs.length > 1 ? " · 含 " + yrs.join("/") + " 年份" : "";
+    return '<div class="dnote">另有 ' + (valid.length - 1) + ' 个报价 · ' + curLabel + money(lo) +
+           '–' + money(hi) + yrTxt + '（点「明细」看全部）</div>';
+  };
+
   /* MO: 三地最低价地区（仅用于移动端默认展开，不生成跨地价差结论）
      FIX: P2-2 已符合，此处补注释说明——primary 只在 p>0 中选最低，p===0 不参与；三地全为 0 时 primary 为空串，三行均不带 primary 类 */
   const vals = { cn: it.cn.p || 0, hk: hkCNY(it), mo: moCNY };
@@ -990,6 +1010,7 @@ function priceRows(it){
         '<span class="dom">'+hkHost+'</span><span class="pdate">'+esc(it.hk.date)+'</span>'+
         '<a class="btn sec" href="'+priceSearchUrl+'" target="_blank" rel="noopener noreferrer">price.com.hk 更多报价 ↗</a>'+
       '</div>'+
+      offSummary(it.hk_offers, "HK$") +
       '<div class="ch">'+esc(it.hk.m)+'</div>'+
       (it.hk.note?'<div class="dnote">'+esc(it.hk.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else {
