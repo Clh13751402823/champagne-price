@@ -178,18 +178,22 @@ $PIP install playwright patchright browserforge playwright-blocker apify-fingerp
 SYS="C:/Users/123/.workbuddy/binaries/python/versions/3.13.12/python"
 cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 "$SYS" scrap_collect.py --tier A       # A 类 4 站 Shopify，约 75 秒
-"$SYS" scrap_collect.py --tier B       # B 类 VGC 6 页，约 4.5 分钟
-"$SYS" scrap_collect.py --tier C --max-urls 6   # C 类商品页，约 15-20 分钟（慢，限量）
-"$SYS" scrap_collect.py --tier all     # A+B+C 一起
+"$SYS" scrap_collect.py --tier B       # B 类 VGC 6 页，并发3 约 93 秒
+"$SYS" scrap_collect.py --tier C       # C 类全量 24 url，约 1 分 45 秒
+"$SYS" scrap_collect.py --tier all     # A+B+C 三档并行，约 2 分 40 秒
 # 可选 --date YYYY-MM-DD / --out 自定义输出
 ```
 
 **实测结果（2026-12-12）**：
 | 档 | 结果 | 耗时 | 缺口 |
 |---|---|---|---|
-| A 类 | 4 站全 200（含旧方案限流的 hkonlinewineshop/kingswine），命中 **17 条**（KW 已修勃艮第误命中） | 76 秒 | 0 |
-| B 类 | VGC 6 页全采，命中 **78 条**（老年份/OWC 全标待核） | 4.5 分钟 | 0 |
+| A 类 | 4 站全 200（含旧方案限流的 hkonlinewineshop/kingswine），命中 **17 条**（KW 已修勃艮第误命中） | 50-75 秒 | 0 |
+| B 类 | VGC 6 页全采，命中 **78 条**（老年份/OWC 全标待核） | **93 秒**（并发3；串行 3.5 分钟） | 0 |
 | C 类 | **全部 24 个 url，命中 41 条**（Shopify 支 35 + 通用支 6） | **1 分 44 秒** | 6（见下） |
+| **`--tier all`** | **136 条**（A17+B78+C41） | **2 分 42 秒**（三档并行；串行 5-6 分钟） | 9 |
+
+> **并发策略（2026-12-12 实测）**：B 类 `AsyncStealthySession(max_pages=3)` 并发抓 6 页，3.5 分钟→93 秒，卡片数与串行一致；`--tier all` 用 `ThreadPoolExecutor(3)` 让 A/B/C 三档同时跑（不同域名无冲突），总时长取 max 而非 sum。实测 136 条数据完全一致。
+> **已实测不可行**（别再试）：VGC 静态 Fetcher（403）、关 solve_cloudflare（403）、StealthySession 复用（拿不到渲染后 DOM，卡片 0）。
 
 **C 类三层优化（2026-12-12，从 10 分钟/4 页 → 1 分 44 秒/全量）**：
 1. **Shopify 支走 products.json**：`lyndhurstwine.com`（8 个 url）、`burgundycave.com`（1 个）实测都是 Shopify，`/products.json` 一次拿 250 产品（4-10 秒），不再逐页。命中 35 条，价格字段直接来自 JSON（最可靠）。

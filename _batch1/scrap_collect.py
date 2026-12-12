@@ -176,48 +176,63 @@ def collect_a(day):
     return out, gaps
 
 
-def collect_b(day):
-    """B 类 VGC：portfolio 卡片 → href(slug)+price，KW 过滤（fast 模式：实测单页 189s→35s）"""
-    out, gaps = [], []
-    for i, url in enumerate(VGC_PAGES, 1):
-        t = time.time()
+def _parse_vgc(cards, day):
+    """VGC 卡片解析（纯 CPU，供并发 worker 调用）"""
+    hits, seen = [], set()
+    for c in cards:
+        links = c.css('a[href^="/wines/"]')
+        if not links:
+            continue
+        href = links[0].attrib.get("href", "")
+        if href in seen:
+            continue
+        seen.add(href)
+        slug = href.split("/wines/")[-1]
+        if not KW.search(slug):
+            continue
+        pe = c.css("[class*=price]")
+        price_txt = " ".join((pe[0].text or "").split()) if pe else ""
+        if not price_txt:
+            continue
+        note = "VGC 目录页非直达商品页；老年份/OWC 口径待核，不按一手单瓶入库"
+        if re.search(r"owc|magnum|198\d|199\d", slug, re.I):
+            note += "；疑似整箱/老年份，标待核"
+        clean_slug = re.sub(r"^\d+-", "", slug)
+        hits.append({
+            "site": "vintagegrandcru.com", "title": clean_slug.replace("-", " "),
+            "price": price_txt, "url": "https://www.vintagegrandcru.com" + href,
+            "available": True, "sourceType": "channel", "date": day, "note": note,
+        })
+    return hits
+
+
+def collect_b(day, concurrency=3):
+    """B 类 VGC：并发 3 抓 6 页（实测串行 3.5 分钟 → 93 秒，卡片数与串行一致）"""
+    import asyncio
+    from scrapling.fetchers import AsyncStealthySession
+
+    async def worker(session, url, page_no):
+        t0 = time.time()
         try:
-            r = stealth(url, timeout=90000, wait=800, fast=True)
+            r = await session.fetch(url, timeout=90000)
             cards = r.css(".product-row, .tabular-card")
-            hits = []
-            seen = set()
-            for c in cards:
-                links = c.css('a[href^="/wines/"]')
-                if not links:
-                    continue
-                href = links[0].attrib.get("href", "")
-                if href in seen:
-                    continue
-                seen.add(href)
-                slug = href.split("/wines/")[-1]
-                if not KW.search(slug):
-                    continue
-                pe = c.css("[class*=price]")
-                price_txt = " ".join((pe[0].text or "").split()) if pe else ""
-                if not price_txt:
-                    continue
-                note = "VGC 目录页非直达商品页；老年份/OWC 口径待核，不按一手单瓶入库"
-                if re.search(r"owc|magnum|198\d|199\d", slug, re.I):
-                    note += "；疑似整箱/老年份，标待核"
-                clean_slug = re.sub(r"^\d+-", "", slug)  # 去掉 VGC 产品 ID 前缀
-                hits.append({
-                    "site": "vintagegrandcru.com", "title": clean_slug.replace("-", " "),
-                    "price": price_txt,
-                    "url": "https://www.vintagegrandcru.com" + href,
-                    "available": True, "sourceType": "channel",
-                    "date": day, "note": note,
-                })
-            out.extend(hits)
-            print(f"  [B] page {i}: {len(cards)} 卡 → 命中 {len(hits)} ({time.time()-t:.0f}s)", flush=True)
+            return page_no, _parse_vgc(cards, day), len(cards), time.time() - t0, None
         except Exception as e:
-            gaps.append({"channel": f"VGC page {i}", "tier": "B", "reason": str(e)[:120]})
-            print(f"  [B] page {i}: FAIL {str(e)[:80]}", flush=True)
-        time.sleep(2)
+            return page_no, [], 0, time.time() - t0, str(e)[:110]
+
+    async def run():
+        async with AsyncStealthySession(headless=True, max_pages=concurrency, solve_cloudflare=True,
+                                        disable_resources=True, block_ads=True, useragent=UA) as s:
+            return await asyncio.gather(*(worker(s, u, i) for i, u in enumerate(VGC_PAGES, 1)))
+
+    out, gaps = [], []
+    for page_no, hits, ncards, secs, err in asyncio.run(run()):
+        if err:
+            gaps.append({"channel": f"VGC page {page_no}", "tier": "B", "reason": err})
+            print(f"  [B] page {page_no}: FAIL {err[:60]} ({secs:.0f}s)", flush=True)
+        else:
+            out.extend(hits)
+            print(f"  [B] page {page_no}: {ncards} 卡 → 命中 {len(hits)} ({secs:.0f}s)", flush=True)
     return out, gaps
 
 
@@ -351,12 +366,24 @@ def main():
     print("  scrapling import OK", flush=True)
 
     products, gaps = [], []
-    if args.tier in ("A", "all"):
-        a, g = collect_a(day); products += a; gaps += g
-    if args.tier in ("B", "all"):
-        b, g = collect_b(day); products += b; gaps += g
-    if args.tier in ("C", "all"):
-        c, g = collect_c(day, args.max_urls, args.force_c); products += c; gaps += g
+    if args.tier == "all":
+        # 三档并行（A/B/C 不同域名无冲突，总时长 = max 而非 sum）
+        from concurrent.futures import ThreadPoolExecutor
+        t0 = time.time()
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            fa = ex.submit(collect_a, day)
+            fb = ex.submit(collect_b, day)
+            fc = ex.submit(collect_c, day, args.max_urls, args.force_c)
+            a, ga = fa.result(); b, gb = fb.result(); c, gc = fc.result()
+        products += a + b + c; gaps += ga + gb + gc
+        print(f"  [并行] A{len(a)}+B{len(b)}+C{len(c)} 条，总耗时 {time.time()-t0:.0f}s", flush=True)
+    else:
+        if args.tier == "A":
+            a, g = collect_a(day); products += a; gaps += g
+        elif args.tier == "B":
+            b, g = collect_b(day); products += b; gaps += g
+        else:
+            c, g = collect_c(day, args.max_urls, args.force_c); products += c; gaps += g
 
     out = args.out or os.path.join(HERE, f"collect_scrapling_{day}_{args.tier}.json")
     payload = {
