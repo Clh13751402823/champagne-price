@@ -701,6 +701,48 @@ const D = [
  notes:"不同年份（2013/2014）分别列示。"
 },
 {
+ id:"veuve-clicquot-vintage", group:"B", tier:"", status:"ok",
+ house_en:"Veuve Clicquot", house_cn:"凯歌", cuvee_en:"Vintage Brut", cuvee_cn:"年份香槟",
+ vintage:"2015", vcn:"", vhk:"2015", vhkSource:"product-page",
+ styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/veuve-clicquot-yellow-label.png",
+ cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"未查到：内地无可核验现货页"},
+ hk:{p:560, m:"Maison One", url:"https://hk.maisonone.com/products/veuve-clicquot-vintage-2015", date:"2026-12-12", spec:"750ml · 2015", note:"2026-12-12 实测 products.json 有货 HK$560"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+ hk_offers:[{p:"HK$560", ch:"Maison One", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://hk.maisonone.com/products/veuve-clicquot-vintage-2015", date:"2026-12-12", note:"2026-12-12 实测"}],
+ notes:"年份香槟，2015 年（另有其他年份分别列示）。"
+},
+{
+ id:"veuve-clicquot-vintage-rose", group:"B", tier:"", status:"ok",
+ house_en:"Veuve Clicquot", house_cn:"凯歌", cuvee_en:"Vintage Rosé", cuvee_cn:"年份桃红",
+ vintage:"2015", vcn:"", vhk:"2015", vhkSource:"product-page",
+ styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/veuve-clicquot-yellow-label.png",
+ cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"未查到：内地无可核验现货页"},
+ hk:{p:605, m:"Maison One", url:"https://hk.maisonone.com/products/veuve-clicquot-vintage-rose-2015", date:"2026-12-12", spec:"750ml · 2015", note:"2026-12-12 实测 products.json 有货 HK$605"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+ hk_offers:[{p:"HK$605", ch:"Maison One", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://hk.maisonone.com/products/veuve-clicquot-vintage-rose-2015", date:"2026-12-12", note:"2026-12-12 实测"}],
+ notes:"年份桃红。桃红无对应 styleTag，按既有约定归入「混酿」。"
+},
+{
+ id:"veuve-clicquot-la-grande-dame-rose", group:"B", tier:"", status:"ok",
+ house_en:"Veuve Clicquot", house_cn:"凯歌", cuvee_en:"La Grande Dame Rosé", cuvee_cn:"贵妇桃红",
+ vintage:"2012（另有 2006）", vcn:"", vhk:"2012", vhkSource:"product-page",
+ styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
+ image:"images/veuve-clicquot-la-grande-dame.png",
+ cn:{p:0, ch:"", url:"", date:"2026-12-12", spec:"", note:"未查到：内地无可核验现货页"},
+ hk:{p:2005, m:"Maison One", url:"https://hk.maisonone.com/products/veuve-clicquot-la-grande-dame-2012-rose", date:"2026-12-12", spec:"750ml · 2012", note:"2026-12-12 实测 products.json 有货 HK$2,005；2006 年份 HK$1,920 见 offers"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
+ mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+ hk_offers:[{p:"HK$2,005", ch:"Maison One", spec:"750ml · 2012", tax:"按页面运费规则", stock:"有货", url:"https://hk.maisonone.com/products/veuve-clicquot-la-grande-dame-2012-rose", date:"2026-12-12", note:"2026-12-12 实测"},{p:"HK$1,920", ch:"Maison One", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://hk.maisonone.com/products/veuve-clicquot-la-grande-dame-2006-rose", date:"2026-12-12", note:"2026-12-12 实测；不同年份"}],
+ notes:"不同年份分别列示。2012 为主价口径，2006 在 offers。"
+},
+{
  id:"veuve-clicquot-la-grande-dame", group:"B", tier:"", status:"ok",
  house_en:"Veuve Clicquot", house_cn:"凯歌",
  cuvee_en:"La Grande Dame", cuvee_cn:"贵妇年份香槟", vintage:"2015（另有 2018 / 2008）",
@@ -1229,4 +1271,4 @@ const D = [
 ];
 
 /* EDIT_LOG：历史编辑备注留档（必修3 从展示字段迁出，不参与渲染） */
-const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"}];
+const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"}];
