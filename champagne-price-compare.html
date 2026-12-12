@@ -912,7 +912,7 @@ function diffHTML(it){
 
 function spark(it){
   const h = (typeof H !== "undefined" && H && H[it.id]) || null;
-  if(!h || h.length < 2) return "";
+  if(!h || h.length < 3) return ""; /* 2 点算不出趋势，只会有 0.0% 噪音 */
   const ps = h.map(x=>x[1]);
   const mn = Math.min.apply(null,ps), mx = Math.max.apply(null,ps);
   const rng = (mx - mn) || 1, W = 54, HH = 15;
@@ -1441,6 +1441,41 @@ function render(){
   if(state.view === "table"){
     $cv.innerHTML = "";
     $tv.innerHTML = tableHTML(sorted);
+    return;
+  }
+
+  /* 搜索有结果时：按酒庄聚合 + 组内价格升序（解决"同酒庄被 A/B/C 拆散，看不全"）
+     2026-12-12：搜 Krug 原来只显示 A 组 1 款，其余 4 款在 B 组要滚屏才看到；5 款价差 17 倍却无法横向比较 */
+  if(state.q && sorted.length >= 2){
+    const byHouse = {};
+    sorted.forEach(i=>{
+      const h = i.house_en || String(i.id).split("-")[0];
+      (byHouse[h] = byHouse[h] || []).push(i);
+    });
+    const priceOf = x => { const v = hkCNY(x); return v > 0 ? v : (x.cn.p || 0); }; // 排序用（统一折算 CNY）
+    const priceHKD = x => x.hk.p ? x.hk.p : (x.cn.p ? x.cn.p / FX : 0);            // 显示用（HKD 原值）
+    const houses = Object.keys(byHouse).sort((a,b)=>{
+      const A = byHouse[a], B = byHouse[b];
+      if(A.length !== B.length) return B.length - A.length;      // 款多的酒庄在前
+      const pa = Math.min.apply(null, A.map(priceOf).filter(v=>v>0)) || Infinity;
+      const pb = Math.min.apply(null, B.map(priceOf).filter(v=>v>0)) || Infinity;
+      return pa - pb;
+    });
+    let h2 = "";
+    houses.forEach(h=>{
+      const items = byHouse[h].slice().sort((x,y)=>(priceOf(x)||Infinity)-(priceOf(y)||Infinity));
+      const ps = items.map(priceHKD).filter(v=>v>0);
+      const lo = ps.length ? Math.min.apply(null, ps) : 0;
+      const hi = ps.length ? Math.max.apply(null, ps) : 0;
+      const span = (items.length > 1 && hi > lo) ? " · 价差 HK$"+money(lo)+"–"+money(hi) : "";
+      h2 += '<div class="group-head"><h2><span class="tag">'+esc(h)+'</span>'+
+        (items.length > 1 ? "按价格从低到高" : "")+
+        '<span class="badge" style="margin-left:auto">'+items.length+' 款'+span+'</span></h2>'+
+        (items.length > 1 ? '<p>同一酒庄的款按价格升序排列，便于横向比较；年份见各卡标题。</p>' : '')+'</div>';
+      h2 += '<div class="grid">'+items.map(cardHTML).join('')+'</div>';
+    });
+    $cv.innerHTML = h2;
+    $tv.innerHTML = "";
     return;
   }
 
