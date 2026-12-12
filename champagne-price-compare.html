@@ -941,7 +941,18 @@ function priceRows(it){
 
   /* 2026-12-12：多报价摘要。原来 hk_offers 只在「明细」展开里，用户以为"其他年份没显示"。
      现在价格行下面直接给一行：另有 N 个报价 · 最低–最高 · 含哪些年份 */
-  const offSummary = (arr, curLabel) => {
+  const offSummary = (it) => {
+    /* 2026-12-12：优先读 variants.other_years（结构化年份），没有再退回 hk_offers。
+       原来只读 offers，Krug/DP 这类"同款多年份"的年份梯度看不出来。 */
+    const vy = (((it.variants || {}).other_years) || []).filter(v => v && v.p > 0);
+    if(vy.length >= 2){
+      const ps = vy.map(v => v.p);
+      const lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+      const labels = vy.map(v => String(v.label || "")).filter(Boolean).sort();
+      return '<div class="dnote">另有 ' + (vy.length - 1) + ' 个年份 · HK$' + money(lo) + '–' + money(hi) +
+             ' · 含 ' + labels.join("/") + '（点「明细」看逐年报价与来源）</div>';
+    }
+    const arr = it.hk_offers;
     if(!arr || arr.length < 2) return "";
     const valid = arr.filter(o => o.p && !/下架|无货/.test((o.stock||"") + (o.p||"")));
     if(valid.length < 2) return "";
@@ -955,7 +966,7 @@ function priceRows(it){
     });
     yrs.sort();
     const yrTxt = yrs.length > 1 ? " · 含 " + yrs.join("/") + " 年份" : "";
-    return '<div class="dnote">另有 ' + (valid.length - 1) + ' 个报价 · ' + curLabel + money(lo) +
+    return '<div class="dnote">另有 ' + (valid.length - 1) + ' 个报价 · ' + "HK$" + money(lo) +
            '–' + money(hi) + yrTxt + '（点「明细」看全部）</div>';
   };
 
@@ -1010,7 +1021,7 @@ function priceRows(it){
         '<span class="dom">'+hkHost+'</span><span class="pdate">'+esc(it.hk.date)+'</span>'+
         '<a class="btn sec" href="'+priceSearchUrl+'" target="_blank" rel="noopener noreferrer">price.com.hk 更多报价 ↗</a>'+
       '</div>'+
-      offSummary(it.hk_offers, "HK$") +
+      offSummary(it) +
       '<div class="ch">'+esc(it.hk.m)+'</div>'+
       (it.hk.note?'<div class="dnote">'+esc(it.hk.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else {

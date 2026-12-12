@@ -579,7 +579,12 @@ const D = [
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
- notes:"按年份分别列示；内地无稳定公开一手零售渠道。"
+variants:{other_years:[
+   {kind:"year", label:"2013", p:2395, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-2013", urlType:"product", date:"2026-12-12", note:""},
+   {kind:"year", label:"2011", p:2390, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011", urlType:"product", date:"2026-12-12", note:"礼盒"},
+   {kind:"year", label:"2006", p:2650, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-2006", urlType:"product", date:"2026-12-12", note:""}
+  ], other_editions:[], related:[]},
+  notes:"按年份分别列示；内地无稳定公开一手零售渠道。"
 },
 {
  id:"krug-rose", group:"B", tier:"", status:"ok",
