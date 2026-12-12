@@ -130,11 +130,15 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 ## 五、每日流程
 
 1. **开工**：跑 §一 的 import 验证；确认今天日期
-2. **每日采集（主价快档）**：`"$SYS" scrap_collect.py --tier ac`（A+C 并行，**约 70 秒**，采 A 类主价 + C 类商品页）
-   - **B 类渠道参考价隔天或周末补**：`"$SYS" scrap_collect.py --tier all`（A+B+C 并行约 2 分 40 秒）。B 类 78 条多为渠道参考价（不入库），不必每天跑
-3. **出变动对照**：`"$SYS" diff_collect.py --today collect_scrapling_<今天>_ac.json --prev collect_scrapling_<昨天>_ac.json`（比两份 JSON 得涨跌清单）
-4. **出报告**：`每日采集_<日期>.md`（结构见 §六，变动清单直接用 diff 输出）
-5. **留档**：`collect_scrapling_<日期>_<tier>.json`（脚本自动写 `_batch1/`）作次日对比基线
+2. **一键完成（推荐）**：`"$SYS" daily.py`
+   - 自动做 4 件事：采集（默认 `ac` 档）→ 找上一份同档基线 → diff 涨跌 → 生成日报
+   - 产出：`_batch1/collect_scrapling_<日期>_ac.json`（次日基线）、`_batch1/diff_<日期>.md`（涨跌清单）、`每日采集_<日期>.md`（日报七节）
+   - 实测：**56-70 秒**跑完三步，58 条
+   - 变体：`daily.py --tier all`（含 B 类）、`--date 2026-12-13`、`--max-urls 24`、`--force-c`
+
+   **B 类渠道参考价隔天或周末补**：`"$SYS" daily.py --tier all`（A+B+C 并行约 2 分 40 秒）。B 类 78 条多为渠道参考价（不入库），不必每天跑
+3. **只补跑 diff**（已有采集 JSON 时）：`"$SYS" diff_collect.py --today collect_scrapling_<今天>_ac.json --prev collect_scrapling_<昨天>_ac.json`
+4. **人工收尾**：日报第七节「待人工复核」逐条看（消失/疑似下架、regex 兜底价）
 
 > 采集脚本 `scrap_collect.py` 输出 `collect_scrapling_<日期>_<tier>.json`；对比脚本 `diff_collect.py` 输出涨跌清单（见 §八）。参考 `每日采集_2026-12-11.md` 为报告格式基准（含变动清单/新增/下架/缺口/留档/待拍板七节）。
 >
@@ -226,6 +230,25 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 **脚本内置采集纪律**：KW 正则过滤香槟 + `NOT_CHAMPAGNE` 排除勃艮第/波尔多产区词（防 Comtes Lafon 误命中）；`available:false` 的 Sold 不入库；整箱/老年份 note 标待核；不编造 url；date 用实际查询日。
 
 > B 类实测含 Bouchard Ursules 2012/2013（VGC HK$3,620/2,860）——注意这是**渠道参考价**，Ursules 是否入库仍待拍板（线 A 边界：C 组 Batch 3）。
+
+### 一键日报脚本 `daily.py`（★每日就用这个）
+
+```bash
+"$SYS" daily.py                # 默认 ac 档：采集 + diff + 日报，一次跑完
+"$SYS" daily.py --tier all     # 含 B 类渠道参考价
+```
+
+自动产出三份：
+| 文件 | 内容 |
+|---|---|
+| `_batch1/collect_scrapling_<日期>_<tier>.json` | 原始数据（次日基线） |
+| `_batch1/diff_<日期>.md` | 涨/跌/新增/消失四段完整清单 |
+| `每日采集_<日期>.md` | 日报七节（概览/变动/新增/下架/缺口/留档/待复核） |
+
+基线自动找：`_batch1/` 下最近一份**同档**采集 JSON（排除当天）。首次运行无基线只出当日快照，次日自动开始对比。
+日报第二节变动清单直接来自 diff；第五节缺口来自采集 gaps（含 `C_SKIP` 跳过原因）；第七节列出需人工复核项。
+
+**实测（2026-12-12）**：ac 档 56-70 秒，58 条，日报 + diff 同时生成；diff 分支已验证（涨0/跌0/新增0/消失0/持平58）。
 
 ### 变动对比脚本 `diff_collect.py`
 

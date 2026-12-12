@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+daily.py —— 一条命令跑完每日采集 + diff 对比 + 生成日报
+用法：
+  SYS="C:/Users/123/.workbuddy/binaries/python/versions/3.13.12/python"
+  "$SYS" daily.py                    # 默认 ac 档（A+C 并行，约 70 秒）
+  "$SYS" daily.py --tier all         # 全量 A+B+C
+  "$SYS" daily.py --date 2026-12-13  # 指定日期（默认今天）
+产出：
+  _batch1/collect_scrapling_<日期>_<tier>.json   采集原始数据（次日基线）
+  _batch1/diff_<日期>.md                         纯涨跌清单
+  每日采集_<日期>.md                              日报（项目根目录，七节结构）
+基线：自动找 _batch1/ 下最近一次同档采集 JSON（排除当天）。
+"""
+import argparse, glob, json, os, re, sys, time
+from datetime import date as _date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import scrap_collect as sc
+from diff_collect import load, diff, parse_price, norm_title
+
+
+def find_prev(day, tier):
+    """找最近一次同档基线（排除当天），返回 (path, date_str) 或 (None, None)"""
+    pat = os.path.join(HERE, f"collect_scrapling_*_{tier}.json")
+    cands = []
+    for p in glob.glob(pat):
+        m = re.search(r"collect_scrapling_(\d{4}-\d{2}-\d{2})_", os.path.basename(p))
+        if m and m.group(1) != day:
+            cands.append((m.group(1), p))
+    if not cands:
+        return None, None
+    cands.sort()
+    return cands[-1][1], cands[-1][0]
+
+
+def run_collect(tier, day, max_urls, force_c):
+    """执行采集，返回 (products, gaps, seconds)"""
+    from concurrent.futures import ThreadPoolExecutor
+    t0 = time.time()
+    if tier in ("all", "ac"):
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            fa = ex.submit(sc.collect_a, day)
+            fc = ex.submit(sc.collect_c, day, max_urls, force_c)
+            fb = ex.submit(sc.collect_b, day) if tier == "all" else None
+            a, ga = fa.result(); c, gc = fc.result()
+            b, gb = fb.result() if fb else ([], [])
+        return a + b + c, ga + gb + gc, time.time() - t0
+    if tier == "A":
+        p, g = sc.collect_a(day)
+    elif tier == "B":
+        p, g = sc.collect_b(day)
+    else:
+        p, g = sc.collect_c(day, max_urls, force_c)
+    return p, g, time.time() - t0
+
+
+def write_diff_md(path, day, prev_day, rows, today_n, prev_n):
+    """涨跌清单 md"""
+    up, down, new, gone, flat = rows
+    L = [f"# 变动对比 · {day} vs {prev_day}", "",
+         f"> 今日 {today_n} 条 vs 基线 {prev_n} 条 ｜ 涨 {len(up)} / 跌 {len(down)} / 新增 {len(new)} / 消失 {len(gone)} / 持平 {len(flat)}", ""]
+    L += [f"## 一、涨（{len(up)}）", ""]
+    if up:
+        L += ["| 渠道 | 酒款 | 旧价 → 新价 | 幅度 | url |", "|---|---|---|---|---|"]
+        for p, pp, tp, pct in sorted(up, key=lambda x: -(x[3] or 0)):
+            L.append(f"| {p.get('site')} | {p.get('title','')[:40]} | {pp} → {tp} | {pct:+}% | {p.get('url','')} |")
+    else:
+        L.append("无")
+    L += ["", f"## 二、跌（{len(down)}）", ""]
+    if down:
+        L += ["| 渠道 | 酒款 | 旧价 → 新价 | 幅度 | url |", "|---|---|---|---|---|"]
+        for p, pp, tp, pct in sorted(down, key=lambda x: (x[3] or 0)):
+            L.append(f"| {p.get('site')} | {p.get('title','')[:40]} | {pp} → {tp} | {pct:+}% | {p.get('url','')} |")
+    else:
+        L.append("无")
+    L += ["", f"## 三、新增在售（{len(new)}）", ""]
+    if new:
+        L += ["| 渠道 | 酒款 | 今日价 | url |", "|---|---|---|---|"]
+        for p, tp in new:
+            L.append(f"| {p.get('site')} | {p.get('title','')[:40]} | {tp} | {p.get('url','')} |")
+    else:
+        L.append("无")
+    L += ["", f"## 四、消失 / 疑似下架（{len(gone)}）", "",
+          "> 基线有、今日无。**需人工复核**：可能是下架，也可能是采集失败（见缺口）。", ""]
+    if gone:
+        L += ["| 渠道 | 酒款 | 基线 url |", "|---|---|---|"]
+        for p in gone:
+            L.append(f"| {p.get('site')} | {p.get('title','')[:40]} | {p.get('url','')} |")
+    else:
+        L.append("无")
+    with open(path, "w", encoding="utf8") as f:
+        f.write("\n".join(L) + "\n")
+
+
+def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, rows):
+    """日报（七节，对齐 每日采集_2026-12-11.md 结构）"""
+    up, down, new, gone, flat = rows if rows else ([], [], [], [], [])
+    by_site = {}
+    for p in products:
+        by_site[p["site"]] = by_site.get(p["site"], 0) + 1
+    methods = {}
+    for p in products:
+        m = (re.search(r"\((json-ld|inline-json|regex)\)", p.get("note", "")) or [None, "products.json"])[1]
+        methods[m] = methods.get(m, 0) + 1
+    L = [f"# 每日采集报告 · {day}", "",
+         f"> 档位：`--tier {tier}`（{tier_label}）｜ 耗时 {secs:.0f} 秒 ｜ 命中 {len(products)} 条 ｜ 缺口 {len(gaps)}",
+         f"> 基线：{prev_day or '无（首次采集，仅出当日快照）'}", "",
+         "## 一、采集概览", "",
+         "| 站点 | 条数 |", "|---|---|"]
+    for s, n in sorted(by_site.items(), key=lambda x: -x[1]):
+        L.append(f"| {s} | {n} |")
+    L += ["", f"价格提取方法分布：{json.dumps(methods, ensure_ascii=False)}",
+          "", "## 二、变动清单", ""]
+    if prev_day:
+        if up or down:
+            L += ["| 渠道 | 酒款 | 旧价 → 新价 | 幅度 | url |", "|---|---|---|---|---|"]
+            for p, pp, tp, pct in sorted(up, key=lambda x: -(x[3] or 0)):
+                L.append(f"| {p.get('site')} | {p.get('title','')[:38]} | {pp} → {tp} | **{pct:+}%** | {p.get('url','')} |")
+            for p, pp, tp, pct in sorted(down, key=lambda x: (x[3] or 0)):
+                L.append(f"| {p.get('site')} | {p.get('title','')[:38]} | {pp} → {tp} | {pct:+}% | {p.get('url','')} |")
+            L += ["", f"**确认变动：涨 {len(up)} / 跌 {len(down)}。** 完整清单见 `_batch1/diff_{day}.md`"]
+        else:
+            L.append(f"**本轮无涨跌**（涨 0 / 跌 0，持平/无法判 {len(flat)}）。")
+    else:
+        L.append("首次采集无基线，仅出当日快照。")
+    L += ["", f"## 三、新增在售（{len(new)}）", ""]
+    if new:
+        L += ["| 渠道 | 酒款 | 今日价 | url |", "|---|---|---|---|"]
+        for p, tp in new[:40]:
+            L.append(f"| {p.get('site')} | {p.get('title','')[:38]} | {tp} | {p.get('url','')} |")
+        if len(new) > 40:
+            L.append(f"| … | 其余 {len(new)-40} 条见 diff 文件 | | |")
+    else:
+        L.append("无")
+    L += ["", f"## 四、下架 / 无货（{len(gone)}）", "",
+          "> 基线有今日无，**需人工复核**（可能下架，也可能采集失败，对照第五节缺口）。", ""]
+    if gone:
+        L += ["| 渠道 | 酒款 |", "|---|---|"]
+        for p in gone[:30]:
+            L.append(f"| {p.get('site')} | {p.get('title','')[:40]} |")
+    else:
+        L.append("无")
+    L += ["", f"## 五、未采集 / 缺口（{len(gaps)}）", ""]
+    if gaps:
+        L += ["| 渠道 | 原因 |", "|---|---|"]
+        for g in gaps:
+            L.append(f"| {g.get('channel')} | {g.get('reason','')[:80]} |")
+    else:
+        L.append("无缺口")
+    L += ["", "## 六、原始数据留档（`_batch1/`）", "",
+          f"| 文件 | 内容 |", "|---|---|",
+          f"| `collect_scrapling_{day}_{tier}.json` | 今日 {len(products)} 条原始数据（次日基线） |",
+          f"| `diff_{day}.md` | 涨跌对比完整清单 |",
+          "", "## 七、待人工复核", "",
+          "1. 第四节的「消失/疑似下架」逐条核实（是下架还是采集失败）",
+          "2. `regex` 兜底提取的价格（note 已标注）下单前复核",
+          "3. C 类缺口（price.com.hk Turnstile 等）如需补采，见 SOP §八",
+          ]
+    with open(path, "w", encoding="utf8") as f:
+        f.write("\n".join(L) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tier", default="ac", choices=["ac", "all", "A", "B", "C"])
+    ap.add_argument("--date", default=_date.today().isoformat())
+    ap.add_argument("--max-urls", type=int, default=24)
+    ap.add_argument("--force-c", action="store_true")
+    args = ap.parse_args()
+    day = args.date
+    label = {"ac": "A+C 并行·每日主价快档", "all": "A+B+C 全量", "A": "A 类 Shopify",
+             "B": "B 类 VGC", "C": "C 类商品页"}[args.tier]
+
+    print(f"=== 每日采集 {day} · tier={args.tier}（{label}）===", flush=True)
+    products, gaps, secs = run_collect(args.tier, day, args.max_urls, args.force_c)
+
+    out = os.path.join(HERE, f"collect_scrapling_{day}_{args.tier}.json")
+    with open(out, "w", encoding="utf8") as f:
+        json.dump({"date": day, "source": f"scrapling_{args.tier}", "count": len(products),
+                   "gaps": gaps, "products": products,
+                   "disclaimer": "公开一手零售价快照；整箱/老年份标待核；价格与库存以平台页为准"},
+                  f, ensure_ascii=False, indent=2)
+    print(f"\n[1/3] 采集完成：{len(products)} 条 / 缺口 {len(gaps)} / {secs:.0f}s → {os.path.basename(out)}", flush=True)
+
+    # diff
+    prev_path, prev_day = find_prev(day, args.tier)
+    rows = None
+    if prev_path:
+        today_l, prev_l = load(out), load(prev_path)
+        rows = diff(today_l, prev_l)
+        dmd = os.path.join(HERE, f"diff_{day}.md")
+        write_diff_md(dmd, day, prev_day, rows, len(today_l), len(prev_l))
+        up, down, new, gone, flat = rows
+        print(f"[2/3] diff vs {prev_day}：涨{len(up)} 跌{len(down)} 新增{len(new)} 消失{len(gone)} → diff_{day}.md", flush=True)
+    else:
+        print(f"[2/3] 无 {args.tier} 档历史基线，跳过对比（下次即可对比）", flush=True)
+
+    # 日报
+    dpath = os.path.join(ROOT, f"每日采集_{day}.md")
+    write_daily_md(dpath, day, args.tier, label, products, gaps, secs, prev_day, rows)
+    print(f"[3/3] 日报 → {os.path.basename(dpath)}", flush=True)
+    print(f"\n完成。总耗时 {secs:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
