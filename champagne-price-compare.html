@@ -303,7 +303,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .prow .btn{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;font-size:11px}
 .dom{font-size:11px;color:var(--dim);letter-spacing:.2px}
 .pdate{font-size:11px;color:var(--dim);margin-left:auto;flex:0 0 auto}
-.card.stale .pdate::after{content:" ⏱";color:var(--red);font-size:11px}
+.card.stale .pdate{color:#c8783c}
+.card.stale .pdate::after{content:" ⚠️";color:#c8783c;font-size:11px}
 /* 价格历史 sparkline（涨红跌绿，中国习惯） */
 .spark{display:inline-flex;align-items:center;gap:5px;margin-left:7px;font-size:11px;
   color:var(--dim);font-variant-numeric:tabular-nums;vertical-align:middle}
