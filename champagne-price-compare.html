@@ -1005,21 +1005,32 @@ function packSummary(it){
 /* 2026-12-13：版本价格条带。Krug GC 有 162-174 共 12 个版本，价格 1,375–6,200（4.5 倍），
    塞表格太占空间。柱高按价格排名（40%-100%）而非绝对值，否则现售版全挤在一起看不出差异。 */
 function versionStrip(it){
-  const es = ((it.variants && it.variants.other_editions) || []).filter(e => /\d{3}/.test(e.label || ""));
-  if(es.length < 3) return "";
-  const rows = es.map(e => ({
-    ed: parseInt(String(e.label).match(/\d{3}/)[0], 10),
-    p: e.p || 0,
-    isMain: /主价/.test(e.label || ""),
-  })).sort((a, b) => a.ed - b.ed);
+  /* 2026-12-13：泛化到年份卡（other_years）+ 版次卡（other_editions）。
+     统一用 label 里的数字当 x 轴：4 位=年份，3 位=版本号；同号去重后按数字升序。 */
+  const V = it.variants || {};
+  const raw = (V.other_years || []).concat(V.other_editions || []);
+  const rows0 = raw.map(e => {
+    const lab = String(e.label || "");
+    const m = lab.match(/(?:19|20)\d{2}|\d{3}/);
+    if(!m) return null;
+    return { ed: parseInt(m[0], 10), p: e.p || 0, isMain: /主价/.test(lab) };
+  }).filter(Boolean);
+  if(rows0.length < 3) return "";
+  const uniq = {};
+  rows0.forEach(r => { if(!uniq[r.ed] || (r.p > 0 && uniq[r.ed].p === 0)) uniq[r.ed] = r; });
+  const rows = Object.keys(uniq).map(k => uniq[k]).sort((a, b) => a.ed - b.ed);
 
   const priced = rows.filter(r => r.p > 0).sort((a, b) => a.p - b.p);
   if(priced.length < 3) return "";
+  /* 收藏级阈值：最低价 ×1.6。不用中位数——菲丽宝娜 3 个老版会把中位抬到 4773，
+     反而让 1998 的 5190 不算收藏级。 */
+  const base = priced[0].p;
   const rankOf = {};
   priced.forEach((r, i) => { rankOf[r.ed] = i; });
   const n = priced.length;
 
-  const cheapest = priced[0], newest = rows[rows.length - 1], main = rows.find(r => r.isMain);
+  const cheapest = priced[0], newest = rows.filter(r => r.p > 0).slice(-1)[0],
+        main = rows.find(r => r.isMain) || rows.find(r => r.p && it.hk && Math.abs(r.p - it.hk.p) < 1);
   /* 12 个版本在 400px 宽里柱顶全标价格会糊成一团，只标最便宜/主价/最新 3 个，其余 hover 看 */
   const keyEds = {};
   [cheapest.ed, newest.ed, main && main.ed].forEach(e => { if(e) keyEds[e] = 1; });
@@ -1027,13 +1038,13 @@ function versionStrip(it){
   let bars = "";
   rows.forEach(r => {
     if(!r.p){
-      bars += '<div class="vstrip-col na" title="'+r.ed+'ème 未收录"><div class="vstrip-bar" style="height:14%"></div>'+
+      bars += '<div class="vstrip-col na" title="'+r.ed+' 未收录"><div class="vstrip-bar" style="height:14%"></div>'+
               '<div class="vstrip-e">'+r.ed+'</div></div>';
       return;
     }
     /* 30-86%：留出顶部价格标签与底部版本号的空间，100% 会把标签挤出容器 */
     const h = 30 + (rankOf[r.ed] / (n - 1 || 1)) * 56;
-    const cls = r.p > 2000 ? "collect" : (r.isMain ? "main" : "");
+    const cls = r.p > base * 1.6 ? "collect" : (r.isMain ? "main" : "");
     const lbl = keyEds[r.ed]
       ? '<div class="vstrip-p">'+money(r.p)+'</div>'
       : '<div class="vstrip-p" style="visibility:hidden">0</div>';
@@ -1042,17 +1053,18 @@ function versionStrip(it){
             '<div class="vstrip-e">'+r.ed+'</div></div>';
   });
 
-  let tips = "最便宜 <b>" + cheapest.ed + "ème HK$" + money(cheapest.p) + "</b>";
+  const sufOf = ed => String(ed).length === 3 ? "ème" : "";
+  let tips = "最便宜 <b>" + cheapest.ed + sufOf(cheapest.ed) + " HK$" + money(cheapest.p) + "</b>";
   if(main && main.p && cheapest.p < main.p){
     tips += "（比主价低 " + ((main.p - cheapest.p) / main.p * 100).toFixed(0) + "%）";
   }
-  tips += " · 最新 <b>" + newest.ed + "ème HK$" + money(newest.p) + "</b>";
+  tips += " · 最新 <b>" + newest.ed + sufOf(newest.ed) + " HK$" + money(newest.p) + "</b>";
   const na = rows.filter(r => !r.p).length;
   if(na) tips += " · " + na + " 个版本未收录";
-  const collect = priced.filter(r => r.p > 2000);
+  const collect = priced.filter(r => r.p > base * 1.6);
   if(collect.length){
     tips += "<br><span style='color:#b5654a'>▮ 收藏级老版</span>（" +
-      collect.map(r => r.ed + "ème ¥" + money(r.p)).join(" / ") + "）：年份久、存量少，溢价 2-5 倍";
+      collect.map(r => r.ed + sufOf(r.ed) + " ¥" + money(r.p)).join(" / ") + "）：年份久、存量少，溢价 2-5 倍";
   }
 
   return '<div class="vstrip">' + bars + '</div>' +
