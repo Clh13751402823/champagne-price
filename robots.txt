@@ -4,4 +4,4 @@ Disallow: /_batch1/
 Disallow: /_archive/
 Disallow: /_mobile/
 
-Sitemap: https://champagne-price.pages.dev/sitemap.xml
+Sitemap: https://merry-elf-8b906b.netlify.app/sitemap.xml
