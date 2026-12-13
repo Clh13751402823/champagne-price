@@ -451,7 +451,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-special-cuvee.webp",
- cn:{p:548, ch:"京东 · 堡林爵自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml 单支", note:"京东自营参考价；非直达商品页，请以商品页为准"},
+ cn:{p:474.05, ch:"PJF Wines 品酒坊海外（全球购）", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东登录态实测：全球购 750ml 到手约 ¥499"},
  hk:{p:400, m:"lyndhurstwine.com", url:"https://lyndhurstwine.com/products/bollinger-special-cuvee", date:"2026-12-10", spec:"750ml", note:"主价为 lyndhurstwine.com 报价（2026-12-10）；另有 price.com.hk 聚合 HK$420；原记录 HK$478（2026-12-01），现价 HK$400（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥548", ch:"京东 · 堡林爵自营旗舰店", spec:"750ml 单支", tax:"含税，自营包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"6 支箱 ¥3,288（折合 ¥548/瓶）；平台搜索页为来源页"},
@@ -480,7 +480,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"2017", vcnSource:"product-page", vhk:"2017", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.webp",
- cn:{p:1719, ch:"京东 · 名庄葡萄酒京东自营旗舰店", url:"https://item.jd.com/10240547682767.html", date:"2026-12-09", spec:"750ml · 2017", note:"券后 ¥1,719（到手价 ¥1,799，满1000减80）；价格取自京东搜索卡 DOM，建议下单前复核 "},
+ cn:{p:1309, ch:"宝华酒类海外专营店（全球购）", url:"https://item.jd.com/10240547682767.html", date:"2026-12-14", spec:"750ml · 2017", note:"2026-12-14 京东实测：2017 版全球购，到手约 ¥1329"},
  hk:{p:1309, m:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=689900", date:"2026-12-10", spec:"750ml · 2017", note:"主价为 price.com.hk 聚合价（2026-12-10）；聚合区间 HK$1,309–1,450，取最低 HK$1,309；原记录 HK$1,798（2026-12-01），现价 HK$1,309（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥2,049", ch:"京东 · 唐培里侬年份香槟 750ml", spec:"750ml", tax:"含税，京东物流", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%94%90%E5%9F%B9%E9%87%8C%E4%BE%AC%20%E5%B9%B4%E4%BB%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"来源页为平台搜索页"},
@@ -523,7 +523,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-grand-brut.webp",
- cn:{p:324.8, ch:"京东全球购 · 香槟及起泡酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"6×750ml 整箱", note:"整箱 ¥1,949，折合 ¥324.8/瓶；须整箱；非直达商品页"},
+ cn:{p:315.84, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东登录态实测：自营 750ml，新人价 ¥369"},
  hk:{p:295, m:"Open Bottle", url:"https://openbottle.com.hk/products/perrier-jouet-grand-brut-nv", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；原 HK$318（HK Online Wine Shop，非直达页）"},
  cn_offers:[
    {p:"¥324.8 /瓶", ch:"京东全球购 · 香槟及起泡酒自营旗舰店", spec:"6×750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"整箱价 ¥1,949，非单瓶；平台搜索页为来源页"},
@@ -547,7 +547,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-yellow-label.webp",
- cn:{p:305, ch:"京东", url:"https://item.jd.com/10100795969031.html", date:"2026-12-09", spec:"750ml", note:"券后 ¥305（到手价 ¥325，满21减20）；搜索卡 DOM，建议复核 "},
+ cn:{p:329, ch:"京东全球购·香槟及起泡酒自营", url:"https://item.jd.com/10100795969031.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东实测：自营全球购冰袋配送"},
  hk:{p:284, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/veuve-clicquot-yellow-label-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 285→284（-0.4%）"},
  cn_offers:[
    {p:"¥358", ch:"天猫 · kuajingcom 海外专营店", spec:"750ml", tax:"含税，跨境运费按店铺", stock:"有货", url:"https://s.taobao.com/search?q=%E5%87%AF%E6%AD%8C%E7%9A%87%E7%89%8C%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"平台搜索页为来源页"},
@@ -572,7 +572,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.webp",
- cn:{p:278, ch:"京东", url:"https://item.jd.com/10025068560187.html", date:"2026-12-09", spec:"750ml", note:"平台补贴价 ¥278（已补31元，未见券）；搜索卡 DOM，建议复核 "},
+ cn:{p:347.8, ch:"西隐葡萄酒官方旗舰店", url:"https://item.jd.com/10025068560187.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东实测：标准干型，到手约 ¥468"},
  hk:{p:253, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-brut-imperial-nv-1", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；原 HK$295（HK Online Wine Shop，非直达页）"},
  cn_offers:[
    {p:"¥369（券后 ¥329）", ch:"京东 · 京东超市葡萄酒自营", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E9%85%A9%E6%82%A6%E7%BB%8F%E5%85%B8%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"满 300 减 40 为普通可用券，已在备注注明；平台搜索页为来源页"},
@@ -598,7 +598,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/taittinger-brut-reserve.webp",
- cn:{p:344, ch:"京东 · 名庄酒", url:"https://item.jd.com/5875744.html", date:"2026-12-09", spec:"750ml", note:"搜索卡 DOM 价，非详情页，建议下单前复核 "},
+ cn:{p:350, ch:"帝皇美酒海外专营店（全球购）", url:"https://item.jd.com/5875744.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东实测：750ml 正装，到手约 ¥370"},
  hk:{p:325, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/taittinger-brut-reserve", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核，价格未变"},
  cn_offers:[
    {p:"¥369", ch:"京东 · 泰亭哲香槟礼盒装", spec:"750ml 礼盒", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E6%B3%B0%E4%BA%AD%E5%93%B2%E7%8F%8D%E8%97%8F%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"京东决策页标注参考价；平台搜索页为来源页"},
@@ -624,7 +624,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/laurent-perrier-la-cuvee.webp",
- cn:{p:344, ch:"京东 · 名庄酒", url:"https://item.jd.com/100125088662.html", date:"2026-12-09", spec:"750ml", note:"搜索卡 DOM 价，非详情页，建议下单前复核 "},
+ cn:{p:344.64, ch:"名庄葡萄酒京东自营旗舰店", url:"https://item.jd.com/100125088662.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东实测：自营，与 12-09 基本持平"},
  hk:{p:315, m:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=555857", date:"2026-12-10", spec:"750ml", note:"主价为 price.com.hk 聚合价（2026-12-10）；另有 lyndhurstwine.com HK$360（2026-12-10）；原记录 HK$398（2026-12-01），现价 HK$315（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥399", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%BD%97%E5%85%B0%E7%99%BE%E6%82%A6%20%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"常卖价 ¥379；平台搜索页为来源页"},
@@ -648,7 +648,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/lanson-black-label.webp",
- cn:{p:402, ch:"京东 · 西隐葡萄酒官方旗舰店", url:"https://item.jd.com/10135645539508.html", date:"2026-12-09", spec:"750ml 单支", note:"主价为单支 ¥402；6 瓶整箱 ¥5,880（折合 ¥980/瓶），规格不同单独列示 "},
+ cn:{p:398.05, ch:"全球购", url:"https://item.jd.com/10135645539508.html", date:"2026-12-14", spec:"750ml · NV", note:"2026-12-14 京东实测：黑牌 NV，到手约 ¥419"},
  hk:{p:315, m:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=240071", date:"2026-12-10", spec:"750ml", note:"未查到 750ml 单瓶公开一手报价；仅见 magnum 1.5L：Enoteca HK$686（特价）、Two More Glasses HK$1,158。原无香港单瓶报价，现补录 HK$423（2026-12-10），price.com.hk 有更低第三方（HK$315）见明细；补 HK 空缺，2026-12-10 收录；主价更新为 price.com.hk 聚合价 HK$315（2026-12-10）；另有 twomoreglasses HK$423"},
  cn_offers:[
    {p:"¥5,880 /6瓶", ch:"京东 · 玖香四季酒类旗舰店", spec:"6×750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%85%B0%E9%A2%82%E9%BB%91%E8%89%B2%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"折合 ¥980/瓶；单瓶渠道未查到稳定报价；平台搜索页为来源页"}
@@ -672,7 +672,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/charles-heidsieck-brut-reserve.webp",
- cn:{p:425, ch:"京东 · 白雪保税仓", url:"https://item.jd.com/10047791159959.html", date:"2026-12-09", spec:"750ml NV 单支", note:"京东·白雪保税仓 NV 单支；搜索卡 DOM 价，建议复核 "},
+ cn:{p:425, ch:"京东 · 白雪保税仓", url:"https://item.jd.com/10047791159959.html", date:"2026-12-09", spec:"750ml NV 单支", note:"京东全站搜索无结果（2026-12-14 复核，中文/英文名均无）；¥425 为 12-09 最后报价"},
  hk:{p:348, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/charles-heidsieck-brut-reserve-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 314→348（+10.8%）"},
  cn_offers:[
    {p:"¥538", ch:"天猫 · 酒云网旗舰店", spec:"750ml", tax:"含税，运费按店铺", stock:"有货", url:"https://s.taobao.com/search?q=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"},
@@ -700,7 +700,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"2016", vhk:"2015",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-cristal.webp",
- cn:{p:2688, ch:"京东 · 名庄葡萄酒自营旗舰店（2016 礼盒）", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml · 2016", note:"常卖价 ¥2,688，历史最低 ¥2,247；非直达商品页"},
+ cn:{p:2303.04, ch:"香槟京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml · 礼盒装 2015", note:"2026-12-14 京东实测：自营礼盒装 2015 限时折后价，到手约 ¥2499"},
  hk:{p:1950, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-10", spec:"750ml · 2015（礼盒）", note:"有货；非直达商品页；礼盒装；主价为 hkonlinewineshop.com 报价（2026-12-10）；价格低于原普通版记录 HK$2,270（2026-12-01），包装状态待复核（hkonline 429 限流未核实）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥2,688", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml · 2016 礼盒", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"},
@@ -861,7 +861,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"2008", vcnSource:"product-page", vhk:"2008", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-vintage.webp",
- cn:{p:4499, ch:"京东", url:"https://item.jd.com/10239082325739.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"到手价（¥4,769−满减）；价格取自京东搜索卡 DOM，建议下单前复核 "},
+ cn:{p:4499, ch:"京东", url:"https://item.jd.com/10239082325739.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"京东全站搜索无结果（2026-12-14 复核，库克年份/Krug 均无）；¥4,499 为 12-09 最后报价"},
  hk:{p:3780, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com/product_detail.php?id=3425", date:"2026-12-07", spec:"750ml · 2008", note:"2026-12-07 复核：HK$3,780（原记录 HK$3,680，+100）；香港现货 4 支"},
  cn_offers:[
  {p:"¥4,499", ch:"京东", spec:"750ml · 2008 单支", tax:"含税包邮", stock:"已售400+", url:"https://item.jd.com/10239082325739.html", date:"2026-12-09", note:"到手价（¥4,769−满减）；搜索卡 DOM，建议复核 "}
@@ -932,7 +932,7 @@ variants:{other_years:[
  vintage:"NV · 29ème Édition", vcn:"", vhk:"", vhkSource:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-vintage.webp",
- cn:{p:1684, ch:"淘宝 RWC 稀世珍酿酒业", url:"https://www.baidu.com/s?wd=%E5%BA%93%E5%85%8B%E6%A1%83%E7%BA%A2%E9%A6%99%E6%A7%9F%20%E4%BB%B7%E6%A0%BC", date:"2026-12-13", spec:"750ml", sourceType:"channel", note:"百度商品频道搜得淘宝「库克桃红香槟礼盒版 Krug Rose」¥1,684；另有 ¥1,874/¥2,980/¥3,736 三家。第三方酒商非一手零售，未核验库存与真伪"},
+ cn:{p:1599, ch:"淘宝 · EFW世界名庄甄选", url:"https://www.baidu.com/s?wd=%E5%BA%93%E5%85%8B%E6%A1%83%E7%BA%A2%E9%A6%99%E6%A7%9F%20%E4%BB%B7%E6%A0%BC", date:"2026-12-14", spec:"750ml · 礼盒装", sourceType:"channel", note:"2026-12-14 淘宝登录态实测：礼盒装，29人付款"},
  hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"无在售价：2026-12-12 核实 Maison One 有 29ème Édition HK$2,675 但显示无货，按纪律不作在售价"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -995,7 +995,7 @@ variants:{other_years:[{kind:"year", label:"2018", p:1500, currency:"HKD", ch:"�
  vcn:"2008", vcnSource:"product-page", vhk:"2008", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-rd.webp",
- cn:{p:2269, ch:"京东", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"新人价（¥2,399−首购礼金10−每500减30）；搜索卡 DOM，建议复核 "},
+ cn:{p:2269, ch:"京东", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"京东全站搜索无结果（2026-12-14 复核）；¥2,269 为 12-09 最后报价"},
  hk:{p:2350, m:"RNG Wine", url:"https://www.rngwine.com/products/bollinger-rd-extra-brut-2008-rp98", date:"2026-12-13", spec:"750ml · 2008", note:"2026-12-13 复核：价格未变，但 rngwine 商品页 availability=OutOfStock（售罄）；此为售罄前报价，下单前需确认补货"},
  cn_offers:[
  {p:"¥2,269", ch:"京东", spec:"750ml · 2008 单支", tax:"含税包邮", stock:"有货", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", note:"新人价（¥2,399−首购礼金10−每500减30）；搜索卡 DOM，建议复核 "}
@@ -1110,7 +1110,7 @@ variants:{other_years:[], other_editions:[], related:[]},
  vcn:"2014", vhk:"2013",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-belle-epoque.webp",
- cn:{p:1680, ch:"京东 · 樾熠旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", spec:"750ml", note:"常卖价 ¥1,680，历史最低 ¥1,480；非直达商品页"},
+ cn:{p:1333.44, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-14", spec:"750ml · 2014", note:"2026-12-14 京东实测：自营 2014 版，新人价 ¥1499"},
  hk:{p:1249, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl", date:"2026-12-10", spec:"750ml · 2013", note:"有货；非直达商品页；主价为 hkonlinewineshop.com 报价（2026-12-10）；原记录 HK$1,891（2026-12-01），现价 HK$1,249（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥1,680", ch:"京东 · 樾熠旗舰店", spec:"750ml", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", note:"平台搜索页为来源页"},
@@ -1204,7 +1204,7 @@ variants:{other_years:[{kind:"year", label:"2018", p:1588, currency:"HKD", ch:"H
  vcn:"", vhk:"2015",
  styleTags:["白中白","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/taittinger-comtes-de-champagne.webp",
- cn:{p:1580, ch:"淘宝 铭润酒业", url:"https://www.baidu.com/s?wd=%E6%B3%B0%E4%BA%AD%E5%93%B2%E4%BC%AF%E7%88%B5%E7%99%BD%E4%B8%AD%E7%99%BD%20%E4%BB%B7%E6%A0%BC", date:"2026-12-13", spec:"750ml", sourceType:"channel", note:"百度商品频道搜得淘宝「泰亭哲酒庄伯爵珍藏香槟 白中白」¥1,580；另有 ¥2,424/¥3,480/¥3,600/¥3,739。第三方酒商非一手零售，年份未标"},
+ cn:{p:1598, ch:"淘宝 · Wine Beacon白月光", url:"https://www.baidu.com/s?wd=%E6%B3%B0%E4%BA%AD%E5%93%B2%E4%BC%AF%E7%88%B5%E7%99%BD%E4%B8%AD%E7%99%BD%20%E4%BB%B7%E6%A0%BC", date:"2026-12-14", spec:"750ml", sourceType:"channel", note:"2026-12-14 淘宝登录态实测：优惠后价，同款另有 2006 版 ¥1,751"},
  hk:{p:1200, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/collections/taittinger/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015", date:"2026-12-07", spec:"750ml · 2015", note:"2026-12-07 复核：2015 现货 HK$1,200（原记录 HK$1,498，-298）；满 HK$1,000 免运；直达商品页"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫；仅见 2024 年 ¥2,260 促销记录与淘宝“¥3,480 起”无法核验"}
@@ -1315,7 +1315,7 @@ variants:{other_years:[
  vcn:"", vhk:"",
  styleTags:["白中白"], producerType:"RM", bottleSize:750, special:"",
  image:"images/jacques-selosse-initial.webp",
- cn:{p:4999, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"常卖价 ¥4,979，历史最低 ¥3,849；非直达商品页"},
+ cn:{p:4999, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"京东全站搜索无结果（2026-12-14 复核）；HK$3,650 为 12-01 最后报价"},
  hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"市面无货 · 2026-12-13 复核 9 站（lyndhurst/hkonlinewineshop/twomoreglasses/burgundycave/ginsbergchan/winepleasehk/openbottle/thevintageclub/cellar-door）均无 Initial；HK$3,650 为 12-01 最后报价"},
  cn_offers:[
    {p:"¥4,999", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"}
