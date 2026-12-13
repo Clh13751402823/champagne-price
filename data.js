@@ -409,7 +409,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-grande-cuvee.webp", /* ASTRA: AI 生成图加载失败时回退同名 SVG */
- cn:{p:1980, ch:"酒窝网 95bd.com", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", spec:"750ml 单支", note:"满 ¥150 免邮；含税；2026-12-07 复核：单支仍为 ¥1,980（6 支装 ¥11,500）"},
+ cn:{p:2120, ch:"槟客生活馆 iChampagne（有赞）", url:"https://detail.youzan.com/show/goods?alias=2oj0cbzut68jkrp", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 有赞 detail 页实测：Krug Grande Cuvée 173ème Édition 同款；原酒窝网 ¥1,980（12-07）"},
  hk:{p:1458, m:"Solera（上环）", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-13", spec:"750ml · 173ème", note:"2026-12-07 复核：173ème 现货 38 支，HK$1,375 未变；174ème HK$1,460；香港送货 HK$100，满 HK$2,000 免；非直达商品页"},
  cn_offers:[
    {p:"¥1,980", ch:"酒窝网 95bd.com", spec:"750ml 单支", tax:"满 ¥150 免邮，含税", stock:"有货", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", note:"6 支装 ¥11,500（折合 ¥1,917/瓶）；2026-12-07 复核同价"},
@@ -1575,7 +1575,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  image:"images/delta-delamotte-blanc-de-blancs.webp",
  cn:{p:476, ch:"德而塔酒窖 · 有赞预售", url:"",urlType:"channel", date:"2026-12-02", spec:"750ml",
      shipCostRange:"17-36",
-     note:"首付款 ¥238（服务费 ¥71 + 预付款 ¥167），尾款 ¥405；预付款付尾款后原路退回。到手价约 ¥476（服务费+尾款），另加顺丰运费约 ¥17–36，含运费约 ¥493–512。预计 2026年10-12月到港。库存 5 件。",
+     note:"2026-12-14 复核：槟客生活馆同款仅 2018 年份 ¥1,080（年份不符，不作主价）；德而塔 NV 预售 ¥476（12-02）无公开页可复核",
      presale:{platform:"德而塔酒窖",mode:"deposit",currency:"CNY",payNow:238,serviceFee:71,prepayment:167,balance:405,shipCostMin:17,shipCostMax:36,arrive:"预计 2026年10-12月到港",orderRefundable:false,prepaymentRefundable:true,refundable:false,note:"预付款付尾款后原路退回；不支持整体退款；库存 5 件"}},
  hk:{p:0, m:"", url:"", date:"", spec:"", note:"德而塔为内地有赞店铺，无香港报价。"},
  cn_offers:[
@@ -1704,7 +1704,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  vcn:"", vcnSource:"unconfirmed", vhk:"", vhkSource:"unconfirmed",
  bottleSize:750, producerType:"RM", special:"", styleTags:["混酿","年份"], image:"images/pjf-bruno-paillard-2012.svg",
  cn:{p:1269, ch:"品酒坊 PJFWines · 全款预售", spec:"750ml", tax:"全款预付，跨境直邮", stock:"有货 / 库存 1 件", url:"", urlType:"wechat", sourceType:"user", date:"2026-12-11",
-     note:"全款预售，预售发货，到货期以平台页为准；微信小程序内购买，价格以平台页为准",
+     note:"2026-12-14 复核：槟客生活馆同酒庄仅 Assemblage 2015 ¥1,180（年份不符，不作主价）；品酒坊 2012 预售 ¥1,269（12-11）无公开页",
      presale:{platform:"品酒坊 PJFWines", mode:"full", currency:"CNY", payNow:1269, serviceFee:0, prepayment:0, balance:0,
        shipCostMin:null, shipCostMax:null, shipNote:"运费以平台页为准", arrive:"预售发货，到货期以平台页为准",
        orderRefundable:null, prepaymentRefundable:null, refundNote:"以平台页为准",
