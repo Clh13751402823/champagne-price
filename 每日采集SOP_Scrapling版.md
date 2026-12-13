@@ -23,7 +23,8 @@
 
 | **v2.5** | **2026-12-13 22:50** | **链接审计后数据同步**<br />① Krug GC **12 版 → 10 版**（165–174ème）：162/164ème 的 burgundycave 页面实测 404，已从 variants 删除<br />② 全文 6 处「12 版 / 162–174」描述同步为「10 版 / 165–174」<br />③ §11.10 的 164ème 售罄教训补「后续已删」说明<br />④ 收藏级说明示例改用现存在版本（165ème / 166ème）
 
-| **v2.6** | **2026-12-14 00:05** | **新增第十三章 公网部署**<br />① 13.1 部署前 9 项检查（SEO/OG/封面/robots/sitemap/_headers/preload/版权声明）<br />② 13.2 三步上线（set_domain.py → git remote → Cloudflare Pages）<br />③ 13.3 缓存策略 + 13.4 daily.py 第 6 步自动 push<br />④ 13.5 说明 CSP 保留 `file:` 的理由（双场景兼容，非疏漏）<br />⑤ 13.7 已知限制 + 13.8 五个部署期踩的坑（phFor 二次失败/lazy 误判/stale 误标黄/过采样 17 倍）
+| **v2.6** | **2026-12-14 00:05** | **新增第十三章 公网部署**<br />① 13.1 部署前 9 项检查（SEO/OG/封面/robots/sitemap/_headers/preload/版权声明）<br />② 13.2 三步上线（set_domain.py → git remote → Cloudflare Pages）<br />③ 13.3 缓存策略 + 13.4 daily.py 第 6 步自动 push<br />④ 13.5 说明 CSP 保留 `file:` 的理由（双场景兼容，非疏漏）<br />⑤ 13.7 已知限制 + 13.8 五个部署期踩的坑（phFor 二次失败/lazy 误判/stale 误标黄/过采样 17 倍）
+
 | **v2.7** | **2026-12-14 00:22** | **新增 §11.11 提交前自动快检（pre-commit）**<br />① 钩子入库 `_batch1/git-hooks/pre-commit` + `core.hooksPath` 启用命令<br />② 只跑两条快检（check_sop 1.5s + check.js --quick 0.4s），浏览器链明确不进钩子<br />③ 失败处理 / `--no-verify` 逃生口 / 完整链仍需手动<br />④ 记录 CRLF 坑（`.gitattributes` 强制 LF）<br />⑤ 同步修复 `check.js` 3 处硬编码总数（46/7 → 动态读 `D.length`）与 `check_sop.py` ROOT 绝对路径
 
 > **本版替代旧的 `采集流程_豆包.md` / `每日采集提示词_豆包.md`**——旧版引用的 `fast_collect.js` / `collect_dp_vgc.js` / `collect_vgc_all.js` 等脚本已从 `_batch1/` 清理，照旧文档会跑空。
@@ -1183,7 +1184,7 @@ img-src 'self' data: file:; script-src 'unsafe-inline' 'self' file:
 
 | 项 | 说明 | 处理 |
 |---|---|---|
-| **9 张卡内地价陈旧**（12-01/12-02）| 京东/天猫渠道，采集脚本 D 组不覆盖 | 标黄 ⚠️ 提示，属准确状态 |
+| **7 张卡内地价陈旧**（有价：collection-242 / selosse-initial / delta×5）| 京东/天猫/有赞小程序渠道，采集脚本不覆盖；另有 14 张 p=0 的日期残留（无价不影响）| 标黄 ⚠️ 提示，属准确状态。2026-12-14 已从 9 张降到 7 张（京东 10 + 淘宝 2 + 有赞 1 + 拼多多 2 已刷）|
 | **ulysse-collin 无真图** | 6 个源全试过：用户给的 2 个 Catawiki 已失效、langtons 403、Google 找到的 4 站无 og:image | 保留 SVG 占位；人工找到图丢进 `images/` 即可 |
 | **WebP 老浏览器回退** | Safari 13 及更早不支持 WebP | 自动回退 PNG，不破图，但等于没优化 |
 | **图片版权** | 公开渠道抓的商品图，公网传播性质变化 | 页脚已加免责声明；收到投诉即删 |
