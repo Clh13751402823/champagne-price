@@ -1,7 +1,7 @@
 # 香槟比价站 · 每日采集 SOP（Scrapling 版）
 
 > 更新：2026-12-12　工作目录：`E:\新建文件夹 (3)\work输出的东西\spaces\香槟网站\`
-> 采集对象：`data.js` 内 46 卡（A11/B16/C12/D7）对应的公开一手零售价
+> 采集对象：`data.js` 内 71 卡（A13/B39/C12/D7）对应的公开一手零售价
 > **本版替代旧的 `采集流程_豆包.md` / `每日采集提示词_豆包.md`**——旧版引用的 `fast_collect.js` / `collect_dp_vgc.js` / `collect_vgc_all.js` 等脚本已从 `_batch1/` 清理，照旧文档会跑空。
 
 ---
@@ -136,7 +136,7 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 
 ## 四、核心酒款清单（按优先级，沿用）
 
-> `data.js` 46 卡的实际分布是 A 组 11 / B 组 16 / C 组 12 / D 组 7。下面是按**酒庄重要性**排的采集优先级，与 data.js 的 `group` 字段不是同一维度——采集不看 group，看的是这款酒值不值得每天盯。
+> `data.js` 71 卡的实际分布是 A 组 13 / B 组 39 / C 组 12 / D 组 7（B 组偏多是因年份拆卡：Krug Vintage 3 张、Cristal 7 张、DP Vintage 3 张）。下面是按**酒庄重要性**排的采集优先级，与 data.js 的 `group` 字段不是同一维度——采集不看 group，看的是这款酒值不值得每天盯。
 
 **顶级/高频（每天必采）**：
 - **Dom Pérignon**：Vintage(2015/2017/2018)、P2(2000/2006/2008)、P3、Rosé、Vinothèque
@@ -365,8 +365,8 @@ git reset --hard <commit>
 git checkout <commit> -- data.js
 
 # 回滚后必须验证
-node _validate.js                      # 期望 OK 46 items
-python _batch1/test_price_pick.py      # 期望 9/9 通过
+node _validate.js                      # 期望 OK 71 items
+"$SYS" _batch1/test_price_pick.py      # 期望 9/9 通过
 ```
 
 ### 加新卡到自动回写
@@ -419,13 +419,13 @@ python _batch1/test_price_pick.py      # 期望 9/9 通过
 
 ### 11.2 多版本采集（Krug GC 型）
 
-**脚本**：`_batch1/pack_grab.py`（整箱版，改关键词即可复用于版本）
+**脚本**：`_batch1/gc_grab.py`（通用版）。`"$SYS" gc_grab.py "款名"` 抓版本号，加 `--years` 抓 4 位年份。
 
 核心思路：**不要逐卡搜**。搜规格关键词一次拿全站清单，再反向匹配。
 
 ```bash
 cd "_batch1"
-python gc_grab.py        # 抓 Krug GC 全版本（7 站 × 4 关键词 = 28 请求，2-3 分钟）
+"$SYS" gc_grab.py "Krug Grande Cuvee"     # 7 站 × 2 关键词 = 14 请求，约 2 分钟
 ```
 
 `gc_grab.py` 的关键设计（复用时照抄）：
@@ -510,7 +510,7 @@ const tot  = perBottle ? raw * 6 : raw;
 **采集脚本**：
 
 ```bash
-cd "_batch1" && python pack_grab.py
+cd "_batch1" && "$SYS" pack_grab.py
 ```
 
 ```python
@@ -609,13 +609,13 @@ const fs=require("fs");const h=fs.readFileSync("champagne-price-compare.html","u
 node _validate.js
 
 # 3) 比价逻辑回归
-python _batch1/test_price_pick.py
+"$SYS" _batch1/test_price_pick.py
 
 # 4) 页面渲染（用 8899 直读磁盘，不要用预览面板——它有缓存）
 #    http://127.0.0.1:8899/champagne-price-compare.html
 ```
 
-**预览面板缓存问题**：`present_files` 的 13271 端口返回**文件快照**，改文件后不刷新。验证必须用 `python -m http.server 8899` 直读磁盘。
+**预览面板缓存问题**：`present_files` 的 13271 端口返回**文件快照**，改文件后不刷新。验证必须用 `"$SYS" -m http.server 8899` 直读磁盘。
 
 ### 11.8 新增条带的完整步骤（复现模板）
 
@@ -624,13 +624,13 @@ python _batch1/test_price_pick.py
 node -e '...'   # 见 11.3
 
 # 2. 补缺失版本（如果数据不够）
-cd _batch1 && python gc_grab.py
+cd _batch1 && "$SYS" gc_grab.py "Krug Grande Cuvee"
 
 # 3. 写入 variants（注意去重：同 label 只留 p>0）
-python gc_write.py && python gc_dedup.py
+# 手工编辑 data.js 的 variants 数组（同 label 只留 p>0）；批量写可参考 pack_write.py 模板
 
 # 4. 校验
-node _validate.js && python test_price_pick.py
+node _validate.js && "$SYS" test_price_pick.py
 
 # 5. 页面验证（8899 端口）
 #    搜该款 → 看条带是否渲染、收藏级是否标对、最新版是否取对有价的
@@ -649,7 +649,7 @@ git add -A && git commit -m "补 XX 版本 + 条带"
 
 | 症状 | 根因 | 修法 |
 |---|---|---|
-| **整页白屏，截图全白** | 预览服务挂了（curl 返回 `HTTP 000`） | 起本地服务：`python -m http.server 8899 --bind 127.0.0.1`，访问 `http://127.0.0.1:8899/...` |
+| **整页白屏，截图全白** | 预览服务挂了（curl 返回 `HTTP 000`） | 起本地服务：`"$SYS" -m http.server 8899 --bind 127.0.0.1`，访问 `http://127.0.0.1:8899/...` |
 | **改了文件，页面没变化** | `present_files` 的 13271 端口返回**文件快照**，不是实时读盘 | 换 8899 直读磁盘；加 `?v=N` 对 13271 也无效 |
 | **卡片区空白，但页头/页脚正常** | 渲染函数抛 `ReferenceError`，`innerHTML` 赋值中断 | 打开 Console 看报错；本次是 `opts` 在 `priceRows()` 里未定义（它是 `cardHTML` 的形参，跨函数拿不到） |
 | **搜索有结果但列表为空** | 同上，或 `sorted.length >= 2` 分支进不去 | 先在 Console 跑 `match({id:'xxx'})` 看返回 |
@@ -718,5 +718,64 @@ re.findall(r"(?:19|20)\d{2}", "2015")  # → ['2015']  ✅ 非捕获组
 ```
 
 **经验**：今天 4 次误判都是"以为是代码错，其实是预览缓存"。**先 curl 确认服务，再怀疑代码。**
+
+---
+
+### 11.10 数据回流与刷新触发（补 §11 与 §五/§八 的缺口）
+
+#### variants 会被 `daily.py` 覆盖吗？
+
+**不会。** `apply_prices.py` 只写 `hk.p` / `hk.date` 两个字段（见 §八），`variants` 不在回写链路上。
+
+**但反过来有坑**：`hk.p` 被 daily 更新后，如果 variants 里"主价"那条还写着旧值，条带的金色柱会和卡片主价不一致。
+
+**对齐检查**（每次 daily 回写后跑）：
+
+```bash
+cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站"
+node -e '
+const fs=require("fs"),vm=require("vm");const c={};vm.createContext(c);
+vm.runInContext(fs.readFileSync("data.js","utf8")+";globalThis.__D=D;",c);
+c.__D.forEach(x=>{
+  const v=x.variants||{};
+  const all=[...(v.other_years||[]),...(v.other_editions||[])];
+  const main=all.find(e=>/主价/.test(e.label||""));
+  if(main && main.p && x.hk.p && Math.abs(main.p-x.hk.p)>1)
+    console.log("⚠", x.id, "hk.p="+x.hk.p, "主价variant="+main.p);
+});'
+```
+
+#### 条带什么时候要重做（触发条件）
+
+| 触发 | 动作 |
+|---|---|
+| 新版本上市（如 Krug GC 175ème） | 跑 `gc_grab.py` 补新版本 |
+| 某版本售罄（`availability: OutOfStock`） | 保留价格但 note 标"已售罄"，或改 `p:0` 转虚线 |
+| 主价渠道变低 >10% | 更新 `hk.p` + variants 里"主价"那条的 `p` |
+| 新增卡 | 先按 11.1 决策树判断形态，≥3 个有价版本才做条带 |
+| **每季度** | 全量重跑一次 `gc_grab.py`（版本迭代快，老版会断货） |
+
+#### 三层数据的分工（别搞混）
+
+| 层 | 文件 | 谁写 | 频率 |
+|---|---|---|---|
+| 原始采集 | `_batch1/collect_scrapling_<日期>.json` | `scrap_collect.py` | 每天（自动） |
+| 主价回写 | `data.js` 的 `hk.p` / `hk.date` | `apply_prices.py`（daily 内置） | 每天（自动） |
+| **多版本快照** | `data.js` 的 `variants` | **手工 / `pack_write.py` 模板** | 按需（季度级） |
+
+**关键认知**：`variants` 是**一次性补全的快照，靠人工维护**，不在自动化链路上。这也意味着它最容易过期——每季度重跑一次。
+
+#### 改完 variants 必做的 3 项检查
+
+1. **主价对齐**：`hk.p` 与 variants 里"主价"那条的 `p` 一致（上面的脚本）
+2. **去重**：同 label 只有一条，且 `p > 0`
+3. **页面渲染**：8899 端口搜该款，条带柱子数 = 有价版本数，未收录的显示虚线
+
+#### 一个真实教训（2026-12-13）
+
+Krug GC 的 164ème 原记录 `p:1100`，来源 ginsbergchan。补数据时发现该页 `availability: OutOfStock`——**¥1,100 是清库存价，早已售罄**，现售只有 burgundycave `¥6,200`。
+
+**教训**：补版本时不能只看页面有没有数字，必须查 `availability`。售罄的价要标"已售罄"，不能当在售价。
+
 
 
