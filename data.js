@@ -114,10 +114,10 @@ const D = [
   bottleSize:750, producerType:"RM", special:"", styleTags:[], tier:"",
   vcn:"", vhk:"2013",
   cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
- hk:{p:7440, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/salon-2013", date:"2026-12-11", spec:"750ml · 2013", note:"主价取 2013 HK$7,440（当前有货年份中最低）；直达商品页"}, 
+ hk:{p:7440, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/salon-2013-1x75cl", date:"2026-12-11", spec:"750ml · 2013", note:"主价取 2013 HK$7,440（当前有货年份中最低）；直达商品页"}, 
   cn_offers:[],
   hk_offers:[
-   {p:"HK$7,440", ch:"hkonlinewineshop.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/salon-2013", date:"2026-12-11", note:"主价：当前有货年份中最低"},
+   {p:"HK$7,440", ch:"hkonlinewineshop.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/salon-2013-1x75cl", date:"2026-12-11", note:"主价：当前有货年份中最低"},
    {p:"HK$8,350", ch:"twomoreglasses.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/salon-2013-1x75cl", date:"2026-12-11", note:"2013 备选渠道；高于主价 HK$7,440，主价不动"}
   ],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
@@ -436,7 +436,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {kind:"edition",label:"168ème Édition", p:1580, currency:"HKD", ch:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=489269",urlType:"channel",sourceType:"platform", date:"2026-12-10", note:""},
    {kind:"edition",label:"167ème Édition", p:0, currency:"HKD", ch:"", url:"", date:"2026-12-10", note:"无公开零售报价"},
    {kind:"edition",label:"166ème Édition", p:1580, currency:"HKD", ch:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=381563",urlType:"channel",sourceType:"platform", date:"2026-12-10", note:"礼盒装"},
-   {kind:"edition", label:"165ème Édition", p:2400, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/krug-grande-cuvee-165eme-edition-2009-base", urlType:"product", date:"2026-12-13", note:"2009 基酒；收藏级"},
+   {kind:"edition", label:"165ème Édition", p:2400, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/krug-grande-cuvee-165eme-edition-2009-base-nv-1-75cl", urlType:"product", date:"2026-12-13", note:"2009 基酒；收藏级"},
    {kind:"edition", label:"164ème Édition", p:6200, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/krug-grande-cuvee-164-eme-edition-2008-base", urlType:"product", date:"2026-12-13", note:"2008 基酒；ginsbergchan 曾以 HK$1,100 售罄（已 OutOfStock），现售仅此一处，属收藏溢价"},
    {kind:"edition", label:"162ème Édition", p:5680, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/krug-grande-cuvee-162eme-edition-2006-base", urlType:"product", date:"2026-12-13", note:"2006 基酒；收藏级老版，溢价高"}
   ],
@@ -714,7 +714,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {p:"HK$2,270", ch:"Millesima Hong Kong", spec:"750ml · 2015", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/bottle-champagne.html?page=4", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$4,850", ch:"RNG Wine", spec:"750ml · 2008 Late Release", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"不同年份，单独列示不与 2015 合并"},
    {p:"HK$1,950", ch:"hkonlinewineshop.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-10", note:"礼盒装；价格低于原普通版记录 HK$2,270（2026-12-01），包装状态待复核（hkonline 429 限流未核实）"},
-   {p:"HK$3,300", ch:"Burgundy Cave", spec:"750ml · 1999 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-gift-box-1999", date:"2026-12-12", note:"不同年份 1999"}
+   {p:"HK$3,300", ch:"Burgundy Cave", spec:"750ml · 1999 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-gift-box-1999-1-75cl-1", date:"2026-12-12", note:"不同年份 1999"}
   ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
@@ -829,7 +829,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  hk_offers:[
-   {p:"HK$1,850", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2006", date:"2026-12-12", note:"不同年份 2006"}
+   {p:"HK$1,850", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2006-1-75cl-4", date:"2026-12-12", note:"不同年份 2006"}
   ],
  cn_offers:[],
  mo_offers:[],
@@ -849,7 +849,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  hk_offers:[
-   {p:"HK$2,050", ch:"Burgundy Cave", spec:"750ml · 2005", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2005", date:"2026-12-12", note:"不同年份 2005"}
+   {p:"HK$2,050", ch:"Burgundy Cave", spec:"750ml · 2005", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2005-1-75cl-2", date:"2026-12-12", note:"不同年份 2005"}
   ],
  cn_offers:[],
  mo_offers:[],
@@ -873,16 +873,16 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {p:"HK$3,080 起", ch:"Maison One Hong Kong", spec:"750ml · 2013", tax:"按页面规则", stock:"有货", url:"https://hk.maisonone.com/", date:"2026-12-01", note:"不同年份，单独列示"},
    {p:"HK$2,650", ch:"Millesima Hong Kong", spec:"750ml · 2011", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-krug-oaxaca.html", date:"2026-12-01", note:"不同年份；2006 年 HK$2,801、2008 年 HK$4,242"}
  ,
-   {p:"HK$2,395", ch:"Burgundy Cave", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2013", date:"2026-12-12", note:"不同年份 2013；低于现有「3,080 起」"},
-   {p:"HK$2,390", ch:"Burgundy Cave", spec:"750ml · 2011 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011", date:"2026-12-12", note:"不同年份 2011；低于现有 2,650"},
+   {p:"HK$2,395", ch:"Burgundy Cave", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2013-1-75cl-1", date:"2026-12-12", note:"不同年份 2013；低于现有「3,080 起」"},
+   {p:"HK$2,390", ch:"Burgundy Cave", spec:"750ml · 2011 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011-1-75cl", date:"2026-12-12", note:"不同年份 2011；低于现有 2,650"},
    {p:"HK$2,650", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2006", date:"2026-12-12", note:"不同年份 2006"}],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
 variants:{other_years:[
-   {kind:"year", label:"2013", p:2395, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-2013", urlType:"product", date:"2026-12-12", note:""},
-   {kind:"year", label:"2011", p:2390, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011", urlType:"product", date:"2026-12-12", note:"礼盒"},
+   {kind:"year", label:"2013", p:2395, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-2013-1-75cl-1", urlType:"product", date:"2026-12-12", note:""},
+   {kind:"year", label:"2011", p:2390, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011-1-75cl", urlType:"product", date:"2026-12-12", note:"礼盒"},
    {kind:"year", label:"2006", p:2650, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-2006", urlType:"product", date:"2026-12-12", note:""}
   ], other_editions:[], related:[]},
   notes:"按年份分别列示；内地无稳定公开一手零售渠道。"
