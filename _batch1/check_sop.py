@@ -1,0 +1,115 @@
+# -*- coding: utf-8 -*-
+"""
+check_sop.py — SOP 文档一致性自检（根治"文档漂移"）
+
+原理：从实际文件读真值（data.js / map_collect.json / 脚本源码 / 日报），
+      比对 SOP 正文里写的数字。不一致就报出来并给出修复建议。
+
+用法：
+    python check_sop.py            # 检查全部
+    失败 exit 1，可接进 git pre-commit / CI
+
+设计（2026-12-13）：
+  - 真值永不在脚本里写死，全部现读 → 数据变了自动能发现
+  - SOP 里的历史标注（如"旧数据已作废"）不计入漂移
+"""
+import io, os, re, sys, json, glob, subprocess
+
+ROOT = r"E:\新建文件夹 (3)\work输出的东西\spaces\香槟网站"
+SOP = os.path.join(ROOT, "每日采集SOP_Scrapling版.md")
+MAP = os.path.join(ROOT, "_batch1", "map_collect.json")
+COLLECT = os.path.join(ROOT, "_batch1", "scrap_collect.py")
+VERIFY = os.path.join(ROOT, "_batch1", "verify_dom.py")
+
+sop = io.open(SOP, encoding="utf8").read()
+results = []
+
+
+def check(name, truth, sop_re, hint):
+    """存在性检查：真值至少出现一次"""
+    ok = bool(re.search(sop_re, sop))
+    results.append((name, ok))
+    print(f"{'✓' if ok else '✗'} {name}: 实际={truth} | SOP={'一致' if ok else '不一致 ←'}")
+    if not ok:
+        print(f"    修复: {hint}")
+
+
+def check_all(name, truth, capture_re, hint, skip_kw=("作废", "旧数据", "历史", "原记录")):
+    """全量检查：SOP 里所有该类数字都必须等于真值（排除标注历史的行）。
+    负向测试证明：只查'真值存在'不够，改坏一处仍会通过。"""
+    found, bad = 0, []
+    for ln, line in enumerate(sop.splitlines(), 1):
+        if any(k in line for k in skip_kw):
+            continue
+        for mm in re.finditer(capture_re, line):
+            found += 1
+            val = next((g for g in mm.groups() if g is not None), None)
+            if val != truth:
+                bad.append((val, ln))
+    ok = found > 0 and not bad
+    results.append((name, ok))
+    detail = f"{found}处全对" if ok else f"错{len(bad)}处(行{[x[1] for x in bad][:5]})"
+    print(f"{'✓' if ok else '✗'} {name}: 实际={truth} | SOP={detail}")
+    if not ok:
+        print(f"    修复: {hint}")
+
+
+def node_eval(code):
+    r = subprocess.run(["node", "-e", code], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf8")
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+# 真值 1：卡数 + 分组（从 data.js 现读，绝不写死）
+raw = node_eval(
+    'const fs=require("fs"),vm=require("vm");const c={};vm.createContext(c);'
+    'vm.runInContext(fs.readFileSync("data.js","utf8")+";globalThis.__D=D;",c);'
+    'const g={};c.__D.forEach(x=>g[x.group]=(g[x.group]||0)+1);'
+    'process.stdout.write(c.__D.length+"|"+["A","B","C","D"].map(k=>k+g[k]).join("/"));'
+)
+n, dist = raw.split("|") if raw and "|" in raw else ("?", "?")
+check_all("卡数", n, r"(\d+)\s*卡", f"全文卡数改为 {n}")
+check("分组分布", dist, re.escape(dist), f"全文分组改为 {dist}")
+
+# 真值 2：映射条数
+m = json.load(io.open(MAP, encoding="utf8"))
+nmap = str(len(m.get("mapping", {})))
+check_all("映射条数", nmap, r"映射[^。\n|]{0,12}?(\d+)\s*条|(\d+)\s*条映射",
+          f"SOP 映射数改为 {nmap}")
+
+# 真值 3：校验期望
+check_all("_validate 期望", n, r"OK\s+(\d+)\s+items",
+          f"把旧 `OK NN items` 改为 `OK {n} items`")
+
+# 真值 4：B 类并发（读源码）
+src = io.open(COLLECT, encoding="utf8").read()
+mc = re.search(r"def collect_b\([^)]*concurrency\s*=\s*(\d+)", src)
+conc = mc.group(1) if mc else "?"
+check("B 类并发", conc, rf"并发{re.escape(conc)}|max_pages={re.escape(conc)}",
+      f"B 类并发改为 {conc}（连同耗时描述）")
+
+# 真值 5：日报节数（读最新日报）
+reports = sorted(glob.glob(os.path.join(ROOT, "每日采集_*.md")), reverse=True)
+sections = "?"
+if reports:
+    rtxt = io.open(reports[0], encoding="utf8").read()
+    secs = re.findall(r"^## ([一二三四五六七八九十]+)、", rtxt, re.M)
+    sections = "一二三四五六七八九十"[len(secs) - 1] if secs else "?"
+check("日报节数", sections + "节", rf"{sections}节", f"日报节数改为 {sections}节")
+
+# 真值 6：DOM 断言数（读 verify_dom.py 的 check 调用数）
+vsrc = io.open(VERIFY, encoding="utf8").read()
+ncheck = len(re.findall(r"^\s*check\(", vsrc, re.M))
+if ncheck:
+    check("DOM 断言数", str(ncheck), rf"{ncheck} 条断言",
+          f"SOP 断言数改为 {ncheck}")
+
+ok_n = sum(1 for _, ok in results if ok)
+print("\n" + "=" * 52)
+print(f"SOP 一致性: {ok_n}/{len(results)} 通过")
+bad = [name for name, ok in results if not ok]
+if bad:
+    print("漂移项: " + " / ".join(bad))
+    print("\n改完代码后请同步 SOP 对应章节 + 版本变更表。")
+    sys.exit(1)
+print("文档与数据一致 ✓")
