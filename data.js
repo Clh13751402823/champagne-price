@@ -6,7 +6,7 @@
 
 const D = [
 {id:"krug-clos-dambonnay", group:"B", tier:"", status:"ok",
- house_en:"Krug", house_cn:"库克", cuvee_en:"Clos d'Ambonnay", cuvee_cn:"安博奈园", vintage:"2006", image:"images/krug-clos-dambonnay.svg",
+ house_en:"Krug", house_cn:"库克", cuvee_en:"Clos d'Ambonnay", cuvee_cn:"安博奈园", vintage:"2006", image:"images/krug-clos-dambonnay.webp",
  bottleSize:750, producerType:"NM", special:"", styleTags:["单一园","年份"], vcn:"", vhk:"2006",
  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:24528, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-krug-clos-d-ambonnay-2006.html", date:"2026-12-11", spec:"750ml · 2006（礼盒）", note:"2006 全渠道唯一一手零售；单瓶 75cl In Stock；直达商品页"}, 
@@ -27,7 +27,7 @@ const D = [
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"}, mo_offers:[],
  notes:"Clos d'Ambonnay 为 Krug 黑中白单一园旗舰，产量极低；2006 为本次唯一查到的一手零售在售年份；其余年份全渠道无货，不编拍卖价。"},
 {id:"jacques-selosse", group:"C", tier:"第三梯队", status:"ok",
- house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯", cuvee_en:"Extra Brut Millésimé", cuvee_cn:"年份特干", vintage:"2013", image:"images/jacques-selosse.svg",
+ house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯", cuvee_en:"Extra Brut Millésimé", cuvee_cn:"年份特干", vintage:"2013", image:"images/jacques-selosse.webp",
  bottleSize:750, producerType:"RM", special:"", styleTags:["小农","年份"], vcn:"", vhk:"2013",
  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:12690, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-13", spec:"750ml · 2013", note:"主价取 2013 HK$11,850（VGC）；入库前核实：Bottle 750ml / Normal condition / 8 瓶 In Stock / ADD TO CART"}, 
@@ -60,7 +60,7 @@ const D = [
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"}, mo_offers:[],
  notes:"高阶款 V.O./Rosé/Ambonnay/Carelles/Millésimé 2010 经 VGC 逐条核实（Bottle/Normal condition/In Stock）后入库 variants；Substance 全渠道售罄 p:0；Initial 独立主条目 jacques-selosse-initial 主价 HK$3,650 不动，VGC HK$3,970 作其备选。DUBL ESSE 为合作款（非自家香槟），Ratafia 为 70cl 利口酒，均不收录。2004 除渣款有品相瑕疵（Imperfect Label），单列瑕疵块不参与比价。"},
 {id:"egly-ouriet-les-crayeres", group:"C", tier:"第三梯队", status:"ok",
- house_en:"Egly-Ouriet", house_cn:"欧格丽", cuvee_en:"Les Crayères", cuvee_cn:"克雷耶尔园", vintage:"NV", image:"images/egly-ouriet-les-crayeres.svg",
+ house_en:"Egly-Ouriet", house_cn:"欧格丽", cuvee_en:"Les Crayères", cuvee_cn:"克雷耶尔园", vintage:"NV", image:"images/egly-ouriet-les-crayeres.webp",
  bottleSize:750, producerType:"RM", special:"", styleTags:["小农","单一园"], vcn:"", vhk:"NV",
  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
  hk:{p:2050, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-les-crayeres-blanc-de-noirs-grand-cru-extra-brut-nv", date:"2026-12-11", spec:"750ml · NV", note:"此款为 NV 无年份，不同除渣批次/基酒年份见 variants；当前有货最低"}, 
