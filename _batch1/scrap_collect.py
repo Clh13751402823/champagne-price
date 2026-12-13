@@ -24,12 +24,18 @@ KW = re.compile(
     r"dom[ -]?perignon|krug|salon|selosse|cristal|goisses|egly|"
     r"jacquesson|bollinger|heidsieck|grande dame|comtes de champagne|grand si[eè]cle|"
     r"noble cuv[eé]e|larmandier|bouchard|ursules|collin|clicquot|mo[eë]t|"
-    r"perrier|roederer|taittinger|laurent-perrier|lanson|philipponnat|veuve",
+    r"perrier|roederer|taittinger|laurent-perrier|lanson|philipponnat|veuve|"
+    # 2026-12-13 补：新站（cellar-door/jebsen 等）里出现但原白名单漏掉的品牌；
+    # 末尾 champagne 兜底（标题几乎都含），NOT_CHAMPAGNE 负责排除波尔多/勃艮第误命中
+    r"deutz|ruinart|delamotte|savart|pierre peters|coulon|laval|champagne",
     re.I,
 )
 # 明确非香槟的产区/形态（防 Comtes Lafon 勃艮第等误命中）
 NOT_CHAMPAGNE = re.compile(
-    r"magnum|owc|6 x|12 x|gift set|cabinet|glass|flute|opener|"
+    # 2026-12-13：新站标题常写 "6x75cl"（无空格），原 "6 x" 漏掉；
+    # 加 champagne 兜底后要防"香槟杯/大瓶/礼盒"混进来（实测 Lucaris Muse Champagne 295mL 是杯具）
+    r"magnum|owc|jeroboam|methuselah|salmanazar|6\s*x|12\s*x|half\s*bottle|37\.5|1\.5l|"
+    r"3000\s*ml|3\s*l\b|gift\s*(set|box)|cabinet|glass|flute|opener|tumbler|"
     r"meursault|montrachet|bvillaine|gevrey|chambolle|nuits|pommard|"
     r"barolo|brunello|rioja|bordeaux|pauillac|margaux|sauternes|cognac",
     re.I,
@@ -41,6 +47,12 @@ SHOPIFY = [
     ("twomoreglasses.com", "https://twomoreglasses.com/products.json?limit=250"),
     ("hkonlinewineshop.com", "https://hkonlinewineshop.com/products.json?limit=250"),
     ("kingswine.hk", "https://kingswine.hk/products.json?limit=250"),
+    # 2026-12-13 新探测（实测 250 商品/站，香槟 9-37 个）
+    ("openbottle.com.hk", "https://openbottle.com.hk/products.json?limit=250"),
+    ("thevintageclub.hk", "https://thevintageclub.hk/products.json?limit=250"),
+    ("jebsenwinesandspirits.com", "https://jebsenwinesandspirits.com/products.json?limit=250"),
+    ("cellar-door.wine", "https://cellar-door.wine/products.json?limit=250"),
+    ("mywineman.com", "https://mywineman.com/products.json?limit=250"),
 ]
 # B 类：VGC portfolio 6 页
 VGC_PAGES = [f"https://www.vintagegrandcru.com/portfolio?region=champagne&page={p}" for p in range(1, 7)]

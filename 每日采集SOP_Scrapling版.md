@@ -155,6 +155,12 @@ for el in page.css('.product-row'):
 | thevintageclub.hk | 250 | 37 | ★ 香槟占比最高，已采（菲丽宝娜 2200 / 罗杰古龙 480） |
 | altayawines.com | 250 | 0 | 标题不含 champagne，匹配不到 |
 
+> **2026-12-13 已接入 `scrap_collect.py` 的 A 类**（`SHOPIFY` 列表）：A 类从 4 站扩到 **9 站**，实测单次 98 条 / 约 2 分钟（原 15 条 / 45 秒）。
+>
+> 同步改了两处过滤：
+> - `KW` 补 `deutz|ruinart|delamotte|savart|pierre peters|coulon|laval|champagne`（原来 cellar-door 21 个香槟命中 0）
+> - `NOT_CHAMPAGNE` 补 `6\s*x`（无空格整箱）、`jeroboam|3000ml|3l`、`gift\s*(set|box)`、`tumbler`（champagne 兜底后会混进杯具/大瓶/礼盒）
+
 > **匹配注意**：直接用 house_en + cuvee 关键词会大量错配。2026-12-13 实测 20 条命中里只有 2 条可用——「凯歌贵妇桃红」匹配到入门 Brut Rosé、「路易王妃 242」匹配到 246、「拉芒迪纬度」匹配到 Longitude（经度）。**必须逐条核标题，`|价差|>50%` 一律人工确认。**
 
 ### 已探测但不可用的站（别再试）
