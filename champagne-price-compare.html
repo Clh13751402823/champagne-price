@@ -1102,8 +1102,11 @@ function versionStrip(it){
   if(na) tips += " · " + na + " 个版本未收录";
   const collect = priced.filter(r => r.p > base * 1.6);
   if(collect.length){
-    tips += "<br><span style='color:#b5654a'>▮ 收藏级老版</span>（" +
-      collect.map(r => r.ed + sufOf(r.ed) + " ¥" + money(r.p)).join(" / ") + "）：年份久、存量少，溢价 2-5 倍";
+    /* 2026-12-13：手机端每版本一行，避免 "164ème ¥6,200" 被拆成两行 */
+    const cl = collect.map(r => r.ed + sufOf(r.ed) + " ¥" + money(r.p));
+    tips += window.innerWidth < 640
+      ? "<br><span style='color:#b5654a'>▮ 收藏级老版</span>：年份久、存量少，溢价 2-5 倍<br>" + cl.join("<br>")
+      : "<br><span style='color:#b5654a'>▮ 收藏级老版</span>（" + cl.join(" / ") + "）：年份久、存量少，溢价 2-5 倍";
   }
 
   return '<div class="vstrip">' + bars + '</div>' +
@@ -1483,7 +1486,9 @@ function cardHTML(it, opts){
       '<div class="info">'+
         '<h3 class="name-cn">'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'</h3>'+
         '<p class="name-en">'+esc(it.house_en)+' '+esc(it.cuvee_en)+'</p>'+
-        '<div class="badges"><span class="badge v">'+esc(it.vintage)+'</span>'+
+        /* 2026-12-13：手机端 vintage 截断——"NV（各批次除渣日不同）" 占 2 个标签位，
+           把「小农·第一梯队」挤到第二行；括号内说明移到 title（长按可见） */
+        '<div class="badges"><span class="badge v" title="'+esc(it.vintage)+'">'+esc(window.innerWidth<640?String(it.vintage||"").replace(/[（(][^)）]*[)）]/g,"").trim():it.vintage)+'</span>'+
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
          it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+
