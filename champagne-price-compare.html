@@ -424,7 +424,8 @@ footer .fnote{margin:0}
   .prow .btn,.pexp,.seg button,.wslink{min-height:44px;display:inline-flex;align-items:center}
   .prow .btn,.pexp{justify-content:center}
 }
-@media(max-width:420px){
+/* 2026-12-13：420→520。428（iPhone 13 Pro Max）下 chips 不换行，第 6 个"瑕疵款"被右缘切掉 */
+@media(max-width:520px){
   .chips{ flex-wrap:wrap; overflow-x:visible; row-gap:6px; }
   /* B3 facets 行同样换行——390px 下预算/生产商行此前被右缘裁切；
      judgment：HIG 无 "Affordance" 条款可引（此前标注有误，按 SKILL.md 规则改标为判断） */
@@ -695,6 +696,9 @@ const FILTERS = [
   {k:"A", t:"大厂标准"},
   {k:"B", t:"大厂顶级"},
   {k:"C", t:"小农香槟"},
+  /* 2026-12-13：瑕疵款筛选。11 个香港站扫完只有 1 条真香槟瑕疵（Selosse Imperfect Label），
+     零售端几乎没有，所以做成筛选 chip 而不是独立栏目（1 条数据的栏目像 bug） */
+  {k:"defect", t:"瑕疵款"},
   {k:"gap", t:"价差最大"}
 ];
 
@@ -1041,6 +1045,29 @@ function packSummary(it){
 
 /* 2026-12-13：版本价格条带。Krug GC 有 162-174 共 12 个版本，价格 1,375–6,200（4.5 倍），
    塞表格太占空间。柱高按价格排名（40%-100%）而非绝对值，否则现售版全挤在一起看不出差异。 */
+/* 2026-12-13：瑕疵款折叠块（卡片级）。
+   原来只在 variants 面板里渲染，但走条带视图的卡（如 Selosse 有 8 年份 + 3 版次）根本不开面板，
+   瑕疵款被吞掉。这里独立算一次，条带视图也能看到。
+   分类口径：标签瑕疵 / 液面偏低 / 胶囊封口 / 包装破损 / 瓶身污损 / 其他 */
+function defectBlock(it){
+  const V = it.variants || {};
+  const all = (V.other_years || []).concat(V.other_editions || []).concat(V.related || []);
+  const ds = all.filter(o => o.defect && String(o.defect).trim());
+  if(!ds.length) return "";
+  const rows = ds.map(o => {
+    const cur = o.currency === "CNY" ? "¥" : (o.currency === "HKD" ? "HK$" : (o.currency || "HK$") + " ");
+    return '<div class="var-row">'+
+      '<span class="var-label">'+esc(o.label || "")+'</span>'+
+      '<span class="var-price">'+cur+money(o.p)+'</span>'+
+      (o.ch ? '<span class="var-ch">'+esc(o.ch)+'</span>' : '')+
+      '<span class="badge" style="font-size:10px;border-color:#b5654a;color:#d08a70">'+esc(o.defect)+'</span>'+
+    '</div>';
+  }).join("");
+  return '<details class="var-defect" style="margin-top:8px">'+
+    '<summary>瑕疵款参考价（不参与比价与主价判定）· '+ds.length+' 条</summary>'+
+    '<div style="padding:2px 0 4px">'+rows+'</div></details>';
+}
+
 function versionStrip(it){
   /* 2026-12-13：泛化到年份卡（other_years）+ 版次卡（other_editions）。
      统一用 label 里的数字当 x 轴：4 位=年份，3 位=版本号；同号去重后按数字升序。 */
@@ -1500,6 +1527,7 @@ function cardHTML(it, opts){
         (it.group === "C" && !it.cn.p ? "" : diffHTML(it))+
         packSummary(it)+
         versionStrip(it)+
+        defectBlock(it)+
       '</div>'+
     '</div>'+
     '<div class="details" id="d-'+cid+'" data-loaded="0"></div></article>';
@@ -1572,6 +1600,12 @@ function match(it){
   const f = state.f;
   if(f==="gap" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if((f==="A"||f==="B"||f==="C"||f==="D") && it.group!==f) return false;
+  /* 2026-12-13：瑕疵款——卡级 defect 或 variants 里有 defect 条目都算 */
+  if(f==="defect"){
+    const V = it.variants || {};
+    const vAll = (V.other_years||[]).concat(V.other_editions||[]).concat(V.related||[]);
+    if(!it.defect && !vAll.some(v => v.defect)) return false;
+  }
 
   const sc = state.scope;
   const moP = it.mo && it.mo.p;
