@@ -954,6 +954,36 @@ function diffHTML(it){
     (hkCheap?'低 ':'高 ')+abs.toFixed(1)+'% · 差 '+absTxt+'</span>'+batchHint+packHint+packNote(it)+'</div>';
 }
 
+/* 2026-12-13：整箱对比摘要。整箱报价不并入单支价区间（见 offSummary 过滤），
+   但在卡片上直接给出折算单价与单支差异，方便判断"买整箱划不划算"。 */
+function packSummary(it){
+  /* 排除已下架；并识别 p 的语义：字符串里带"/瓶"说明是每瓶价（如 y18.hk "HK$5,168 /瓶"），
+     不能再 ÷6，否则会算出"便宜 62%"这种荒谬结论。 */
+  const packs = (it.hk_offers || []).filter(o => o.p
+    && /整箱|6\s*[×x]\s*(?:75|750)/i.test(o.spec||"")
+    && !/下架|无货|Sold|sold out/i.test((o.stock||"") + (o.p||"") + (o.spec||"") + (o.note||"")));
+  if(!packs.length) return "";
+  const num = o => parseFloat(String(o.p).replace(/[^\d.]/g, "")) || 0;
+  const best = packs.reduce((a,b)=> (num(a) && num(a) <= num(b)) ? a : b);
+  const raw = num(best);
+  if(!raw) return "";
+  const perBottle = /\/\s*瓶|\/\s*bottle/i.test(String(best.p));
+  const unit = perBottle ? raw : raw / 6;
+  const tot = perBottle ? raw * 6 : raw;
+  const base = it.hk.p || 0;
+  let tail = "";
+  if(base){
+    const d = (unit - base) / base * 100;
+    tail = d < -1 ? "，比单支便宜 " + Math.abs(d).toFixed(1) + "%"
+         : d > 1 ? "，比单支贵 " + d.toFixed(1) + "%"
+         : "，与单支持平";
+  }
+  return '<div class="dnote" style="margin-top:6px">整箱 6×750ml ' +
+    (perBottle ? '单瓶 HK$' + money(raw) + '（6 瓶约 HK$' + money(tot) + '）'
+               : 'HK$' + money(tot)) +
+    '（折 HK$' + money(unit) + '/瓶' + tail + '）</div>';
+}
+
 function spark(it){
   const h = (typeof H !== "undefined" && H && H[it.id]) || null;
   if(!h || h.length < 3) return ""; /* 2 点算不出趋势，只会有 0.0% 噪音 */
@@ -1002,7 +1032,9 @@ function priceRows(it){
     }
     const arr = it.hk_offers;
     if(!arr || arr.length < 2) return "";
-    const valid = arr.filter(o => o.p && !/下架|无货/.test((o.stock||"") + (o.p||"")));
+    /* 2026-12-13：整箱报价（6×750ml）不能并入单支价区间，否则凯歌黄牌会显示 "HK$284–1,788" */
+    const valid = arr.filter(o => o.p && !/下架|无货/.test((o.stock||"") + (o.p||""))
+      && !/整箱|6\s*[×x]\s*(?:75|750)/i.test(o.spec||""));
     if(valid.length < 2) return "";
     const ps = valid.map(o => parseFloat(String(o.p).replace(/[^\d.]/g, ""))).filter(v => v > 0);
     if(!ps.length) return "";
@@ -1330,6 +1362,7 @@ function cardHTML(it, opts){
                           '<span class="badge none">数据不足</span>'))+'</div>'+
         priceRows(it)+
         diffHTML(it)+
+        packSummary(it)+
       '</div>'+
     '</div>'+
     '<div class="details" id="d-'+cid+'" data-loaded="0"></div></article>';

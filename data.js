@@ -462,8 +462,9 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {p:"HK$478", ch:"崇光 Freshmart（SOGO）", spec:"750ml", tax:"门店自取/送货按百货规则", stock:"有货", url:"https://www.sogo.com.hk/tc/catalog/freshmart/wine-sake/champagne-and-sparkling-wine/champagne", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$576", ch:"HKairport Shop（机场店）", spec:"750ml", tax:"机场店自取", stock:"有货", url:"https://hkairportshop.com/eshop_en/mgs_bollinger", date:"2026-12-01", note:"需经机场离港/自取，价格较高"},
  {p:"HK$420", ch:"price.com.hk 聚合（順悅洋酒 / 燕子皇）", spec:"750ml", tax:"按页面运费规则", stock:"庫存：查詢", url:"https://www.price.com.hk/product.php?p=336579", date:"2026-12-09", note:"聚合价，具体商户需在 price.com.hk 页内查看；低于主价 HK$478（-12.1%） "},
- {p:"HK$400", ch:"lyndhurstwine.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/bollinger-special-cuvee", date:"2026-12-10", note:"原记录 HK$478（2026-12-01），现价 HK$400（2026-12-10）"} 
- ],
+ {p:"HK$400", ch:"lyndhurstwine.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/bollinger-special-cuvee", date:"2026-12-10", note:"原记录 HK$478（2026-12-01），现价 HK$400（2026-12-10）"},
+   {p:"HK$2,268", ch:"twomoreglasses.com", spec:"6×750ml 整箱", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/bollinger-special-cuvee-6x75cl-1?_pos=2&_psq=6x75cl&_psid=03e5b2dab&_ss=e", date:"2026-12-13", note:"6 支整箱 HK$2,268，折 HK$378.0/瓶；整箱折算比单支便宜 5.5%"}
+  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:440, currency:"MOP", m:"龙之都贸易", url:"", date:"2026-12-09", spec:"750ml", note:"澳门本地零售 MOP 440；另有 HKTVmall（四季之屋）HK$498 可直送澳门", direct:false},
@@ -554,8 +555,10 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {p:"¥305", ch:"京东 · 凯歌黄牌自营/旗舰店", spec:"750ml 单支", tax:"含税，满 ¥21 减 ¥20", stock:"有货", url:"https://item.jd.com/10100795969031.html", date:"2026-12-09", note:"券后 ¥305（到手价 ¥325，满 21 减 20）"} /* FIX: 补京东券后价 2026-12-10 */ ],
  hk_offers:[
    {p:"HK$285", ch:"HK Online Wine Shop", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/", date:"2026-12-01", note:"非直达商品页"},
-   {p:"HK$368", ch:"HK Liquor Store", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkliquorstore.com/shop?order=name+desc&category=102", date:"2026-12-01", note:"礼盒装 HK$388；375ml HK$268"}
- ],
+   {p:"HK$368", ch:"HK Liquor Store", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkliquorstore.com/shop?order=name+desc&category=102", date:"2026-12-01", note:"礼盒装 HK$388；375ml HK$268"},
+   {p:"HK$1,697", ch:"hkonlinewineshop.com", spec:"6×750ml 整箱", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/veuve-clicquot-yellow-label-nv-6x75cl?_pos=9&_psq=6x75cl&_psid=ce62add1f&_ss=e", date:"2026-12-13", note:"6 支整箱 HK$1,697，折 HK$282.8/瓶；与单支基本持平（-0.4%）"},
+   {p:"HK$1,788", ch:"twomoreglasses.com", spec:"6×750ml 整箱", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/veuve-clicquot-yellow-label-nv-6x75cl-2?_pos=5&_psq=6x75cl&_psid=03e5b2dab&_ss=e", date:"2026-12-13", note:"6 支整箱 HK$1,788，折 HK$298.0/瓶；整箱折算比单支贵 4.9%（疑规格或标价异常，不作为推荐）"}
+  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -678,8 +681,9 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  hk_offers:[
    {p:"HK$314", ch:"HK Online Wine Shop", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$338", ch:"Two More Glasses", spec:"750ml", tax:"含税", stock:"有货", url:"https://www.twomoreglasses.com/zh-hant/products/charles-heidsieck-brut-reserve-nv-1x75cl", date:"2026-12-01", note:"原价 HK$438"},
-   {p:"HK$385", ch:"King's Wine Cellar 帝醇酒莊", spec:"750ml", tax:"运费结账计", stock:"中环 4 支 / 仓库 6+", url:"https://kingswine.hk/collections/wine/products/champagne-charles-heidsieck-brut-reserve-na-330371010175", date:"2026-12-01", note:"门店库存可查"}
- ],
+   {p:"HK$385", ch:"King's Wine Cellar 帝醇酒莊", spec:"750ml", tax:"运费结账计", stock:"中环 4 支 / 仓库 6+", url:"https://kingswine.hk/collections/wine/products/champagne-charles-heidsieck-brut-reserve-na-330371010175", date:"2026-12-01", note:"门店库存可查"},
+   {p:"HK$1,979", ch:"hkonlinewineshop.com", spec:"6×750ml 整箱", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/charles-heidsieck-brut-reserve-nv-6x75cl?_pos=10&_psq=6x75cl&_psid=ce62add1f&_ss=e", date:"2026-12-13", note:"6 支整箱 HK$1,979，折 HK$329.8/瓶；整箱折算比单支便宜 5.2%"}
+  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
