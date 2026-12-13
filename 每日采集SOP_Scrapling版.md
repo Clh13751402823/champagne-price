@@ -1,6 +1,6 @@
 # 香槟比价站 · 每日采集 SOP（Scrapling 版）
 
-**版本 v2.5** ｜ **更新 2026-12-13 22:50** ｜ **状态：可用（已通过全流程测试 + 文档自检）**
+**版本 v2.6** ｜ **更新 2026-12-14 00:05** ｜ **状态：可用（已通过全流程测试 + 文档自检）**
 
 | 项 | 值 |
 |---|---|
@@ -21,7 +21,8 @@
 | **v2.3** | **2026-12-13 21:46** | **数据状态对齐**（v2.2 之后又改了 4 轮代码，文档未跟）<br />① 卡数 71→**84**（A18/B41/C18/D7），新增 13 张卡（菲丽宝娜5/罗杰古龙2/蒂姿2/堡林爵2/路易王妃1/酩悦2）<br />② 映射 10→**23 条**<br />③ B 类并发 3→**6**：330s→**51s**（快 6.5 倍，81 条不变）<br />④ 实测耗时全换：ac **118s/132条**、all **133s/214条**、A 类 **134s/93条**<br />⑤ 日报第七节→**第八节**（待复核在第八节）<br />⑥ `_validate` 期望 **OK 84 items**<br />⑦ 新增**瑕疵款筛选**（7 个 chip）+ `verify_dom.py` 11 条 DOM 断言
 | **v2.4** | **2026-12-13 22:00** | **文档自检机制**（根治漂移）<br />① 新增 `check_sop.py`：从 data.js/map_collect.json/脚本源码/日报现读真值，比对 SOP 7 项数字<br />② 全量检查（`check_all`）：不只查'真值存在'，而是所有同类数字必须等于真值——负向测试证明只查存在会漏<br />③ 不一致报行号+修复建议并 exit 1，可接 CI<br />④ §11.7 加第 5 步「文档自检」<br />⑤ 本次 SOP 已通过 7/7 自检
 
-| **v2.5** | **2026-12-13 22:50** | **链接审计后数据同步**<br />① Krug GC **12 版 → 10 版**（165–174ème）：162/164ème 的 burgundycave 页面实测 404，已从 variants 删除<br />② 全文 6 处「12 版 / 162–174」描述同步为「10 版 / 165–174」<br />③ §11.10 的 164ème 售罄教训补「后续已删」说明<br />④ 收藏级说明示例改用现存在版本（165ème / 166ème）
+| **v2.5** | **2026-12-13 22:50** | **链接审计后数据同步**<br />① Krug GC **12 版 → 10 版**（165–174ème）：162/164ème 的 burgundycave 页面实测 404，已从 variants 删除<br />② 全文 6 处「12 版 / 162–174」描述同步为「10 版 / 165–174」<br />③ §11.10 的 164ème 售罄教训补「后续已删」说明<br />④ 收藏级说明示例改用现存在版本（165ème / 166ème）
+| **v2.6** | **2026-12-14 00:05** | **新增第十三章 公网部署**<br />① 13.1 部署前 9 项检查（SEO/OG/封面/robots/sitemap/_headers/preload/版权声明）<br />② 13.2 三步上线（set_domain.py → git remote → Cloudflare Pages）<br />③ 13.3 缓存策略 + 13.4 daily.py 第 6 步自动 push<br />④ 13.5 说明 CSP 保留 `file:` 的理由（双场景兼容，非疏漏）<br />⑤ 13.7 已知限制 + 13.8 五个部署期踩的坑（phFor 二次失败/lazy 误判/stale 误标黄/过采样 17 倍）
 
 > **本版替代旧的 `采集流程_豆包.md` / `每日采集提示词_豆包.md`**——旧版引用的 `fast_collect.js` / `collect_dp_vgc.js` / `collect_vgc_all.js` 等脚本已从 `_batch1/` 清理，照旧文档会跑空。
 
@@ -52,6 +53,11 @@
 | └ 11.9 | 页面/数据/视觉排障表 | **出问题先查** |
 | └ 11.10 | 数据回流与刷新触发 | 季度维护 |
 | └ 12.3 | DOM 断言验证（弃用截图） | 改页面样式时 |
+| **十三** | **公网部署**（SEO / 缓存 / 自动推送） | 首次上线、换域名时 |
+| └ 13.1 | 部署前 9 项检查清单 | 上线前 |
+| └ 13.2 | 三步上线（域名→仓库→CF Pages） | **上线必看** |
+| └ 13.7 | 已知限制（9张陈旧/1张无图） | 别当 bug 修 |
+| └ 13.8 | 5 个部署期踩的坑 | 改图片/stale 前 |
 
 ---
 
@@ -1016,4 +1022,147 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站"
 
 所有改动都在 `@media (max-width:640px)` 内，或 JS 里用 `window.innerWidth < 640` 判断。
 **桌面端（≥641px）走原逻辑**，无需回归测试。
+
+---
+
+## 十三、公网部署（2026-12-13 新增）
+
+> 从「本地双击打开」到「公网可访问」，本地侧工作已全部完成（§13.1），
+> 剩下三步需要域名/仓库（§13.2）。
+
+### 13.1 部署前检查（本地 9 项已完成）
+
+| # | 项 | 状态 | 位置 |
+|---|---|---|---|
+| 1 | SEO meta 全套（description / canonical / favicon） | ✅ | `<head>` |
+| 2 | Open Graph 7 项 + Twitter Card 3 项 | ✅ | `<head>` |
+| 3 | og:image 1200×630 真实封面（非占位图） | ✅ | `og-cover.png`（60KB）|
+| 4 | favicon.svg | ✅ | 根目录（353B）|
+| 5 | `robots.txt`（屏蔽 `/_batch1/` 等内部目录） | ✅ | 根目录 |
+| 6 | `sitemap.xml`（changefreq=daily） | ✅ | 根目录 |
+| 7 | `_headers` 缓存策略 + 安全头 | ✅ | 根目录（CF Pages / Netlify 自动读）|
+| 8 | `preload` data.js + history.js | ✅ | `<head>` |
+| 9 | 页脚图片版权免责声明 | ✅ | `<footer>` 免责声明块内 |
+
+**og:image 必须是真图**：微信/微博/Twitter 分享时都读它，占位图会显示空白卡片。
+现有 `og-cover.png` 是脚本生成的（深色底 + 金色「香槟比价」+ 3 瓶酒卡片化），改文案后需重生成。
+
+### 13.2 三步上线
+
+**第 1 步：换域名**（现在 7 处占位 `champagne-price.pages.dev`）
+
+```bash
+python _batch1/set_domain.py https://你的域名.com
+```
+
+会自动替换 `champagne-price-compare.html`(5) + `robots.txt`(1) + `sitemap.xml`(1)。
+
+**第 2 步：建仓库并推送**（daily.py 检测到 remote 才会自动部署）
+
+```bash
+git remote add origin <你的仓库地址>
+git push -u origin main
+```
+
+**第 3 步：Cloudflare Pages 连仓库**
+
+| 配置项 | 填什么 |
+|---|---|
+| Framework preset | None |
+| Build command | **留空**（纯静态，无需构建）|
+| Build output directory | `/` |
+| 环境变量 | 无 |
+
+`_headers` 会被 CF Pages 自动识别（缓存策略 + `X-Content-Type-Options` + `Referrer-Policy`）。
+
+**为什么推荐 CF Pages**：免费 + 全球 CDN + 推 git 自动构建 + 自定义域名免费 HTTPS。
+GitHub Pages 不支持自定义 headers（`_headers` 失效），Vercel/Netlify 可用但国内速度不如 CF。
+
+### 13.3 缓存策略（`_headers` 现有配置）
+
+```
+/images/*        → max-age=31536000, immutable   # 内容不变，1 年
+/data.js /history.js → max-age=3600              # 每日更新，1 小时
+/*.html          → max-age=300                   # 5 分钟
+/og-cover.png /favicon.svg → max-age=604800      # 7 天
+```
+
+**关键**：`data.js` 缓存 1 小时意味着——daily.py 推完代码后，用户最多 1 小时内看到新价。
+想更快生效就把 3600 改小，但会增加回源请求。
+
+### 13.4 daily.py 自动部署（第 6 步）
+
+```bash
+"$SYS" daily.py              # 采集→diff→回写→历史→日报→自动 push
+"$SYS" daily.py --no-push    # 跳过推送（只想本地更新时用）
+```
+
+**行为**：
+- 有 remote → `git add data.js history.js 日报` → 有变更才 commit → `git push`
+- 无 remote → 打印「无 git remote，跳过」，不报错
+- push 失败 → 打印错误但不影响采集（采集已成功落盘）
+
+**⚠️ 不加这一步的后果**：公网数据永远是首次部署时的快照，用户看到的价格永远是旧的。
+这是「本地文件」和「公网站点」最本质的差别。
+
+### 13.5 CSP 为什么保留 `file:`（与直觉相反）
+
+```html
+img-src 'self' data: file:; script-src 'unsafe-inline' 'self' file:
+```
+
+公网部署后 `file:` 确实无用，**但删掉会破坏「本地双击打开」场景**（本地 `file://` 协议下图片全部失效）。
+`file:` 在 `https://` 下不生效、无安全风险，所以**双场景兼容 = 保留**。这不是疏漏。
+
+### 13.6 部署后必测 3 项
+
+| # | 测什么 | 怎么测 | 期望 |
+|---|---|---|---|
+| 1 | 手机 4G 打开 | 手机关 WiFi 访问 | 首屏 <1.5s（本地实测 280ms，公网含 RTT）|
+| 2 | 微信分享卡片 | 微信里发链接给自己 | 显示 `og-cover.png` 封面 + 标题 + 描述 |
+| 3 | 搜索引擎收录 | `site:你的域名` 搜百度/Google | 1-3 天内出现（sitemap 已提交）|
+
+**额外**：`https://你的域名/robots.txt`、`/sitemap.xml`、`/og-cover.png` 都应返回 200。
+
+### 13.7 已知限制（部署后仍存在，不是 bug）
+
+| 项 | 说明 | 处理 |
+|---|---|---|
+| **9 张卡内地价陈旧**（12-01/12-02）| 京东/天猫渠道，采集脚本 D 组不覆盖 | 标黄 ⚠️ 提示，属准确状态 |
+| **ulysse-collin 无真图** | 6 个源全试过：用户给的 2 个 Catawiki 已失效、langtons 403、Google 找到的 4 站无 og:image | 保留 SVG 占位；人工找到图丢进 `images/` 即可 |
+| **WebP 老浏览器回退** | Safari 13 及更早不支持 WebP | 自动回退 PNG，不破图，但等于没优化 |
+| **图片版权** | 公开渠道抓的商品图，公网传播性质变化 | 页脚已加免责声明；收到投诉即删 |
+
+### 13.8 本轮踩的坑（避免重复）
+
+**坑 1：`phFor` 依赖同名 `.svg` 会二次失败**
+```js
+// ❌ 原实现：png 失败 → 找 images/xxx.svg → 32 张 PNG 没对应 SVG → 仍破图
+const phFor = it => /\.png$/i.test(it.image) ? it.image.replace(/\.png$/,".svg") : dataURI;
+// ✅ 现实现：恒返回 data:URI
+const phFor = it => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(...);
+```
+**教训**：回退链必须保证「最后一环永不失败」，不能假设文件存在。
+
+**坑 2：onerror 要分级，不能直接跳到占位**
+```js
+if(!img.dataset.fb && /\.webp$/i.test(src)){ img.dataset.fb="1"; img.src = src.replace(/\.webp$/,".png"); }
+else if(!img.dataset.fb2 && /\.png$/i.test(src)){ img.dataset.fb2="1"; img.src = phFor(it); }
+else img.src = phFor(it);
+```
+用 `dataset` 标记防同级重复触发；否则 onerror 死循环。
+
+**坑 3：`loading="lazy"` 导致 DOM 断言误判「破图」**
+视口外的图 `naturalWidth=0`，但**不是失败**。验证时先 `img.loading='eager'` 再检查。
+
+**坑 4：`stale` 只判断 date > 7 天会误标黄「已确认无货」的卡**
+27 张标黄里，一堆 note 明明写着「市面无货」。改为：
+```js
+const stale = (it.cn.p && !noStock(it.cn.note) && daysSince(it.cn.date) > 7) || ...
+```
+只对「有价且声称有货」的一侧判陈旧 → 27 张降到 9 张，且 9 张都是真实陈旧的内地价。
+
+**坑 5：图片过采样 17 倍**
+原图 1024×1024，卡片只显示 84×120。**先降分辨率（240 宽）再转 WebP**，
+比「只转格式」收益大一个量级：7.2M → 0.10M（-99%），首屏图片 481KB → 155KB。
 

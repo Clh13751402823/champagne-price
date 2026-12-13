@@ -127,6 +127,28 @@ if raw_gc and "|" in raw_gc:
     if not ok:
         print(f"    修复: SOP 里 Krug GC 版本范围改为 {gcrng}ème，共 {gcn} 版")
 
+# 真值 8：部署文件完整性（§13 依赖；缺一个就部署不完整）
+DEPLOY_FILES = ["og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers"]
+missing = [f for f in DEPLOY_FILES if not os.path.exists(os.path.join(ROOT, f))]
+ok_dep = not missing
+results.append(("部署文件", ok_dep))
+print(f"{'✓' if ok_dep else '✗'} 部署文件: {len(DEPLOY_FILES)-len(missing)}/{len(DEPLOY_FILES)} 存在"
+      + ("" if ok_dep else f" | 缺 {missing}"))
+if not ok_dep:
+    print("    修复: 补齐缺失文件（见 SOP §13.1 部署前检查）")
+
+# 真值 9：HTML 里 SEO 关键 meta 是否齐全（§13.1 的 1/2/8 项）
+html_txt = io.open(os.path.join(ROOT, "champagne-price-compare.html"), encoding="utf8").read()
+SEO_KEYS = ['name="description"', 'property="og:image"', 'rel="canonical"',
+            'rel="icon"', 'rel="preload" href="data.js"']
+missing_seo = [k for k in SEO_KEYS if k not in html_txt]
+ok_seo = not missing_seo
+results.append(("SEO meta", ok_seo))
+print(f"{'✓' if ok_seo else '✗'} SEO meta: {len(SEO_KEYS)-len(missing_seo)}/{len(SEO_KEYS)} 齐全"
+      + ("" if ok_seo else f" | 缺 {missing_seo}"))
+if not ok_seo:
+    print("    修复: 补 <head> 里的 SEO meta（见 SOP §13.1）")
+
 ok_n = sum(1 for _, ok in results if ok)
 print("\n" + "=" * 52)
 print(f"SOP 一致性: {ok_n}/{len(results)} 通过")
