@@ -1,0 +1,2 @@
+# git-hooks 必须是 LF：CRLF 会让 #!/bin/sh 解释器行失效
+_batch1/git-hooks/* text eol=lf

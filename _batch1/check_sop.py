@@ -15,7 +15,9 @@ check_sop.py — SOP 文档一致性自检（根治"文档漂移"）
 """
 import io, os, re, sys, json, glob, subprocess
 
-ROOT = r"E:\新建文件夹 (3)\work输出的东西\spaces\香槟网站"
+# 2026-12-14: 从脚本自身位置推导（本文件在 _batch1/ 下，上两级即项目根），
+# 不再写死本机绝对路径 —— 换 clone 目录 / 换机器 / Linux CI 都能直接用。
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOP = os.path.join(ROOT, "每日采集SOP_Scrapling版.md")
 MAP = os.path.join(ROOT, "_batch1", "map_collect.json")
 COLLECT = os.path.join(ROOT, "_batch1", "scrap_collect.py")

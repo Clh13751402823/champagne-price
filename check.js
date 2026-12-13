@@ -34,14 +34,18 @@ const dataJs=fs.readFileSync(path.join(ROOT,'data.js'),'utf8');
 check('HTML 引用 data.js',html.includes('<script src="data.js"></script>'));
 const ctx={};vm.createContext(ctx);
 let D=null, parseErr='';
+/* 2026-12-14: D 组条数动态计算（原写死 7），提到外层供 Playwright 段交叉比对 */
+let dCount=0;
 try{vm.runInContext(dataJs+'\n;globalThis.__D=D;',ctx);D=ctx.__D;}
 catch(e){parseErr=e.message;}
 check('D 数组可解析',Array.isArray(D),parseErr);
 if(Array.isArray(D)){
-  check('卡片总数 = 46',D.length===46,'实际 '+D.length);
+  /* 2026-12-14: 去掉硬编码总数/分组数 —— 数据扩量后此处不该再挂，只校验结构与交叉一致 */
+  check('卡片总数（非空数组）',D.length>0,'实际 '+D.length+' 张');
   const g={};D.forEach(x=>g[x.group]=(g[x.group]||0)+1);
   console.log('    分组计数: '+JSON.stringify(g));
-  check('D 组 = 7',(g.D||0)===7,'实际 '+(g.D||0));
+  dCount=D.filter(x=>x.group==='D').length;
+  check('D 组计数（非空）',dCount>0,'实际 '+dCount+' 张');
   const missing=D.filter(x=>x.image&&!fs.existsSync(path.join(ROOT,x.image))).map(x=>x.id);
   check('引用图片文件存在',missing.length===0,missing.join(', '));
 }
@@ -71,9 +75,10 @@ else{
       const head=await evJSON(`(()=>({cards:document.querySelectorAll('.card').length,
         total:document.getElementById('cnt-total').textContent.trim(),
         d:document.getElementById('cnt-d').textContent.trim()}))()`);
-      check('DOM 卡片 = 46',head.cards===46,'实际 '+head.cards);
-      check('页头总数 = 46',head.total==='46','实际 '+head.total);
-      check('页头 D 组 = 7',head.d==='7','实际 '+head.d);
+      /* 2026-12-14: DOM / 页头 与 data.js 实际条数互相比对，不写死字面量 */
+      check('DOM 卡片 = 数据条数',head.cards===D.length,'实际 '+head.cards+' / 数据 '+D.length);
+      check('页头总数 = 数据条数',head.total===String(D.length),'实际 '+head.total+' / 数据 '+D.length);
+      check('页头 D 组 = 数据 D 组',head.d===String(dCount),'实际 '+head.d+' / 数据 '+dCount);
 
       // 2.2 卡片图片全部加载完成且有尺寸
       const img=await evJSON(`(async()=>{

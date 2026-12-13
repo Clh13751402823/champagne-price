@@ -1,0 +1,32 @@
+#!/bin/sh
+# 入库的 pre-commit 快检：SOP 文档一致性 + 数据/结构静态校验。
+# 浏览器级重链（完整 check.js / verify_dom.py）不在此跑（慢），见 SOP §11.7 手动校验章节。
+#
+# 启用：git config core.hooksPath _batch1/git-hooks
+# 跳过：git commit --no-verify（会留痕，仅紧急情况）
+REPO=$(git rev-parse --show-toplevel) || exit 1
+cd "$REPO" || exit 1
+fail=0
+
+if ! command -v python >/dev/null 2>&1; then
+  echo "✗ pre-commit 需要 python，但 PATH 中未找到。请安装后重试，或确认后用 git commit --no-verify 临时跳过。"
+  exit 1
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "✗ pre-commit 需要 node，但 PATH 中未找到。"
+  exit 1
+fi
+
+echo "[pre-commit] python _batch1/check_sop.py（SOP 文档一致性，约 1.5s）"
+python _batch1/check_sop.py || fail=1
+echo "[pre-commit] node check.js --quick（数据/结构静态校验，约 0.4s）"
+node check.js --quick || fail=1
+
+if [ "$fail" -ne 0 ]; then
+  echo ""
+  echo "✗ 提交被 pre-commit 拦截。请按上面的漂移项修复后重新提交；"
+  echo "  紧急情况确认风险后可用 git commit --no-verify 跳过（会留痕，慎用）。"
+  exit 1
+fi
+echo "[pre-commit] 快检通过 ✓"
+exit 0
