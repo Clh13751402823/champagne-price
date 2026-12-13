@@ -386,3 +386,256 @@ python _batch1/test_price_pick.py      # 期望 9/9 通过
 3. **版本对得上**：Krug GC 卡是 173ème，174ème/169ème 不回写
 
 三条全过才写；有一条不符就进 `map_collect.json` 的 `excluded` 并写明原因。
+
+---
+
+## 十一、多版本与整箱（2026-12-13 新增）
+
+同一款酒常有多个年份/版次（Krug GC 有 161-174 共 12 版、Salon 有 15 个年份、Cristal 有 7 个）。本节定义**三种展示形态的选择标准**和**采集方法**。
+
+### 11.1 三种形态怎么选（先看这个）
+
+```
+同一款酒的多个年份/版次
+│
+├─ 版本数 ≤2，或价格差 <10%
+│   └─ 不处理，主价卡 + hk_offers 里带一条就够
+│
+├─ 版本数 3-8，且每个版本都有独立报价、价差 >30%
+│   └─ 【拆卡】每版一张卡（Krug Vintage 2004/2006/2008、DP 2015/2017/2018）
+│      理由：每版要独立看渠道、来源、价差结论
+│
+├─ 版本数 ≥8，且价格跨度 ≥2 倍（含收藏级老版）
+│   └─ 【版本条带】一张卡 + versionStrip 横向柱图（Krug GC 12 版、Jacquesson 743 10 版）
+│      理由：拆成 12 张卡会淹没列表，条带能一屏看全
+│
+└─ 版本数 3-10，但多数无价
+    └─ 【条带 + 虚线占位】未收录版本用虚线框，不隐藏
+```
+
+**判定阈值**（写死在 `versionStrip()` 里）：
+- 至少 **3 个有价版本**才渲染条带（`priced.length >= 3`）
+- 收藏级判定 = **最低价 × 1.6**（不用中位数——老版会把中位拉高，见 11.6 陷阱 4）
+
+### 11.2 多版本采集（Krug GC 型）
+
+**脚本**：`_batch1/pack_grab.py`（整箱版，改关键词即可复用于版本）
+
+核心思路：**不要逐卡搜**。搜规格关键词一次拿全站清单，再反向匹配。
+
+```bash
+cd "_batch1"
+python gc_grab.py        # 抓 Krug GC 全版本（7 站 × 4 关键词 = 28 请求，2-3 分钟）
+```
+
+`gc_grab.py` 的关键设计（复用时照抄）：
+
+```python
+SITES = ["hkonlinewineshop.com", "twomoreglasses.com", "burgundycave.com",
+         "lyndhurstwine.com", "winepleasehk.com", "ginsbergchan.com", "hk.maisonone.com"]
+
+# 多关键词覆盖不同写法
+QUERIES = ["Krug Grande Cuvee", "Krug Grande Cuvee Edition", "Krug 16", "Krug 17"]
+
+# 版本号正则：兼容 "173eme" / "173ème" / "173th" / "173 EME"
+VER = re.compile(r"\b(1[6-7]\d)\s*(?:[eè]me|[eé]dition|edition|th|EME)?\b", re.I)
+
+# 必须排除的干扰款
+if any(k in title.lower() for k in ("clos", "collection", "rose", "vintage")):
+    continue
+
+# 同站同版本取最低价
+key = (host, edition)
+```
+
+**效率对比**：逐卡搜 71×6=426 请求 vs 全站搜 7×4=28 请求，**快 15 倍**。
+
+### 11.3 variants 零抓取生成（优先做这个）
+
+**很多版本数据已经在 `hk_offers` 里了，只是没被"看见"。**
+
+先扫一遍：
+
+```bash
+node -e '
+const fs=require("fs"),vm=require("vm");const c={};vm.createContext(c);
+vm.runInContext(fs.readFileSync("data.js","utf8")+";globalThis.__D=D;",c);
+c.__D.forEach(x=>{
+  const ys=(x.variants?.other_years||[]).filter(e=>e.p>0).length;
+  const es=(x.variants?.other_editions||[]).filter(e=>e.p>0).length;
+  if(ys+es>=2) console.log(x.id, "年份"+ys, "版次"+es);
+});'
+```
+
+从 `hk_offers` 提取年份/版次的规则：
+
+```python
+# 只从 spec 提取年份，不要从 note（note 里有采集日期 2026-xx-xx 会误判）
+m = YR.search(o.get("spec") or "")
+y = m.group(0) if m else None
+if y == "2026": y = None
+
+# 排除已下架
+DEAD = re.compile(r"无货|下架|停售|Sold|sold out|OutOfStock|预售")
+```
+
+**2026-12-13 实测**：10 张卡靠这个零抓取补出 variants，省了 2-3 小时抓取。
+
+### 11.4 整箱采集与标注（三条铁律）
+
+**铁律 1：`p` 只放纯价格，"6 瓶"信息放 `spec`**
+
+```javascript
+// ❌ 错：parseFloat("HK$2,268 /6瓶".replace(/[^\d.]/g,"")) → 2268.6
+{p:"HK$2,268 /6瓶", spec:"6×750ml 整箱"}
+
+// ✅ 对
+{p:"HK$2,268", spec:"6×750ml 整箱", note:"6 支整箱，折 HK$378/瓶"}
+```
+
+**铁律 2：整箱 `p` 必须是"总价 ÷ 瓶数"的单瓶口径**
+
+- 巴黎之花 Grand Brut：`6×750ml 整箱 ¥1,949` → `cn.p = 324.8` ✅
+- 可以直接与单支价比较，价差结论有效
+
+**铁律 3：`/瓶` 语义要识别**
+
+```javascript
+// y18.hk 的 "HK$5,168 /瓶" 是每瓶价，不是整箱总价
+const perBottle = /\/\s*瓶|\/\s*bottle/i.test(String(best.p));
+const unit = perBottle ? raw : raw / 6;     // 每瓶价不除 6
+const tot  = perBottle ? raw * 6 : raw;
+```
+
+**采集脚本**：
+
+```bash
+cd "_batch1" && python pack_grab.py
+```
+
+```python
+QUERIES = ["6x75cl", "6 bottles", "case of 6", "6 x 750ml"]
+PACK = re.compile(r"6\s*[×x]\s*(?:75|750)cl?|6\s*bottles|case\s*of\s*6|整箱|箱装", re.I)
+```
+
+**2026-12-13 实测**：6 站共 53 个整箱商品，匹配到 3 张卡有货（堡林爵特酿 ¥2,268 / 哈雪珍藏 ¥1,979 / 凯歌黄牌 ¥1,697）。
+
+### 11.5 版本条带渲染规则
+
+`versionStrip(it)` 在 `cardHTML` 里调用，输出两行：柱图 + 结论。
+
+**关键设计决策**（都是踩坑后改的）：
+
+| 决策 | 原因 |
+|---|---|
+| **柱高按价格排名（30-86%）**，不按绝对值 | 绝对值会让 ¥1,375 和 ¥1,450 挤成一样高 |
+| **只标 3 个价**（最便宜/主价/最新） | 12 个全标会糊成一团（第一版就这样） |
+| **收藏级用红棕色 `#b5654a`** | 与现售灰柱区分，避免"这版为什么贵 4 倍" |
+| **未收录用虚线框** | 不隐藏，让用户知道"有这版但我们没采到" |
+| **柱宽 28px + 横向滚动** | 12 版 × 28 = 336px，卡片约 360px，刚好 |
+
+**年份 vs 版次的后缀**：
+
+```javascript
+const sufOf = ed => String(ed).length === 3 ? "ème" : "";
+// 173 → "173ème"（版次）
+// 2015 → "2015"（年份，不加 ème）
+```
+
+### 11.6 五个数据陷阱（都踩过）
+
+**陷阱 1：整箱污染单支价区间**
+
+凯歌黄牌加了 2 条整箱后，`offSummary` 算出 **"另有 2 个报价 · HK$284–1,788"**，像同款差 6 倍。
+
+```javascript
+// offSummary 必须排除整箱
+const valid = arr.filter(o => o.p
+  && !/下架|无货/.test((o.stock||"") + (o.p||""))
+  && !/整箱|6\s*[×x]\s*(?:75|750)/i.test(o.spec||""));
+```
+
+**陷阱 2：`下架` 标记不在 `stock` 里**
+
+乔治拉瓦/珍妮玫瑰的整箱已下架，但 `stock` 字段没写，`下架` 在 `note` 里。
+
+```javascript
+// ❌ 只看 stock + p
+!/下架/.test((o.stock||"") + (o.p||""))
+
+// ✅ 加上 spec + note
+!/下架/.test((o.stock||"") + (o.p||"") + (o.spec||"") + (o.note||""))
+```
+
+**陷阱 3：`p` 语义不统一（每瓶 vs 整箱）**
+
+见 11.4 铁律 3。y18.hk 的 `/瓶` 后缀必须识别。
+
+**陷阱 4：收藏级阈值用中位数会被老版带偏**
+
+菲丽宝娜 7 版里 3 个老版（5190/5000/4773）+ 2 个新版（2050），**中位数被拉到 4773**。
+
+`4773 × 1.8 = 8591` → 1998 的 5190 **不算收藏级**，显然错。
+
+```javascript
+// ✅ 用最低价
+const base = priced[0].p;
+const collect = priced.filter(r => r.p > base * 1.6);
+```
+
+**陷阱 5：`re.findall(r"(19|20)\d{2}")` 只返回捕获组**
+
+```python
+re.findall(r"(19|20)\d{2}", "2015")   # → ['20']  ❌
+re.findall(r"(?:19|20)\d{2}", "2015") # → ['2015'] ✅
+```
+
+`findall` 有捕获组时只返回组内容。用 `(?:...)` 非捕获组，或改用 `match().group(0)`。
+
+**同源问题**：`data.js` 里 variants 的格式是 `{kind:"year",label:"2018"}`（逗号后**无空格**），正则写 `\{kind:"year", label:` 会匹配失败。
+
+### 11.7 验证清单（每次改完必跑）
+
+```bash
+cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站"
+
+# 1) JS 语法（两个 script 块）
+node -e '
+const fs=require("fs");const h=fs.readFileSync("champagne-price-compare.html","utf8");
+[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((x,i)=>{
+  try{new Function(x[1]);console.log("块"+i+" OK")}catch(e){console.log("块"+i+" 错:",e.message)}});'
+
+# 2) 数据结构校验（必填字段、EDIT_LOG、image 存在）
+node _validate.js
+
+# 3) 比价逻辑回归
+python _batch1/test_price_pick.py
+
+# 4) 页面渲染（用 8899 直读磁盘，不要用预览面板——它有缓存）
+#    http://127.0.0.1:8899/champagne-price-compare.html
+```
+
+**预览面板缓存问题**：`present_files` 的 13271 端口返回**文件快照**，改文件后不刷新。验证必须用 `python -m http.server 8899` 直读磁盘。
+
+### 11.8 新增条带的完整步骤（复现模板）
+
+```bash
+# 1. 扫哪些卡有 ≥3 个有价版本
+node -e '...'   # 见 11.3
+
+# 2. 补缺失版本（如果数据不够）
+cd _batch1 && python gc_grab.py
+
+# 3. 写入 variants（注意去重：同 label 只留 p>0）
+python gc_write.py && python gc_dedup.py
+
+# 4. 校验
+node _validate.js && python test_price_pick.py
+
+# 5. 页面验证（8899 端口）
+#    搜该款 → 看条带是否渲染、收藏级是否标对、最新版是否取对有价的
+
+# 6. 提交
+git add -A && git commit -m "补 XX 版本 + 条带"
+```
+
