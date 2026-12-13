@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_batch1/
+Disallow: /_archive/
+Disallow: /_mobile/
+
+Sitemap: https://champagne-price.pages.dev/sitemap.xml

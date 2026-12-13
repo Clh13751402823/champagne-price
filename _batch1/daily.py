@@ -245,6 +245,7 @@ def main():
     ap.add_argument("--date", default=_date.today().isoformat())
     ap.add_argument("--max-urls", type=int, default=24)
     ap.add_argument("--force-c", action="store_true")
+    ap.add_argument("--no-push", action="store_true", help="跳过自动 git push（默认有 remote 时推送）")
     args = ap.parse_args()
     day = args.date
     label = {"ac": "A+C 并行·每日主价快档", "all": "A+B+C 全量", "A": "A 类 Shopify",
@@ -295,6 +296,34 @@ def main():
     dpath = os.path.join(ROOT, f"每日采集_{day}.md")
     write_daily_md(dpath, day, args.tier, label, products, gaps, secs, prev_day, rows)
     print(f"[5/5] 日报 → {os.path.basename(dpath)}", flush=True)
+
+    # [6/6] 自动部署（有 git remote 才推；失败不阻塞采集）
+    if getattr(args, "no_push", False):
+        print("[6/6] 部署：已用 --no-push 跳过", flush=True)
+    else:
+        print("[6/6] 部署：git 推送…", flush=True)
+        try:
+            has_remote = subprocess.run(["git", "remote"], cwd=ROOT,
+                                        capture_output=True, text=True, timeout=10).stdout.strip()
+            if not has_remote:
+                print("      无 git remote，跳过（配置后 daily.py 会自动推送到 Cloudflare Pages）", flush=True)
+            else:
+                files = ["data.js", "history.js", os.path.basename(dpath)]
+                subprocess.run(["git", "add", "--"] + files, cwd=ROOT, timeout=30)
+                # 有暂存改动才 commit，避免空提交报错
+                st = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT, timeout=30)
+                if st.returncode == 0:
+                    print("      无变更，跳过提交", flush=True)
+                else:
+                    subprocess.run(["git", "commit", "-m", f"daily update {day} ({args.tier})"],
+                                   cwd=ROOT, capture_output=True, text=True, timeout=60)
+                    pr = subprocess.run(["git", "push"], cwd=ROOT,
+                                        capture_output=True, text=True, timeout=180)
+                    print("      " + ("推送成功" if pr.returncode == 0
+                                      else "推送失败：" + (pr.stderr or "").strip()[:120]), flush=True)
+        except Exception as e:
+            print(f"      部署步骤异常（不影响采集）：{str(e)[:100]}", flush=True)
+
     print(f"\n完成。总耗时 {secs:.0f}s", flush=True)
 
 
