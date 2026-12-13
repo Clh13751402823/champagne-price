@@ -6,3 +6,15 @@ cat_*.json
 UI评审_98分/shots/
 _batch1/collect_*.json
 _batch1/*_raw.json
+
+# 内部工作文档，不入公开仓库
+docs/
+UI评审_98分/
+*交接提示词*.md
+每日采集_*.md
+验收截图*/
+_archive/
+.workbuddy/
+每日采集SOP*.md
+_mobile/
+_t.js
