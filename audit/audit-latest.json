@@ -1,8 +1,8 @@
 {
   "textStats": {
     "sampled": 900,
-    "pass": 900,
-    "fail": 0
+    "pass": 898,
+    "fail": 2
   },
   "targets": [
     {
@@ -12,7 +12,7 @@
       "visible": 35,
       "minW": 43,
       "minH": 24,
-      "avgW": 65,
+      "avgW": 66,
       "avgH": 27
     },
     {
@@ -28,18 +28,18 @@
     {
       "sel": ".btn",
       "label": "按钮",
-      "count": 242,
-      "visible": 242,
+      "count": 371,
+      "visible": 371,
       "minW": 64,
       "minH": 23,
-      "avgW": 85,
+      "avgW": 87,
       "avgH": 25
     },
     {
       "sel": ".pexp",
       "label": "展开更多",
-      "count": 22,
-      "visible": 22,
+      "count": 21,
+      "visible": 21,
       "minW": 40,
       "minH": 24,
       "avgW": 40,
@@ -70,9 +70,9 @@
       "label": "瑕疵折叠",
       "count": 2,
       "visible": 2,
-      "minW": 746,
+      "minW": 650,
       "minH": 24,
-      "avgW": 746,
+      "avgW": 698,
       "avgH": 24
     },
     {
@@ -88,8 +88,8 @@
     {
       "sel": ".wslink",
       "label": "WS链接",
-      "count": 46,
-      "visible": 46,
+      "count": 84,
+      "visible": 84,
       "minW": 84,
       "minH": 27,
       "avgW": 84,
@@ -104,9 +104,44 @@
       "minH": 28,
       "avgW": 48,
       "avgH": 29
+    },
+    {
+      "sel": ".var-link",
+      "label": "变体链接",
+      "count": 54,
+      "visible": 54,
+      "minW": 60,
+      "minH": 27,
+      "avgW": 72,
+      "avgH": 31
     }
   ],
-  "fails": [],
+  "fails": [
+    {
+      "tag": "div",
+      "cls": "vstrip-e",
+      "txt": "165",
+      "color": "rgb(181, 101, 74)",
+      "opacity": 1,
+      "fontSize": 10,
+      "bg": "rgb(23,27,36)",
+      "contrast": 4.04,
+      "large": false,
+      "pass": false
+    },
+    {
+      "tag": "span",
+      "cls": "",
+      "txt": "▮ 收藏级老版",
+      "color": "rgb(181, 101, 74)",
+      "opacity": 1,
+      "fontSize": 12,
+      "bg": "rgb(23,27,36)",
+      "contrast": 4.04,
+      "large": false,
+      "pass": false
+    }
+  ],
   "overflow": {
     "360": {
       "docSW": 360,

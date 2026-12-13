@@ -63,7 +63,9 @@ function parseRGB(s) {
     const sels=[[" .chip".trim(),"筛选chip"],[".fclear","清除筛选"],[".btn","按钮"],
       [".pexp","展开更多"],["footer summary","页脚折叠"],
       [".ext-presale summary","预售折叠"],[".var-defect>summary","瑕疵折叠"],
-      ["select","下拉"],[".wslink","WS链接"],[".seg button","分段按钮"]];
+      ["select","下拉"],[".wslink","WS链接"],[".seg button","分段按钮"],
+      /* 2026-12-14 M-11 核对：变体行链接（当前渲染实例 0，visible=0 不产生失败；待变体可见后自动出命中盒） */
+      [".var-link","变体链接"]];
     return sels.map(([sel,label])=>{
       const els=[...document.querySelectorAll(sel)].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;});
       if(!els.length)return{sel,label,count:0,visible:0};
