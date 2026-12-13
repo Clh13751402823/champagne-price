@@ -104,6 +104,29 @@ if ncheck:
     check("DOM 断言数", str(ncheck), rf"{ncheck} 条断言",
           f"SOP 断言数改为 {ncheck}")
 
+# 真值 7：Krug GC 版本数（读 data.js 的 other_editions，删版本后 SOP 要同步）
+raw_gc = node_eval(
+    'const fs=require("fs"),vm=require("vm");const c={};vm.createContext(c);'
+    'vm.runInContext(fs.readFileSync("data.js","utf8")+";globalThis.__D=D;",c);'
+    'const x=c.__D.find(i=>i.id==="krug-grande-cuvee");'
+    'const es=(x.variants&&x.variants.other_editions)||[];'
+    'const ns=es.map(e=>parseInt(String(e.label).match(/\\d{3}/)[0])).filter(n=>n>0);'
+    'process.stdout.write(ns.length+"|"+(ns.length?Math.min(...ns)+"-"+Math.max(...ns):"?"));'
+)
+if raw_gc and "|" in raw_gc:
+    gcn, gcrng = raw_gc.split("|")
+    # 全量检查：SOP 里所有「GC(xxx–yyyème)」的区间必须等于实际值。
+    # 用 check 会漏报——161–174 里含 "165–174" 子串？不，但 161–174 本身
+    # 能被 \d+\s*[–—-]\s*\d+ 匹配到，所以必须逐个校验捕获组的值。
+    lo, hi = gcrng.split("-")
+    spans = re.findall(r"GC\((\d{3})\s*[–—-]\s*(\d{3})ème", sop)
+    ok = bool(spans) and all(a == lo and b == hi for a, b in spans)
+    results.append(("Krug GC 版本数", ok))
+    print(f"{'✓' if ok else '✗'} Krug GC 版本数: 实际={gcn} 版（{gcrng}ème） | "
+          f"SOP={[f'{a}-{b}' for a,b in spans]}")
+    if not ok:
+        print(f"    修复: SOP 里 Krug GC 版本范围改为 {gcrng}ème，共 {gcn} 版")
+
 ok_n = sum(1 for _, ok in results if ok)
 print("\n" + "=" * 52)
 print(f"SOP 一致性: {ok_n}/{len(results)} 通过")
