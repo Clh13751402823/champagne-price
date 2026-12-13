@@ -1,6 +1,6 @@
 # 香槟比价站 · 每日采集 SOP（Scrapling 版）
 
-**版本 v2.0** ｜ **更新 2026-12-13** ｜ **状态：可用**
+**版本 v2.1** ｜ **更新 2026-12-13 18:30** ｜ **状态：可用（已通过全流程测试）**
 
 | 项 | 值 |
 |---|---|
@@ -15,6 +15,7 @@
 |---|---|---|
 | v1.0 | 2026-12-12 | 初版。Scrapling 三档采集（A/B/C）、每日流程、采集纪律、排障回滚 |
 | **v2.0** | **2026-12-13** | ① 新增第十一章：多版本/整箱/版本条带（11.1-11.10）<br>② 卡数 46→71（年份拆卡导致 B 组 16→39）<br>③ 删掉已不存在的脚本引用（gc_write/gc_dedup/pack_write）<br>④ 统一 Python 路径为系统解释器 `$SYS`<br>⑤ 补目录、备份策略、数据回流章节 |
+| **v2.1** | **2026-12-13 18:30** | **全流程实测校准**（6 阶段测试，data.js md5 未变）<br />① §八 实测表格全换：A 类 4 站 17 条 → **9 站 93 条 / 134s**；ac 58→**132 条 / 118s**；all 136→**214 条 / 133s**<br />② 新增「diff 误判的三种情况」（采集范围变更/过滤规则变更/基线错误）<br />③ rngwine「慢站 50-265s」→ **16s**<br />④ 补 `--tier A` 单跑回写只有 4/10 的说明<br />⑤ 日报七节 → **八节**（补「未收录但有货」）<br />⑥ venv 警告改为「无 venv，统一用系统 Python」 |
 
 > **本版替代旧的 `采集流程_豆包.md` / `每日采集提示词_豆包.md`**——旧版引用的 `fast_collect.js` / `collect_dp_vgc.js` / `collect_vgc_all.js` 等脚本已从 `_batch1/` 清理，照旧文档会跑空。
 
@@ -70,7 +71,7 @@
 |---|---|
 | Python | ⚠️ **用系统 Python**：`C:\Users\123\.workbuddy\binaries\python\versions\3.13.12\python`（下方 bash 里变量 `SYS`） |
 | Scrapling + 依赖 | ✅ **系统 Python 里完整可用**（scrapling 0.5.3 + curl_cffi + patchright + browserforge + playwright-blocker + apify + msgspec + anyio + protego，import 实测 OK） |
-| ⚠️ 别用 venv | `envs\default\Scripts\python.exe` 那个 venv **缺依赖**（import 报 `playwright_blocker`/`curl_cffi` 缺失），别用它 |
+| ⚠️ 无 venv | 本项目**统一用系统 Python**，没有 venv。若某天出现 venv（如 `envs\default\Scripts\python.exe`），**一律不要用**——历史经验是缺依赖（`playwright_blocker`/`curl_cffi` 缺失） |
 | 浏览器二进制 | 已在 `C:\Users\123\AppData\Local\ms-playwright\`（chromium 1248/1259），无需重下 |
 | 参考实现 | 本项目 `_batch1/scrap_collect.py`（A/B/C 三档均已真实跑通）；拍立得项目的 `jd_collect_all.py` 可参考登录态用法 |
 
@@ -189,7 +190,7 @@ for el in page.css('.product-row'):
 | millesima.com.hk | 商品详情页 | product |
 | burgundycave.com | `/products/<slug>` | product |
 | kerrywines.com | 分类页（HTTP 403 反爬，在 `C_SKIP`） | channel |
-| rngwine.com | **直达商品页**（慢站 50-265s，仅 `--tier all` 跑；原分类页会误采菜单价区间） | product |
+| rngwine.com | **直达商品页**（2026-12-13 实测 16s，已不算慢；原分类页会误采菜单价区间，必须直达商品页） | product |
 | cuvees.com | 商品详情页（Georges Laval 的替代渠道，2026-12-12 接入） | product |
 | solera.com.hk | 部分是 blog 内容页 | user 待核 |
 | **lyndhurstwine.com**（8 url） | **Shopify：`/products.json` 一次拿 250 产品**（4-10s，不逐页） | product |
@@ -228,7 +229,7 @@ C 类 url **不硬编码**：`scrap_collect.py --tier C` 从 `data.js` 的 cn/hk
 2. **一键完成（推荐）**：`"$SYS" daily.py`
    - 自动做 5 步：采集（默认 `ac` 档）→ diff 涨跌（自动找同档基线）→ **回写 data.js（页面数据源）** → **记价格历史并重建 history.js** → 生成日报
    - 回写规则见 §八 `apply_prices.py`：只按 `map_collect.json` 里 10 张已确认口径的卡写 `hk.p`/`hk.date`，口径不符（整箱/别的年份/别的版本）一律不写
-   - 产出：`_batch1/collect_scrapling_<日期>_ac.json`（次日基线）、`_batch1/diff_<日期>.md`（涨跌清单）、`每日采集_<日期>.md`（日报七节）
+   - 产出：`_batch1/collect_scrapling_<日期>_ac.json`（次日基线）、`_batch1/diff_<日期>.md`（涨跌清单）、`每日采集_<日期>.md`（日报八节）
    - 实测：**1-2 分钟**跑完 5 步，58 条
    - 变体：`daily.py --tier all`（含 B 类）、`--date 2026-12-13`、`--max-urls 24`、`--force-c`
 
@@ -278,7 +279,7 @@ $PIP install playwright patchright browserforge playwright-blocker apify-fingerp
 SYS="C:/Users/123/.workbuddy/binaries/python/versions/3.13.12/python"
 cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 "$SYS" scrap_collect.py --tier ac      # ★每日主价快档：A+C 并行，约 1 分钟（跳过 B 渠道参考价）
-"$SYS" scrap_collect.py --tier A       # A 类 4 站 Shopify，约 50-75 秒
+"$SYS" scrap_collect.py --tier A       # A 类 9 站 Shopify，约 130 秒 / 93 条
 "$SYS" scrap_collect.py --tier B       # B 类 VGC 6 页，并发3 约 93 秒
 "$SYS" scrap_collect.py --tier C       # C 类全量 24 url，约 1 分 45 秒（含 rngwine 慢站约 6 分钟）
 "$SYS" scrap_collect.py --tier all     # A+B+C 三档并行，约 2 分 40 秒（隔天或周末跑一次）
@@ -288,11 +289,13 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 **实测结果（2026-12-12）**：
 | 档 | 结果 | 耗时 | 缺口 |
 |---|---|---|---|
-| A 类 | 4 站全 200（含旧方案限流的 hkonlinewineshop/kingswine），命中 **17 条**（KW 已修勃艮第误命中） | 50-75 秒 | 0 |
-| B 类 | VGC 6 页全采，命中 **78 条**（老年份/OWC 全标待核） | **93 秒**（并发3；串行 3.5 分钟） | 0 |
-| C 类 | **全部 24 个 url，命中 41 条**（Shopify 支 35 + 通用支 6） | **1 分 44 秒** | 6（`C_SKIP` 跳过）+ rngwine 2 + hkairportshop 1 |
-| **`--tier ac`** ★ | **58 条**（A17+C41，跳过 B） | **70 秒** | 9 |
-| `--tier all` | **136 条**（A17+B78+C41） | **2 分 42 秒**（三档并行；串行 5-6 分钟） | 9 |
+| A 类 | **9 站**全 200（含 2026-12-13 新增的 openbottle/thevintageclub/jebsen/cellar-door/mywineman），命中 **93 条** | **134 秒** | 0 |
+| B 类 | VGC 6 页全采，命中 **81 条**（老年份/OWC 全标待核；page 4-6 各 70-76s，比 page 1-3 慢一倍） | 约 5.5 分钟（并发3） | 0 |
+| C 类 | Shopify 支 33 条 + 通用支 6 条 + rngwine 1 条 = **40 条** | 约 1 分 45 秒 | 5（`C_SKIP` 跳过）+ hkairportshop |
+| **`--tier ac`** ★ | **132 条**（A93+C40，跳过 B） | **118 秒** | 6 |
+| `--tier all` | **214 条**（A93+B81+C40） | **133 秒**（三档并行） | 5 |
+
+> **2026-12-13 实测校准**（SOP 全流程跑通测试）：以上为真实数据，替换了旧的 4 站口径（17 条 / 136 条）。**A 类站数变化时务必同步更新本表**，否则日报和文档对不上。
 
 > **并发策略（2026-12-12 实测）**：B 类 `AsyncStealthySession(max_pages=3)` 并发抓 6 页，3.5 分钟→93 秒，卡片数与串行一致；`--tier all` 用 `ThreadPoolExecutor(3)` 让 A/B/C 三档同时跑（不同域名无冲突），总时长取 max 而非 sum。实测 136 条数据完全一致。
 > **已实测不可行**（别再试）：VGC 静态 Fetcher（403）、关 solve_cloudflare（403）、StealthySession 复用（拿不到渲染后 DOM，卡片 0）。
@@ -338,7 +341,7 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 |---|---|
 | `_batch1/collect_scrapling_<日期>_<tier>.json` | 原始数据（次日基线） |
 | `_batch1/diff_<日期>.md` | 涨/跌/新增/消失四段完整清单 |
-| `每日采集_<日期>.md` | 日报七节（概览/变动/新增/下架/缺口/留档/待复核） |
+| `每日采集_<日期>.md` | 日报**八节**（概览/变动/新增/下架/缺口/留档/**未收录但有货**/待复核） |
 | `../data.js`（根目录） | **页面数据源，按 `map_collect.json` 回写 `hk.p`/`hk.date`** |
 | `../history.js`（根目录） | **价格历史，页面 sparkline 数据源**（`_batch1/price_history.json` 生成） |
 
@@ -364,6 +367,8 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 
 `daily.py` 已内置这一步（第 3 步），每天自动跑，无需手动。
 
+> **⚠️ 单独跑 `--tier A` 时回写能力只有 4/10**（2026-12-13 实测）：10 张映射卡里 6 张的数据源在 C/B/D 档（millesima=C、京东=D 组不采、cuvees=C），A 档根本采不到。想看完整回写效果必须跑 `ac` 或 `all`。**这不是 bug，是映射表的跨档依赖。**
+
 新增卡要能自动更新时，往 `map_collect.json` 的 `mapping` 里加一条（先确认年份/版本/瓶型与卡一致）。
 
 ### 变动对比脚本 `diff_collect.py`
@@ -383,6 +388,23 @@ cd "E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站/_batch1"
 - **真实端到端**：今日 A 类 17 条 vs 12-11 报告记录价基线 6 条 → 涨 1（Salon 2013 twomoreglasses 8350→8730，+4.6%）、持平 5、新增 11。基线文件 `_batch1/baseline_2026-12-11_from_report.json`（从 `每日采集_2026-12-11.md` 真实记录价提取，非当日原始 JSON）
 
 > 日常使用时基线就是前一天的 `collect_scrapling_<日期>_<tier>.json`，不用手工造；上面的基线文件仅用于本次演示。
+
+### ⚠️ diff 误判的三种情况（2026-12-13 实测，看日报前必读）
+
+`diff_collect.py` 的"涨/跌/新增/消失"**不总是市场变化**，以下三种情况会误判：
+
+| 情况 | 表现 | 真相 | 怎么识别 |
+|---|---|---|---|
+| **① 采集范围变更** | 一次"新增 80+ 条" | 新接入了采集站，不是新上架 | 看日报第一节「站点条数」是否出现新站 |
+| **② 过滤规则变更** | 一次"消失 10 条" | 改了 `NOT_CHAMPAGNE`（如加 `6\s*x` 过滤整箱），旧条目被滤掉 | 检查消失条目是否都含"6x75cl / Gift Box / Magnum" |
+| **③ 基线数据错误** | 单条幅度 >200%（如 `500 → 2350`，+370%） | 昨天的基线是错采的（菜单价区间），今天修正 | 幅度 >200% 一律人工核对 url |
+
+**实例（2026-12-13）**：
+- 新增 83 条 = A 类从 4 站扩到 9 站
+- 消失 10 条 = 新增了 `6\s*x` / `gift\s*(set|box)` 过滤，整箱/礼盒装被滤掉
+- 涨 1 条（bollinger-rd 500→2350）= 基线错采修正
+
+**建议**：改采集范围或过滤规则的那天，日报的 diff 只作参考，不作为市场判断依据。
 
 ---
 
