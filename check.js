@@ -1,6 +1,6 @@
 // check.js —— 项目一键校验入口
 // 用法：
-//   node check.js          数据/结构 + 渲染 + 基础交互（Playwright 独立 Chromium，无需手动开 Edge）
+//   node check.js          数据/结构 + 渲染 + 基础交互（Playwright 独立 Chromium，无需手动开 Edge；含 390/720/1080/1280 四档断点溢出校验）
 //   node check.js --quick  仅跑数据/结构，不启动浏览器
 //   node check.js --audit  追加可访问性实测（对比度/命中盒/五档断点，结果写 audit/audit-latest.json）
 // 退出码：0 = 全部通过；1 = 存在硬性失败（warning 不影响退出码）
@@ -90,19 +90,22 @@ else{
         return JSON.stringify({n:imgs.length,bad});})()`);
       check('卡片图片加载完成（'+img.n+' 张）',img.bad.length===0,img.bad.slice(0,5).join(', '));
 
-      // 2.3 三档溢出：文档级横向滚动硬失败；卡片级溢出列出（1080 存量仅告警）
+      // 2.3 四档溢出：文档级横向滚动硬失败；卡片级溢出列出（1080/1280 存量仅告警，390/720 必须为 0）
+      //     基线（2026-12-14 复测，84 卡）：1080 = 75 张 / 1280 = 8 张，明细见 UI评审_98分/overflow-2026-12-14.json
+      //     此处只列出实测 ID，不比对固定张数——数据变动时告警文案自然跟着变，不会误报
       const ov={};
-      for(const [w,h] of [[390,844],[720,1180],[1080,1200]]){
+      for(const [w,h] of [[390,844],[720,1180],[1080,1200],[1280,1200]]){
         await p.resize(w,h);
         await pw.sleep(250);
         ov[w]=await evJSON(`(()=>({docSW:document.documentElement.scrollWidth,innerW:window.innerWidth,
           cardOF:[...document.querySelectorAll('.card')].filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>c.dataset.id)}))()`);
       }
-      for(const w of [390,720,1080]){
+      for(const w of [390,720,1080,1280]){
         const o=ov[w];
         check(w+'px 无文档级横向滚动',o.docSW<=o.innerW+1,'docSW='+o.docSW+' innerW='+o.innerW);
-        if(w===1080){
-          if(o.cardOF.length) warn('1080px 卡片级溢出 '+o.cardOF.length+' 张（存量基线，非本轮引入）: '+o.cardOF.join(', '));
+        if(w===1080||w===1280){
+          /* 桌面三栏窄列存量溢出：只告警不阻断（M-4 布局修复未放行），列出实测 ID 供人工核对 */
+          if(o.cardOF.length) warn(w+'px 卡片级溢出 '+o.cardOF.length+' 张（存量基线，非本轮引入）: '+o.cardOF.join(', '));
         }else{
           check(w+'px 无卡片级溢出',o.cardOF.length===0,o.cardOF.join(', '));
         }
