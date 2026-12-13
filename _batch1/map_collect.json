@@ -98,6 +98,48 @@
    "key": "Champagne Deutz, Cuvée \"Amour de Deutz\" Blanc de Blancs Brut 2013",
    "site": "cellar-door.wine",
    "reason": "2026-12-13 新卡；标题精确匹配（原误写 2012，实测为 2013）"
+  },
+  "philipponnat-reserve-perpetuelle": {
+   "by": "title",
+   "key": "Champagne Philipponnat 'Reserve Perpetuelle Brut'",
+   "site": "thevintageclub.hk",
+   "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
+  },
+  "philipponnat-mareuil-sur-ay-2014": {
+   "by": "title",
+   "key": "Philipponnat Mareuil-sur-Ay 1er Cru Extra Brut 2014",
+   "site": "lyndhurstwine.com",
+   "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
+  },
+  "bollinger-pn-ayc21": {
+   "by": "title",
+   "key": "Bollinger PN AYC 21 - 750ml",
+   "site": "jebsenwinesandspirits.com",
+   "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
+  },
+  "bollinger-lga-rose-2014": {
+   "by": "title",
+   "key": "Bollinger La Grande Annee Rose 2014 - 750ml",
+   "site": "jebsenwinesandspirits.com",
+   "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
+  },
+  "louis-roederer-bdb-2016": {
+   "by": "title",
+   "key": "CHAMPAGNE LOUIS ROEDERER Brut Blanc de Blancs 2016 (1x75cl)",
+   "site": "twomoreglasses.com",
+   "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
+  },
+  "moet-ice-imperial": {
+   "by": "title",
+   "key": "Moët & Chandon Ice Imperial NV",
+   "site": "openbottle.com.hk",
+   "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
+  },
+  "moet-grand-vintage-2012": {
+   "by": "title",
+   "key": "Moët & Chandon Grand Vintage 2012",
+   "site": "openbottle.com.hk",
+   "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
   }
  },
  "excluded": {
