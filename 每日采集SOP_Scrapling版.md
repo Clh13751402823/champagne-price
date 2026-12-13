@@ -627,7 +627,7 @@ node -e '...'   # 见 11.3
 cd _batch1 && "$SYS" gc_grab.py "Krug Grande Cuvee"
 
 # 3. 写入 variants（注意去重：同 label 只留 p>0）
-# 手工编辑 data.js 的 variants 数组（同 label 只留 p>0）；批量写可参考 pack_write.py 模板
+# 手工编辑 data.js 的 variants 数组（同 label 只留 p>0）；无现成批量写入脚本，按 pack_grab.py 的 JSON 结构手工拼
 
 # 4. 校验
 node _validate.js && "$SYS" test_price_pick.py
@@ -761,7 +761,7 @@ c.__D.forEach(x=>{
 |---|---|---|---|
 | 原始采集 | `_batch1/collect_scrapling_<日期>.json` | `scrap_collect.py` | 每天（自动） |
 | 主价回写 | `data.js` 的 `hk.p` / `hk.date` | `apply_prices.py`（daily 内置） | 每天（自动） |
-| **多版本快照** | `data.js` 的 `variants` | **手工 / `pack_write.py` 模板** | 按需（季度级） |
+| **多版本快照** | `data.js` 的 `variants` | **手工编辑**（无现成脚本） | 按需（季度级） |
 
 **关键认知**：`variants` 是**一次性补全的快照，靠人工维护**，不在自动化链路上。这也意味着它最容易过期——每季度重跑一次。
 
