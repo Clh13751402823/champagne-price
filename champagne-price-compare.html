@@ -363,6 +363,8 @@ tr:last-child td{border-bottom:0}
 /* ---------- footer ---------- */
 footer{max-width:var(--maxw);margin:26px auto 0;padding:16px 14px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--dim);font-size:11px;line-height:1.65}
 footer b{color:var(--muted);font-weight:600}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--gold);color:var(--bg);padding:8px 16px;z-index:999;transition:top .15s}
+.skip-link:focus{top:0}
 footer .fnote{margin:0 0 7px}
 footer .fnote:last-child{margin-bottom:0}
 /* UI: #2 footer 链接 gold-dim(bg 上 4.15:1 不达标)→gold(约9.6:1) */
@@ -481,6 +483,7 @@ footer .fnote{margin:0}
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">跳到主要内容</a>
 
 <header>
   <div class="hd-top">
@@ -708,6 +711,33 @@ let state = {
   f:"all", q:"", scope:"", sort:"default", view:"card", cur:"CNY",
   facets:{ styles:[], price:"", producer:"", bottle:"", special:"", region:"" }
 };
+
+/* 2026-12-13: 本地记忆筛选状态（不存 view/cur——它们每次刷新回默认）。
+   恢复在 applyHash() 之前调用，故 hash 参数优先级更高（分享链接仍生效）。 */
+const LS_KEY = "champagne_compare_state_v1";
+function restoreState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY); if(!raw) return;
+    const s = JSON.parse(raw);
+    if(typeof s.q === "string")       state.q = s.q;
+    if(typeof s.scope === "string")   state.scope = s.scope;
+    if(["default","gapUp","gapDown","priceUp","priceDown"].includes(s.sort)) state.sort = s.sort;
+    if(s.facets && typeof s.facets === "object"){
+      const F = state.facets;
+      if(Array.isArray(s.facets.styles)) F.styles = s.facets.styles.filter(x=>typeof x === "string");
+      ["price","producer","bottle","special","region"].forEach(k=>{
+        if(typeof s.facets[k] === "string") F[k] = s.facets[k];
+      });
+    }
+  }catch(e){ /* localStorage 不可用（file:// 某些浏览器）时静默跳过 */ }
+}
+function saveState(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      q: state.q, scope: state.scope, sort: state.sort, facets: state.facets
+    }));
+  }catch(e){}
+}
 
 /* 深度链接白名单：只放行下列枚举值，其余一律回退默认，避免脏 hash 打乱状态。
    键=hash 参数名，值=[合法值集合, state 字段名, 默认值]
@@ -1686,6 +1716,7 @@ const $cv   = document.getElementById("cardview");
 const $tv   = document.getElementById("tableview");
 
 function render(){
+  saveState();
   $sort.disabled = state.f === "gap";
   $sort.title = state.f === "gap" ? "价差视图已固定按价差排序" : "";
   /* Lens 4（judgment）：禁用原因常显，不依赖 title 悬停 */
@@ -1984,6 +2015,7 @@ document.getElementById("scope").addEventListener("change", e=>{ state.scope = e
 
 /* 深度链接：初始化时按白名单解析一次 hash（合法值才生效，非法值回退默认），
    并让控件选中态跟随 state；之后监听 hashchange，支持前进/后退与分享链接。 */
+restoreState();
 applyHash();
 syncSegUI();
 /* 记录自己写入的 hash，避免 writeHash 触发的 hashchange（replaceState 失败回退 location.hash 时会触发）
