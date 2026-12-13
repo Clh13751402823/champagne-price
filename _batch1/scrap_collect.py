@@ -239,7 +239,10 @@ def _parse_vgc(cards, day):
     return hits
 
 
-def collect_b(day, concurrency=3):
+def collect_b(day, concurrency=6):
+    """B 类 VGC 6 页。
+    2026-12-13：并发 3→6。实测 page 4-6 单页 70-76s（page 1-3 只要 30-37s），
+    3 并发要分 2 批跑约 330s；6 并发一批跑完约 80s。6 页内容不重复（page 5-6 是 Salon 老年份），不能砍。"""
     """B 类 VGC：并发 3 抓 6 页（实测串行 3.5 分钟 → 93 秒，卡片数与串行一致）"""
     import asyncio
     from scrapling.fetchers import AsyncStealthySession

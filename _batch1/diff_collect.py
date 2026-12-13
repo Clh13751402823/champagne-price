@@ -80,6 +80,8 @@ def main():
     ap.add_argument("--today", required=True)
     ap.add_argument("--prev", default=None)
     ap.add_argument("--json", default=None, help="可选的 JSON 输出路径")
+    ap.add_argument("--ignore-site-change", action="store_true",
+                    help="基线里没有的站点，其条目不计入'新增'（采集范围变更时用，2026-12-13 加）")
     args = ap.parse_args()
 
     today = load(args.today)
@@ -91,6 +93,19 @@ def main():
     prev = load(args.prev)
     print(f"基线 {args.prev}: {len(prev)} 条\n")
     up, down, new, gone, flat = diff(today, prev)
+
+    # 采集范围变更保护：新接入的站点，其条目不算"新增在售"（否则 4 站→9 站会误报 83 条新增）
+    if args.ignore_site_change:
+        prev_sites = {p.get("site") for p in prev if p.get("site")}
+        today_sites = {p.get("site") for p in today if p.get("site")}
+        added = today_sites - prev_sites
+        if added:
+            before = len(new)
+            new = [x for x in new if x[0].get("site") not in added]
+            print(f"[范围变更] 新接入站点 {len(added)} 个：{', '.join(sorted(added))}")
+            print(f"[范围变更] 这些站点的 {before - len(new)} 条不计入'新增'（避免误判为新上架）\n")
+        else:
+            print("[范围变更] 今日站点与基线一致，无需过滤\n")
 
     print(f"== 涨 ({len(up)}) ==")
     for p, pp, tp, pct in sorted(up, key=lambda x: -(x[3] or 0)):
