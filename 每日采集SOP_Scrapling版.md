@@ -144,6 +144,30 @@ for el in page.css('.product-row'):
 | kingswine.hk | 同上 | 同上 |
 | twomoreglasses.com | 同上 | 混卖杯子/葡萄酒，靠 KW 过滤香槟 |
 
+**2026-12-13 新探测的 Shopify 站**（都可用 `/products.json?limit=250` 一次拿全量）：
+
+| 域名 | 商品数 | 香槟相关 | 备注 |
+|---|---|---|---|
+| **openbottle.com.hk** | 250 | 19 | ★ 实测有更低报价（巴黎之花 295 / 酩悦 253） |
+| jebsenwinesandspirits.com | 250 | 25 | 捷成，代理多个香槟品牌 |
+| cellar-door.wine | 247 | 21 | 香槟专门零售 |
+| mywineman.com | 250 | 16 | 欧洲产区为主 |
+| thevintageclub.hk | 250 | 37 | ★ 香槟占比最高，已采（菲丽宝娜 2200 / 罗杰古龙 480） |
+| altayawines.com | 250 | 0 | 标题不含 champagne，匹配不到 |
+
+> **匹配注意**：直接用 house_en + cuvee 关键词会大量错配。2026-12-13 实测 20 条命中里只有 2 条可用——「凯歌贵妇桃红」匹配到入门 Brut Rosé、「路易王妃 242」匹配到 246、「拉芒迪纬度」匹配到 Longitude（经度）。**必须逐条核标题，`|价差|>50%` 一律人工确认。**
+
+### 已探测但不可用的站（别再试）
+
+| 域名 | 状态 |
+|---|---|
+| winecenturyhk.com | HTTP 403 |
+| enoteca.com.hk | HTTP 403 |
+| winebuff.com.hk / hkwinestore.com | HTTP 404 |
+| rareandfinewines.com | 返回非 JSON |
+| pontiwinecellars.com | 连接被拒 |
+| champagnegallery.hk / thechampagnecompany.com.hk / thefinewineexperience.com 等 | 域名不存在 |
+
 ### B 类 · 非标准店（`StealthyFetcher.fetch` + network_idle）
 | 域名 | 采集方式 | 备注 |
 |---|---|---|
