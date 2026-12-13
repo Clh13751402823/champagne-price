@@ -5,7 +5,7 @@ import os
 
 OUT = r"E:\新建文件夹 (3)\work输出的东西\spaces\香槟网站\_mobile"
 URL = "http://127.0.0.1:8899/champagne-price-compare.html"
-IPHONE = dict(viewport={"width": 390, "height": 844}, device_scale_factor=3,
+IPHONE = dict(viewport={"width": 428, "height": 926}, device_scale_factor=3,
               is_mobile=True, has_touch=True,
               user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
