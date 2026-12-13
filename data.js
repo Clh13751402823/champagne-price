@@ -1256,12 +1256,12 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Itération N°
  styleTags:["白中白","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/charles-heidsieck-blanc-des-millenaires.webp",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
- hk:{p:1680, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/", date:"2026-12-01", spec:"750ml · 2004", note:"该年份市面无货 · 2026-12-13 复核 6 站，winepleasehk 仅有 2006/2007/2014/2017，无 2004；HK$1,680 为 2026-12-01 最后一次报价"},
+ hk:{p:1714, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/charles-heidsieck-blanc-des-millenaires-2004-1x75cl", date:"2026-12-13", spec:"750ml · 2004", note:"2026-12-13 复核：hkonlinewineshop 有 2004 现货（商品页 200）；twomoreglasses 同款 HK$1,785 略高。原 Lyndhurst 报价 HK$1,680（12-01）已失效"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Blanc des Millénaires 现货页"}
  ],
  hk_offers:[
-   {p:"HK$1,680", ch:"Lyndhurst Wine", spec:"750ml · 2004", tax:"满 HK$1,000 免运", stock:"有货", url:"https://lyndhurstwine.com/", date:"2026-12-01", note:"非直达商品页"},
+   {p:"HK$1,714", ch:"HK Online Wine Shop", spec:"750ml · 2004", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/charles-heidsieck-blanc-des-millenaires-2004-1x75cl", date:"2026-12-13", note:"2026-12-13 复核直达商品页"},
    {p:"HK$1,750", ch:"Wine Please HK", spec:"750ml · 2017", tax:"按页面运费规则", stock:"有货", url:"https://winepleasehk.com/collections/new", date:"2026-12-01", note:"带礼盒 HK$2,050；不同年份单独列示"},
    {p:"HK$5,524", ch:"Sovy（二级市场）", spec:"750ml · 1990", tax:"香港免税", stock:"已售出", url:"http://sovy-net.com/winesrv/salesitem/6a74b7646faeb04a0656ae11/Charles-Heidsieck/La-Collection-Crayeres-Blanc-des-Millenaires/1990", date:"2026-12-01", note:"二手/已售，按规则排除，不参与最低价"},
  {p:"HK$1,240", ch:"Wine Please HK", spec:"750ml · 2007", tax:"按页面运费规则", stock:"有货", url:"https://winepleasehk.com/products/charles-heidsieck-blanc-des-millenaires-2007", date:"2026-12-09", note:"不同年份，单独列示 "},
@@ -1316,7 +1316,7 @@ variants:{other_years:[
  styleTags:["白中白"], producerType:"RM", bottleSize:750, special:"",
  image:"images/jacques-selosse-initial.webp",
  cn:{p:4999, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"常卖价 ¥4,979，历史最低 ¥3,849；非直达商品页"},
- hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"该年份市面无货 · 2026-12-13 复核 6 站（lyndhurst/hkonlinewineshop/twomoreglasses/burgundycave/ginsbergchan/winepleasehk）均无此款；HK$3,650 为 2026-12-01 最后一次报价"},
+ hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"市面无货 · 2026-12-13 复核 9 站（lyndhurst/hkonlinewineshop/twomoreglasses/burgundycave/ginsbergchan/winepleasehk/openbottle/thevintageclub/cellar-door）均无 Initial；HK$3,650 为 12-01 最后报价"},
  cn_offers:[
    {p:"¥4,999", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"}
  ],
@@ -1410,7 +1410,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
  styleTags:["黑中白","年份"], producerType:"RM", bottleSize:750, special:"",
  image:"images/cedric-bouchard-roses-de-jeanne.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地由红樽坊代理，公开渠道无标价现货页"},
- hk:{p:1620, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard", date:"2026-12-01", spec:"750ml · 2018", note:"该年份市面无货 · 2026-12-13 复核 6 站仅有勃艮第 Bouchard Père & Fils，无 Cédric Bouchard；HK$1,620 为 2026-12-01 最后一次报价"},
+ hk:{p:1620, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard", date:"2026-12-01", spec:"750ml · 2018", note:"2018 无货 · 2026-12-13 复核：lyndhurst 仅有 VV 2023（HK$1,850），无 2018；HK$1,620 为 12-01 最后报价"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],

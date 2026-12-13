@@ -1551,8 +1551,13 @@ function cardHTML(it, opts){
   const isD = it.group === "D";
   /* 2026-12-12：阈值 30 天 → 7 天。实测 16 张卡的港价是 11 天前的，页面毫无提示。
      香槟价格波动快，7 天以上就该让用户知道"这是旧价"。 */
-  const stale = daysSince(it.cn.date) > 7 || (it.hk.p && daysSince(it.hk.date) > 7) ||
-    (it.mo && it.mo.p && daysSince(it.mo.date) > 7);
+  /* 2026-12-13：note 已明确标注「无货/已下架」的，date 停在最后报价日是正常状态，
+     不该再标黄⚠️（会被误读成"数据陈旧/不准"）。只对"声称有货但久未复核"的标黄。 */
+  const noStock = s => /无货|已下架|市面无货|无正规零售|无一手零售/.test(s || "");
+  /* 只对「有价且声称有货」的一侧判陈旧；p=0 表示本来就没有报价，不存在"过期" */
+  const stale = (it.cn.p && !noStock(it.cn.note) && daysSince(it.cn.date) > 7)
+    || (it.hk.p && !noStock(it.hk.note) && daysSince(it.hk.date) > 7)
+    || (it.mo && it.mo.p && !noStock(it.mo.note) && daysSince(it.mo.date) > 7);
   /* D 组按设计只有内地预售报价，不打 .dim（半透明）也不挂“数据不足”，否则会被误读成缺数据 */
   const cls = "card" + ((both||isD)?"":" dim") + (stale?" stale":"");
   const cid = esc(it.id);
