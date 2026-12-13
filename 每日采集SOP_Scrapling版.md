@@ -639,3 +639,84 @@ node _validate.js && python test_price_pick.py
 git add -A && git commit -m "补 XX 版本 + 条带"
 ```
 
+---
+
+### 11.9 排障对照表（2026-12-13 实战）
+
+按症状查。每条都是当天真踩过的，不是假设。
+
+#### A 类：页面不显示
+
+| 症状 | 根因 | 修法 |
+|---|---|---|
+| **整页白屏，截图全白** | 预览服务挂了（curl 返回 `HTTP 000`） | 起本地服务：`python -m http.server 8899 --bind 127.0.0.1`，访问 `http://127.0.0.1:8899/...` |
+| **改了文件，页面没变化** | `present_files` 的 13271 端口返回**文件快照**，不是实时读盘 | 换 8899 直读磁盘；加 `?v=N` 对 13271 也无效 |
+| **卡片区空白，但页头/页脚正常** | 渲染函数抛 `ReferenceError`，`innerHTML` 赋值中断 | 打开 Console 看报错；本次是 `opts` 在 `priceRows()` 里未定义（它是 `cardHTML` 的形参，跨函数拿不到） |
+| **搜索有结果但列表为空** | 同上，或 `sorted.length >= 2` 分支进不去 | 先在 Console 跑 `match({id:'xxx'})` 看返回 |
+
+**跨函数传参的正确做法**：
+
+```javascript
+// ❌ opts 只在 cardHTML 作用域里
+function cardHTML(it, opts){ ... priceRows(it) ... }
+function priceRows(it){ ... opts.suppressCn ... }   // ReferenceError
+
+// ✅ 模块级标志
+let SUPPRESS_CN_NOTE = false;
+function cardHTML(it, opts){ SUPPRESS_CN_NOTE = !!(opts && opts.suppressCn); ... }
+function priceRows(it){ ... !SUPPRESS_CN_NOTE ... }
+```
+
+#### B 类：数据不对
+
+| 症状 | 根因 | 修法 |
+|---|---|---|
+| **价格算成 2268.6** | `p` 写成 `"HK$2,268 /6瓶"`，`parseFloat` 把 `/6` 也吃了 | `p` 只放纯数字，瓶数信息放 `spec` |
+| **显示"便宜 62%"这种荒谬结论** | 整箱总价直接 ÷6，但 `p` 其实是**每瓶价**（y18.hk 的 `/瓶` 后缀） | 先判 `/\/\s*瓶\|\/bottle/`，是则 `unit = p` 不除 6 |
+| **已下架的价被当在售** | `下架` 写在 `note` 里，`stock` 字段是空的 | 过滤要把 `stock + p + spec + note` 全拼起来判 |
+| **区间变成 "HK$284–1,788"** | 整箱报价混进单支价区间 | `offSummary` 排除 `spec` 含"整箱/6×750"的 |
+| **同一版本出现两条**（172 有 ¥0 和 ¥1,650） | 补数据时只追加没去重 | 写入后跑去重：同 `label` 保留 `p > 0` 的 |
+| **收藏级老版没被标红** | 阈值用中位数，老版把中位抬高了 | 改 `p > 最低价 × 1.6` |
+| **年份被叫"2004ème"** | tips 里硬编码 `+ "ème"` | `sufOf = ed => String(ed).length === 3 ? "ème" : ""` |
+| **"最新"显示成未收录的版本** | `newest = rows[rows.length-1]`，末尾可能是 `p:0` | `newest = rows.filter(r=>r.p>0).slice(-1)[0]` |
+| **正则完全匹配不上** | `data.js` 里是 `{kind:"year",label:"2018"}`，**逗号后无空格** | 正则写 `\{kind:"year",\s*label:`，别写 `, label:` |
+
+**`re.findall` 的捕获组陷阱**（最隐蔽的一个）：
+
+```python
+re.findall(r"(19|20)\d{2}", "2015")    # → ['20']    ❌ 只返回捕获组
+re.findall(r"(?:19|20)\d{2}", "2015")  # → ['2015']  ✅ 非捕获组
+```
+
+`findall` 有捕获组时**只返回组内容**；`match().group(0)` 才是完整匹配。同一份代码里两种写法混用最容易出问题。
+
+#### C 类：视觉糊
+
+| 症状 | 根因 | 修法 |
+|---|---|---|
+| **价格标签糊成一团**（`5,6806202400 580`） | 12 个版本在 400px 宽里全标价格 | 只标 3 个关键价（最便宜/主价/最新），其余 `visibility:hidden` 占位 |
+| **柱子顶部的价格被切掉** | 柱高 100% + 上下标签超出容器高度 | 柱高区间改 `30-86%`，留 14% 给标签 |
+| **柱子挤得看不出差异** | 柱高按绝对价格映射，¥1,375 和 ¥1,450 差 5% 看不出来 | 改按**价格排名**线性映射（30-86%） |
+| **12 个版本放不下一屏** | 柱宽 34px × 12 + gap > 卡片宽 | 柱宽降 28px，或允许横向滚动（`overflow-x:auto`） |
+
+#### D 类：流程/工具
+
+| 症状 | 根因 | 修法 |
+|---|---|---|
+| **`git show <hash>:<path>` 返回 128** | 该 commit 里文件不存在（被后续 commit 删了，且 hash 不对） | `git log --oneline -- <path>` 先找到真存在的那次 commit |
+| **`rm` 后想恢复脚本** | 只在工作区删了，没提交前还能 `git checkout --` | 删之前先 commit，或 `git show HEAD:<path> > <path>` |
+| **PowerShell 命令不返回 stdout** | 本机 PowerShell 工具不回传输出 | 结果 `Set-Content` 到临时文件，再 Read |
+
+#### 排障顺序（省时间）
+
+```
+1. curl -s -o /dev/null -w "%{http_code}" <url>   → 000 说明服务挂了，不是代码问题
+2. node -e '<script语法检查>'                       → 语法错在这里就暴露
+3. 页面空白 → 看 Console 第一条红字                  → 90% 是变量未定义
+4. 数据不对 → 先 node 直接读 data.js 确认值对不对     → 区分"数据错"还是"渲染错"
+5. 渲染错 → 看是哪个函数拼的字符串                    → 加 console.log 打印中间值
+```
+
+**经验**：今天 4 次误判都是"以为是代码错，其实是预览缓存"。**先 curl 确认服务，再怀疑代码。**
+
+
