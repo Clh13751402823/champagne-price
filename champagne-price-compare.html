@@ -227,8 +227,9 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .vstrip-p{font-size:9px;color:#8a93a0;margin-bottom:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .vstrip-e{font-size:10px;color:#8a93a0;margin-top:3px;white-space:nowrap}
 .vstrip-col.main .vstrip-e{color:#c9a227;font-weight:600}
-.vstrip-tips{font-size:12px;color:#5a6270;margin-top:6px;line-height:1.7}
-.vstrip-tips b{color:#1a1f28}
+/* 2026-12-13：页面是深色主题，原 #5a6270 / #1a1f28 几乎看不见，提亮 */
+.vstrip-tips{font-size:12px;color:#9aa5b4;margin-top:6px;line-height:1.7}
+.vstrip-tips b{color:#f2f5f9}
 @media (max-width:640px){
   .vstrip{gap:3px;height:64px}
   .vstrip-p,.vstrip-e{font-size:9px}
@@ -650,10 +651,12 @@ const GROUPS = {
 /* tag 计数动态化：不再写死"5款/11款…"，按 D 数组分组实时计算，扩条目后自动跟随 */
 Object.keys(GROUPS).forEach(gk => { GROUPS[gk].tag = D.filter(x => x.group === gk).length + "款"; });
 const TIERS = ["第一梯队","第二梯队","第三梯队"];
+/* 2026-12-13：原来只有"蓝筹股 / 八仙过海 / 潜力概念股"这类股市黑话，买家看不出凭什么是这档。
+   换成可判断的特征：产量规模 + 香港供给稳定性 + 配额稀缺度。 */
 const TIER_DESC = {
-  "第一梯队":"硬通货 / 蓝筹股",
-  "第二梯队":"八仙过海，各显神通",
-  "第三梯队":"潜力概念股"
+  "第一梯队":"产量 <5 万瓶 · 香港常年有货 · 二级市场流动性好",
+  "第二梯队":"产量 5-20 万瓶 · 时有时无 · 需盯盘",
+  "第三梯队":"新兴酒农 / 老藤单一园 · 配额极少 · 多靠预订"
 };
 const FILTERS = [
   {k:"all", t:"全部"},
@@ -832,7 +835,10 @@ function vintageMismatch(it){
   const norm = v => { const s = String(v || "").trim(); return /^NV$/i.test(s) ? "" : s; };
   /* 2026-12-13：一边没报价 ≠ 年份没锁定。原来 25 张无内地价的卡都显示
      "国内报价未锁定年份（酒款 2013）"，读起来像年份标注问题，实际是没报价。 */
-  if(!it.cn.p && it.hk.p) return "内地无报价";
+  if(!it.cn.p && it.hk.p){
+    /* 2026-12-13：C 组多数无内地报价，由组头统一说明，卡内不再逐张提示 */
+    return it.group === "C" ? "" : "内地无报价";
+  }
   if(it.cn.p && !it.hk.p) return "香港无报价";
   const a = norm(it.vcn), b = norm(it.vhk);
   if(!a && !b) return null;          // 两边都 NV/未标，视为对等
@@ -1169,6 +1175,10 @@ function priceRows(it){
       '<div class="pmore" id="'+pid("cn")+'">'+cnBtn+'<span class="pdate">'+esc(it.cn.date)+dateAge(it.cn.date)+'</span></div>'+
       '<div class="ch">'+esc(it.cn.ch)+'</div>'+
       (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
+  } else if(it.group === "C" && !(it.cn_offers || []).length) {
+    /* 2026-12-13：小农组 11/12 无内地报价，由组头统一说明（见 render 的 C 组分支），
+       卡内不再逐张渲染"国内最低 无正规零售渠道"占高度 */
+    cnHTML = "";
   } else {
     /* 2026-12-13：note 标了「无正规零售渠道」时，标题改掉——原来一律显示"未查到"，
        读起来像我们没查，实际是内地没有该酒款的一手零售。 */
@@ -1448,7 +1458,8 @@ function cardHTML(it, opts){
                           onlyCn?'<span class="badge">仅内地有价</span>':
                           '<span class="badge none">数据不足</span>'))+'</div>'+
         priceRows(it)+
-        diffHTML(it)+
+        /* 2026-12-13：C 组无内地价时不生成价差块（组头已统一说明，避免每张卡都写"数据不足"） */
+        (it.group === "C" && !it.cn.p ? "" : diffHTML(it))+
         packSummary(it)+
         versionStrip(it)+
       '</div>'+
@@ -1728,6 +1739,12 @@ function render(){
     html += '<div class="group-head"><h2><span class="tag">'+esc(g)+'</span>'+esc(meta.name.replace(/^[A-Z] · /,""))+
       '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2><p>'+esc(meta.desc)+'</p></div>';
     if(g==="C"){
+      /* 2026-12-13：C 组 11/12 无内地价，卡内不再逐张渲染"国内最低 无正规零售渠道"，改由组头统一说明 */
+      const noCnCnt = items.filter(i => !i.cn.p).length;
+      if(noCnCnt >= 2){
+        html += '<p class="tnote" style="margin:2px 0 10px">本组 ' + items.length + ' 款中 <b>' + noCnCnt +
+          '</b> 款仅香港有报价；内地需通过 Wine-Searcher 检索或香港代购，无稳定一手零售渠道。</p>';
+      }
       TIERS.forEach(t=>{
         const ti = items.filter(i=>i.tier===t);
         if(!ti.length) return;
