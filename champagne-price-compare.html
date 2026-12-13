@@ -844,7 +844,21 @@ const phFor = it => (/\.png$/i.test(it.image || "") ? String(it.image).replace(/
 const PRODUCT_RE = /\/products?\/|product_detail|product\.php|\/p\/|product-|\/item\/|sku=/i;
 const isProduct = side => (typeof side.direct === "boolean") ? side.direct : PRODUCT_RE.test(side.url || "");
 const isPack = it => /整箱|6\s*[×x]\s*750|箱装/i.test((it.hk.spec||"") + (it.cn.spec||""));
-const packNote = it => isPack(it) ? '<div class="dnote">* 整箱折算价，单瓶不可直接购买</div>' : '';
+const isCnPack = it => /整箱|6\s*[×x]\s*750|箱装/i.test(it.cn.spec||"");
+/* 2026-12-13：整箱折算的 p 是"总价÷瓶数"的单瓶口径，故可与单支直接比。
+   这里把整箱总价、瓶数、折算单价一起说清，避免被读成单支价。 */
+const packNote = it => {
+  if(!isPack(it)) return "";
+  const src = isCnPack(it) ? it.cn : it.hk;
+  const sym = isCnPack(it) ? "¥" : "HK$";
+  const m = String(src.spec||"").match(/(\d+)\s*[×x]\s*(\d+)\s*ml/i);
+  const tot = String(src.note||"").match(/整箱\s*[¥HK$\s]*([\d,]+)/);
+  let txt = "* 整箱折算价";
+  if(m) txt += "：" + m[1] + "×" + m[2] + "ml 整箱";
+  if(tot) txt += " 共 " + sym + tot[1];
+  txt += "，折 " + sym + money(src.p) + "/瓶（须整箱购买，按单瓶口径与单支价比较）";
+  return '<div class="dnote">'+txt+'</div>';
+};
 /* cleanText：去掉注释残留与多余空格，展示字段统一兜底（必修3） */
 const cleanText = s => String(s).replace(/\/\*[\s\S]*?\*\//g,"").replace(/[ \t]{2,}/g," ").replace(/\s+([；;，,])/g,"$1").trim();
 const esc = s => (s === null || s === undefined) ? "" : cleanText(s).replace(/[&<>"']/g, c => ({
@@ -922,13 +936,8 @@ function diffHTML(it){
   const g = gapPct(it);
   if(g === null) return '<div class="diff"><span class="pill nil">数据不足 · 不生成价差结论</span>'+packNote(it)+'</div>';
 
-  /* 2026-12-13：整箱折算价不能与单支比价。louis-roederer-collection-242 曾显示
-     "内地更便宜 高86.4%"——实际是单支 ¥460 vs 六支装 HK$3,969，结论完全错。
-     检测到整箱（6×750ml 整箱）时直接不生成结论。 */
-  if(isPack(it)) {
-    return '<div class="diff"><span class="pill nil">整箱折算 · 不生成价差结论</span>'+
-      '<div class="dnote">* 有一侧为整箱折算价（须整箱购买），与单支价不可直接比较</div></div>';
-  }
+  /* 2026-12-13：整箱折算价（如 6×750ml）的 p 已是"总价÷瓶数"的单瓶口径，
+     因此可以与单支价直接比，但要标注整箱总价与瓶数，避免被读成单支价。 */
 
   const batchHint = it.batchDiff
     ? '<span class="pill nil" title="小农香槟受除渣日/批次影响，价格可比性弱">批次可能不同</span>'
@@ -965,6 +974,9 @@ function spark(it){
     '</svg><em>'+(chg>0?"+":"")+chg.toFixed(1)+'%</em></span>';
 }
 
+/* 2026-12-13：品牌聚合时整组都无内地价，由品牌头部统一说明，卡内不再逐张重复。
+   priceRows 是 cardHTML 内部调用的独立函数，拿不到 opts，故用模块级标志传递。 */
+let SUPPRESS_CN_NOTE = false;
 function priceRows(it){
   const c = state.cur;
   const priceSearchUrl = "https://www.price.com.hk/search.php?q=" +
@@ -1044,8 +1056,9 @@ function priceRows(it){
     const noCnCh = /无正规零售渠道/.test((it.cn && it.cn.note) || "");
     cnHTML = '<div class="prow cn"><span class="lbl">国内最低</span><span class="na">'+
       (noCnCh ? '无正规零售渠道' : '未查到可点击购买链接')+'</span>'+
-      /* 2026-12-13：标题行已写"无正规零售渠道"，note 去掉同样前缀，避免一句说两遍 */
-      (it.cn.note?'<div class="dnote">'+esc(String(it.cn.note).replace(/^无正规零售渠道\s*[·•]\s*/, ""))+'</div>':'')+'</div>';
+      /* 2026-12-13：标题行已写"无正规零售渠道"，note 去掉同样前缀，避免一句说两遍；
+         品牌聚合时整组都无内地价，则由品牌头部统一说明（opts.suppressCn），卡内不再重复 */
+      (it.cn.note && !SUPPRESS_CN_NOTE ? '<div class="dnote">'+esc(String(it.cn.note).replace(/^无正规零售渠道\s*[·•]\s*/, ""))+'</div>':'')+'</div>';
   }
 
   if(it.hk.p){
@@ -1282,7 +1295,8 @@ function fillDetails(card){
   });
 }
 
-function cardHTML(it){
+function cardHTML(it, opts){
+  SUPPRESS_CN_NOTE = !!(opts && opts.suppressCn);
   const both = it.cn.p && it.hk.p;
   /* 2026-12-12：onlyHk 有价≠数据不足。原来只要缺一边就打"数据不足"，
      导致 Krug Collection(仅 HK 8420)/Clos du Mesnil(仅 HK 15920) 被误标 */
@@ -1563,11 +1577,18 @@ function render(){
       const lo = ps.length ? Math.min.apply(null, ps) : 0;
       const hi = ps.length ? Math.max.apply(null, ps) : 0;
       const span = (items.length > 1 && hi > lo) ? " · 价差 HK$"+money(lo)+"–"+money(hi) : "";
+      /* 2026-12-13：品牌内多款无内地价时（Cristal 7 款里 6 款），头部说一次，
+         无价卡不再逐张重复；有价的卡（如 Cristal 2015 ¥2,688）照常显示。 */
+      const noCnCnt = items.filter(x => !x.cn.p).length;
+      const showCnTip = items.length > 1 && noCnCnt >= 2;
+      const cnTip = showCnTip
+        ? '<p style="margin:6px 0 0;font-size:12px;color:var(--muted,#8a93a0)">该品牌 '+items.length+' 款，其中 '+noCnCnt+' 款内地无一手零售报价（各款原因见卡片明细）</p>'
+        : '';
       h2 += '<div class="group-head"><h2><span class="tag">'+esc(h)+'</span>'+
         (items.length > 1 ? "按价格从低到高" : "")+
         '<span class="badge" style="margin-left:auto">'+items.length+' 款'+span+'</span></h2>'+
-        (items.length > 1 ? '<p>同一酒庄的款按价格升序排列，便于横向比较；年份见各卡标题。</p>' : '')+'</div>';
-      h2 += '<div class="grid">'+items.map(cardHTML).join('')+'</div>';
+        (items.length > 1 ? '<p>同一酒庄的款按价格升序排列，便于横向比较；年份见各卡标题。</p>' : '')+cnTip+'</div>';
+      h2 += '<div class="grid">'+items.map(x=>cardHTML(x, {suppressCn: showCnTip && !x.cn.p})).join('')+'</div>';
     });
     $cv.innerHTML = h2;
     $tv.innerHTML = "";

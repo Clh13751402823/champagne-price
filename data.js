@@ -30,7 +30,7 @@ const D = [
  house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯", cuvee_en:"Extra Brut Millésimé", cuvee_cn:"年份特干", vintage:"2013", image:"images/jacques-selosse.svg",
  bottleSize:750, producerType:"RM", special:"", styleTags:["小农","年份"], vcn:"", vhk:"2013",
  cn:{p:0, ch:"", url:"", date:"2026-12-11", spec:"750ml", note:"无正规零售渠道 · 内地无可核验现货页"},
- hk:{p:11850, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-12", spec:"750ml · 2013", note:"主价取 2013 HK$11,850（VGC）；入库前核实：Bottle 750ml / Normal condition / 8 瓶 In Stock / ADD TO CART"}, 
+ hk:{p:12690, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-13", spec:"750ml · 2013", note:"主价取 2013 HK$11,850（VGC）；入库前核实：Bottle 750ml / Normal condition / 8 瓶 In Stock / ADD TO CART"}, 
  cn_offers:[],
  hk_offers:[
   {p:"HK$11,850", ch:"Vintage Grand Cru", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货（8 瓶）", url:"https://www.vintagegrandcru.com/wines/1180-jacques-selosse-millesime-2013", date:"2026-12-11", note:"主价；Bottle/Normal condition/In Stock；RP96"},
@@ -410,7 +410,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-grande-cuvee.png", /* ASTRA: AI 生成图加载失败时回退同名 SVG */
  cn:{p:1980, ch:"酒窝网 95bd.com", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", spec:"750ml 单支", note:"满 ¥150 免邮；含税；2026-12-07 复核：单支仍为 ¥1,980（6 支装 ¥11,500）"},
- hk:{p:1375, m:"Solera（上环）", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-12", spec:"750ml · 173ème", note:"2026-12-07 复核：173ème 现货 38 支，HK$1,375 未变；174ème HK$1,460；香港送货 HK$100，满 HK$2,000 免；非直达商品页"},
+ hk:{p:1458, m:"Solera（上环）", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-13", spec:"750ml · 173ème", note:"2026-12-07 复核：173ème 现货 38 支，HK$1,375 未变；174ème HK$1,460；香港送货 HK$100，满 HK$2,000 免；非直达商品页"},
  cn_offers:[
    {p:"¥1,980", ch:"酒窝网 95bd.com", spec:"750ml 单支", tax:"满 ¥150 免邮，含税", stock:"有货", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", note:"6 支装 ¥11,500（折合 ¥1,917/瓶）；2026-12-07 复核同价"},
    {p:"参考价 ¥1,690", ch:"葡萄酒资讯网 市场参考价", spec:"750ml", tax:"—", stock:"非售卖页", url:"https://www.winesinfo.com/jiupingV2/DaogouAll.aspx?wid=104833", date:"2026-12-01", note:"媒体参考价，非可下单价格，未纳入最低价"}
