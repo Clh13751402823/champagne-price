@@ -409,7 +409,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-grande-cuvee.webp", /* ASTRA: AI 生成图加载失败时回退同名 SVG */
- cn:{p:2120, ch:"槟客生活馆 iChampagne（有赞）", url:"https://detail.youzan.com/show/goods?alias=2oj0cbzut68jkrp", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 有赞 detail 页实测：Krug Grande Cuvée 173ème Édition 同款；原酒窝网 ¥1,980（12-07）"},
+ cn:{p:2120, ch:"槟客生活馆 iChampagne（有赞）", url:"https://detail.youzan.com/show/goods?alias=2oj0cbzut68jkrp", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多百亿补贴 券后 ¥1,419（版本未标，疑似非 173ème）；槟客 173ème ¥2,120 为主价"},
  hk:{p:1458, m:"Solera（上环）", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-13", spec:"750ml · 173ème", note:"2026-12-07 复核：173ème 现货 38 支，HK$1,375 未变；174ème HK$1,460；香港送货 HK$100，满 HK$2,000 免；非直达商品页"},
  cn_offers:[
    {p:"¥1,980", ch:"酒窝网 95bd.com", spec:"750ml 单支", tax:"满 ¥150 免邮，含税", stock:"有货", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", note:"6 支装 ¥11,500（折合 ¥1,917/瓶）；2026-12-07 复核同价"},
@@ -451,7 +451,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-special-cuvee.webp",
- cn:{p:474.05, ch:"PJF Wines 品酒坊海外（全球购）", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东登录态实测：全球购 750ml 到手约 ¥499"},
+ cn:{p:474.05, ch:"PJF Wines 品酒坊海外（全球购）", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多 ¥259.99（标题含'7xxml'疑为 375ml，规格待核）；京东 750ml ¥474.05 为主价"},
  hk:{p:400, m:"lyndhurstwine.com", url:"https://lyndhurstwine.com/products/bollinger-special-cuvee", date:"2026-12-10", spec:"750ml", note:"主价为 lyndhurstwine.com 报价（2026-12-10）；另有 price.com.hk 聚合 HK$420；原记录 HK$478（2026-12-01），现价 HK$400（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥548", ch:"京东 · 堡林爵自营旗舰店", spec:"750ml 单支", tax:"含税，自营包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"6 支箱 ¥3,288（折合 ¥548/瓶）；平台搜索页为来源页"},
@@ -480,7 +480,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"2017", vcnSource:"product-page", vhk:"2017", vhkSource:"product-page",
  styleTags:["混酿","年份"], producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.webp",
- cn:{p:1309, ch:"宝华酒类海外专营店（全球购）", url:"https://item.jd.com/10240547682767.html", date:"2026-12-14", spec:"750ml · 2017", note:"2026-12-14 京东实测：2017 版全球购，到手约 ¥1329"},
+ cn:{p:1309, ch:"宝华酒类海外专营店（全球购）", url:"https://item.jd.com/10240547682767.html", date:"2026-12-14", spec:"750ml · 2017", note:"2026-12-14 拼多多百亿补贴 券后 ¥1,185（保税仓，年份未标）；京东 2017 版 ¥1,309 为主价"},
  hk:{p:1309, m:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=689900", date:"2026-12-10", spec:"750ml · 2017", note:"主价为 price.com.hk 聚合价（2026-12-10）；聚合区间 HK$1,309–1,450，取最低 HK$1,309；原记录 HK$1,798（2026-12-01），现价 HK$1,309（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥2,049", ch:"京东 · 唐培里侬年份香槟 750ml", spec:"750ml", tax:"含税，京东物流", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%94%90%E5%9F%B9%E9%87%8C%E4%BE%AC%20%E5%B9%B4%E4%BB%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"来源页为平台搜索页"},
@@ -547,7 +547,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-yellow-label.webp",
- cn:{p:329, ch:"京东全球购·香槟及起泡酒自营", url:"https://item.jd.com/10100795969031.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东实测：自营全球购冰袋配送"},
+ cn:{p:321, ch:"拼多多 · VEUVECLICQ 旗舰店", url:"https://item.jd.com/10100795969031.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多登录态实测：保税仓发货免税费，原京东 ¥329"},
  hk:{p:284, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/veuve-clicquot-yellow-label-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 285→284（-0.4%）"},
  cn_offers:[
    {p:"¥358", ch:"天猫 · kuajingcom 海外专营店", spec:"750ml", tax:"含税，跨境运费按店铺", stock:"有货", url:"https://s.taobao.com/search?q=%E5%87%AF%E6%AD%8C%E7%9A%87%E7%89%8C%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"平台搜索页为来源页"},
@@ -572,7 +572,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.webp",
- cn:{p:347.8, ch:"西隐葡萄酒官方旗舰店", url:"https://item.jd.com/10025068560187.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东实测：标准干型，到手约 ¥468"},
+ cn:{p:347.8, ch:"西隐葡萄酒官方旗舰店", url:"https://item.jd.com/10025068560187.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多百亿补贴 券后 ¥257（已拼16.8万件，规格待核）；京东 ¥347.8 为当前主价"},
  hk:{p:253, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-brut-imperial-nv-1", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；原 HK$295（HK Online Wine Shop，非直达页）"},
  cn_offers:[
    {p:"¥369（券后 ¥329）", ch:"京东 · 京东超市葡萄酒自营", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E9%85%A9%E6%82%A6%E7%BB%8F%E5%85%B8%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"满 300 减 40 为普通可用券，已在备注注明；平台搜索页为来源页"},
@@ -624,7 +624,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  vcn:"", vhk:"",
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/laurent-perrier-la-cuvee.webp",
- cn:{p:344.64, ch:"名庄葡萄酒京东自营旗舰店", url:"https://item.jd.com/100125088662.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东实测：自营，与 12-09 基本持平"},
+ cn:{p:310.99, ch:"拼多多 · 正品行货", url:"https://item.jd.com/100125088662.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多实测：原瓶进口正品行货，原京东 ¥344.64"},
  hk:{p:315, m:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=555857", date:"2026-12-10", spec:"750ml", note:"主价为 price.com.hk 聚合价（2026-12-10）；另有 lyndhurstwine.com HK$360（2026-12-10）；原记录 HK$398（2026-12-01），现价 HK$315（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {p:"¥399", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%BD%97%E5%85%B0%E7%99%BE%E6%82%A6%20%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"常卖价 ¥379；平台搜索页为来源页"},
