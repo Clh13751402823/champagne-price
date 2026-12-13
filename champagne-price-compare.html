@@ -215,6 +215,24 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
   border-bottom:1px dotted var(--gold-dim);display:inline-flex;align-items:center;justify-content:center;
   max-width:100%;min-width:0;overflow-wrap:anywhere}
 .wslink:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
+/* 2026-12-13: 版本价格条带（Krug GC 161-174ème 这类多版本 NV，11 个版本塞一张表太占空间） */
+.vstrip{display:flex;align-items:flex-end;gap:4px;height:92px;margin:10px 0 2px;padding:0 2px 4px;overflow-x:auto;overflow-y:hidden}
+.vstrip-col{flex:0 0 28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vstrip-bar{width:100%;max-width:36px;border-radius:3px 3px 0 0;background:#9aa8bd;opacity:.55}
+.vstrip-col.main .vstrip-bar{background:#c9a227;opacity:1}
+/* 收藏级老版（>¥2,000）：不同色，避免与现售版混读 */
+.vstrip-col.collect .vstrip-bar{background:#b5654a;opacity:.75}
+.vstrip-col.collect .vstrip-e{color:#b5654a}
+.vstrip-col.na .vstrip-bar{background:transparent;border:1px dashed #cfd6e0;border-bottom:none}
+.vstrip-p{font-size:9px;color:#8a93a0;margin-bottom:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vstrip-e{font-size:10px;color:#8a93a0;margin-top:3px;white-space:nowrap}
+.vstrip-col.main .vstrip-e{color:#c9a227;font-weight:600}
+.vstrip-tips{font-size:12px;color:#5a6270;margin-top:6px;line-height:1.7}
+.vstrip-tips b{color:#1a1f28}
+@media (max-width:640px){
+  .vstrip{gap:3px;height:64px}
+  .vstrip-p,.vstrip-e{font-size:9px}
+}
 /* MO: 澳门列配色与三地布局 */
 /* UI: #7 三地色条 2px→3px（续） */
 .prow.mo{border-left:3px solid #8f9fbf}
@@ -984,6 +1002,63 @@ function packSummary(it){
     '（折 HK$' + money(unit) + '/瓶' + tail + '）</div>';
 }
 
+/* 2026-12-13：版本价格条带。Krug GC 有 162-174 共 12 个版本，价格 1,375–6,200（4.5 倍），
+   塞表格太占空间。柱高按价格排名（40%-100%）而非绝对值，否则现售版全挤在一起看不出差异。 */
+function versionStrip(it){
+  const es = ((it.variants && it.variants.other_editions) || []).filter(e => /\d{3}/.test(e.label || ""));
+  if(es.length < 3) return "";
+  const rows = es.map(e => ({
+    ed: parseInt(String(e.label).match(/\d{3}/)[0], 10),
+    p: e.p || 0,
+    isMain: /主价/.test(e.label || ""),
+  })).sort((a, b) => a.ed - b.ed);
+
+  const priced = rows.filter(r => r.p > 0).sort((a, b) => a.p - b.p);
+  if(priced.length < 3) return "";
+  const rankOf = {};
+  priced.forEach((r, i) => { rankOf[r.ed] = i; });
+  const n = priced.length;
+
+  const cheapest = priced[0], newest = rows[rows.length - 1], main = rows.find(r => r.isMain);
+  /* 12 个版本在 400px 宽里柱顶全标价格会糊成一团，只标最便宜/主价/最新 3 个，其余 hover 看 */
+  const keyEds = {};
+  [cheapest.ed, newest.ed, main && main.ed].forEach(e => { if(e) keyEds[e] = 1; });
+
+  let bars = "";
+  rows.forEach(r => {
+    if(!r.p){
+      bars += '<div class="vstrip-col na" title="'+r.ed+'ème 未收录"><div class="vstrip-bar" style="height:14%"></div>'+
+              '<div class="vstrip-e">'+r.ed+'</div></div>';
+      return;
+    }
+    /* 30-86%：留出顶部价格标签与底部版本号的空间，100% 会把标签挤出容器 */
+    const h = 30 + (rankOf[r.ed] / (n - 1 || 1)) * 56;
+    const cls = r.p > 2000 ? "collect" : (r.isMain ? "main" : "");
+    const lbl = keyEds[r.ed]
+      ? '<div class="vstrip-p">'+money(r.p)+'</div>'
+      : '<div class="vstrip-p" style="visibility:hidden">0</div>';
+    bars += '<div class="vstrip-col '+cls+'" title="'+r.ed+'ème HK$'+money(r.p)+'">'+ lbl +
+            '<div class="vstrip-bar" style="height:'+h.toFixed(0)+'%"></div>'+
+            '<div class="vstrip-e">'+r.ed+'</div></div>';
+  });
+
+  let tips = "最便宜 <b>" + cheapest.ed + "ème HK$" + money(cheapest.p) + "</b>";
+  if(main && main.p && cheapest.p < main.p){
+    tips += "（比主价低 " + ((main.p - cheapest.p) / main.p * 100).toFixed(0) + "%）";
+  }
+  tips += " · 最新 <b>" + newest.ed + "ème HK$" + money(newest.p) + "</b>";
+  const na = rows.filter(r => !r.p).length;
+  if(na) tips += " · " + na + " 个版本未收录";
+  const collect = priced.filter(r => r.p > 2000);
+  if(collect.length){
+    tips += "<br><span style='color:#b5654a'>▮ 收藏级老版</span>（" +
+      collect.map(r => r.ed + "ème ¥" + money(r.p)).join(" / ") + "）：年份久、存量少，溢价 2-5 倍";
+  }
+
+  return '<div class="vstrip">' + bars + '</div>' +
+         '<div class="vstrip-tips">💡 ' + tips + '</div>';
+}
+
 function spark(it){
   const h = (typeof H !== "undefined" && H && H[it.id]) || null;
   if(!h || h.length < 3) return ""; /* 2 点算不出趋势，只会有 0.0% 噪音 */
@@ -1363,6 +1438,7 @@ function cardHTML(it, opts){
         priceRows(it)+
         diffHTML(it)+
         packSummary(it)+
+        versionStrip(it)+
       '</div>'+
     '</div>'+
     '<div class="details" id="d-'+cid+'" data-loaded="0"></div></article>';
