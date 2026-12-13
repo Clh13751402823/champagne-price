@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{background:#15181d;color:#ddd;font:13px/1.5 sans-serif;padding:16px;margin:0}
+.row{display:flex;gap:18px;margin-bottom:18px;align-items:flex-start}
+.box{text-align:center}
+.box .t{font-size:11px;color:#999;margin-top:4px}
+.thumb{width:84px;height:120px;border-radius:9px;overflow:hidden;background:#22262d;border:1px solid #333}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:4px;background:#22262d}
+.big .thumb{width:252px;height:360px}  /* 3x 放大看细节 */
+</style>
+<div class="row" id="r1"></div>
+<div class="row big" id="r2"></div>
+<script>
+const files=[
+ ['原PNG(1419K)','../../images/pierre-peters-reserve-oger.png','pierre-peters-reserve-oger_240_q82.webp'],
+ ['原PNG(694K)','../../images/krug-vintage.png','krug-vintage_240_q82.webp'],
+ ['原PNG(339K)','../../images/louis-roederer-cristal.png','louis-roederer-cristal_240_q82.webp'],
+];
+const r1=document.getElementById('r1'), r2=document.getElementById('r2');
+files.forEach(([label,orig,webp])=>{
+  r1.innerHTML+=`<div class="box"><div class="thumb"><img src="${orig}"></div><div class="t">原PNG ${label.match(/\(.*\)/)[0]}</div></div>
+                 <div class="box"><div class="thumb"><img src="${webp}"></div><div class="t">WebP 240/q82</div></div>`;
+  r2.innerHTML+=`<div class="box"><div class="thumb"><img src="${orig}"></div><div class="t">3x放大·原PNG</div></div>
+                 <div class="box"><div class="thumb"><img src="${webp}"></div><div class="t">3x放大·WebP</div></div>`;
+});
+</script>

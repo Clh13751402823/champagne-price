@@ -890,16 +890,16 @@ const SRC_HOSTS = new Set(["winesinfo.com","wines-info.com","dir.jd.com","pinpai
 const isSrc = u => SRC_HOSTS.has(host(u));
 const initials = en => (String(en).replace(/[^A-Za-z ]/g," ").split(/\s+/)
   .filter(Boolean).slice(0,2).map(w=>w[0]).join("") || "CH").toUpperCase();
-/* ASTRA: 有本地 PNG 时先回退同名 SVG，仍失败再用首字母占位图 */
-const phFor = it => (/\.png$/i.test(it.image || "") ? String(it.image).replace(/\.png$/i, ".svg") :
+/* 2026-12-13: phFor 恒返回 data:URI（原「同名 .svg 回退」是坏的——32 张 PNG 无对应 SVG，会二次失败破图） */
+const phFor = it =>
   "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="84" height="105">' +
-  '<rect width="84" height="105" fill="#171b24"/>' +
-  '<rect x=".5" y=".5" width="83" height="104" fill="none" stroke="#8a7343" stroke-opacity=".55"/>' +
-  '<text x="42" y="54" fill="#d9b46a" font-family="Georgia,serif" font-size="26" text-anchor="middle">' + initials(it.house_en) + '</text>' +
-  '<text x="42" y="76" fill="#6f7889" font-family="sans-serif" font-size="8" text-anchor="middle">图片待补</text>' +
+  '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320">' +
+  '<rect width="240" height="320" fill="#171b24"/>' +
+  '<rect x=".5" y=".5" width="239" height="319" fill="none" stroke="#8a7343" stroke-opacity=".55"/>' +
+  '<text x="120" y="170" fill="#d9b46a" font-family="Georgia,serif" font-size="64" text-anchor="middle">' + initials(it.house_en) + '</text>' +
+  '<text x="120" y="225" fill="#6f7889" font-family="sans-serif" font-size="20" text-anchor="middle">图片待补</text>' +
   '</svg>'
-));
+);
 /* 是否直达商品页：数据里 direct 优先，否则按 URL 商品路径推断 */
 const PRODUCT_RE = /\/products?\/|product_detail|product\.php|\/p\/|product-|\/item\/|sku=/i;
 const isProduct = side => (typeof side.direct === "boolean") ? side.direct : PRODUCT_RE.test(side.url || "");
@@ -2016,7 +2016,17 @@ document.getElementById("cardview").addEventListener("error", e=>{
   const card = img.closest(".card"); if(!card) return;
   const it = D.find(x => x.id === card.dataset.id); if(!it) return;
   img.onerror = null;
-  img.src = phFor(it);
+  /* 三级回退: webp→png→data:URI 占位。dataset 标记防同一级重复触发 */
+  const src = img.getAttribute("src") || "";
+  if(!img.dataset.fb && /\.webp$/i.test(src)){
+    img.dataset.fb = "1";
+    img.src = src.replace(/\.webp$/i, ".png");
+  } else if(!img.dataset.fb2 && /\.png$/i.test(src)){
+    img.dataset.fb2 = "1";
+    img.src = phFor(it);
+  } else {
+    img.src = phFor(it);
+  }
 }, true);
 
 document.getElementById("cardview").addEventListener("click", e=>{
