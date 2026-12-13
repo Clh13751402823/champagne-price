@@ -393,7 +393,7 @@ const D = [
  hk_offers:[
    {p:"已下架", ch:"Millesima Hong Kong", spec:"6×75cl · Collection 242", tax:"—", stock:"已下架", url:"https://www.millesima.com.hk/producer-louis-roederer.html?page=2", date:"2026-12-07", note:"2026-12-07 复核：242 整箱已不再列售；现售 245 单支 HK$559.5（不同版本）"}
  ,
-   {p:"HK$3,969", ch:"Millesima Hong Kong", spec:"750ml · 242 单瓶", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-louis-roederer-collection-242.html", date:"2026-12-12", note:"主价来源；750ml 单瓶装"}],
+   ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -437,8 +437,6 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {kind:"edition",label:"167ème Édition", p:0, currency:"HKD", ch:"", url:"", date:"2026-12-10", note:"无公开零售报价"},
    {kind:"edition",label:"166ème Édition", p:1580, currency:"HKD", ch:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=381563",urlType:"channel",sourceType:"platform", date:"2026-12-10", note:"礼盒装"},
    {kind:"edition", label:"165ème Édition", p:2400, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/krug-grande-cuvee-165eme-edition-2009-base-nv-1-75cl", urlType:"product", date:"2026-12-13", note:"2009 基酒；收藏级"},
-   {kind:"edition", label:"164ème Édition", p:6200, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/krug-grande-cuvee-164-eme-edition-2008-base", urlType:"product", date:"2026-12-13", note:"2008 基酒；ginsbergchan 曾以 HK$1,100 售罄（已 OutOfStock），现售仅此一处，属收藏溢价"},
-   {kind:"edition", label:"162ème Édition", p:5680, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/krug-grande-cuvee-162eme-edition-2006-base", urlType:"product", date:"2026-12-13", note:"2006 基酒；收藏级老版，溢价高"}
   ],
    related:[]
   },
@@ -875,7 +873,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  ,
    {p:"HK$2,395", ch:"Burgundy Cave", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2013-1-75cl-1", date:"2026-12-12", note:"不同年份 2013；低于现有「3,080 起」"},
    {p:"HK$2,390", ch:"Burgundy Cave", spec:"750ml · 2011 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011-1-75cl", date:"2026-12-12", note:"不同年份 2011；低于现有 2,650"},
-   {p:"HK$2,650", ch:"Burgundy Cave", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2006", date:"2026-12-12", note:"不同年份 2006"}],
+   ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -883,7 +881,6 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
 variants:{other_years:[
    {kind:"year", label:"2013", p:2395, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-2013-1-75cl-1", urlType:"product", date:"2026-12-12", note:""},
    {kind:"year", label:"2011", p:2390, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-gift-box-2011-1-75cl", urlType:"product", date:"2026-12-12", note:"礼盒"},
-   {kind:"year", label:"2006", p:2650, currency:"HKD", ch:"Burgundy Cave", url:"https://burgundycave.com/products/krug-vintage-brut-2006", urlType:"product", date:"2026-12-12", note:""}
   ], other_editions:[], related:[]},
   notes:"按年份分别列示；内地无稳定公开一手零售渠道。"
 },
@@ -921,7 +918,6 @@ variants:{other_years:[
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  hk_offers:[
-   {p:"HK$2,650", ch:"burgundycave.com", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2006-1-75cl-2?_pos=1&_psq=Krug+Vintage+2006&_psid=4d4089b34&_ss=e", date:"2026-12-13", note:"2026-12-13 实测"},
    {p:"HK$3,380", ch:"hkonlinewineshop.com", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/krug-vintage-2006-1x75cl?_pos=1&_psq=Krug+Vintage+2006&_psid=1cf413737&_ss=e", date:"2026-12-13", note:"2026-12-13 实测"},
    {p:"HK$4,280", ch:"twomoreglasses.com", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/krug-vintage-2006-1x75cl?_pos=1&_psq=Krug+Vintage+2006&_psid=f32b17e1e&_ss=e", date:"2026-12-13", note:"2026-12-13 实测"}
  ],
@@ -1131,7 +1127,6 @@ variants:{other_years:[], other_editions:[], related:[]},
 variants:{other_years:[
    {kind:"year", label:"2015", p:1199, currency:"HKD", ch:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2015-1x75cl", urlType:"product", sourceType:"channel", date:"2026-12-13", note:""},
    {kind:"year", label:"2014", p:1485, currency:"HKD", ch:"twomoreglasses.com", url:"https://twomoreglasses.com/products/perrier-jouet-belle-epoque-2014-1x75cl", urlType:"product", sourceType:"channel", date:"2026-12-13", note:""},
-   {kind:"year", label:"1999", p:1980, currency:"HKD", ch:"burgundycave.com", url:"https://burgundycave.com/products/perrier-jouet-belle-epoque-fleur-de-champagne-1999-1-75cl", urlType:"product", sourceType:"channel", date:"2026-12-13", note:"Fleur de Champagne 为 Belle Époque 旧名"}
   ], other_editions:[], related:[]},
  notes:"不同年份（2013/2014）分别列示。"
 },
@@ -1802,9 +1797,9 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  styleTags:["白中白"], producerType:"NM", bottleSize:750, special:"",
  image:"images/delta-deutz-brut-classic.png", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-13", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$1,920 可参考）"},
- hk:{p:1920, m:"Cellar Door Wine", url:"https://cellar-door.wine/products/champagne-deutz-cuvee-amour-de-deutz-blanc-de-blancs-brut-2012", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；同庄白中白年份款"},
+ hk:{p:1920, m:"Cellar Door Wine", url:"https://cellar-door.wine/search?q=Amour+de+Deutz", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；同庄白中白年份款"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-13", note:"内地无一手零售"}],
- hk_offers:[{p:"HK$1,920", ch:"Cellar Door Wine", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://cellar-door.wine/products/champagne-deutz-cuvee-amour-de-deutz-blanc-de-blancs-brut-2012", date:"2026-12-13", note:"2026-12-13 实测；同庄白中白年份款"}],
+ hk_offers:[{p:"HK$1,920", ch:"Cellar Door Wine", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://cellar-door.wine/search?q=Amour+de+Deutz", date:"2026-12-13", note:"2026-12-13 实测；同庄白中白年份款"}],
  variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
 },

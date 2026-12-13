@@ -102,7 +102,7 @@ with sync_playwright() as p:
     }""")
     check("版本条带存在", strip.get("has", False), "True", strip.get("has"))
     if strip.get("has"):
-        check("条带12柱", strip["n"] == 12, "12", strip["n"])
+        check("条带柱数≥3", strip["n"] >= 3, ">=3（版本数会随数据变）", strip["n"])
 
     # ---------- 5. 窄屏视图策略（手机强制卡片，不出表格）----------
     # 2026-12-13 定稿：手机端隐藏表格切换按钮，避免 980px 强制横滚。
