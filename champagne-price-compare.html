@@ -233,6 +233,37 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 @media (max-width:640px){
   .vstrip{gap:3px;height:64px}
   .vstrip-p,.vstrip-e{font-size:9px}
+
+  /* 2026-12-13 手机端 4 项修复（iPhone 390px 实测） */
+
+  /* P0-1 表格：11 列在 390px 只显示 4 列，其余隐藏（原来要横滑才能看，且无提示） */
+  .table-wrap th:nth-child(2),.table-wrap td:nth-child(2),
+  .table-wrap th:nth-child(4),.table-wrap td:nth-child(4),
+  .table-wrap th:nth-child(5),.table-wrap td:nth-child(5),
+  .table-wrap th:nth-child(7),.table-wrap td:nth-child(7),
+  .table-wrap th:nth-child(8),.table-wrap td:nth-child(8),
+  .table-wrap th:nth-child(9),.table-wrap td:nth-child(9),
+  .table-wrap th:nth-child(11),.table-wrap td:nth-child(11){display:none}
+
+  /* 2026-12-13：隐藏 7 列后总宽仍 1120px —— 根因是全局 table{min-width:1120px}（L351）
+     强制表格最小 1120px，把列宽设置全压死了。必须 min-width:auto 才能按百分比分配 */
+  .table-wrap table{min-width:auto;table-layout:fixed;width:100%}
+  .table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:40%}
+  .table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:20%}
+  .table-wrap th:nth-child(6),.table-wrap td:nth-child(6){width:20%}
+  .table-wrap th:nth-child(10),.table-wrap td:nth-child(10){width:20%;word-break:break-word}
+
+  /* P0-2 图片列 84→60px（一屏从 1 张卡变 2 张）
+     ⚠️ .thumb 本身固定 84px，只改 .thumbwrap 会让图溢出压住标题，必须同步缩 .thumb */
+  .thumbwrap{flex:0 0 60px;width:60px}
+  .thumb{width:60px;height:86px}
+
+  /* P0-3 条带突破图片列占满卡片宽：12 柱 × 28 = 336px，原容器只有 240px，
+     171-174 被切且无滚动提示。左移 72px（60 图 + 12 gap）后约 348px，刚好放下 */
+  .vstrip{margin-left:-72px;width:calc(100% + 72px);padding-left:2px}
+
+  /* P0-4 条带右侧渐隐，暗示"还能往右滑"（12 柱仍可能略超，保留兜底） */
+  .vstrip{background:linear-gradient(90deg,transparent 0,transparent calc(100% - 20px),rgba(16,20,26,.85) 100%)}
 }
 /* MO: 澳门列配色与三地布局 */
 /* UI: #7 三地色条 2px→3px（续） */
@@ -1048,8 +1079,10 @@ function versionStrip(it){
               '<div class="vstrip-e">'+r.ed+'</div></div>';
       return;
     }
-    /* 30-86%：留出顶部价格标签与底部版本号的空间，100% 会把标签挤出容器 */
-    const h = 30 + (rankOf[r.ed] / (n - 1 || 1)) * 56;
+    /* 30-86%：留出顶部价格标签与底部版本号的空间，100% 会把标签挤出容器。
+       2026-12-13：手机端改 40-100%（原 30-86% 在 64px 容器里差异只有 4px，肉眼看不出高低） */
+    const narrow = window.innerWidth < 640;
+    const h = (narrow ? 40 : 30) + (rankOf[r.ed] / (n - 1 || 1)) * (narrow ? 60 : 56);
     const cls = r.p > base * 1.6 ? "collect" : (r.isMain ? "main" : "");
     const lbl = keyEds[r.ed]
       ? '<div class="vstrip-p">'+money(r.p)+'</div>'
