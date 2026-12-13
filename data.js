@@ -1237,7 +1237,7 @@ variants:{other_years:[{kind:"year", label:"2012", p:9755, currency:"HKD", ch:"M
  styleTags:["混酿"], producerType:"NM", bottleSize:750, special:"",
  image:"images/laurent-perrier-grand-siecle.png",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$1,440 可参考）"},
- hk:{p:1440, m:"twomoreglasses.com", url:"https://twomoreglasses.com/products/laurent-perrier-grand-siecle-n25-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 N25，价格未变"},
+ hk:{p:1440, m:"twomoreglasses.com", url:"https://twomoreglasses.com/products/laurent-perrier-grand-siecle-n25-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 N25，价格未变 · ⚠️ 大陆部分网络可能需要特殊网络环境"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫、酒窝网，无 Grand Siècle 现货页"}
  ],
