@@ -650,7 +650,18 @@ footer .fnote{margin:0}
 <button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <script src="data.js"></script>
+<script src="enrich.js"></script>
 <script src="history.js"></script>
+<script>
+/* 2026-12-14 合并 enrich.js 的专业字段（不改 data.js，见 AGENTS.md 铁律 1）
+   字段来源：dosageRange / dosage / village / cru / aging / production / baseVintage */
+(function(){
+  if(typeof ENRICH==="undefined"||typeof D==="undefined") return;
+  var n=0;
+  D.forEach(function(it){ var e=ENRICH[it.id]; if(e){ Object.assign(it,e); n++; } });
+  if(window.console&&console.debug) console.debug("[enrich] merged "+n+"/"+D.length);
+})();
+</script>
 <script>
 /* ================================================================
  * D 数组字段说明（更新价格前请先读这段）
