@@ -403,6 +403,7 @@ footer a{color:var(--gold);text-decoration:none}
 .badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
 /* 2026-12-14 dosageLevel 徽章：补糖等级（Brut / Extra Brut / Dosage Zéro / Demi-Sec） */
 .badge.dz{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.08);font-weight:600}
+.badge.ag{color:var(--muted);border-color:var(--line);background:rgba(111,120,137,.10);font-variant-numeric:tabular-nums}
 /* 可访问性：键盘焦点 */
 .card-main:focus-visible{outline:2px solid var(--gold-dim);outline-offset:-3px;border-radius:10px}
 /* HIG: A5 品牌焦点环统一——WCAG 2.4.7；focus-and-selection.md›Best practices："In general, use a focus ring for a text or search field…"（macOS 语境转译到 Web 键盘导航）。
@@ -1620,6 +1621,7 @@ function cardHTML(it, opts){
         '<div class="badges"><span class="badge v" title="'+esc(it.vintage)+'">'+esc(window.innerWidth<640?String(it.vintage||"").replace(/[（(][^)）]*[)）]/g,"").trim():it.vintage)+'</span>'+
         (it.dosageLevel?'<span class="badge dz" title="补糖量等级：'+esc(it.dosageLevel)+'">'+esc(it.dosageLevel)+'</span>':'')+
         (it.village?'<span class="badge" title="村庄：'+esc(it.village)+' · '+esc(it.region||"")+(it.cru?' · '+esc(it.cru):'')+'">'+esc(it.village)+'</span>':'')+
+        (it.aging?'<span class="badge ag" title="适饮期：'+esc(it.aging)+(it.production?' · 产量 '+esc(it.production):'')+'">'+esc(it.aging.split("·")[0].trim())+'</span>':'')+
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
          it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+

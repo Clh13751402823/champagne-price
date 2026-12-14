@@ -71,3 +71,21 @@ ctx.__D.forEach(x => {
 const withC = ctx.__D.filter(x => { const e = ctx.__E[x.id] || {}; return e.cru; }).length;
 assert(withC >= 20, `cru 覆盖 ${withC}，应 ≥20（有村的款都该有级别）`);
 console.log(`OK: cru ${withC} 款 + Grand Cru 村名校验通过（18 村白名单）`);
+
+/* ===== Task 5: 收藏级款 aging + production ===== */
+const COLLECT = ["salon-le-mesnil-1959","salon-le-mesnil-1971","krug-clos-du-mesnil-1989",
+  "krug-clos-du-mesnil-1996","krug-clos-du-mesnil-2002","krug-clos-du-mesnil-2003",
+  "krug-clos-du-mesnil","krug-clos-du-mesnil-2009","krug-clos-dambonnay",
+  "dom-perignon-p2-1999","dom-perignon-p2-2000","dom-perignon-p2-2003","dom-perignon-p2",
+  "salon-le-mesnil","salon-le-mesnil-2015"];
+COLLECT.forEach(id => {
+  const e = ctx.__E[id] || {};
+  assert(e.aging, `${id} 缺 aging`);
+});
+/* Review Focus #3：老年份不得标未来适饮期 */
+["salon-le-mesnil-1959","salon-le-mesnil-1971","krug-clos-du-mesnil-1989"].forEach(id => {
+  const a = (ctx.__E[id] || {}).aging || "";
+  assert(/已过峰值|仅收藏/.test(a), `${id} 是老年份，aging 应标"已过峰值/仅收藏"，实际: ${a}`);
+});
+const withProd = COLLECT.filter(id => (ctx.__E[id] || {}).production).length;
+console.log(`OK: 收藏级 aging 15/15 + 老年份标注正确 + production ${withProd} 款`);
