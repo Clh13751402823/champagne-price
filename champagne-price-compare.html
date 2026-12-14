@@ -402,6 +402,8 @@ footer a{color:var(--gold);text-decoration:none}
 /* F2-fix2: badge 非交互文本金色收敛（同上：仅降文字，保留金框+淡金底） */
 .badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
 /* 2026-12-14 dosageLevel 徽章：补糖等级（Brut / Extra Brut / Dosage Zéro / Demi-Sec） */
+.fresh{margin-top:var(--sp-1);font-size:var(--fs-2xs);color:var(--gold);font-variant-numeric:tabular-nums}
+.fresh.old{color:var(--red)}
 .buy-warn{display:flex;gap:var(--sp-2);align-items:baseline;margin-top:var(--sp-2);padding:6px 10px;
   border-radius:var(--r-sm);background:rgba(224,122,111,.10);border:1px solid rgba(224,122,111,.32);
   color:#e6a49b;font-size:var(--fs-xs);line-height:1.5}
@@ -1445,12 +1447,29 @@ function priceRows(it){
 
   /* ASTRA: ≥1080px 按有报价地区数动态 1/2/3 列 */
   const cols = [it.cn.p, it.hk.p].filter(Boolean).length || 1;
-  return '<div class="prices" style="--price-cols:'+cols+'">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>'+buyWarnHTML(it);
+  return '<div class="prices" style="--price-cols:'+cols+'">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>'+freshHTML(it)+buyWarnHTML(it);
 }
 
 /* 2026-12-14: 已过峰值款在价格旁明确劝阻饮用购买。
    原来只在 aging badge 写"已过峰值"，但 Salon 1959 标价 HK$74,700 旁无任何提示，
    容易被当成可饮用的高端货买走。这里只说事实（已过峰值 + 仅收藏意义），不评价价格。 */
+/* 2026-12-14: 报价陈旧度。香港报价全部带采集日期（180 条，最新 12-14），
+   但 >7 天的 13 款在页面上看不出"这个价是两周前核实的"。
+   价格库最怕的不是贵，是不知道多旧——所以把核实日期直接印在价格下面。
+   >30 天转红（红色已校验 5.89:1，琥珀 8.77:1，均达 AA）。 */
+function freshHTML(it){
+  const ds = (it.hk_offers || []).map(o => o.date)
+    .filter(d => /^\d{4}-\d{2}-\d{2}/.test(d || "")).sort();
+  if(!ds.length) return "";
+  const latest = ds[ds.length - 1];
+  const t = Date.UTC(+latest.slice(0,4), +latest.slice(5,7)-1, +latest.slice(8,10));
+  const days = Math.floor((Date.now() - t) / 864e5);
+  if(!(days > 7)) return "";
+  const lvl = days > 30 ? "old" : "warn";
+  return '<div class="fresh '+lvl+'" title="香港报价最后核实日期，'+days+' 天前">'+
+    esc(latest)+' 核实 · 已 '+days+' 天</div>';
+}
+
 function buyWarnHTML(it){
   if(!/已过峰值/.test(String(it.aging||""))) return "";
   return '<div class="buy-warn" role="note" title="'+esc(it.aging||"")+'">'+
