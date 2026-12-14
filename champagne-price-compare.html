@@ -401,6 +401,8 @@ footer a{color:var(--gold);text-decoration:none}
 .tsub .tcount{font-size:11px;color:var(--dim);margin-left:auto}
 /* F2-fix2: badge 非交互文本金色收敛（同上：仅降文字，保留金框+淡金底） */
 .badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
+/* 2026-12-14 dosageLevel 徽章：补糖等级（Brut / Extra Brut / Dosage Zéro / Demi-Sec） */
+.badge.dz{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.08);font-weight:600}
 /* 可访问性：键盘焦点 */
 .card-main:focus-visible{outline:2px solid var(--gold-dim);outline-offset:-3px;border-radius:10px}
 /* HIG: A5 品牌焦点环统一——WCAG 2.4.7；focus-and-selection.md›Best practices："In general, use a focus ring for a text or search field…"（macOS 语境转译到 Web 键盘导航）。
@@ -1605,6 +1607,7 @@ function cardHTML(it, opts){
         /* 2026-12-13：手机端 vintage 截断——"NV（各批次除渣日不同）" 占 2 个标签位，
            把「小农·第一梯队」挤到第二行；括号内说明移到 title（长按可见） */
         '<div class="badges"><span class="badge v" title="'+esc(it.vintage)+'">'+esc(window.innerWidth<640?String(it.vintage||"").replace(/[（(][^)）]*[)）]/g,"").trim():it.vintage)+'</span>'+
+        (it.dosageLevel?'<span class="badge dz" title="补糖量等级：'+esc(it.dosageLevel)+'">'+esc(it.dosageLevel)+'</span>':'')+
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
          it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+
@@ -1652,7 +1655,7 @@ function tableHTML(list){
     /* D 组没有香港报价，表格里明确写“不适用”，且空 URL 不生成 href="#" 的假链接 */
     if(isD) diff = '<span class="na">预售 · 不比较</span>';
     h += '<tr>'+
-      '<td><div class="tname">'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'</div><div class="ten">'+esc(it.vintage)+(it.group==="C"&&it.tier?' · '+esc(it.tier):'')+'</div></td>'+
+      '<td><div class="tname">'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'</div><div class="ten">'+esc(it.vintage)+(it.dosageLevel?' · '+esc(it.dosageLevel):'')+(it.group==="C"&&it.tier?' · '+esc(it.tier):'')+'</div></td>'+
       '<td><div class="ten">'+esc(it.house_en)+'<br>'+esc(it.cuvee_en)+'</div></td>'+
       '<td class="num">'+(it.cn.p?'¥'+money(it.cn.p)+(isD&&shipR[0]&&shipR[1]?'<div class="ten">含运 ¥'+money(it.cn.p+shipR[0])+'–'+money(it.cn.p+shipR[1])+'</div>':''):'<span class="na">未查到</span>')+'</td>'+
       '<td>'+(it.cn.p?esc(it.cn.ch):'<span class="na">未查到</span>')+'</td>'+
