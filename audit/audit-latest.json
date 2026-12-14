@@ -1,18 +1,18 @@
 {
   "textStats": {
     "sampled": 900,
-    "pass": 898,
-    "fail": 2
+    "pass": 900,
+    "fail": 0
   },
   "targets": [
     {
       "sel": ".chip",
       "label": "筛选chip",
-      "count": 35,
-      "visible": 35,
+      "count": 51,
+      "visible": 51,
       "minW": 43,
       "minH": 24,
-      "avgW": 66,
+      "avgW": 74,
       "avgH": 27
     },
     {
@@ -28,8 +28,8 @@
     {
       "sel": ".btn",
       "label": "按钮",
-      "count": 371,
-      "visible": 371,
+      "count": 378,
+      "visible": 378,
       "minW": 64,
       "minH": 23,
       "avgW": 87,
@@ -88,8 +88,8 @@
     {
       "sel": ".wslink",
       "label": "WS链接",
-      "count": 84,
-      "visible": 84,
+      "count": 86,
+      "visible": 86,
       "minW": 84,
       "minH": 27,
       "avgW": 84,
@@ -116,32 +116,7 @@
       "avgH": 31
     }
   ],
-  "fails": [
-    {
-      "tag": "div",
-      "cls": "vstrip-e",
-      "txt": "165",
-      "color": "rgb(181, 101, 74)",
-      "opacity": 1,
-      "fontSize": 10,
-      "bg": "rgb(23,27,36)",
-      "contrast": 4.04,
-      "large": false,
-      "pass": false
-    },
-    {
-      "tag": "span",
-      "cls": "",
-      "txt": "▮ 收藏级老版",
-      "color": "rgb(181, 101, 74)",
-      "opacity": 1,
-      "fontSize": 12,
-      "bg": "rgb(23,27,36)",
-      "contrast": 4.04,
-      "large": false,
-      "pass": false
-    }
-  ],
+  "fails": [],
   "overflow": {
     "360": {
       "docSW": 360,
