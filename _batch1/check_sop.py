@@ -36,11 +36,17 @@ def check(name, truth, sop_re, hint):
         print(f"    修复: {hint}")
 
 
+FIX = "--fix" in sys.argv
+FIXES = []   # [(行号, 新行内容)]
+
+
 def check_all(name, truth, capture_re, hint, skip_kw=("作废", "旧数据", "历史", "原记录")):
     """全量检查：SOP 里所有该类数字都必须等于真值（排除标注历史的行）。
     负向测试证明：只查'真值存在'不够，改坏一处仍会通过。"""
     found, bad = 0, []
-    for ln, line in enumerate(sop.splitlines(), 1):
+    lines_all = sop.splitlines()
+    for ln, line in enumerate(lines_all, 1):
+        orig_line = line
         if any(k in line for k in skip_kw):
             continue
         for mm in re.finditer(capture_re, line):
@@ -48,6 +54,15 @@ def check_all(name, truth, capture_re, hint, skip_kw=("作废", "旧数据", "�
             val = next((g for g in mm.groups() if g is not None), None)
             if val != truth:
                 bad.append((val, ln))
+                if FIX:
+                    seg = mm.group(0)
+                    nums = list(re.finditer(r"\d+", seg))
+                    if nums:
+                        last = nums[-1]
+                        seg2 = seg[:last.start()] + str(truth) + seg[last.end():]
+                        line = line.replace(seg, seg2, 1)
+        if FIX and line != orig_line:
+            FIXES.append((ln, line))
     ok = found > 0 and not bad
     results.append((name, ok))
     detail = f"{found}处全对" if ok else f"错{len(bad)}处(行{[x[1] for x in bad][:5]})"
@@ -157,6 +172,13 @@ print(f"SOP 一致性: {ok_n}/{len(results)} 通过")
 bad = [name for name, ok in results if not ok]
 if bad:
     print("漂移项: " + " / ".join(bad))
-    print("\n改完代码后请同步 SOP 对应章节 + 版本变更表。")
+    if FIXES:
+        lines_all = sop.splitlines()
+        for ln, newline in FIXES:
+            lines_all[ln - 1] = newline
+        io.open(SOP, "w", encoding="utf8").write("\n".join(lines_all) + "\n")
+        print(f"\n已自动修复 {len(FIXES)} 行（行号 {[x[0] for x in FIXES][:6]}），请再跑一次确认")
+    else:
+        print("\n改完代码后请同步 SOP 对应章节 + 版本变更表。")
     sys.exit(1)
 print("文档与数据一致 ✓")
