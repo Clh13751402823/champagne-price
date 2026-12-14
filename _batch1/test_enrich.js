@@ -37,3 +37,22 @@ ctx.__D.forEach(x => {
   assert(ok.includes(e.dosageRange), `${x.id}: level=${x.dosageLevel} 但 range=${e.dosageRange}`);
 });
 console.log(`OK: dosageRange 覆盖 ${withRange}/${need} + 等级与区间一致`);
+
+/* ===== Task 3: village 村庄 + region 大区 =====
+   Ruling: 大厂多村混酿无单一村，village 阈值下调至 35%，地理信息由 region 补足至 100% */
+const withV = ctx.__D.filter(x => { const e = ctx.__E[x.id] || {}; return e.village; }).length;
+assert(withV >= Math.floor(ctx.__D.length * 0.35), `village 覆盖 ${withV}/${ctx.__D.length}，应 ≥35%`);
+const withR = ctx.__D.filter(x => { const e = ctx.__E[x.id] || {}; return e.region; }).length;
+assert.strictEqual(withR, ctx.__D.length, `region 覆盖 ${withR}/${ctx.__D.length}，应为全部`);
+
+/* Review Focus #1：已知映射不得错 */
+const FIX = {
+  "krug-clos-du-mesnil": "Le Mesnil-sur-Oger",
+  "krug-clos-dambonnay": "Ambonnay",
+  "salon-le-mesnil": "Le Mesnil-sur-Oger",
+};
+Object.entries(FIX).forEach(([id, v]) => {
+  const e = ctx.__E[id] || {};
+  assert.strictEqual(e.village, v, `${id} village 应为 "${v}"，实际 "${e.village || ""}"`);
+});
+console.log(`OK: village 覆盖 ${withV}/${ctx.__D.length} + 已知映射正确`);
