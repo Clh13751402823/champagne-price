@@ -56,3 +56,18 @@ Object.entries(FIX).forEach(([id, v]) => {
   assert.strictEqual(e.village, v, `${id} village 应为 "${v}"，实际 "${e.village || ""}"`);
 });
 console.log(`OK: village 覆盖 ${withV}/${ctx.__D.length} + 已知映射正确`);
+
+/* ===== Task 4: cru 级别（Grand Cru 只有 18 个村）===== */
+const GRAND = ["Ambonnay","Avize","Aÿ","Beaumont-sur-Vesle","Bouzy","Chouilly","Cramant",
+  "Le Mesnil-sur-Oger","Louvois","Mailly-Champagne","Mareuil-sur-Aÿ","Oger","Oiry","Puisieulx","Sillery",
+  "Tours-sur-Marne","Verzenay","Verzy"];
+ctx.__D.forEach(x => {
+  const e = ctx.__E[x.id] || {};
+  if (!e.village || !e.cru) return;
+  if (e.cru === "Grand Cru") {
+    assert(GRAND.includes(e.village), `${x.id}: "${e.village}" 不是 Grand Cru 村（只有 18 个）`);
+  }
+});
+const withC = ctx.__D.filter(x => { const e = ctx.__E[x.id] || {}; return e.cru; }).length;
+assert(withC >= 20, `cru 覆盖 ${withC}，应 ≥20（有村的款都该有级别）`);
+console.log(`OK: cru ${withC} 款 + Grand Cru 村名校验通过（18 村白名单）`);
