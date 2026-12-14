@@ -1357,7 +1357,6 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
  mo_offers:[],
  notes:""
 },
-,
  {
   id:"egly-ouriet-les-vignes-de-bisseuil", group:"C", tier:"第三梯队", status:"ok",
   house_en:"Egly-Ouriet", house_cn:"欧格丽",
