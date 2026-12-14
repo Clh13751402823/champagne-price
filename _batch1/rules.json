@@ -1,0 +1,33 @@
+{
+  "_note": "口径单一事实源。改口径只改这里，禁止在任何脚本里硬编码 750ml / 3% / available 等判断。",
+  "spec": {
+    "bottleMl": 750,
+    "priceTolPct": 3
+  },
+  "require": {
+    "available": true,
+    "singleBottle": true,
+    "firstHandRetail": true
+  },
+  "singleBottlePatterns": {
+    "accept": ["1\\s*\\*\\s*75", "750\\s*ml"],
+    "reject": ["1\\s*\\*\\s*M\\b", "magnum", "1\\.5L", "1\\.5\\s*l", "jeroboam", "3L", "mathusalem", "double\\s*magnum"]
+  },
+  "historyKey": "site+title（同源同款同规格；不同源不得混入同一条序列）",
+  "forbidden": [
+    "目录页价（非直达商品页）",
+    "整箱价",
+    "大瓶价（1*M / 1.5L / 3L）",
+    "比价站聚合价",
+    "拍卖价 / 历史成交价",
+    "估算值 / 回填值"
+  ],
+  "dateOrdinal": {
+    "_note": "history.js 的 dateOrdinal = 距 0001-01-01 的天数 + 1（非 Excel 的 1899 基准）",
+    "epoch": "0001-01-01",
+    "anchorOrdinal": 730120,
+    "anchorDate": "2000-01-01",
+    "verifyOrdinal": 739962,
+    "verifyDate": "2026-12-12"
+  }
+}
