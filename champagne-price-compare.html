@@ -305,7 +305,10 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 @media(min-width:1080px){
   .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;align-items:start} /* P2: auto-fit 防列宽过窄溢出 (2026-12-10) */
   .prow{flex-direction:column;align-items:flex-start;gap:6px}
-  .prow .pdate{margin-left:0}
+  /* 2026-12-15: 1080+ 是 column 布局，flex 收缩管不到宽度，
+     .pdate 的 flex:0 0 auto 会让 127px 的"日期+天龄"顶破 minmax(100px) 的 grid 列（实测 8 张卡溢出 2-20px）。
+     改为不超过父宽 + 允许任意位置换行。 */
+  .prow .pdate{margin-left:0;max-width:100%;min-width:0;overflow-wrap:normal;word-break:keep-all}
   /* ASTRA: 窄列内按钮允许换行，避免 price.com.hk 链接撑破卡片 */
   .prow .btn{white-space:normal;text-align:center;overflow-wrap:anywhere}
   /* M-4: prow 在 1080 是 align-items:flex-start，pmore 宽度=最宽子元素；btn flex-basis:100% 反撑成循环。
@@ -325,7 +328,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .dom{font-size:11px;color:var(--dim);letter-spacing:.2px}
 .pdate{font-size:11px;color:var(--dim);margin-left:auto;flex:0 0 auto}
 .card.stale .pdate{color:#c8783c}
-.card.stale .pdate::after{content:" ⚠️";color:#c8783c;font-size:11px}
+.card.stale .pdate::after{content:"⚠️";color:#c8783c;font-size:11px}
 /* 价格历史 sparkline（涨红跌绿，中国习惯） */
 .spark{display:inline-flex;align-items:center;gap:5px;margin-left:7px;font-size:11px;
   color:var(--dim);font-variant-numeric:tabular-nums;vertical-align:middle}
@@ -1088,7 +1091,7 @@ function daysSince(d){
 function dateAge(d){
   if(!d) return "";
   const n = daysSince(d);
-  return n === 0 ? "（今天）" : "（" + n + " 天前）";
+  return n === 0 ? "（今天）" : "（" + n + "天前）";  /* 2026-12-15: 去空格，避免空格成为换行断点把"6/天前"拆开 */
 }
 
 /* 价差说明：百分比与币种无关；绝对差额按当前显示币种输出，避免 HKD 模式下仍标“¥” */
@@ -1386,7 +1389,7 @@ function priceRows(it){
       : '';
     cnHTML = '<div class="'+rowCls("cn")+'"><span class="lbl">'+cnLbl+'</span><span class="amt'+(primary==='cn'?' gold':'')+'">'+cnMain+(packCn?'*':'')+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
       (cnAlt?'<span class="conv">'+cnAlt+'</span>':'')+ cnShip + (it.cn.sourceType==="user"?'<span class="srcbadge">未核验</span>':'') + expBtn("cn") +
-      '<div class="pmore" id="'+pid("cn")+'">'+cnBtn+'<span class="pdate">'+esc(it.cn.date)+dateAge(it.cn.date)+'</span></div>'+
+      '<div class="pmore" id="'+pid("cn")+'">'+cnBtn+'<span class="pdate">'+esc(it.cn.date)+'<wbr>'+dateAge(it.cn.date)+'</span></div>'+
       '<div class="ch">'+esc(it.cn.ch)+'</div>'+
       (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else if(it.group === "C" && !(it.cn_offers || []).length) {
@@ -1415,7 +1418,7 @@ function priceRows(it){
       '<div class="pmore" id="'+pid("hk")+'">'+
         '<a class="btn sec" href="'+hkHref+'" target="_blank" rel="noopener noreferrer" aria-label="'+(hkDirect?'查看酒商':'查看来源')+'（'+hkHost+'）">'+
         (hkDirect?'查看酒商 ↗':'查看来源 ↗')+'</a>'+
-        '<span class="dom">'+hkHost+'</span><span class="pdate">'+esc(it.hk.date)+dateAge(it.hk.date)+'</span>'+
+        '<span class="dom">'+hkHost+'</span><span class="pdate">'+esc(it.hk.date)+'<wbr>'+dateAge(it.hk.date)+'</span>'+
         '<a class="btn sec" href="'+priceSearchUrl+'" target="_blank" rel="noopener noreferrer">price.com.hk 更多报价 ↗</a>'+
       '</div>'+
       offSummary(it) +
