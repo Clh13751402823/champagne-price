@@ -402,6 +402,7 @@ footer a{color:var(--gold);text-decoration:none}
 /* F2-fix2: badge 非交互文本金色收敛（同上：仅降文字，保留金框+淡金底） */
 .badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
 /* 2026-12-14 dosageLevel 徽章：补糖等级（Brut / Extra Brut / Dosage Zéro / Demi-Sec） */
+.badge.bv{color:var(--text);border-color:var(--line);background:rgba(217,180,106,.06);font-variant-numeric:tabular-nums}
 .badge.dz{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.08);font-weight:600}
 .badge.ag{color:var(--muted);border-color:var(--line);background:rgba(111,120,137,.10);font-variant-numeric:tabular-nums}
 /* 可访问性：键盘焦点 */
@@ -1622,6 +1623,8 @@ function cardHTML(it, opts){
         (it.dosageLevel?'<span class="badge dz" title="补糖量等级：'+esc(it.dosageLevel)+'">'+esc(it.dosageLevel)+'</span>':'')+
         (it.village?'<span class="badge" title="村庄：'+esc(it.village)+' · '+esc(it.region||"")+(it.cru?' · '+esc(it.cru):'')+'">'+esc(it.village)+'</span>':'')+
         (it.aging?'<span class="badge ag" title="适饮期：'+esc(it.aging)+(it.production?' · 产量 '+esc(it.production):'')+'">'+esc(it.aging.split("·")[0].trim())+'</span>':'')+
+        (it.baseVintage?'<span class="badge bv" title="NV 基年：'+esc(String(it.baseVintage))+(it.baseNote?' · '+esc(it.baseNote):'')+'">基年 '+esc(String(it.baseVintage))+'</span>':'')+
+        (it.baseVintage===null&&it.baseNote?'<span class="badge bv" title="'+esc(it.baseNote)+'">无单一基年</span>':'')+
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
          it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+

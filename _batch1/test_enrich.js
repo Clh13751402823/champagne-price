@@ -89,3 +89,34 @@ COLLECT.forEach(id => {
 });
 const withProd = COLLECT.filter(id => (ctx.__E[id] || {}).production).length;
 console.log(`OK: 收藏级 aging 15/15 + 老年份标注正确 + production ${withProd} 款`);
+
+/* ===== Task 6: NV 款 baseVintage =====
+   事实核查后分两类：
+   A 有单一基年（官方可查）→ baseVintage 必填且必须等于核实值
+   B 多年份混酿/各年份释出 → baseVintage 必须为 null 且有 baseNote 说明（禁止编一个基年） */
+const BASED = {
+  "krug-grande-cuvee": 2017,          // 173ème Édition, 官方
+  "krug-rose": 2017,                  // 29ème Édition: 29款5年份, 最年轻2017/最老2010
+  "louis-roederer-collection-242": 2017,
+  "jacquesson-cuvee-743": 2015,       // WA: based on 2015, disgorged Aug 2019
+};
+Object.entries(BASED).forEach(([id, yr]) => {
+  const it = ctx.__D.find(x => x.id === id);
+  assert(it, `${id} 在 data.js 中不存在`);
+  const e = ctx.__E[id] || {};
+  assert.strictEqual(e.baseVintage, yr, `${id} 基年应为 ${yr}，实际 ${e.baseVintage}`);
+});
+
+/* Review Focus #4：不得共用基年 —— 742/743/744 是不同年份 */
+const bv = k => (ctx.__E[k] || {}).baseVintage;
+assert(bv("jacquesson-cuvee-743") !== 2017, "Jacquesson 743 不能写成 2017（那是 Krug 的基年）");
+
+/* B 类：无单一基年，必须显式 null + 说明，不得瞎填 */
+const NOBASE = ["laurent-perrier-grand-siecle", "krug-collection"];
+NOBASE.forEach(id => {
+  const e = ctx.__E[id] || {};
+  assert(e.baseVintage === null, `${id} 无单一基年，baseVintage 必须为 null，实际 ${JSON.stringify(e.baseVintage)}`);
+  assert(e.baseNote && e.baseNote.length >= 4, `${id} 缺 baseNote 说明`);
+});
+
+console.log(`OK: NV 基年 4 款精确 + 2 款显式无基年（含 baseNote）`);

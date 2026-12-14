@@ -3,7 +3,8 @@
    village 村庄：仅真实单一村，推不出留空（不猜）
    region 大区：Côte des Blancs / Montagne de Reims / Vallée de la Marne / Côte des Bar / 多产区混酿
    cru 级别：18 个 Grand Cru 村 + 6 个 Premier Cru 村；Côte des Bar 无级别留空
-   aging 适饮期 / production 产量：仅收藏级 15 款，依据香槟陈年常识；不公开产量留空 */
+   aging 适饮期 / production 产量：仅收藏级 15 款，依据香槟陈年常识；不公开产量留空
+   baseVintage NV基年：仅官方可查的 4 款；多年份混酿/各年份释出显式写 null + baseNote（禁止编基年） */
 const ENRICH = {
   "krug-clos-dambonnay": { dosageRange: "6–12", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", aging: "2028–2048 · 需时间打开", production: "约 4,000 瓶/年" },
   "jacques-selosse": { dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
@@ -21,8 +22,8 @@ const ENRICH = {
   "salon-le-mesnil-2015": { dosageRange: "6–12", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru", aging: "2035–2055 · 需长期陈年", production: "约 6,000 瓶/年" },
   "salon-le-mesnil-1959": { dosageRange: "6–12", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru", aging: "已过峰值 · 仅收藏" },
   "salon-le-mesnil-1971": { dosageRange: "6–12", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru", aging: "已过峰值 · 仅收藏" },
-  "louis-roederer-collection-242": { dosageRange: "6–12", region: "多产区混酿" },
-  "krug-grande-cuvee": { dosageRange: "6–12", region: "多产区混酿" },
+  "louis-roederer-collection-242": { dosageRange: "6–12", region: "多产区混酿", baseVintage: 2017, baseNote: "242 号，34% 为 2012–2016 永久珍藏酒" },
+  "krug-grande-cuvee": { dosageRange: "6–12", region: "多产区混酿", baseVintage: 2017, baseNote: "173ème Édition，29款来自7个年份，最老2006" },
   "bollinger-special-cuvee": { dosageRange: "6–12", region: "多产区混酿" },
   "dom-perignon-vintage": { dosageRange: "6–12", region: "多产区混酿" },
   "perrier-jouet-grand-brut": { dosageRange: "6–12", region: "多产区混酿" },
@@ -42,8 +43,8 @@ const ENRICH = {
   "krug-vintage": { dosageRange: "6–12", region: "多产区混酿" },
   "krug-vintage-2004": { dosageRange: "6–12", region: "多产区混酿" },
   "krug-vintage-2006": { dosageRange: "6–12", region: "多产区混酿" },
-  "krug-rose": { dosageRange: "6–12", region: "多产区混酿" },
-  "krug-collection": { dosageRange: "6–12", region: "多产区混酿" },
+  "krug-rose": { dosageRange: "6–12", region: "多产区混酿", baseVintage: 2017, baseNote: "29ème Édition，29款来自5个年份，最老2010" },
+  "krug-collection": { dosageRange: "6–12", region: "多产区混酿", baseVintage: null, baseNote: "各年份晚除渣释出，按年份区分" },
   "bollinger-la-grande-annee": { dosageRange: "6–12", region: "多产区混酿" },
   "bollinger-rd": { dosageRange: "6–12", region: "多产区混酿" },
   "dom-perignon-p2": { dosageRange: "6–12", region: "多产区混酿", aging: "2038–2058 · 二度除渣后长寿命" },
@@ -56,7 +57,7 @@ const ENRICH = {
   "veuve-clicquot-la-grande-dame-rose": { dosageRange: "6–12", region: "多产区混酿" },
   "veuve-clicquot-la-grande-dame": { dosageRange: "6–12", region: "多产区混酿" },
   "taittinger-comtes-de-champagne": { dosageRange: "6–12", region: "多产区混酿" },
-  "laurent-perrier-grand-siecle": { dosageRange: "6–12", region: "多产区混酿" },
+  "laurent-perrier-grand-siecle": { dosageRange: "6–12", region: "多产区混酿", baseVintage: null, baseNote: "N°25 为三年份混酿，无单一基年" },
   "charles-heidsieck-blanc-des-millenaires": { dosageRange: "6–12", region: "多产区混酿" },
   "lanson-noble-cuvee": { dosageRange: "6–12", region: "多产区混酿" },
   "jacques-selosse-initial": { dosageRange: "6–12", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
@@ -69,7 +70,7 @@ const ENRICH = {
   "savart-louverture": { dosageRange: "6–12", village: "Écueil", region: "Vallée de la Marne", cru: "Premier Cru" },
   "pierre-peters-reserve-oger": { dosageRange: "6–12", village: "Oger", region: "Côte des Blancs", cru: "Grand Cru" },
   "ulysse-collin-les-pierrieres": { dosageRange: "0–6", village: "Congy", region: "Côte des Bar" },
-  "jacquesson-cuvee-743": { dosageRange: "0–6", village: "Dizy", region: "Vallée de la Marne", cru: "Premier Cru" },
+  "jacquesson-cuvee-743": { dosageRange: "0–6", village: "Dizy", region: "Vallée de la Marne", cru: "Premier Cru", baseVintage: 2015, baseNote: "743 号基于 2015，2019年8月除渣" },
   "roger-coulon-heri-hodie": { dosageRange: "0–6", village: "Vrigny", region: "Vallée de la Marne", cru: "Premier Cru" },
   "delta-delamotte-blanc-de-blancs": { dosageRange: "0–6", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru" },
   "delta-deutz-brut-classic": { dosageRange: "6–12", village: "Aÿ", region: "Vallée de la Marne", cru: "Grand Cru" },
