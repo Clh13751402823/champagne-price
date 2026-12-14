@@ -144,7 +144,7 @@ select:disabled{opacity:.5;color:var(--dim);cursor:not-allowed;border-color:var(
 /* B1: 移动端筛选折叠开关与面板——默认 display:none，仅 ≤719px 启用（桌面现状不变） */
 .filter-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:9px 0 0;padding:0 14px;border-radius:999px;border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);color:var(--gold);font-size:12.5px;font-weight:600;cursor:pointer}
 .filter-toggle:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
-.filter-panel{overflow:hidden;max-height:780px;transition:max-height .2s ease}
+.filter-panel{overflow:hidden;max-height:2000px;transition:max-height .2s ease}
 header.folded .filter-panel{max-height:0;visibility:hidden}
 header:not(.filter-ready) .filter-panel{transition:none}
 
@@ -402,6 +402,10 @@ footer a{color:var(--gold);text-decoration:none}
 /* F2-fix2: badge 非交互文本金色收敛（同上：仅降文字，保留金框+淡金底） */
 .badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
 /* 2026-12-14 dosageLevel 徽章：补糖等级（Brut / Extra Brut / Dosage Zéro / Demi-Sec） */
+.buy-warn{display:flex;gap:var(--sp-2);align-items:baseline;margin-top:var(--sp-2);padding:6px 10px;
+  border-radius:var(--r-sm);background:rgba(224,122,111,.10);border:1px solid rgba(224,122,111,.32);
+  color:#e6a49b;font-size:var(--fs-xs);line-height:1.5}
+.buy-warn b{color:var(--red);font-weight:600;white-space:nowrap}
 .badge.rt{color:var(--text);border-color:var(--gold-dim);background:rgba(217,180,106,.12);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .badge.bv{color:var(--text);border-color:var(--line);background:rgba(217,180,106,.06);font-variant-numeric:tabular-nums}
 .badge.dz{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.08);font-weight:600}
@@ -566,6 +570,7 @@ footer .fnote{margin:0}
         <option value="cn">组内：国内价低→高</option>
         <option value="hk">组内：香港价低→高</option>
         <option value="gap">组内：价差大→小</option>
+        <option value="rating">组内：评分高→低</option>
       </select>
       <span class="sort-note" id="sortNote" hidden>价差视图下不可排序</span>
       <span class="hd-count" id="cnt" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -763,7 +768,7 @@ const FILTERS = [
 
 let state = {
   f:"all", q:"", scope:"", sort:"default", view:"card", cur:"CNY",
-  facets:{ styles:[], price:"", producer:"", bottle:"", special:"", region:"" }
+  facets:{ styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"" }
 };
 
 /* 2026-12-13: 本地记忆筛选状态（不存 view/cur——它们每次刷新回默认）。
@@ -775,7 +780,7 @@ function restoreState(){
     const s = JSON.parse(raw);
     if(typeof s.q === "string")       state.q = s.q;
     if(typeof s.scope === "string")   state.scope = s.scope;
-    if(["default","gapUp","gapDown","priceUp","priceDown"].includes(s.sort)) state.sort = s.sort;
+    if(["default","gapUp","gapDown","priceUp","priceDown","rating"].includes(s.sort)) state.sort = s.sort;
     if(s.facets && typeof s.facets === "object"){
       const F = state.facets;
       if(Array.isArray(s.facets.styles)) F.styles = s.facets.styles.filter(x=>typeof x === "string");
@@ -915,6 +920,41 @@ function priceCNYForFilter(it){
   return 0;
 }
 
+/* 2026-12-14: 专业字段辅助函数
+   maxRating：一款多家的最高分；无分返回 null（排序时沉底，不当作 0 分）
+   ageState：把 aging 文本归到三档，供筛选与排序复用 */
+function maxRating(it){
+  const r = it && it.ratings;
+  if(!r) return null;
+  const v = Object.keys(r).map(k=>r[k]).filter(x=>typeof x === "number");
+  return v.length ? Math.max.apply(null, v) : null;
+}
+function ageState(a){
+  const t = String(a || "");
+  if(/已过峰值/.test(t)) return "past";
+  if(/正值盛年|接近峰值/.test(t)) return "peak";
+  if(/仍在发展|需时间打开|需长期陈年|长寿命/.test(t)) return "young";
+  return "";
+}
+/* 筛选选项全部从数据聚合，不硬编码；village 只列 ≥2 款的村，避免 32 个 chip 挤爆面板 */
+const FIELD_OPTS = (()=>{
+  const cnt = k => (typeof D !== "undefined" ? D : []).reduce((m,it)=>{
+    const v = it[k]; if(v) m[v] = (m[v]||0)+1; return m;
+  },{});
+  const desc = m => Object.entries(m).sort((a,b)=>b[1]-a[1]);
+  const dose = cnt("dosageLevel");
+  return {
+    village: desc(cnt("village")).filter(x=>x[1] >= 2),
+    cru: desc(cnt("cru")),
+    dosage: ["Dosage Zéro","Extra Brut","Brut","Demi-Sec"].filter(k=>dose[k]>0).map(k=>[k,dose[k]]),
+    age: [["peak","在峰值"],["young","仍在发展"],["past","已过峰值"]].filter(([k])=>
+      (typeof D !== "undefined" ? D : []).some(it=>{
+        const st = ageState(it.aging);
+        return k === "past" ? st === "past" : st.indexOf(k) === 0;
+      }))
+  };
+})();
+
 /* 多维筛选：风格之间 AND，不同维度之间 AND；与原有 state.f/q/scope 叠加 */
 function matchesFacets(it){
   const f = state.facets;
@@ -941,13 +981,22 @@ function matchesFacets(it){
     if(f.region === "mo" && !moP) return false;
     if(f.region === "three" && !(it.cn.p && it.hk.p && moP)) return false;
   }
+  /* 2026-12-14: 专业字段筛选，单维度单选，与既有维度 AND */
+  if(f.village && (it.village || "") !== f.village) return false;
+  if(f.cru && (it.cru || "") !== f.cru) return false;
+  if(f.dosage && (it.dosageLevel || "") !== f.dosage) return false;
+  if(f.age){
+    const st = ageState(it.aging);
+    if(!st) return false;
+    if(f.age === "past" ? st !== "past" : st.indexOf(f.age) !== 0) return false;
+  }
   return true;
 }
 
 /* 分类筛选是否处于激活状态 */
 const facetsActive = () => {
   const f = state.facets;
-  return !!(f.styles.length || f.price || f.producer || f.bottle || f.special || f.region);
+  return !!(f.styles.length || f.price || f.producer || f.bottle || f.special || f.region || f.village || f.cru || f.dosage || f.age);
 };
 
 const hkCNY = it => it.hk.p ? it.hk.p * FX : 0;
@@ -1396,7 +1445,16 @@ function priceRows(it){
 
   /* ASTRA: ≥1080px 按有报价地区数动态 1/2/3 列 */
   const cols = [it.cn.p, it.hk.p].filter(Boolean).length || 1;
-  return '<div class="prices" style="--price-cols:'+cols+'">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>';
+  return '<div class="prices" style="--price-cols:'+cols+'">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>'+buyWarnHTML(it);
+}
+
+/* 2026-12-14: 已过峰值款在价格旁明确劝阻饮用购买。
+   原来只在 aging badge 写"已过峰值"，但 Salon 1959 标价 HK$74,700 旁无任何提示，
+   容易被当成可饮用的高端货买走。这里只说事实（已过峰值 + 仅收藏意义），不评价价格。 */
+function buyWarnHTML(it){
+  if(!/已过峰值/.test(String(it.aging||""))) return "";
+  return '<div class="buy-warn" role="note" title="'+esc(it.aging||"")+'">'+
+    '<b>不建议饮用购买</b><span>已过适饮峰值，仅具收藏／拍卖意义</span></div>';
 }
 
 function offerHTML(o, kind){
@@ -1770,6 +1828,14 @@ function sortList(list){
   if(s==="hk") arr.sort((a,b)=>(a.hk.p||1e9)-(b.hk.p||1e9));
   /* MO: 澳门价排序；无澳门价的排最后（MOP/HKD 按 1:1）。ASTRA: ws.avg 不参与排序 */
   if(s==="mo") arr.sort((a,b)=>((a.mo&&a.mo.p)||1e9)-((b.mo&&b.mo.p)||1e9));
+  /* 2026-12-14: 按评分降序；无分（maxRating=null）一律沉底，不用 0 分冒充 */
+  if(s==="rating") arr.sort((a,b)=>{
+    const ra=maxRating(a), rb=maxRating(b);
+    if(ra===null&&rb===null) return 0;
+    if(ra===null) return 1;
+    if(rb===null) return -1;
+    return rb-ra;
+  });
   if(s==="gap") arr.sort((a,b)=>{
     const ga=vintageMismatch(a)?null:gapPct(a), gb=vintageMismatch(b)?null:gapPct(b);
     if(ga===null&&gb===null) return 0;
@@ -1837,7 +1903,7 @@ function render(){
     if(!noData && facetsActive()){
       const ec = $cv.querySelector(".empty-clear"), et = $tv.querySelector(".empty-clear");
       const reset = ()=>{
-        state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"" };
+        state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"" };
         state.f = "all";
         state.q = ""; state.scope = ""; state.sort = "default";
         qEl.value = ""; document.getElementById("scope").value = ""; $sort.value = "default";
@@ -2032,6 +2098,15 @@ function facetRow(label, nodes){
     facetChip("special", "any", "特色酒款", false)
   ]));
   facetsBox.appendChild(facetRow("地区", REGION_KEYS.map(r=>facetChip("region", r.k, r.t, false))));
+  /* 2026-12-14: 专业字段维度，选项来自 FIELD_OPTS 聚合结果 */
+  if(FIELD_OPTS.village.length)
+    facetsBox.appendChild(facetRow("村庄", FIELD_OPTS.village.map(([k,c])=>facetChip("village", k, k+"（"+c+"）", false))));
+  if(FIELD_OPTS.cru.length)
+    facetsBox.appendChild(facetRow("级别", FIELD_OPTS.cru.map(([k,c])=>facetChip("cru", k, k+"（"+c+"）", false))));
+  if(FIELD_OPTS.dosage.length)
+    facetsBox.appendChild(facetRow("补糖", FIELD_OPTS.dosage.map(([k,c])=>facetChip("dosage", k, k+"（"+c+"）", false))));
+  if(FIELD_OPTS.age.length)
+    facetsBox.appendChild(facetRow("适饮期", FIELD_OPTS.age.map(([k,t])=>facetChip("age", k, t, false))));
   facetsBox.appendChild(facetRow("风格", STYLE_KEYS.map(s=>facetChip("styles", s, s, true))));
   facetsBox.appendChild(facetRow("预算", PRICE_BANDS.map(b=>facetChip("price", b.k, b.t, false))));
   facetsBox.appendChild(facetRow("生产商", PRODUCER_KEYS.map(p=>facetChip("producer", p.k, p.t, false))));
@@ -2043,7 +2118,7 @@ function facetRow(label, nodes){
   const clear = document.createElement("button");
   clear.type = "button"; clear.className = "fclear"; clear.textContent = "清空分类筛选";
   clear.addEventListener("click", ()=>{
-    state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"" };
+    state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"" };
     syncFacetUI();
     render();
   });
