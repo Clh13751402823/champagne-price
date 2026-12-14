@@ -48,10 +48,21 @@ def record(day, tier="ac"):
     """按 map_collect.json 从当天采集 JSON 追加记录"""
     mp = json.load(open(MAP, encoding="utf8"))["mapping"]
     cj = os.path.join(HERE, f"collect_scrapling_{day}_{tier}.json")
-    if not os.path.exists(cj):
-        print(f"采集文件不存在：{cj}")
-        return 0
-    prods = json.load(open(cj, encoding="utf8"))["products"]
+    if os.path.exists(cj):
+        prods = json.load(open(cj, encoding="utf8"))["products"]
+    else:
+        # 2026-12-15：scrapling 不可用时完整 ac 档跑不起来，但 Shopify 直连仍有数据，
+        # 不能因为缺 ac 就整批跳过，也不能造占位文件污染 diff 基线
+        prods = []
+        print(f"  · 无 {os.path.basename(cj)}，仅用 _shopify_{day}.json")
+    # Shopify 直连结果单独落盘，一并读入
+    sf = os.path.join(HERE, f"_shopify_{day}.json")
+    if os.path.exists(sf):
+        try:
+            prods = prods + json.load(open(sf, encoding="utf8"))
+            print(f"  + 并入 _shopify_{day}.json")
+        except Exception as e:
+            print(f"  ! _shopify_{day}.json 读取失败：{e}")
     h = load()
     n = 0
     for cid, spec in mp.items():

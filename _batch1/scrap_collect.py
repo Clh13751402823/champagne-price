@@ -299,6 +299,28 @@ def load_c_urls(max_urls):
     return urls[:max_urls]
 
 
+def fetch_json(url, timeout=30):
+    """Shopify products.json 是公开 JSON API，不需要浏览器。
+       2026-12-15：scrapling 0.5.4 的 playwright_blocker 依赖在本机装不上（包名已不可用），
+       scrapling 整个不可 import；curl_cffi（已装）带 chrome 指纹直连实测 HTTP 200。
+       策略：curl_cffi 优先，失败再回落到 stealth（环境恢复后自动用上）。"""
+    try:
+        from curl_cffi import requests as _r
+        r = _r.get(url, impersonate="chrome", timeout=timeout)
+        if r.status_code == 200:
+            return r.status_code, json.loads(r.content.decode("utf-8", "ignore")), "curl_cffi"
+        err = f"HTTP {r.status_code}"
+    except Exception as e:
+        err = str(e)[:100]
+    try:
+        r = stealth(url, timeout=60000, wait=800, fast=True)
+        if r.status == 200:
+            return r.status, json_body(r), "stealth"
+        return r.status, None, f"stealth HTTP {r.status}"
+    except Exception as e2:
+        return 0, None, f"curl_cffi({err}) + stealth({str(e2)[:60]})"
+
+
 def collect_c_shopify(day):
     """C 类里的 Shopify 站：products.json 翻页拿全（单页上限 250）
        2026-12-14：原来只拉第 1 页。实测 burgundycave 全站 120 个香槟，第 2 页有 50 个被漏掉，
@@ -311,11 +333,11 @@ def collect_c_shopify(day):
         while page <= MAX_PAGE:
             url = f"https://{host}/products.json?limit=250&page={page}"
             try:
-                r = stealth(url, timeout=60000, wait=800, fast=True)
-                if r.status != 200:
-                    err = f"products.json p{page} HTTP {r.status}"
+                code, body, via = fetch_json(url)
+                if code != 200 or not body:
+                    err = f"products.json p{page} {code} via {via}"
                     break
-                batch = json_body(r).get("products", [])
+                batch = body.get("products", [])
                 prods.extend(batch)
                 if len(batch) < 250:
                     break
