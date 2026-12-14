@@ -21,3 +21,19 @@ keys.forEach(k => {
 });
 
 console.log(`OK: ENRICH ${keys.length} 条，全部 id 有效`);
+
+/* ===== Task 2: dosageRange 覆盖 86 款 + 等级与区间一致性 ===== */
+const need = ctx.__D.length;
+const withRange = ctx.__D.filter(x => { const e = ctx.__E[x.id] || {}; return e.dosageRange; }).length;
+assert.strictEqual(withRange, need, `dosageRange 覆盖 ${withRange}/${need}，应为全部`);
+
+/* 等级 → 允许的区间（Review Focus #5：Extra Brut 不能是 6-12） */
+const MAP = { "Dosage Zéro": ["0–3"], "Extra Brut": ["0–6"], "Brut": ["6–12"], "Demi-Sec": ["32–50"] };
+ctx.__D.forEach(x => {
+  const e = ctx.__E[x.id] || {};
+  if (!e.dosageRange) return;
+  const ok = MAP[x.dosageLevel];
+  if (!ok) return;
+  assert(ok.includes(e.dosageRange), `${x.id}: level=${x.dosageLevel} 但 range=${e.dosageRange}`);
+});
+console.log(`OK: dosageRange 覆盖 ${withRange}/${need} + 等级与区间一致`);
