@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- 2026-12-13 公网部署：SEO / 分享卡片。部署前把 champagne-price.pages.dev 换成你的真实域名
      （或运行 python _batch1/set_domain.py <域名> 一键替换全部 6 处） -->
-<meta name="description" content="84 款香槟中国内地 / 中国香港两地实时比价，数据每日 08:00 自动采集，含 Krug、Dom Pérignon、Cristal、Salon 等名庄。支持版本对比、整箱折算与价格历史。">
+<meta name="description" content="中国香港 86 款香槟一手零售报价，其中 21 款含中国内地参考价。数据每日自动采集，含 Krug、Dom Pérignon、Cristal、Salon 等名庄，支持版本对比与整箱折算。">
 <meta name="author" content="Champagne Price Compare">
 <link rel="canonical" href="https://merry-elf-8b906b.netlify.app/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -16,8 +16,8 @@
 <link rel="preload" href="history.js" as="script">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="香槟比价">
-<meta property="og:title" content="香槟比价 · 84 款中国内地 / 中国香港实时报价">
-<meta property="og:description" content="每日 08:00 自动采集的一手零售价，含 Krug、Dom Pérignon、Cristal、Salon；支持版本条带对比与整箱折算。">
+<meta property="og:title" content="香港香槟价格库 · 86 款一手报价（含 21 款中国内地比价）">
+<meta property="og:description" content="中国香港 86 款一手零售价，21 款另有中国内地参考价；支持版本条带对比与整箱折算。香港渠道多数不直邮内地，价差仅供参考。">
 <meta property="og:image" content="https://merry-elf-8b906b.netlify.app/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
      accessibility / layout / typography / color / writing / buttons / motion /
      focus-and-selection / liquid-glass / cross-platform（companion，非 HIG 页）/
      dark-mode（on-screen：暗色外观）。 -->
-<title>香槟价格对比 · 中国内地 × 香港</title>
+<title>香港香槟价格库 · 86 款一手报价（含中国内地比价）</title>
 <style>
 /* dark-mode.md›Best practices："In rare cases, consider using only a dark appearance in the interface."
    本页品牌单暗色、未跟随系统 light appearance——记为 Low / 接受偏差；未提供 app 内外观开关
@@ -413,6 +413,10 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 /* 价差区补充说明行 */
 /* M-4: flex:1 1 100% 独占行的说明文字默认 min-width:auto，按不可断内容撑破 105px 窄列；
    min-width:0 + anywhere 允许收缩换行（pmore/.ch 同层已修，dnote 是最后一处漏网） */
+.scope-note{margin:10px 0 0;padding:9px 12px;border-left:3px solid var(--gold);background:rgba(217,180,106,.07);font-size:11.5px;line-height:1.65;color:var(--dim);border-radius:4px}
+.scope-note b{color:var(--gold);font-weight:600}
+.scope-btn{margin-top:6px;padding:3px 10px;font-size:11px;background:transparent;border:1px solid var(--gold-dim);color:var(--gold);border-radius:999px;cursor:pointer}
+.scope-btn:hover{background:rgba(217,180,106,.12)}
 .dnote{flex:1 1 100%;min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:11px;color:var(--dim);line-height:1.45;margin-top:2px}
 /* 2026-12-14 P1：长 note 折叠（默认 3 行，点击展开）。只在 JS 判定 >80 字时加 .long，短 note 不受影响 */
 .dnote.long{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
@@ -514,10 +518,15 @@ footer .fnote{margin:0}
 <header>
   <div class="hd-top">
     <div class="hd-title">
-      <h1>香槟价格对比</h1>
-      <span class="sub" id="cnt-sub">中国内地 × 香港 · <b id="cnt-total">—</b>款（含平台预售 <b id="cnt-d">—</b>款）</span>
+      <h1>香港香槟价格库</h1>
+      <span class="sub" id="cnt-sub">中国香港 <b id="cnt-total">—</b> 款一手报价 · 其中 <b id="cnt-cmp">—</b> 款有中国内地参考价（含平台预售 <b id="cnt-d">—</b> 款）</span>
     </div>
     <div class="hd-meta">更新 <b id="upd">2026-12-11</b> · 汇率 <b id="fxline">1 HKD = 0.8515 CNY</b> · 公开一手零售报价</div>
+
+    <div class="scope-note" role="note">
+      <b>口径说明</b>：以下报价均为<b>中国香港</b>一手零售价（免关税，<b>不含跨境运费与代购成本</b>），其中 <b id="cnt-cmp2">21</b> 款另有中国内地参考价。香港渠道<b>多数不直邮内地</b>，两地价差仅供横向参考，<b>不代表实际可节省金额</b>。
+      <button class="scope-btn" id="onlyCmp" type="button">只看可比价的款 →</button>
+    </div>
 
     <div class="search-wrap" id="sw">
       <span class="ico">⌕</span>
@@ -724,6 +733,8 @@ const TIER_DESC = {
 };
 const FILTERS = [
   {k:"all", t:"全部"},
+  /* 2026-12-14 P0：可比价（两地都有报价且年份一致）。此前该能力混在"价差最大"里，语义不清 */
+  {k:"cmp", t:"可比价"},
   {k:"D", t:"平台预售"},
   {k:"A", t:"大厂标准"},
   {k:"B", t:"大厂顶级"},
@@ -1080,9 +1091,9 @@ function diffHTML(it){
   const abs = Math.abs(g);
   const absCNY = Math.abs(it.cn.p - hkCNY(it));
   const absTxt = state.cur === "HKD" ? "HK$" + money(absCNY / FX) : "¥" + money(absCNY);
-  if(abs <= 5) return '<div class="diff"><span class="pill near">内地 / 香港 接近</span><span>价差 '+(g>0?'+':'')+g.toFixed(1)+'%</span>'+batchHint+packHint+packNote(it)+'</div>';
+  if(abs <= 5) return '<div class="diff"><span class="pill near" title="香港价不含跨境运费与代购成本，多数不直邮内地">内地 / 香港 接近</span><span>价差 '+(g>0?'+':'')+g.toFixed(1)+'%</span>'+batchHint+packHint+packNote(it)+'</div>';
   const hkCheap = g > 0;
-  return '<div class="diff"><span class="pill cheap">'+(hkCheap?'香港更便宜':'内地更便宜')+'</span><span>'+
+  return '<div class="diff"><span class="pill cheap" title="香港价不含跨境运费与代购成本，多数不直邮内地；价差仅供横向参考">'+(hkCheap?'香港更便宜':'内地更便宜')+'</span><span>'+
     (hkCheap?'低 ':'高 ')+abs.toFixed(1)+'% · 差 '+absTxt+'</span>'+batchHint+packHint+packNote(it)+'</div>';
 }
 
@@ -1677,6 +1688,7 @@ function match(it){
   }
   const f = state.f;
   if(f==="gap" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
+  if(f==="cmp" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if((f==="A"||f==="B"||f==="C"||f==="D") && it.group!==f) return false;
   /* 2026-12-13：瑕疵款——卡级 defect 或 variants 里有 defect 条目都算 */
   if(f==="defect"){
@@ -1932,6 +1944,16 @@ FILTERS.forEach(f=>{
   chipsBox.appendChild(b);
 });
 
+/* 2026-12-14 P0：口径条上的"只看可比价"按钮 → 等价于点"可比价" chip */
+(function(){
+  var btn=document.getElementById("onlyCmp");
+  if(!btn) return;
+  btn.addEventListener("click",function(){
+    var t=[].slice.call(chipsBox.children).filter(function(c){return c.dataset.k==="cmp";})[0];
+    if(t){ t.click(); window.scrollTo({top:document.getElementById("chips").offsetTop-80,behavior:"smooth"}); }
+  });
+})();
+
 /* ---------- 多维分类筛选 UI（快捷入口 + 风格/预算/生产商/瓶型/特色） ---------- */
 const facetsBox = document.getElementById("facets");
 
@@ -2154,7 +2176,12 @@ document.getElementById("upd").textContent = UPDATED;
 /* 页头条数动态化：总条数与 D 组（平台预售）条数均由 D 数组实时计算，扩条目后自动跟随 */
 document.getElementById("cnt-total").textContent = D.length;
 document.getElementById("cnt-d").textContent = D.filter(x => x.group === "D").length;
-document.title = "香槟价格对比 · 中国内地 × 香港（" + D.length + "款）";
+/* 2026-12-14 P0：可比价款数（两地有报价且年份/批次可比），页头与口径条共用 */
+(function(){
+  var n = D.filter(function(x){ return x.cn.p && x.hk.p && !vintageMismatch(x); }).length;
+  ["cnt-cmp","cnt-cmp2"].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent=n; });
+})();
+document.title = "香港香槟价格库 · " + D.length + " 款一手报价（含中国内地比价）";
 document.getElementById("updfoot").textContent = UPDATED;
 /* 覆盖动态统计（必修6）：按 D 数组实时算三地覆盖，不再写死"本次复核 14 款" */
 const cnN=D.filter(x=>x.cn&&x.cn.p>0).length,
