@@ -402,6 +402,7 @@ footer a{color:var(--gold);text-decoration:none}
 /* F2-fix2: badge 非交互文本金色收敛（同上：仅降文字，保留金框+淡金底） */
 .badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
 /* 2026-12-14 dosageLevel 徽章：补糖等级（Brut / Extra Brut / Dosage Zéro / Demi-Sec） */
+.badge.rt{color:var(--text);border-color:var(--gold-dim);background:rgba(217,180,106,.12);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .badge.bv{color:var(--text);border-color:var(--line);background:rgba(217,180,106,.06);font-variant-numeric:tabular-nums}
 .badge.dz{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.08);font-weight:600}
 .badge.ag{color:var(--muted);border-color:var(--line);background:rgba(111,120,137,.10);font-variant-numeric:tabular-nums}
@@ -1625,6 +1626,8 @@ function cardHTML(it, opts){
         (it.aging?'<span class="badge ag" title="适饮期：'+esc(it.aging)+(it.production?' · 产量 '+esc(it.production):'')+'">'+esc(it.aging.split("·")[0].trim())+'</span>':'')+
         (it.baseVintage?'<span class="badge bv" title="NV 基年：'+esc(String(it.baseVintage))+(it.baseNote?' · '+esc(it.baseNote):'')+'">基年 '+esc(String(it.baseVintage))+'</span>':'')+
         (it.baseVintage===null&&it.baseNote?'<span class="badge bv" title="'+esc(it.baseNote)+'">无单一基年</span>':'')+
+        (it.ratingChip?'<span class="badge rt" title="专业评分：'+esc(it.ratingTitle)+(it.ratingSrc?'\n来源：'+esc(it.ratingSrc):'')+'">'+esc(it.ratingChip)+'</span>':'')+
+        (!it.ratingChip&&it.ratingNote?'<span class="badge rt" title="'+esc(it.ratingNote)+'">暂无公开评分</span>':'')+
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
          it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+

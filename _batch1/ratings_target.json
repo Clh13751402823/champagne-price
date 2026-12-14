@@ -1,0 +1,43 @@
+{
+ "collect": [
+  "salon-le-mesnil-1959",
+  "salon-le-mesnil-1971",
+  "krug-clos-du-mesnil-1989",
+  "krug-clos-du-mesnil-1996",
+  "krug-clos-du-mesnil-2002",
+  "krug-clos-du-mesnil-2003",
+  "krug-clos-du-mesnil",
+  "krug-clos-du-mesnil-2009",
+  "krug-clos-dambonnay",
+  "dom-perignon-p2-1999",
+  "dom-perignon-p2-2000",
+  "dom-perignon-p2-2003",
+  "dom-perignon-p2",
+  "salon-le-mesnil",
+  "salon-le-mesnil-2015"
+ ],
+ "main": [
+  "krug-grande-cuvee",
+  "krug-rose",
+  "krug-vintage",
+  "dom-perignon-vintage-2015",
+  "dom-perignon-vintage-2018",
+  "louis-roederer-cristal-2014",
+  "louis-roederer-cristal-2012",
+  "louis-roederer-collection-242",
+  "bollinger-la-grande-annee",
+  "bollinger-rd",
+  "veuve-clicquot-la-grande-dame",
+  "taittinger-comtes-de-champagne",
+  "perrier-jouet-belle-epoque",
+  "laurent-perrier-grand-siecle",
+  "jacques-selosse-initial",
+  "egly-ouriet-les-crayeres",
+  "philipponnat-clos-des-goisses",
+  "cedric-bouchard-roses-de-jeanne",
+  "larmandier-bernier-latitude",
+  "pierre-peters-reserve-oger",
+  "ulysse-collin-les-pierrieres",
+  "jacquesson-cuvee-743"
+ ]
+}
