@@ -25,6 +25,7 @@ const STEPS = [
   ["页面+四档断点", ["node", "check.js"], true],
   ["排序/筛选交互", ["node", "_batch1/test_sortfilter.js"], true],
   ["报价陈旧度", ["node", "_batch1/test_freshness.js"], true],
+  ["工程工具自测", ["node", "_batch1/test_tools.js"], true],
 ];
 
 const results = [];
