@@ -300,37 +300,50 @@ def load_c_urls(max_urls):
 
 
 def collect_c_shopify(day):
-    """C 类里的 Shopify 站：products.json 一次拿全（实测 250 产品/4s，远快于逐页 8×32s）"""
+    """C 类里的 Shopify 站：products.json 翻页拿全（单页上限 250）
+       2026-12-14：原来只拉第 1 页。实测 burgundycave 全站 120 个香槟，第 2 页有 50 个被漏掉，
+       导致商品池偏小、可映射卡偏少。改为逐页拉直到返回数 < limit（最多 MAX_PAGE 页）。"""
     out, gaps = [], []
+    MAX_PAGE = 5
     for host in C_SHOPIFY:
-        url = f"https://{host}/products.json?limit=250"
         t = time.time()
-        try:
-            r = stealth(url, timeout=60000, wait=800, fast=True)
-            if r.status != 200:
-                gaps.append({"channel": host, "tier": "C", "url": url, "reason": f"products.json HTTP {r.status}"})
-                print(f"  [C-S] {host}: HTTP {r.status}", flush=True)
+        prods, page, err = [], 1, None
+        while page <= MAX_PAGE:
+            url = f"https://{host}/products.json?limit=250&page={page}"
+            try:
+                r = stealth(url, timeout=60000, wait=800, fast=True)
+                if r.status != 200:
+                    err = f"products.json p{page} HTTP {r.status}"
+                    break
+                batch = json_body(r).get("products", [])
+                prods.extend(batch)
+                if len(batch) < 250:
+                    break
+                page += 1
+            except Exception as e:
+                err = str(e)[:120]
+                break
+        if not prods:
+            gaps.append({"channel": host, "tier": "C", "url": f"https://{host}/products.json", "reason": err or "no products"})
+            print(f"  [C-S] {host}: FAIL {str(err)[:60]}", flush=True)
+            continue
+        hits = 0
+        for p in prods:
+            title = p.get("title", "")
+            if not KW.search(title) or NOT_CHAMPAGNE.search(title):
                 continue
-            data = json_body(r)
-            hits = 0
-            for p in data.get("products", []):
-                title = p.get("title", "")
-                if not KW.search(title) or NOT_CHAMPAGNE.search(title):
-                    continue
-                avail = [v for v in (p.get("variants") or []) if v.get("available")]
-                if not avail:
-                    continue
-                out.append({"site": host, "title": title, "price": avail[0].get("price"),
-                            "url": f"https://{host}/products/{p.get('handle','')}",
-                            "available": True, "sourceType": "product", "date": day,
-                            "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"})
-                hits += 1
-            print(f"  [C-S] {host}: {len(data.get('products', []))} 产品 → 命中 {hits} ({time.time()-t:.0f}s)", flush=True)
-        except Exception as e:
-            gaps.append({"channel": host, "tier": "C", "url": url, "reason": str(e)[:120]})
-            print(f"  [C-S] {host}: FAIL {str(e)[:60]}", flush=True)
+            avail = [v for v in (p.get("variants") or []) if v.get("available")]
+            if not avail:
+                continue
+            out.append({"site": host, "title": title, "price": avail[0].get("price"),
+                        "url": f"https://{host}/products/{p.get('handle','')}",
+                        "available": True, "sourceType": "product", "date": day,
+                        "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"})
+            hits += 1
+        print(f"  [C-S] {host}: {len(prods)} 产品/{page} 页 → 命中 {hits} ({time.time()-t:.0f}s)", flush=True)
+        if err:
+            gaps.append({"channel": host, "tier": "C", "url": f"https://{host}/products.json", "reason": err})
     return out, gaps
-
 
 def collect_c_generic(day, urls, concurrency=4):
     """C 类非 Shopify 站：逐页 fast 模式 + 并发（AsyncStealthySession）"""
