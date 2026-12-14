@@ -344,7 +344,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
   font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);
 }
 .pill.cheap{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.1)}
-.pill.cheap,.pill.near{font-size:15px;padding:3px 8px;border-left:3px solid var(--gold)}
+.pill.cheap,.pill.near{font-size:13px;padding:3px 7px;border-left:3px solid var(--gold)}
 .pill.near{color:var(--muted)}
 .pill.nil{color:var(--dim)}
 
@@ -1163,7 +1163,7 @@ function diffHTML(it){
   const absTxt = state.cur === "HKD" ? "HK$" + money(absCNY / FX) : "¥" + money(absCNY);
   if(abs <= 5) return '<div class="diff"><span class="pill near" title="香港价不含跨境运费与代购成本，多数不直邮内地">内地 / 香港 接近</span><span>价差 '+(g>0?'+':'')+g.toFixed(1)+'%</span>'+batchHint+packHint+packNote(it)+'</div>';
   const hkCheap = g > 0;
-  return '<div class="diff"><span class="pill cheap" title="香港价不含跨境运费与代购成本，多数不直邮内地；价差仅供横向参考">'+(hkCheap?'香港更便宜':'内地更便宜')+'</span><span>'+
+  return '<div class="diff"><span class="pill cheap" title="香港价不含跨境运费与代购成本，多数不直邮内地；价差仅供横向参考">'+(hkCheap?'香港更便宜 · 未含运费':'内地更便宜')+'</span><span>'+
     (hkCheap?'低 ':'高 ')+abs.toFixed(1)+'% · 差 '+absTxt+'</span>'+batchHint+packHint+packNote(it)+'</div>';
 }
 
