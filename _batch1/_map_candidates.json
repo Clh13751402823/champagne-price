@@ -1,0 +1,34 @@
+[
+ {
+  "id": "dom-perignon-p2-1999",
+  "site": "ginsbergchan.com",
+  "title": "Dom Perignon P2 1999",
+  "price": 5050,
+  "cur": 5050,
+  "pct": 0
+ },
+ {
+  "id": "perrier-jouet-grand-brut",
+  "site": "openbottle.com.hk",
+  "title": "Perrier-Jouët Grand Brut NV",
+  "price": 295,
+  "cur": 295,
+  "pct": 0
+ },
+ {
+  "id": "louis-roederer-cristal-2005",
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Cristal 2005  (1*75cl)",
+  "price": 2050,
+  "cur": 2050,
+  "pct": 0
+ },
+ {
+  "id": "louis-roederer-cristal-2006",
+  "site": "burgundycave.com",
+  "title": "Louis Roederer Cristal 2006 (1*75cl)",
+  "price": 1850,
+  "cur": 1850,
+  "pct": 0
+ }
+]

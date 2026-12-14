@@ -140,6 +140,30 @@
    "key": "Moët & Chandon Grand Vintage 2012",
    "site": "openbottle.com.hk",
    "reason": "2026-12-13 新卡（已有酒庄新款，新站直达商品页）"
+  },
+  "dom-perignon-p2-1999": {
+   "by": "title",
+   "key": "Dom Perignon P2 1999",
+   "site": "ginsbergchan.com",
+   "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 5050 与卡 HK 价 5050 差 0%（≤3% 视为同源同款）"
+  },
+  "perrier-jouet-grand-brut": {
+   "by": "title",
+   "key": "Perrier-Jouët Grand Brut NV",
+   "site": "openbottle.com.hk",
+   "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 295 与卡 HK 价 295 差 0%（≤3% 视为同源同款）"
+  },
+  "louis-roederer-cristal-2005": {
+   "by": "title",
+   "key": "Louis Roederer Cristal 2005  (1*75cl)",
+   "site": "burgundycave.com",
+   "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 2050 与卡 HK 价 2050 差 0%（≤3% 视为同源同款）"
+  },
+  "louis-roederer-cristal-2006": {
+   "by": "title",
+   "key": "Louis Roederer Cristal 2006 (1*75cl)",
+   "site": "burgundycave.com",
+   "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 1850 与卡 HK 价 1850 差 0%（≤3% 视为同源同款）"
   }
  },
  "excluded": {
