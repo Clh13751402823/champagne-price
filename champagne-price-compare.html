@@ -242,8 +242,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .vstrip-bar{width:100%;max-width:36px;border-radius:3px 3px 0 0;background:#9aa8bd;opacity:.55}
 .vstrip-col.main .vstrip-bar{background:#c9a227;opacity:1}
 /* 收藏级老版（>¥2,000）：不同色，避免与现售版混读 */
-.vstrip-col.collect .vstrip-bar{background:#b5654a;opacity:.75}
-.vstrip-col.collect .vstrip-e{color:#b5654a}
+.vstrip-col.collect .vstrip-bar{background:#c47052;opacity:.75}
+.vstrip-col.collect .vstrip-e{color:#c47052}
 .vstrip-col.na .vstrip-bar{background:transparent;border:1px dashed #cfd6e0;border-bottom:none}
 .vstrip-p{font-size:9px;color:#8a93a0;margin-bottom:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .vstrip-e{font-size:10px;color:#8a93a0;margin-top:3px;white-space:nowrap}
@@ -1209,7 +1209,7 @@ function defectBlock(it){
       '<span class="var-label">'+esc(o.label || "")+'</span>'+
       '<span class="var-price">'+cur+money(o.p)+'</span>'+
       (o.ch ? '<span class="var-ch">'+esc(o.ch)+'</span>' : '')+
-      '<span class="badge" style="font-size:10px;border-color:#b5654a;color:#d08a70">'+esc(o.defect)+'</span>'+
+      '<span class="badge" style="font-size:10px;border-color:#c47052;color:#d08a70">'+esc(o.defect)+'</span>'+
     '</div>';
   }).join("");
   return '<details class="var-defect" style="margin-top:8px">'+
@@ -1281,8 +1281,8 @@ function versionStrip(it){
     /* 2026-12-13：手机端每版本一行，避免 "164ème ¥6,200" 被拆成两行 */
     const cl = collect.map(r => r.ed + sufOf(r.ed) + " ¥" + money(r.p));
     tips += window.innerWidth < 640
-      ? "<br><span style='color:#b5654a'>▮ 收藏级老版</span>：年份久、存量少，溢价 2-5 倍<br>" + cl.join("<br>")
-      : "<br><span style='color:#b5654a'>▮ 收藏级老版</span>（" + cl.join(" / ") + "）：年份久、存量少，溢价 2-5 倍";
+      ? "<br><span style='color:#c47052'>▮ 收藏级老版</span>：年份久、存量少，溢价 2-5 倍<br>" + cl.join("<br>")
+      : "<br><span style='color:#c47052'>▮ 收藏级老版</span>（" + cl.join(" / ") + "）：年份久、存量少，溢价 2-5 倍";
   }
 
   return '<div class="vstrip">' + bars + '</div>' +
