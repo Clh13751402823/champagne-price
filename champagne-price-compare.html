@@ -414,6 +414,11 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 /* M-4: flex:1 1 100% 独占行的说明文字默认 min-width:auto，按不可断内容撑破 105px 窄列；
    min-width:0 + anywhere 允许收缩换行（pmore/.ch 同层已修，dnote 是最后一处漏网） */
 .dnote{flex:1 1 100%;min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:11px;color:var(--dim);line-height:1.45;margin-top:2px}
+/* 2026-12-14 P1：长 note 折叠（默认 3 行，点击展开）。只在 JS 判定 >80 字时加 .long，短 note 不受影响 */
+.dnote.long{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
+.dnote.long::after{content:"…展开";position:absolute;right:0;bottom:0;padding-left:14px;background:linear-gradient(90deg,transparent,var(--bg,#12100e) 40%);color:var(--gold);font-size:10px}
+.dnote.long.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.dnote.long.open::after{content:"收起";position:static;background:none;padding:0;display:block;text-align:right;margin-top:2px}
 /* 梯队说明 & 价差视图提示 */
 .tnote{font-size:11px;color:var(--dim);line-height:1.5;margin:-2px 0 9px;padding-left:11px}
 .gapnote{font-size:11.5px;color:var(--muted);background:rgba(217,180,106,.07);border:1px solid var(--gold-dim);
@@ -1035,6 +1040,20 @@ function diffHTML(it){
     const refund = ps.orderRefundable === false ? "；整单不可退" : (ps.orderRefundable ? "；支持退款" : "");
     return '<div class="diff"><span class="pill nil">预售 · '+esc(modeTxt)+' · '+esc(plat)+'</span>'+
       '<div class="dnote">'+esc(pay)+esc(ship)+esc(arrive)+esc(refund)+'；不参与两地价差比较</div></div>';
+  }
+
+  /* 2026-12-14 P0：价格可信度闸门。
+     note 自述"疑为标价单位/容量不符/须核实"的卡，价差常达 5-10 倍，
+     属数据可疑而非真实折扣 —— 不生成"谁更便宜"结论，避免误导下单。 */
+  const _sus = /疑为|疑是|待核实|须核实|需核实|标价单位|容量不符|可能不符/.test(
+    String((it.cn&&it.cn.note)||"")+String((it.hk&&it.hk.note)||"")+String(it.notes||""));
+  if(_sus){
+    const _g0 = gapPct(it);
+    if(_g0 !== null && Math.abs(_g0) > 50){
+      const _why = String((it.cn&&it.cn.note)||(it.hk&&it.hk.note)||"").replace(/^[^。]*?疑/,"疑");
+      return '<div class="diff"><span class="pill nil" title="报价方自述价格可能不符（单位/容量/税费口径），需人工核实后再比较">⚠️ 价格待核实 · 不作价差判断</span>'+
+        '<div class="dnote">'+esc(_why.slice(0,90))+'</div></div>';
+    }
   }
 
   const vm = vintageMismatch(it);
@@ -2217,6 +2236,25 @@ render();
   apply();
   /* 首帧不播过渡：初始折叠态生效后再开启 max-height 过渡 */
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ header.classList.add("filter-ready"); }); });
+})();
+
+/* 2026-12-14 P1：长 note 折叠。事件委托，避免给每个 .dnote 绑监听。 */
+(function(){
+  var fold=function(){
+    document.querySelectorAll('.dnote').forEach(function(el){
+      if(el.classList.contains('long')||el.closest('.dnote.long')) return;
+      var t=(el.textContent||'').trim();
+      if(t.length>80){ el.classList.add('long'); el.title='点击展开全文'; }
+    });
+  };
+  if(document.readyState!=='loading') fold(); else document.addEventListener('DOMContentLoaded',fold);
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('.dnote.long');
+    if(!el) return;
+    el.classList.toggle('open');
+    el.title=el.classList.contains('open')?'点击收起':'点击展开全文';
+  });
+  window.__foldNotes=fold;
 })();
 </script>
 </body>
