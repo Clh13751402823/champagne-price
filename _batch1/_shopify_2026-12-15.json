@@ -1,5 +1,375 @@
 [
  {
+  "site": "lyndhurstwine.com",
+  "title": "Taittinger Vintage Brut 2018",
+  "price": "580.00",
+  "url": "https://lyndhurstwine.com/products/taittinger-vintage-brut-2018",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Mareuil-sur-Ay 1er Cru Extra Brut 2014",
+  "price": "1370.00",
+  "url": "https://lyndhurstwine.com/products/philipponnat-mareuil-sur-ay-1er-cru-extra-brut-2014",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Larmandier-Bernier Chemin d'Avize Grand Cru Extra Brut 2016",
+  "price": "1380.00",
+  "url": "https://lyndhurstwine.com/products/larmandier-bernier-chemin-davize-grand-cru-extra-brut-2016",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Roger Coulon Esprit de Vrigny 1er Cru Brut Nature",
+  "price": "875.00",
+  "url": "https://lyndhurstwine.com/products/roger-coulon-esprit-de-vrigny-1er-cru-brut-nature",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Champagne Tellier Les Massales Rosé Extra Brut 2022",
+  "price": "450.00",
+  "url": "https://lyndhurstwine.com/products/champagne-tellier-les-massales-rose-extra-brut-2022",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Jacquesson Dizy Terres Rouges Extra Brut Millesime 2015",
+  "price": "1320.00",
+  "url": "https://lyndhurstwine.com/products/jacquesson-dizy-terres-rouges-2015",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Taittinger Champagne Comtes de Champagne Blanc de Blancs 2015",
+  "price": "1200.00",
+  "url": "https://lyndhurstwine.com/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Blanc de Noirs 2019",
+  "price": "590.00",
+  "url": "https://lyndhurstwine.com/products/philipponnat-blanc-de-noirs-2019",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Krug Grande Cuvée 174eme",
+  "price": "1450.00",
+  "url": "https://lyndhurstwine.com/products/krug-grande-cuvee-174eme",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Bollinger PN AYC 21",
+  "price": "910.00",
+  "url": "https://lyndhurstwine.com/products/bollinger-pn-ayc-21",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Bollinger PN TX20",
+  "price": "920.00",
+  "url": "https://lyndhurstwine.com/products/bollinger-pn-tx20",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Roger Coulon Coteaux Champenois Pinot Noir 'Les Champs Chevalier' 1er Cru Red 2020",
+  "price": "890.00",
+  "url": "https://lyndhurstwine.com/products/roger-coulon-coteaux-champenois-pinot-noir-les-champs-chevalier-1er-cru-red-2020",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Bollinger B16 Brut",
+  "price": "880.00",
+  "url": "https://lyndhurstwine.com/products/bollinger-b16-brut",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Cuvée 1522 Grand Cru 2018",
+  "price": "920.00",
+  "url": "https://lyndhurstwine.com/products/philipponnat-cuvee-1522-grand-cru-2018",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Clos des Goisses Extra Brut 2014",
+  "price": "2050.00",
+  "url": "https://lyndhurstwine.com/products/philipponnat-clos-des-goisses-extra-brut-2014",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Clos des Goisses Extra Brut 2015",
+  "price": "2050.00",
+  "url": "https://lyndhurstwine.com/products/philipponnat-clos-des-goisses-extra-brut-2015",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Philipponnat Réserve Perpétuelle Brut",
+  "price": "390.00",
+  "url": "https://lyndhurstwine.com/products/reserve-perpetuelle-brut",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Roger Coulon Rosélie Extra Brut Rose Premier Cru NV",
+  "price": "710.00",
+  "url": "https://lyndhurstwine.com/products/roger-coulon-roselie-extra-brut-rose-premier-cru-nv",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Egly-Ouriet Les Vignes de Vrigny 1er Cru",
+  "price": "680.00",
+  "url": "https://lyndhurstwine.com/products/egly-ouriet-les-vignes-de-vrigny-1er-cru",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Champagne Delavenne Cuvee Prestige 'Ame De Vitalie' Grand Cru",
+  "price": "1200.00",
+  "url": "https://lyndhurstwine.com/products/champagne-delavenne-cuvee-prestige-ame-de-vitalie-grand-cru",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Launois Veuve Clemence Blanc de Blancs Grand Cru NV",
+  "price": "530.00",
+  "url": "https://lyndhurstwine.com/products/launois-veuve-clemence-blanc-de-blancs-grand-cru-nv",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Laurent-Perrier Grande Siècle N°26",
+  "price": "1650.00",
+  "url": "https://lyndhurstwine.com/products/laurent-perrier-grande-siecle-n-26",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Champagne Tellier Cramant Grand Cru Blanc de Blancs Extra Brut 2020",
+  "price": "530.00",
+  "url": "https://lyndhurstwine.com/products/champagne-tellier-cramant-grand-cru-blanc-de-blancs-extra-brut-2020",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Cedric Bouchard Roses de Jeanne 'VV-Cote de Val Vilaine' Blanc de Noirs 2023",
+  "price": "1850.00",
+  "url": "https://lyndhurstwine.com/products/cedric-bouchard-roses-de-jeanne-vv-cote-de-val-vilaine-blanc-de-noirs-2023",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Domaine J.A. Ferret Les Perrieres Pouilly-Fuisse Premier Cru 2023",
+  "price": "558.00",
+  "url": "https://lyndhurstwine.com/products/domaine-j-a-ferret-les-perrieres-pouilly-fuisse-premier-cru-2023",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Domaine J.A. Ferret Les Perrieres Pouilly-Fuisse Premier Cru 2022",
+  "price": "540.00",
+  "url": "https://lyndhurstwine.com/products/domaine-j-a-ferret-les-perrieres-pouilly-fuisse-premier-cru-2022",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Taittinger Vintage Brut 2016",
+  "price": "500.00",
+  "url": "https://lyndhurstwine.com/products/taittinger-vintage-brut-2016",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Jacquesson Cuvée 748",
+  "price": "600.00",
+  "url": "https://lyndhurstwine.com/products/jacquesson-cuvee-748",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Krug Vintage 2013",
+  "price": "2380.00",
+  "url": "https://lyndhurstwine.com/products/krug-vintage-2013",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Louis Roederer Brut Nature Rosé 2018",
+  "price": "820.00",
+  "url": "https://lyndhurstwine.com/products/louis-roederer-brut-nature-rose-2018",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Louis Roederer Brut Nature Blanc 2018",
+  "price": "760.00",
+  "url": "https://lyndhurstwine.com/products/louis-roederer-brut-nature-blanc-2018",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Louis Roederer Rosé 2017",
+  "price": "740.00",
+  "url": "https://lyndhurstwine.com/products/louis-roederer-rose-2017",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Louis Roederer Blanc de Blancs 2017",
+  "price": "780.00",
+  "url": "https://lyndhurstwine.com/products/louis-roederer-blanc-de-blancs-2017",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Champagne Tellier Les Massales Extra Brut 2022",
+  "price": "365.00",
+  "url": "https://lyndhurstwine.com/products/champagne-tellier-les-massales-extra-brut-2022",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Champagne Tellier Cramant Grand Cru Blanc de Blancs Extra Brut 2019",
+  "price": "530.00",
+  "url": "https://lyndhurstwine.com/products/champagne-tellier-cramant-grand-cru-blanc-de-blancs-extra-brut-2019",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Krug Grande Cuvée 2004-2011 Release",
+  "price": "3280.00",
+  "url": "https://lyndhurstwine.com/products/krug-grande-cuvee-2004-2011-release",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
+  "site": "lyndhurstwine.com",
+  "title": "Cédric Bouchard Roses de Jeanne Les Ursules Blanc de Noirs 2020",
+  "price": "2550.00",
+  "url": "https://lyndhurstwine.com/products/cedric-bouchard-roses-de-jeanne-les-ursules-blanc-de-noirs-2020",
+  "available": true,
+  "sourceType": "product",
+  "date": "2026-12-15",
+  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
+ },
+ {
   "site": "burgundycave.com",
   "title": "Salon Cuvee 'S' Le Mesnil Blanc de Blancs Brut 1999 (1*Mag)",
   "price": "19000.00",
