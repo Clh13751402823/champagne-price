@@ -1,0 +1,159 @@
+{
+ "louis-roederer-cristal": {
+  "ratings": {
+   "wa": 95,
+   "js": 97,
+   "ag": 96,
+   "ws": 96,
+   "dec": 95
+  },
+  "ratingSrc": "2015: WA 95+ / JS 97 / Vinous 96 / WS 96 / Decanter 95"
+ },
+ "louis-roederer-cristal-2013": {
+  "ratings": {
+   "wa": 98,
+   "js": 98,
+   "ag": 98,
+   "ws": 96
+  },
+  "ratingSrc": "2013: WA 98（WK）/ JS 98 / Vinous 98（AG）/ WS 96（已排除 Cristal Rosé 2013 的 WA 100）"
+ },
+ "louis-roederer-cristal-2009": {
+  "ratings": {
+   "wa": 95,
+   "js": 97,
+   "ag": 97,
+   "ws": 95
+  },
+  "ratingSrc": "2009: WA 95 / JS 97 / Vinous 97 / WS 95"
+ },
+ "louis-roederer-cristal-2006": {
+  "ratings": {
+   "wa": 95,
+   "js": 97,
+   "ag": 97,
+   "ws": 95
+  },
+  "ratingSrc": "2006: WA 95 / JS 97 / Vinous 97 / WS 95（另有渠道标 WA 93）"
+ },
+ "louis-roederer-cristal-2005": {
+  "ratings": {
+   "wa": 93,
+   "js": 99,
+   "ag": 96,
+   "ws": 94
+  },
+  "ratingSrc": "2005: WA 93 / JS 99 / Vinous 96 / WS 94"
+ },
+ "dom-perignon-vintage": {
+  "ratings": {
+   "wa": 95,
+   "js": 96,
+   "ag": 97,
+   "ws": 94
+  },
+  "ratingSrc": "2017: WA 95+（Kristaps Karklins）/ JS 96 / Vinous 97-98 / WS 94"
+ },
+ "krug-vintage-2004": {
+  "ratings": {
+   "wa": 97,
+   "js": 97,
+   "ag": 98,
+   "ws": 95
+  },
+  "ratingSrc": "2004: WA 97 / JS 97 / Vinous 98 / WS 95"
+ },
+ "krug-vintage-2006": {
+  "ratings": {
+   "wa": 97,
+   "js": 96,
+   "ag": 97,
+   "ws": 97,
+   "dec": 97
+  },
+  "ratingSrc": "2006: WA 97 / JS 96 / Vinous 97 / WS 97 / Decanter 97"
+ },
+ "veuve-clicquot-la-grande-dame-rose": {
+  "ratings": {
+   "wa": 94,
+   "ws": 95,
+   "ag": 94
+  },
+  "ratingSrc": "2012: WA 94（WK）/ WS 95 / Vinous 94（AG, 2023-11）"
+ },
+ "charles-heidsieck-blanc-des-millenaires": {
+  "ratings": {
+   "wa": 95,
+   "js": 95,
+   "ag": 93,
+   "ws": 95,
+   "dec": 95
+  },
+  "ratingSrc": "2004: WA 95（WK）/ JS 95 / Vinous 93 / WS 95 / Decanter 95"
+ },
+ "bollinger-lga-rose-2014": {
+  "ratings": {
+   "wa": 96,
+   "ag": 97,
+   "ws": 96
+  },
+  "ratingSrc": "2014 Rosé: WA 96（WK）/ Vinous 97（AG）/ WS 96（已排除搜索结果中的白款 LGA 2014）"
+ },
+ "deutz-amour-de-deutz-2013": {
+  "ratings": {
+   "wa": 95,
+   "js": 94,
+   "ag": 95,
+   "ws": 95,
+   "dec": 94
+  },
+  "ratingSrc": "2013 Blanc de Blancs: WA 95（另有渠道标 93+/94）/ JS 94 / Vinous 95 / WS 95 / Decanter 94"
+ },
+ "deutz-hommage-william-deutz-2015": {
+  "ratings": {
+   "wa": 94,
+   "js": 93,
+   "ws": 93,
+   "ag": 91
+  },
+  "ratingSrc": "2015 Meurtet Parcelle d'Ay: WA 94 / JS 93 / WS 93 / Vinous 91"
+ },
+ "philipponnat-les-cintres-2012": {
+  "ratings": {
+   "wa": 97,
+   "js": 98,
+   "ag": 95,
+   "dec": 96
+  },
+  "ratingSrc": "2012 Les Cintres: WA 97 / JS 98 / Vinous 95 / Decanter 96"
+ },
+ "roger-coulon-les-hauts-partas": {
+  "ratings": {
+   "wa": 92,
+   "ag": 93
+  },
+  "ratingSrc": "2018 Les Hauts Partas: WA 92 / Vinous 93"
+ },
+ "georges-laval-les-chenes": {
+  "ratingNote": "仅 John Gilman 97+（View From The Cellar）与 CellarTracker 用户均分 92.7，均非本站收录的六家评论家"
+ },
+ "louis-roederer-bdb-2016": {
+  "ratings": {
+   "wa": 94,
+   "js": 96,
+   "ag": 94,
+   "ws": 92,
+   "dec": 94
+  },
+  "ratingSrc": "2016 BdB: WA 94（WK）/ JS 96 / Vinous 94 / WS 92 / Decanter 94"
+ },
+ "philipponnat-mareuil-sur-ay-2014": {
+  "ratings": {
+   "wa": 95,
+   "js": 95,
+   "ag": 90,
+   "ws": 93
+  },
+  "ratingSrc": "2014 Mareuil-sur-Aÿ 1er Cru Extra Brut: WA 95 / JS 95 / Vinous 90 / WS 93（已区分同酒庄 Blanc de Noirs Extra Brut 的 WA 93）"
+ }
+}

@@ -7,7 +7,12 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync("data.js", "utf8") + ";globalThis.__D=D;", ctx);
 vm.runInContext(fs.readFileSync("enrich.js", "utf8") + ";globalThis.__E=ENRICH;", ctx);
 
-const RAW = JSON.parse(fs.readFileSync("_batch1/ratings_raw.json", "utf8"));
+/* 两个来源：Task7 的 37 款 + P2 补的 18 款主力年份；同 id 冲突以后读的（raw2）为准 */
+const RAW = Object.assign(
+  {},
+  JSON.parse(fs.readFileSync("_batch1/ratings_raw.json", "utf8")),
+  JSON.parse(fs.readFileSync("_batch1/ratings_raw2.json", "utf8"))
+);
 const NAME = { wa: "WA", ws: "WS", js: "JS", ag: "Vinous", bh: "BH", dec: "Dec" };
 const FULL = {
   wa: "Wine Advocate", ws: "Wine Spectator", js: "James Suckling",
