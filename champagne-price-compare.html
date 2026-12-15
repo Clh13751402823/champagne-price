@@ -2269,6 +2269,18 @@ document.getElementById("cardview").addEventListener("click", e=>{
 
 /* 键盘：Enter / Space 展开（role=button 的应有行为） */
 document.getElementById("cardview").addEventListener("keydown", e=>{
+  /* A5 (2026-12-15)：Esc 关闭已展开的卡片，焦点还给 .card-main。
+     放在守卫之前：焦点已移入展开区（链接/按钮）时也必须能退出，否则键盘用户没有退路。 */
+  if(e.key === "Escape"){
+    const card = e.target.closest(".card");
+    if(card && card.classList.contains("open")){
+      const main = card.querySelector(".card-main");
+      card.classList.remove("open");
+      if(main){ main.setAttribute("aria-expanded","false"); main.focus(); }
+      e.preventDefault();
+      return;
+    }
+  }
   if (e.target.closest("a, button, summary")) return; /* P0 守卫: 焦点在链接/按钮/summary 内时不拦截 Enter/Space (2026-12-10) */
   if(e.key!=="Enter" && e.key!==" " && e.key!=="Spacebar") return;
   const main = e.target.closest(".card-main");
