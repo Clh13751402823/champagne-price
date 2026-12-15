@@ -462,6 +462,12 @@ footer .fnote{margin:0}
 /* 手机端不提供表格视图，避免 980px 强制横滚 */
 @media(max-width:719px){
   #viewseg{display:none}
+  /* 2026-12-15 A：移动端 header 不吸顶
+     实测 iPhone 13 Pro Max（428×746）：header 436px 且 sticky，滚动全程 top=0，
+     等于常驻吃掉 58% 屏高，内容区只剩 310px（约一张卡的上半截）。
+     改 static 后内容区恢复 746px；筛选需回顶部，右下角已有"回到顶部"兜底。
+     表格 th 的 sticky 在 .table-wrap(overflow:auto) 内部，不受影响。 */
+  header{position:static}
   /* B1: 折叠开关（search 与 chips 之间）+ 折叠面板（facets+ctrls，max-height 过渡 0.2s，受 A4 reduce-motion 兜底） */
   /* .filter-toggle 与 .filter-panel 已提升为全局规则，桌面端同样可折叠 */
 }
