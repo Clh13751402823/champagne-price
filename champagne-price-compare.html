@@ -667,6 +667,10 @@ footer .fnote{margin:0}
 <script src="enrich.js"></script>
 <script src="history.js"></script>
 <script>
+/* 来源徽标文案：唯一事实源。user/channel/platform/official 四档；无值不显示。
+   2026-12-15 统一：此前 offerHTML 用 if-else、variantHTML 用本地映射表、cn 主价区硬编码只判 user，
+   三处不一致 → 收敛到这里。 */
+const SRC_TXT = {user:"待核验", channel:"渠道页", platform:"平台可核验", official:"官方可核验"};
 /* 2026-12-14 合并 enrich.js 的专业字段（不改 data.js，见 AGENTS.md 铁律 1）
    字段来源：dosageRange / dosage / village / cru / aging / production / baseVintage */
 (function(){
@@ -1127,7 +1131,7 @@ function diffHTML(it){
   /* 2026-12-14 P0：价格可信度闸门。
      note 自述"疑为标价单位/容量不符/须核实"的卡，价差常达 5-10 倍，
      属数据可疑而非真实折扣 —— 不生成"谁更便宜"结论，避免误导下单。 */
-  const _sus = /疑为|疑是|待核实|须核实|需核实|标价单位|容量不符|可能不符/.test(
+  const _sus = /疑为|疑是|待核实|须核实|需核实|标价单位|容量不符|可能不符|整箱折算|双支|双瓶|年份未锁定|年份待核|规格待核|包装待复核/.test(
     String((it.cn&&it.cn.note)||"")+String((it.hk&&it.hk.note)||"")+String(it.notes||""));
   if(_sus){
     const _g0 = gapPct(it);
@@ -1390,7 +1394,7 @@ function priceRows(it){
       ? '<span class="conv"> · 含运费约¥'+money(it.cn.p + shipLo)+'–¥'+money(it.cn.p + shipHi)+'（运费 ¥'+shipLo+'–'+shipHi+'）</span>'
       : '';
     cnHTML = '<div class="'+rowCls("cn")+'"><span class="lbl">'+cnLbl+'</span><span class="amt'+(primary==='cn'?' gold':'')+'">'+cnMain+(packCn?'*':'')+'</span>'+ /* F2-fix2: 金色指向真实最低价，不再固定内地 */
-      (cnAlt?'<span class="conv">'+cnAlt+'</span>':'')+ cnShip + (it.cn.sourceType==="user"?'<span class="srcbadge">未核验</span>':'') + expBtn("cn") +
+      (cnAlt?'<span class="conv">'+cnAlt+'</span>':'')+ cnShip + (SRC_TXT[it.cn.sourceType]?'<span class="srcbadge">'+SRC_TXT[it.cn.sourceType]+'</span>':'') + expBtn("cn") +
       '<div class="pmore" id="'+pid("cn")+'">'+cnBtn+'<span class="pdate">'+esc(it.cn.date)+'<wbr>'+dateAge(it.cn.date)+'</span></div>'+
       '<div class="ch">'+esc(it.cn.ch)+'</div>'+
       (it.cn.note?'<div class="dnote">'+esc(it.cn.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
@@ -1482,11 +1486,8 @@ function buyWarnHTML(it){
 }
 
 function offerHTML(o, kind){
-  /* ASTRA: sourceType 徽章：user=待核验，platform/official=平台可核验 */
-  const srcTxt = o.sourceType === "user" ? "待核验"
-    : o.sourceType === "channel" ? "渠道页"
-    : o.sourceType === "platform" ? "平台可核验"
-    : o.sourceType === "official" ? "官方可核验" : "";
+  /* 徽标文案统一走顶层 SRC_TXT（2026-12-15） */
+  const srcTxt = SRC_TXT[o.sourceType] || "";
   return '<div class="offer"><div class="ol1"><span class="op">'+esc(o.p)+'</span><span class="os">'+esc(o.spec)+'</span>'+
     (srcTxt?'<span class="srcbadge">'+srcTxt+'</span>':'')+'</div>'+
     '<div class="om">'+esc(o.ch)+'</div>'+
@@ -1566,8 +1567,7 @@ function variantHTML(it){
   });
 
   const dateTxt = o => o.date ? '<span style="opacity:.55;font-size:var(--fs-xs)">'+esc(o.date)+'</span>' : '';
-  /* 来源徽标：user→待核验 channel→渠道页 platform→平台可核验 official→官方可核验；urlType==="product" 不显示 */
-  const SRC_TXT = {user:"待核验", channel:"渠道页", platform:"平台可核验", official:"官方可核验"};
+  /* 来源徽标文案走顶层 SRC_TXT（2026-12-15 去重）；urlType==="product" 不显示 */
   const srcbadge = o => {
     if(o.urlType === "product") return "";
     const t = SRC_TXT[o.sourceType];
