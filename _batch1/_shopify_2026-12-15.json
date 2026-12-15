@@ -431,16 +431,6 @@
  },
  {
   "site": "burgundycave.com",
-  "title": "Dom Perignon Vintage 2002 (1*75cl)",
-  "price": "1890.00",
-  "url": "https://burgundycave.com/products/dom-perignon-vintage-2002-1-75cl-1",
-  "available": true,
-  "sourceType": "product",
-  "date": "2026-12-15",
-  "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"
- },
- {
-  "site": "burgundycave.com",
   "title": "Krug  Grande Cuvee 169 eme Edition Brut NV (1*75cl)",
   "price": "1650.00",
   "url": "https://burgundycave.com/products/krug-grande-cuvee-169-eme-edition-brut-nv-1-75cl",
