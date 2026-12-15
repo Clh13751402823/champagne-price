@@ -1133,7 +1133,7 @@ function diffHTML(it){
     const _g0 = gapPct(it);
     if(_g0 !== null && Math.abs(_g0) > 50){
       const _why = String((it.cn&&it.cn.note)||(it.hk&&it.hk.note)||"").replace(/^[^。]*?疑/,"疑");
-      return '<div class="diff"><span class="pill nil" title="报价方自述价格可能不符（单位/容量/税费口径），需人工核实后再比较">⚠️ 价格待核实 · 不作价差判断</span>'+
+      return '<div class="diff"><span class="pill nil" title="报价方自述价格可能不符（单位/容量/税费口径），需人工核实后再比较">⚠️ 待核实</span>'+
         '<div class="dnote">'+esc(_why.slice(0,90))+'</div></div>';
     }
   }
@@ -1143,12 +1143,13 @@ function diffHTML(it){
     /* 2026-12-13：无报价时只说"无报价"，不再附加年份说明（原来会拼出
        "内地无报价，不生成价差结论，不生成价差结论" 这种重复） */
     const noQuote = /无报价/.test(vm);
-    return '<div class="diff"><span class="pill nil">'+vm+' · 不生成价差结论</span>'+
+    /* A13 (2026-12-15)：三档统一 — 无报价只说无报价（vm 已含），其余说「不可比」 */
+    return '<div class="diff"><span class="pill nil">'+(noQuote ? vm : vm+' · 不可比')+'</span>'+
       (noQuote ? '' : '<div class="dnote">年份/批次不同：国内 '+(/^NV$/i.test(it.vcn||"")?"NV":(it.vcn||"未标"))+' / 香港 '+(/^NV$/i.test(it.vhk||"")?"NV":(it.vhk||"未标"))+'，价格不可直接比较</div>')+'</div>';
   }
 
   const g = gapPct(it);
-  if(g === null) return '<div class="diff"><span class="pill nil">数据不足 · 不生成价差结论</span>'+packNote(it)+'</div>';
+  if(g === null) return '<div class="diff"><span class="pill nil">数据不足 · 不可比</span>'+packNote(it)+'</div>';
 
   /* 2026-12-13：整箱折算价（如 6×750ml）的 p 已是"总价÷瓶数"的单瓶口径，
      因此可以与单支价直接比，但要标注整箱总价与瓶数，避免被读成单支价。 */
