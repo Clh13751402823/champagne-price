@@ -105,30 +105,97 @@ def verify_title(item_id, body):
     return False, f"标题校验失败（{hit}/{len(tokens)} 关键词命中，疑似 url 失效跳到别的商品）"
 
 
+def _fmt_price(amount):
+    """统一价格展示口径：HK$X,XXX.XX（下游 data.js 依赖此格式）。"""
+    return f"HK${float(amount):,.2f}"
+
+
+def _ld_prices(body):
+    """① JSON-LD 结构化数据价格（extruct 全量解析）。
+
+    2026-12-16 从手写正则换成 extruct。原正则
+        re.search(r'"@type":"Product"(.*?)(?:</script>|"@type")', ...)
+    是非贪婪的，会在第一个**嵌套** "@type"（brand / offer / rating 内）就截断——
+    实测 Millesima Collection 242 页只抓到 181 字符、片段内无 price，**完全抓空**；
+    而 Millesima 早已改用 @type:ProductGroup + hasVariant（变体结构），"Product" 匹配不到。
+    extruct 全量解析同一页拿到 5462 HKD（走 ProductGroup → hasVariant[0] → offers）。
+
+    返回 [(amount, currency), ...]，amount>=100 的优先排前面（<100 多为运费/推荐位）。
+    extruct 未安装时返回空，自然落到 ②③ 兜底。"""
+    from price_parser import Price
+    try:
+        from extruct import extract
+        blocks = extract(body, base_url="https://", syntaxes=["json-ld"]).get("json-ld") or []
+    except Exception:
+        return []
+
+    out = []
+
+    def _pick(node):
+        """从一个 Product/变体节点里取 (amount, currency)。
+
+        ProductGroup 自身无 offers，价格在其 hasVariant[].offers；
+        兼容 priceSpecification.price（Google Merchant 常见写法）。"""
+        o = node.get("offers")
+        if isinstance(o, list):
+            o = o[0] if o else None
+        if not isinstance(o, dict):
+            return None
+        cand = o.get("price")
+        if cand is None and isinstance(o.get("priceSpecification"), dict):
+            cand = o["priceSpecification"].get("price")
+        if cand is None:
+            return None
+        p = Price.fromstring(str(cand))
+        if p and p.amount is not None:
+            return (float(p.amount), p.currency)
+        return None
+
+    def walk(node, depth=0):
+        if depth > 8 or not isinstance(node, dict):
+            return
+        t = node.get("@type")
+        types = set(t if isinstance(t, list) else [t])
+        for v in (node.get("hasVariant") or []):   # ProductGroup → 变体
+            walk(v, depth + 1)
+        if types & {"Product", "ProductGroup"}:
+            r = _pick(node)
+            if r:
+                out.append(r)
+        for k in ("@graph", "itemListElement"):   # 常见 JSON-LD 容器
+            for x in (node.get(k) or []):
+                walk(x, depth + 1)
+
+    for b in blocks:
+        walk(b)
+    return sorted(out, key=lambda x: 0 if x[0] >= 100 else 1)
+
+
 def extract_price(body):
     """C 类商品页价格提取，按可靠性三级：
-    ① JSON-LD Product 的 price（最可靠，实测 millesima @type:Product price:15920）
-    ② 通用 "price":N 内嵌数据
-    ③ 高频货币正则兜底（过滤 <100 的运费/推荐位）
+    ① JSON-LD 结构化数据（extruct；支持 Product 与 ProductGroup+hasVariant）
+    ② 通用 "price":N 内嵌数据（price-parser 解析）
+    ③ 高频货币正则兜底（price-parser 解析命中串，过滤 <100 与价格区间文案）
     返回 (price_str, method) 或 (None, None)。"""
     from collections import Counter
+    from price_parser import Price
 
-    # ① JSON-LD Product 块内 price（找 @type:Product 之后的第一个 price）
-    ld = re.search(r'"@type"\s*:\s*"Product"(.*?)(?:</script>|"@type")', body, re.I | re.S)
+    # ① JSON-LD 结构化数据
+    ld = _ld_prices(body)
     if ld:
-        m = re.search(r'"price"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)', ld.group(1))
-        if m and float(m.group(1)) >= 100:
-            return f"HK${float(m.group(1)):,.2f}", "json-ld"
+        return _fmt_price(ld[0][0]), "json-ld"
 
     # ② 通用内嵌 price 字段
     m = re.search(r'"price"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)', body)
-    if m and float(m.group(1)) >= 100:
-        return f"HK${float(m.group(1)):,.2f}", "inline-json"
+    if m:
+        p = Price.fromstring(m.group(1))
+        if p and p.amount is not None and p.amount >= 100:
+            return _fmt_price(p.amount), "inline-json"
 
     # ③ 高频货币正则兜底
     def pv(h):
-        mm = re.search(r"[\d,]+(?:\.\d+)?", h)
-        return float(mm.group(0).replace(",", "")) if mm else 0
+        p = Price.fromstring(h)
+        return float(p.amount) if p and p.amount is not None else 0
     # 排除价格区间导航文案（实测 rngwine "$500以下" 来自菜单「95分精選·$500以下」）
     hits = []
     for m in MONEY.finditer(body):

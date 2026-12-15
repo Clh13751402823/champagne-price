@@ -1,0 +1,10 @@
+# 香槟比价站采集依赖（2026-12-16 固化，与系统 Python 3.13 实测一致）
+# 用法：SYS="C:/Users/123/.workbuddy/binaries/python/versions/3.13.12/python"
+#       "$SYS" -m pip install -r requirements.txt
+scrapling==0.5.4            # 采集框架：StealthyFetcher/StealthySession（防反爬）
+curl_cffi==0.17.1           # Scrapling 底层，TLS 指纹伪装
+lxml==6.2.1                 # HTML 解析
+beautifulsoup4==4.15.0      # 兜底解析
+playwright-blocker==1.2.0   # 屏蔽广告/统计脚本，加速页面加载
+price-parser==0.5.1         # 2026-12-16 加入：脏价格字符串解析（HK$5,462.00 / HKD 1,375）
+extruct==0.18.0             # 2026-12-16 加入：JSON-LD 全量解析，支持 ProductGroup+hasVariant
