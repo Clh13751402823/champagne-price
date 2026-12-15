@@ -335,8 +335,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
   color:var(--dim);font-variant-numeric:tabular-nums;vertical-align:middle}
 .spark svg{display:block;overflow:visible}
 .spark em{font-style:normal}
-.spark.up{color:#c0392b}
-.spark.down{color:#1e8449}
+.spark.up{color:#f06a58}   /* 2026-12-15 WCAG AA：#c0392b 在卡片底 #1c212c 上仅 2.96:1，提亮到 5.30:1 */
+.spark.down{color:#28b463}  /* 2026-12-15 WCAG AA：#1e8449 仅 3.42:1，提亮到 5.98:1 */
 
 .diff{
   margin-top:8px;font-size:var(--fs-2xs);color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -608,7 +608,7 @@ footer .fnote{margin:0}
   </div>
 </header>
 
-<main>
+<main id="main">
   <div id="cardview"></div>
   <div id="tableview" style="display:none"></div>
 
