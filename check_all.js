@@ -19,6 +19,7 @@ const STOP = process.argv.includes("--stop");
 const STEPS = [
   ["SOP 一致性", [PY, "_batch1/check_sop.py"], false],
   ["数据规则", ["node", "_validate.js"], false],
+  ["主价来源", ["node", "_batch1/audit_price_source.js"], false],
   ["富字段断言", ["node", "_batch1/test_enrich.js"], false],
   ["评分断言(Task7)", ["node", "_batch1/test_ratings.js"], false],
   ["评分断言(P2)", ["node", "_batch1/test_ratings2.js"], false],
