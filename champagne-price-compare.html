@@ -1484,6 +1484,7 @@ function buyWarnHTML(it){
 function offerHTML(o, kind){
   /* ASTRA: sourceType 徽章：user=待核验，platform/official=平台可核验 */
   const srcTxt = o.sourceType === "user" ? "待核验"
+    : o.sourceType === "channel" ? "渠道页"
     : o.sourceType === "platform" ? "平台可核验"
     : o.sourceType === "official" ? "官方可核验" : "";
   return '<div class="offer"><div class="ol1"><span class="op">'+esc(o.p)+'</span><span class="os">'+esc(o.spec)+'</span>'+
