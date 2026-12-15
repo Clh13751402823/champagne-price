@@ -428,13 +428,13 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-grande-cuvee.webp", /* ASTRA: AI 生成图加载失败时回退同名 SVG */
  cn:{p:2120, ch:"槟客生活馆 iChampagne（有赞）", url:"https://detail.youzan.com/show/goods?alias=2oj0cbzut68jkrp", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多百亿补贴 券后 ¥1,419（版本未标，疑似非 173ème）；槟客 173ème ¥2,120 为主价"},
- hk:{p:1458, m:"Solera（上环）", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-13", spec:"750ml · 173ème", note:"2026-12-07 复核：173ème 现货 38 支，HK$1,375 未变；174ème HK$1,460；香港送货 HK$100，满 HK$2,000 免；非直达商品页"},
+ hk:{p:1458, m:"HKOnlineWineShop", url:"https://hkonlinewineshop.com/products/krug-grande-cuvee-173-eme-edition-brut-nv-1x75cl", date:"2026-12-15", spec:"750ml · 173ème", note:"直达商品页（InStock）；2026-12-15 复核 HK$1,458。原 m 标 Solera、url 指 Solera 博客价目表，但 1,458 实为 hkonlinewineshop 报价，已更正为真实来源；更低直达报价见明细（Solera HK$1,430、twomoreglasses 1,568 起）；香港送货 HK$100，满 HK$2,000 免"},
  cn_offers:[
    {p:"¥1,980", ch:"酒窝网 95bd.com", spec:"750ml 单支", tax:"满 ¥150 免邮，含税", stock:"有货", url:"https://www.95bd.com/product-827.html", date:"2026-12-07", note:"6 支装 ¥11,500（折合 ¥1,917/瓶）；2026-12-07 复核同价"},
    {p:"参考价 ¥1,690", ch:"葡萄酒资讯网 市场参考价", spec:"750ml", tax:"—", stock:"非售卖页", url:"https://www.winesinfo.com/jiupingV2/DaogouAll.aspx?wid=104833", date:"2026-12-01", note:"媒体参考价，非可下单价格，未纳入最低价"}
  ],
  hk_offers:[
-   {p:"HK$1,375", ch:"Solera", spec:"750ml · 173ème", tax:"送货 HK$100，满 HK$2,000 免", stock:"38 瓶", url:"https://solera.com.hk/blog/in-the-know-by-solera-2/krug-grande-cuvee-editions-hong-kong-52", date:"2026-12-07", note:"非直达商品页（价目表页）；2026-12-07 复核同价"},
+   {p:"HK$1,430", ch:"Solera", spec:"750ml · 173ème", tax:"送货 HK$100，满 HK$2,000 免", stock:"38 瓶", url:"https://solera.com.hk/shop/krug-grande-cuvee-173-750ml-10955", date:"2026-12-15", note:"直达商品页（JSON-LD price 1,430）；2026-12-15 复核，12-07 为 1,375 已上调"},
    {p:"HK$1,725", ch:"屈臣氏酒窖 Watson's Wine", spec:"750ml · 173ème 礼盒", tax:"满 HK$500 免运", stock:"有货", url:"https://www.watsonswine.com/p/BP_142863", date:"2026-12-07", note:"2026-12-07 复核：礼盒装 HK$1,725（高于 Solera，未计入最低价）"},
    {p:"HK$1,599", ch:"崇光 Freshmart（SOGO）", spec:"750ml", tax:"门店/网购店取", stock:"缺货", url:"https://www.sogo.com.hk/tc/catalog/freshmart/wine-sake/champagne-and-sparkling-wine/champagne", date:"2026-12-01", note:"缺货，不计入最低价；非直达商品页"},
    {p:"HK$1,580", ch:"twomoreglasses.com", spec:"750ml · 173ème", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/krug-grande-cuvee-173-eme-edition-brut-nv-1x75cl", date:"2026-12-11", note:"173ème 备选渠道；高于主价 HK$1,375，主价不动"},
@@ -1157,14 +1157,14 @@ variants:{other_years:[], other_editions:[], related:[]},
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-belle-epoque.webp",
  cn:{sourceType:"channel",p:1333.44, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-14", spec:"750ml · 2014", note:"2026-12-14 京东实测：自营 2014 版，新人价 ¥1499"},
- hk:{p:1249, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl", date:"2026-12-10", spec:"750ml · 2013", note:"有货；非直达商品页；主价为 hkonlinewineshop.com 报价（2026-12-10）；原记录 HK$1,891（2026-12-01），现价 HK$1,249（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
+ hk:{p:1349, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl", date:"2026-12-15", spec:"750ml · 2013", note:"直达商品页（/products/ 单品页，可加入购物车）；2026-12-15 复核现价 HK$1,349（页面 JSON-LD price），12-10 为 HK$1,249 已上调；原记录 HK$1,891（Millesima，12-01）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {sourceType:"channel",p:"¥1,680", ch:"京东 · 樾熠旗舰店", spec:"750ml", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", note:"平台搜索页为来源页"},
    {sourceType:"channel",p:"¥2,079", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml · 2014 礼盒", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", note:"常卖价 ¥2,168；自营礼盒装"}
  ],
  hk_offers:[
    {p:"HK$1,891", ch:"Millesima Hong Kong", spec:"750ml · 2013 GreenBox + 2 杯", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/bottle-champagne.html?page=4", date:"2026-12-01", note:"非直达商品页"},
- {p:"HK$1,249", ch:"hkonlinewineshop.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl", date:"2026-12-10", note:"原记录 HK$1,891（2026-12-01），现价 HK$1,249（2026-12-10）"} 
+ {p:"HK$1,349", ch:"hkonlinewineshop.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl", date:"2026-12-15", note:"直达商品页；2026-12-15 复核 HK$1,349（12-10 为 1,249，已上调）"} 
  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
@@ -1615,12 +1615,12 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
   dosageLevel:"Extra Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/jacquesson-cuvee-743.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地仅见第三方“¥1,650 起”，且为 Dizy Terres Rouges 单一园，非本款"},
- hk:{p:850, m:"Kerry Wines", url:"https://www.kerrywines.com/catalog/category/view/id/1521/?wine_winery=6652", date:"2026-12-07", spec:"750ml", note:"2026-12-07 复核：743 Dégorgement Tardif 特价 HK$850（原价 HK$948）；原记录 HK$400 已失效；非直达商品页"},
+ hk:{p:948, m:"Kerry Wines", url:"https://www.kerrywines.com/catalog/product/view/id/14984", date:"2026-12-15", spec:"750ml", note:"直达商品页（In stock，Product Code W4K574MBKCNV）；2026-12-15 复核品牌页 HK$948，12-07 特价 HK$850 已结束；原记录 HK$400 已失效"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"淘宝第三方“¥1,650 起”为 Dizy Terres Rouges 单一园，非 Cuvée 743，不可核验库存，不采用"}
  ],
  hk_offers:[
-   {p:"HK$850", ch:"Kerry Wines", spec:"750ml · Cuvée 743", tax:"按页面运费规则", stock:"有货", url:"https://www.kerrywines.com/catalog/category/view/id/1521/?wine_winery=6652", date:"2026-12-07", note:"特价（原价 HK$948）；非直达商品页；2026-12-07 复核"},
+   {p:"HK$948", ch:"Kerry Wines", spec:"750ml · Cuvée 743", tax:"按页面运费规则", stock:"有货", url:"https://www.kerrywines.com/catalog/product/view/id/14984", date:"2026-12-15", note:"直达商品页；2026-12-15 复核 HK$948（12-07 特价为 850，已结束）"},
    {p:"HK$980", ch:"Major Cellar", spec:"750ml · 743 延迟除渣", tax:"按页面运费规则", stock:"有货", url:"https://majorcellar.com/product/default/index?page=41&per-page=12", date:"2026-12-01", note:"Dégorgement Tardif 延迟除渣版，与常规 743 不同"},
    {p:"HK$598", ch:"twomoreglasses.com", spec:"750ml · Cuvée 748", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/champagne-jacquesson-cuvee-748-1x75cl", date:"2026-12-11", note:"Cuvée 748 备选渠道；与主款 743 不同版次"}
   ],
