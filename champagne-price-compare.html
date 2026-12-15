@@ -219,7 +219,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
    此前 flex 规则只在 max-width:420px 生效，1080 三栏窄列下按 nowrap 全域名撑破，提到全局 */
 .prow .dom{flex:1 1 0;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* UI: #4 价格层级——非 primary 降 13.5px；primary 行 16.5px 让"最低价"跳出来 */
-.prow .amt{font-weight:700;font-size:13.5px;color:var(--txt);font-variant-numeric:tabular-nums;flex:0 1 auto;min-width:0}
+.prow .amt{font-weight:700;font-size:14px;color:var(--txt);font-variant-numeric:tabular-nums;flex:0 1 auto;min-width:0}
 .prow.primary .amt{font-size:16.5px}
 .prow .amt.gold{color:var(--gold)}
 .prow .conv{color:var(--dim);font-size:11px;flex:0 1 auto;min-width:0}
@@ -1299,7 +1299,7 @@ function spark(it){
   if(!h || h.length < 3) return ""; /* 2 点算不出趋势，只会有 0.0% 噪音 */
   const ps = h.map(x=>x[1]);
   const mn = Math.min.apply(null,ps), mx = Math.max.apply(null,ps);
-  const rng = (mx - mn) || 1, W = 54, HH = 15;
+  const rng = (mx - mn) || 1, W = 64, HH = 20;
   const pts = ps.map(function(p,i){
     const x = (i/(ps.length-1)*W).toFixed(1);
     const y = (HH - 1 - (p-mn)/rng*(HH-2)).toFixed(1);
