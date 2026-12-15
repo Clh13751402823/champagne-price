@@ -1687,7 +1687,7 @@ function cardHTML(it, opts){
   /* D 组按设计只有内地预售报价，不打 .dim（半透明）也不挂“数据不足”，否则会被误读成缺数据 */
   const cls = "card" + ((both||isD)?"":" dim") + (stale?" stale":"");
   const cid = esc(it.id);
-  const altTxt = esc(it.house_cn+" "+it.cuvee_cn+"（"+it.house_en+" "+it.cuvee_en+"）图片待补");
+  const altTxt = esc(it.house_cn+" "+it.cuvee_cn+"（"+it.house_en+" "+it.cuvee_en+"）酒标示意");
   /* ASTRA: 仅做 Wine-Searcher 深链接，不下载或嵌入其图片 */
   const wsParts = String(it.house_en+" "+it.cuvee_en).trim().split(/\s+/).filter(Boolean);
   const wsUrl = "https://www.wine-searcher.com/find/" + wsParts.map(encodeURIComponent).join("+");
