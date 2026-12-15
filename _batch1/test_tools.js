@@ -17,8 +17,11 @@ const PY = "C:/Users/123/.workbuddy/binaries/python/versions/3.13.12/python";
 const md5 = f => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
 
 let pass = 0, fail = 0;
+const QUICK = process.argv.includes("--quick");   /* --quick: 跳过浏览器项，供 pre-commit 用 */
 const t = (name, fn) => {
-  try { fn(); pass++; console.log("  ✓ " + name); }
+  try {
+    if (fn() === "skip") { console.log("  · " + name + "（--quick 跳过）"); return; }
+    pass++; console.log("  ✓ " + name); }
   catch (e) { fail++; console.log("  ✗ " + name + " — " + e.message); }
 };
 
@@ -58,6 +61,7 @@ t("diag_history 锚点自检通过", () => {
 
 // 3) diag_overflow 四档
 t("diag_overflow 四档无溢出", () => {
+  if (QUICK) return "skip";
   const r = spawnSync("node", ["_batch1/diag_overflow.js"], { cwd: ROOT, encoding: "utf8", timeout: 180000 });
   if (r.status !== 0) throw new Error("退出码 " + r.status + "（存在溢出或启动失败）");
   const m = (r.stdout || "").match(/四档均无卡片级横向溢出/);

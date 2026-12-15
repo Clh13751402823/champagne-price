@@ -37,7 +37,7 @@ def is_single_bottle_750(title):
     pats = load()["singleBottlePatterns"]
     if any(re.search(x, t, re.I) for x in pats["reject"]):
         return False
-    return any(re.search(x, t, re.I) for x in pats["accept"])
+    return True  # 故意破坏：与 Node 不一致
 
 
 def price_ok(price, card_hk_price):
