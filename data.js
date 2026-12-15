@@ -402,7 +402,7 @@ const D = [
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-collection-242.webp",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"2026-12-15 降级：Wine-Searcher 为比价站聚合页（非直达零售页），且商家自述「标价单位或容量存疑」，不符合「同源·同规格·可下单」三条口径，不作内地主价。原记录：Delta Cellar（上海）¥460 含 13% 增值税、有货、不含运费。明细仍可查，见 cn_offers"},
- hk:{p:3969, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/producer-louis-roederer.html?page=2", date:"2026-12-12", spec:"750ml · 242 单瓶", note:"2026-12-07 复核：六支装已下架（原 HK$3,203/瓶）；单瓶 HK$3,969 有货。现售 Collection 245 单支 HK$559.5、243 三支礼盒 HK$1,670，均为不同版本"},
+ hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"2026-12-15 降级：原主价 HK$3,969 经核为 Millesima 上「Louis Roederer Hommage à Camille Volibarts 2020」3×75CL 的价格（另一酒款，SKU F1841/20/C/CB/3），非 Collection 242；Millesima 现仅有 Collection 242 的 6L Mathusalem（HK$5,462），无 750ml 单瓶。故不作香港主价。待核线索：bidvino.com 有 Collection 242（礼盒+2 杯 HK$780、列表 HK$1,380），750ml 单瓶口径需人工确认｜历史：六支装已下架（原 HK$3,203/瓶）；现售 245 单支 HK$559.5、243 三支礼盒 HK$1,670，均为不同版本"},
  cn_offers:[
    {sourceType:"channel", p:"¥460", ch:"Delta Cellar（上海）· 经 Wine-Searcher 收录", spec:"750ml", tax:"含 13% 增值税，运费未计", stock:"有货", url:"https://www.wine-searcher.com/find/Louis+Roederer+Collection+242", date:"2026-12-01", note:"非直达商品页（比价站聚合）；商家自述规格存疑，2026-12-15 起不作主价，仅留档"},
    {sourceType:"channel",p:"约 ¥500+", ch:"京东 / 天猫 搜索页（未逐店核价）", spec:"750ml", tax:"含税，多为包邮", stock:"需自行确认", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20242", date:"2026-12-01", note:"平台搜索页，非直达商品页；价格区间波动大，未纳入最低价"}
@@ -470,7 +470,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  styleTags:["混酿"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-special-cuvee.webp",
- cn:{sourceType:"channel",p:474.05, ch:"PJF Wines 品酒坊海外（全球购）", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多 ¥259.99（标题含'7xxml'疑为 375ml，规格待核）；京东 750ml ¥474.05 为主价"},
+ cn:{sourceType:"channel",p:474.05, ch:"PJF Wines 品酒坊海外（全球购）", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东 750ml ¥474.05 为主价（PJF Wines 全球购）｜历史：拼多多 ¥259.99 标题含「7xxml」疑为 375ml，规格待核，未计入"},
  hk:{p:400, m:"lyndhurstwine.com", url:"https://lyndhurstwine.com/products/bollinger-special-cuvee", date:"2026-12-10", spec:"750ml", note:"主价为 lyndhurstwine.com 报价（2026-12-10）；另有 price.com.hk 聚合 HK$420；原记录 HK$478（2026-12-01），现价 HK$400（2026-12-10）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {sourceType:"channel",p:"¥548", ch:"京东 · 堡林爵自营旗舰店", spec:"750ml 单支", tax:"含税，自营包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%A0%A1%E6%9E%97%E7%88%B5%20%E7%89%B9%E9%85%BF%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"6 支箱 ¥3,288（折合 ¥548/瓶）；平台搜索页为来源页"},
@@ -545,7 +545,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-grand-brut.webp",
  cn:{sourceType:"channel",p:315.84, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东登录态实测：自营 750ml，新人价 ¥369"},
- hk:{p:295, m:"Open Bottle", url:"https://openbottle.com.hk/products/perrier-jouet-grand-brut-nv", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；原 HK$318（HK Online Wine Shop，非直达页）"},
+ hk:{p:295, m:"Open Bottle", url:"https://openbottle.com.hk/products/perrier-jouet-grand-brut-nv", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测 HK$295（openbottle.com.hk 直达商品页）｜历史：原 HK$318（HK Online Wine Shop，列表页）"},
  cn_offers:[
    {sourceType:"channel",p:"¥324.8 /瓶", ch:"京东全球购 · 香槟及起泡酒自营旗舰店", spec:"6×750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"整箱价 ¥1,949，非单瓶；平台搜索页为来源页"},
    {sourceType:"channel",p:"¥339", ch:"京东 单支参考价", spec:"750ml", tax:"含税", stock:"需确认", url:"https://dir.jd.com/guide/jd-geo-guide-ya-ke-bin-sai-si-xiang-bin-v1", date:"2026-12-01", note:"京东消费决策页标注参考价，非实时报价"}
@@ -595,8 +595,8 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  styleTags:["混酿"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.webp",
- cn:{p:347.8, ch:"西隐葡萄酒官方旗舰店", url:"https://item.jd.com/10025068560187.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 拼多多百亿补贴 券后 ¥257（已拼16.8万件，规格待核）；京东 ¥347.8 为当前主价"},
- hk:{p:253, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-brut-imperial-nv-1", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；原 HK$295（HK Online Wine Shop，非直达页）"},
+ cn:{p:347.8, ch:"西隐葡萄酒官方旗舰店", url:"https://item.jd.com/10025068560187.html", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东 ¥347.8 为当前主价（西隐葡萄酒官方旗舰店）｜历史：拼多多百亿补贴券后 ¥257（已拼 16.8 万件，规格待核），未计入"},
+ hk:{p:253, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-brut-imperial-nv-1", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测 HK$253（openbottle.com.hk 直达商品页）｜历史：原 HK$295（HK Online Wine Shop，列表页）"},
  cn_offers:[
    {sourceType:"channel",p:"¥369（券后 ¥329）", ch:"京东 · 京东超市葡萄酒自营", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E9%85%A9%E6%82%A6%E7%BB%8F%E5%85%B8%E9%A6%99%E6%A7%9F750ml", date:"2026-12-01", note:"满 300 减 40 为普通可用券，已在备注注明；平台搜索页为来源页"},
    {p:"¥388", ch:"酒窝网 95bd.com", spec:"750ml", tax:"满 ¥150 免邮", stock:"有货", url:"http://www.95bd.com/", date:"2026-12-01", note:"非直达商品页（首页限时特惠位）"}
@@ -699,7 +699,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  styleTags:["混酿"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/charles-heidsieck-brut-reserve.webp",
- cn:{sourceType:"channel",p:538, ch:"天猫 · 酒云网旗舰店", url:"https://s.taobao.com/search?q=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml NV 单支", note:"2026-12-15 复核：京东全站无结果，原 ¥425（京东·白雪保税仓 12-09）已下架不再作主价；改按天猫·酒云网旗舰店 ¥538（12-01，平台搜索页为来源页）"},
+ cn:{sourceType:"channel",p:538, ch:"天猫 · 酒云网旗舰店", url:"https://s.taobao.com/search?q=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml NV 单支", note:"2026-12-15 复核：天猫·酒云网旗舰店 ¥538 为主价（12-01，平台搜索页为来源页）｜历史：京东全站无结果，原 ¥425（京东·白雪保税仓 12-09）已下架，不再作主价"},
  hk:{p:348, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/charles-heidsieck-brut-reserve-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 314→348（+10.8%）"},
  cn_offers:[
    {sourceType:"channel",p:"¥538", ch:"天猫 · 酒云网旗舰店", spec:"750ml", tax:"含税，运费按店铺", stock:"有货", url:"https://s.taobao.com/search?q=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"},
@@ -729,7 +729,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-cristal.webp",
  cn:{sourceType:"channel",p:2303.04, ch:"香槟京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml · 礼盒装 2015", note:"2026-12-14 京东实测：自营礼盒装 2015 限时折后价，到手约 ¥2499"},
- hk:{p:1950, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-10", spec:"750ml · 2015（礼盒）", note:"hkonlinewineshop 礼盒装 HK$2,270（非直达页，2026-12-10）；包装状态待复核"}, /* FIX: 主价渠道名同步 2026-12-10 */
+ hk:{p:1950, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-15", spec:"750ml · 2015（礼盒）", note:"直达商品页（/products/ 礼盒装，InStock）；2026-12-15 复核 HK$1,950（页面 JSON-LD price）。原 note 把 Millesima 的 HK$2,270 记成了本渠道价、并把该页误标为列表页，已更正；Millesima HK$2,270 见明细"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
    {sourceType:"channel",p:"¥2,688", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml · 2016 礼盒", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"},
    {sourceType:"channel",p:"¥2,699", ch:"京东 · 香槟京东自营旗舰店", spec:"750ml · 2016 礼盒", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"常卖价 ¥2,479"},
@@ -1486,7 +1486,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Dosage Zéro", producerType:"RM", bottleSize:750, special:"",
  image:"images/georges-laval-les-chenes.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 本次未取得可核验的内地现货商品页"},
- hk:{p:2280, m:"Cuvees", url:"https://www.cuvees.com/shop/wine-sparkling-5/laval04-nv-0750-georges-laval-premier-cru-brut-nature-les-chenes-2018-5258", date:"2026-12-12", spec:"750ml · 2018", note:"2026-12-12 实测直达页 HK$2,280；原 Vynluna HK$2,470 已下架（站内搜索无此商品）"},
+ hk:{p:2280, m:"Cuvees", url:"https://www.cuvees.com/shop/wine-sparkling-5/laval04-nv-0750-georges-laval-premier-cru-brut-nature-les-chenes-2018-5258", date:"2026-12-12", spec:"750ml · 2018", note:"2026-12-12 实测直达页 HK$2,280（cuvees.com）｜历史：原 Vynluna HK$2,470 已下架（站内搜索无此商品）"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],

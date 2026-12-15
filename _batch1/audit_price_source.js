@@ -15,6 +15,10 @@
  *   「已下架」故意不进 E3：5 条里 3 条讲的是别的 SKU（如「六支装已下架，单瓶有货」），
  *   只能留 WARN 让人看一眼。
  *
+ *   note 约定：用 `｜历史：` 分隔「当前状态」与「历史价」。
+ *   筛查只匹配前半段（`｜历史：` 之前）—— 历史得以保留，又不会每次都被误报成 WARN。
+ *   2026-12-15 建立，见 CODE_REVIEW_STANDARD.md 的 R3 口径三查。
+ *
  *   为什么 E2 只是 WARN：香槟 note 是「历史 + 现状」的滚动日志，危险词可能只描述旧价。
  *   例如 charles-heidsieck 主价 538 来自天猫，note 里的「京东全站无结果」讲的是旧价 425。
  *   这类要靠人看一眼，不能自动判红。
@@ -60,18 +64,21 @@ for (const card of D) {
     if (!v || !v.p || v.p <= 0) continue;
     const url = String(v.url || "");
     const note = String(v.note || "");
+    /* note 约定：`｜历史：` 之后记的是历史价（已作废的旧价/别的 SKU），不参与当前主价可信度判定。
+       这样历史信息得以保留，又不会每次都被误报成 WARN。 */
+    const noteMain = note.split(/｜?历史：/)[0];
     const where = `${card.id} / ${side} / ¥${v.p}`;
 
     if (RE_AGGREGATOR.test(url)) {
       errors.push({ where, url: url.slice(0, 78), why: "E1 聚合页作主价", note: note.slice(0, 70) });
       continue;
     }
-    if (RE_DEAD_PRICE.test(note)) {
-      errors.push({ where, url: url.slice(0, 78), why: "E3 无货价作主价", note: note.slice(0, 90) });
+    if (RE_DEAD_PRICE.test(noteMain)) {
+      errors.push({ where, url: url.slice(0, 78), why: "E3 无货价作主价", note: noteMain.slice(0, 90) });
       continue;
     }
-    if (RE_UNRELIABLE.test(note) || RE_DEAD.test(note)) {
-      warns.push({ where, url: url.slice(0, 78), why: "E2 note 自述不可信", note: note.slice(0, 90) });
+    if (RE_UNRELIABLE.test(noteMain) || RE_DEAD.test(noteMain)) {
+      warns.push({ where, url: url.slice(0, 78), why: "E2 note 自述不可信", note: noteMain.slice(0, 90) });
     }
   }
 }
