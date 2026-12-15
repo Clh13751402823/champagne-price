@@ -471,6 +471,23 @@ footer .fnote{margin:0}
   /* B1: 折叠开关（search 与 chips 之间）+ 折叠面板（facets+ctrls，max-height 过渡 0.2s，受 A4 reduce-motion 兜底） */
   /* .filter-toggle 与 .filter-panel 已提升为全局规则，桌面端同样可折叠 */
 }
+/* 2026-12-15 B：横屏手机同样取消吸顶
+   实测 iPhone 13 PM 横屏（926×428）：宽 926 > 719，上面的媒体查询不生效，
+   header 仍 sticky 且高 308px = 吃掉 72% 屏高（比竖屏还严重）。
+   用 max-height 兜住"宽但矮"的横屏场景；520px 阈值不误伤正常桌面窗口。 */
+@media (max-height:520px){
+  header{position:static}
+}
+/* 2026-12-15 C：给右下角浮动的 #toTop 留出点击通道
+   #toTop 固定 right:14px / 44px 宽，而卡片右侧的「明细」「查看酒商」「版本链接」
+   都是 margin-left:auto 右对齐，实测 8 个滚动位置里有 2 个被它压住 —— 点「明细」
+   会误触成"回到顶部"。给这些行留 44px 右内边距，把控件挪出浮动按钮的覆盖区。
+   只在窄屏生效，桌面端 toTop 与卡片不冲突。 */
+@media (max-width:719px){
+  /* 只挪"可点且右对齐"的元素，不给整行加 padding —— 否则价格行会被挤到换行
+     （实测 padding-right:44 会让「· 约¥1,021.8」掉到第二行） */
+  .prow .pexp, .prow .btn, .var-defect .var-link{margin-right:44px}
+}
 /* P1: 触控目标 ≥44px 改为指针类型判定——720px+ 触屏设备（iPad 等）此前不达标 (2026-12-10)
    HIG: A3——accessibility.md›Mobility 控件尺寸表原文 "iOS, iPadOS | 44×44 pt | 28×28 pt" */
 @media (pointer: coarse){
@@ -2305,7 +2322,10 @@ window.addEventListener("scroll", ()=>{
 }, {passive:true});
 toTop.addEventListener("click", ()=>{
   const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({top:0, behavior: isReduced ? "auto" : "smooth"}); /* P2: 尊重减少动态 (2026-12-10) */
+  /* 2026-12-15：本页可长到 44000px，全程 smooth 实测 1.7s 才回顶，反而拖沓且中途无法打断。
+     超过 6000px 直接跳（"回到顶部"的语义是"立刻回去"，不是"滑回去"）。 */
+  const far = window.scrollY > 6000;
+  window.scrollTo({top:0, behavior: (isReduced || far) ? "auto" : "smooth"}); /* P2: 尊重减少动态 (2026-12-10) */
 });
 
 /* 汇率 / 更新日期三处同步 */
