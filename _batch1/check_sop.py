@@ -166,6 +166,58 @@ print(f"{'✓' if ok_seo else '✗'} SEO meta: {len(SEO_KEYS)-len(missing_seo)}/
 if not ok_seo:
     print("    修复: 补 <head> 里的 SEO meta（见 SOP §13.1）")
 
+# 真值 10：SOP 引用的文件必须真实存在（2026-12-15）
+#   文档腐烂最常见的形态不是"数字写错"，而是**描述了一个不存在的东西**：
+#   SOP 里写「跑 xxx.py」，而 xxx.py 早已改名/删除 → 照文档操作会跑空。
+#   只查"路径存在"，不查内容；历史/别项目/占位符/方法调用一律排除，避免误报。
+REF_SKIP_KW = ("作废", "旧数据", "历史", "原记录", "已清理", "替代旧的", "旧方案", "旧版",
+               "拍立得", "存档", "已删除", "已改名", "仅存档")
+REF_DIRS = ("", "_batch1", "tools", "images", "docs", "_archive", "_archive/_tmp")
+
+
+def _ref_exists(t):
+    if os.path.exists(os.path.join(ROOT, t)):
+        return True
+    base = os.path.basename(t)
+    return any(os.path.exists(os.path.join(ROOT, d, base)) for d in REF_DIRS)
+
+
+missing_refs = {}
+ref_total = 0
+for _ln, _line in enumerate(sop.splitlines(), 1):
+    if any(k in _line for k in REF_SKIP_KW):
+        continue
+    if re.search(r"<[^>]{1,14}>", _line):      # 模板行（collect_scrapling_<日期>_ac.json）
+        continue
+    _l = re.sub(r"https?://\S+", "", _line)
+    _l = re.sub(r"[\w.-]+\.(?:com|hk|org|net|io)/\S*", "", _l)   # 无 scheme 的域名路径
+    for _m in re.finditer(r"[\w\-./]*[\w\-]\.(?:py|js|mjs|sh|json|md|html|css|svg|xml|txt)\b", _l):
+        _t = _m.group(0)
+        if _t.startswith("/") or "xxx" in _t:
+            continue
+        if _l[_m.end():_m.end() + 1] == "(":   # page.css(...) 是方法调用不是文件
+            continue
+        if len(os.path.basename(_t).split(".")[0]) <= 1:   # X.json 这类占位
+            continue
+        # `.json` 常是远程接口（Shopify 的 products.json），只有带目录前缀才算本地文件；
+        # 代码/文档类扩展名无前缀也查（如 jd_login.py）
+        _ext = _t.rsplit(".", 1)[-1].lower()
+        _hasdir = "/" in _t
+        if _ext in ("json", "png", "webp") and not _hasdir:
+            continue
+        ref_total += 1
+        if not _ref_exists(_t):
+            missing_refs.setdefault(_t, []).append(_ln)
+
+ok_ref = not missing_refs
+results.append(("文档引用", ok_ref))
+print(f"{'✓' if ok_ref else '✗'} 文档引用: 扫描 {ref_total} 处 | "
+      + ("全部存在" if ok_ref else f"失效 {sum(len(v) for v in missing_refs.values())} 处"))
+if not ok_ref:
+    print(f"    修复: 改 SOP 里的路径，或把该行标为历史（含「已清理/旧版」等字样）")
+    for _t, _ls in list(missing_refs.items())[:6]:
+        print(f"      {_t} ← 行{_ls[:5]}")
+
 ok_n = sum(1 for _, ok in results if ok)
 print("\n" + "=" * 52)
 print(f"SOP 一致性: {ok_n}/{len(results)} 通过")
