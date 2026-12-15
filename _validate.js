@@ -36,7 +36,8 @@ D.forEach(it=>{
    ['platform','mode','payNow','currency'].forEach(k=>{if(p[k]===undefined||p[k]==='')e.push(it.id+': presale.'+k)});
    if(!['deposit','full','tax-opt'].includes(p.mode))e.push(it.id+': presale.mode');
    if(p.mode==='deposit'){
-     if(p.serviceFee+p.balance!==it.cn.p)e.push(it.id+': p≠serviceFee+balance');
+     /* 主价已降级为 0（下架/无货）时不再对账；presale 字段作为历史记录保留 */
+     if(it.cn.p>0&&p.serviceFee+p.balance!==it.cn.p)e.push(it.id+': p≠serviceFee+balance');
      if(p.payNow!==p.serviceFee+p.prepayment)e.push(it.id+': payNow≠serviceFee+prepayment');
      if(p.prepayment<0)e.push(it.id+': prepayment<0');
    } else if(p.mode==='full'){

@@ -8,7 +8,12 @@
  *
  *   判断信号（写入 CODE_REVIEW_STANDARD.md R3「口径三查」）：
  *     E1  url 是第三方聚合页（本身不卖货）却仍作主价            → ERROR
+ *     E3  note 含「最后报价/售罄」，即该价已买不到，却仍作主价   → ERROR
  *     E2  note 自述非直达 / 规格存疑 / 搜索无结果，却仍作主价   → WARN
+ *
+ *   E3 实测精度 10/10（最后报价 5 条 + 售罄 5 条，全部真无货），故可自动判红。
+ *   「已下架」故意不进 E3：5 条里 3 条讲的是别的 SKU（如「六支装已下架，单瓶有货」），
+ *   只能留 WARN 让人看一眼。
  *
  *   为什么 E2 只是 WARN：香槟 note 是「历史 + 现状」的滚动日志，危险词可能只描述旧价。
  *   例如 charles-heidsieck 主价 538 来自天猫，note 里的「京东全站无结果」讲的是旧价 425。
@@ -36,6 +41,8 @@ const D = ctx.__D;
 
 /* 第三方聚合/比价/媒体页 —— 本身不卖货，页面价不是可下单的零售价 */
 const RE_AGGREGATOR = /wine-searcher|wine\.searcher|vivino|smzdm|jiuhome|91jiushipin|jiugui|比价站|比价网|聚合/i;
+/* 明确说明「这个价已买不到」的词 —— 实测 10/10 精确（最后报价 5 + 售罄 5），可自动判红 */
+const RE_DEAD_PRICE = /最后报价|售罄/;
 /* note 里说明「这个价不可信」的词 */
 const RE_UNRELIABLE = /非直达|非直达商品页|标价单位|容量不符|规格存疑|规格待核|搜索无结果|全站无结果|全站搜索无结果|无结果|疑为|仅留档|待核实/;
 /* 说明「这个价已失效」的词（无货系，与 R5 重叠，单独列出以便溯源） */
@@ -59,6 +66,10 @@ for (const card of D) {
       errors.push({ where, url: url.slice(0, 78), why: "E1 聚合页作主价", note: note.slice(0, 70) });
       continue;
     }
+    if (RE_DEAD_PRICE.test(note)) {
+      errors.push({ where, url: url.slice(0, 78), why: "E3 无货价作主价", note: note.slice(0, 90) });
+      continue;
+    }
     if (RE_UNRELIABLE.test(note) || RE_DEAD.test(note)) {
       warns.push({ where, url: url.slice(0, 78), why: "E2 note 自述不可信", note: note.slice(0, 90) });
     }
@@ -69,12 +80,14 @@ console.log("");
 console.log("━".repeat(64));
 console.log("audit_price_source · 主价来源筛查");
 console.log("━".repeat(64));
-console.log(`卡数 ${D.length} | E1 聚合页违规 ${errors.length} | E2 待人工核实 ${warns.length}`);
+const nE1 = errors.filter(e => e.why.startsWith("E1")).length;
+const nE3 = errors.filter(e => e.why.startsWith("E3")).length;
+console.log(`卡数 ${D.length} | E1 聚合页违规 ${nE1} | E3 无货价违规 ${nE3} | E2 待人工核实 ${warns.length}`);
 
 if (errors.length) {
-  console.log("\n【ERROR】第三方聚合页作主价 —— 必须降级为 0 并留档：");
+  console.log("\n【ERROR】主价不可下单 —— 必须降级为 0 并留档：");
   for (const e of errors) {
-    console.log(`  ✗ ${e.where}`);
+    console.log(`  ✗ [${e.why}] ${e.where}`);
     console.log(`      url: ${e.url}`);
     console.log(`      note: ${e.note}`);
   }
@@ -96,5 +109,5 @@ console.log(fatal
   ? `\n❌ ${errors.length} 项 ERROR${STRICT && warns.length ? `（+WARN ${warns.length} 项，--strict）` : ""}`
   : `\n✅ 无 ERROR（WARN ${warns.length} 项不阻塞${STRICT ? "" : "，--strict 可判红"}）`);
 /* check_all.js 抓取用的一行（匹配其 OK 正则） */
-console.log(`OK E1=${errors.length} E2=${warns.length} strict=${STRICT ? 1 : 0}`);
+console.log(`OK E1=${nE1} E3=${nE3} E2=${warns.length} strict=${STRICT ? 1 : 0}`);
 process.exit(fatal ? 1 : 0);

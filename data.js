@@ -896,7 +896,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  styleTags:["混酿","年份"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-vintage.webp",
- cn:{p:4499, ch:"京东", url:"https://item.jd.com/10239082325739.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"京东全站搜索无结果（2026-12-14 复核，库克年份/Krug 均无）；¥4,499 为 12-09 最后报价"},
+ cn:{p:0, ch:"京东", url:"https://item.jd.com/10239082325739.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"2026-12-15 降级：京东全站搜索无结果（2026-12-14 复核，库克年份/Krug 均无），原主价 ¥4,499 系 12-09 最后报价、已无法下单，不作内地主价。原记录保留在 cn_offers"},
  hk:{p:3780, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com/product_detail.php?id=3425", date:"2026-12-07", spec:"750ml · 2008", note:"2026-12-07 复核：HK$3,780（原记录 HK$3,680，+100）；香港现货 4 支"},
  cn_offers:[
  {p:"¥4,499", ch:"京东", spec:"750ml · 2008 单支", tax:"含税包邮", stock:"已售400+", url:"https://item.jd.com/10239082325739.html", date:"2026-12-09", note:"到手价（¥4,769−满减）；搜索卡 DOM，建议复核 "}
@@ -1036,8 +1036,8 @@ variants:{other_years:[{kind:"year", label:"2018", p:1500, currency:"HKD", ch:"�
  styleTags:["混酿","年份"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-rd.webp",
- cn:{p:2269, ch:"京东", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"京东全站搜索无结果（2026-12-14 复核）；¥2,269 为 12-09 最后报价"},
- hk:{p:2350, m:"RNG Wine", url:"https://www.rngwine.com/products/bollinger-rd-extra-brut-2008-rp98", date:"2026-12-13", spec:"750ml · 2008", note:"2026-12-13 复核：价格未变，但 rngwine 商品页 availability=OutOfStock（售罄）；此为售罄前报价，下单前需确认补货"},
+ cn:{p:0, ch:"京东", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"2026-12-15 降级：京东全站搜索无结果（2026-12-14 复核），原主价 ¥2,269 系 12-09 最后报价、已无法下单，不作内地主价。原记录保留在 cn_offers"},
+ hk:{p:0, m:"RNG Wine", url:"https://www.rngwine.com/products/bollinger-rd-extra-brut-2008-rp98", date:"2026-12-13", spec:"750ml · 2008", note:"2026-12-15 降级：rngwine 商品页 availability=OutOfStock（售罄），原主价 HK$2,350 系售罄前报价，不作香港主价。原记录保留在 hk_offers"},
  cn_offers:[
  {p:"¥2,269", ch:"京东", spec:"750ml · 2008 单支", tax:"含税包邮", stock:"有货", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", note:"新人价（¥2,399−首购礼金10−每500减30）；搜索卡 DOM，建议复核 "}
  ],
@@ -1342,7 +1342,7 @@ variants:{other_years:[{kind:"year", label:"2017", p:1400, currency:"HKD", ch:"W
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/lanson-black-label.webp",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
- hk:{p:1280, m:"RNG Wine", url:"https://www.rngwine.com/products/lanson-noble-cuvee-brut-millesime-2008-rp93", date:"2026-12-13", spec:"750ml · 2008", note:"2026-12-13 复核：价格未变，但 rngwine 商品页 availability=OutOfStock（售罄）；此为售罄前报价，下单前需确认补货"},
+ hk:{p:0, m:"RNG Wine", url:"https://www.rngwine.com/products/lanson-noble-cuvee-brut-millesime-2008-rp93", date:"2026-12-13", spec:"750ml · 2008", note:"2026-12-15 降级：rngwine availability=OutOfStock（售罄），原主价 HK$1,280 系售罄前报价，不作香港主价。原记录保留在 hk_offers"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Noble Cuvée 现货页"}
  ],
@@ -1370,8 +1370,8 @@ variants:{other_years:[
  styleTags:["白中白"],
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/jacques-selosse-initial.webp",
- cn:{sourceType:"channel",p:4999, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"京东全站搜索无结果（2026-12-14 复核）；HK$3,650 为 12-01 最后报价"},
- hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"市面无货 · 2026-12-13 复核 9 站均无 Initial；HK$3,650 为 12-01 最后报价"},
+ cn:{sourceType:"channel",p:0, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"2026-12-15 降级：京东全站搜索无结果（2026-12-14 复核），原主价 ¥4,999 无来源页且无法下单，不作内地主价。原记录保留在 cn_offers"},
+ hk:{p:0, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"2026-12-15 降级：市面无货（2026-12-13 复核 9 站均无 Initial），原主价 HK$3,650 系 12-01 最后报价，不作香港主价。原记录保留在 hk_offers"},
  cn_offers:[
    {sourceType:"channel",p:"¥4,999", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"}
  ],
@@ -1422,7 +1422,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
   image:"images/egly-ouriet-les-vignes-de-bisseuil.webp",
   cn:{p:0, ch:"", url:"", date:"2026-12-14", spec:"", note:"2026-12-14 实测：京东全站（Egly / Egly-Ouriet / 欧格丽 / Bisseuil 四种关键词）均无结果；淘宝未登录无法核验"},
-  hk:{p:650, m:"thevintageclub.hk（整箱折算）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-bisseuil-1er-cru-nv", date:"2026-12-14", spec:"750ml · 整箱折算", note:"⚠️ 无单瓶在售：唯一渠道 thevintageclub 仅售整箱 6×75cl（HK$3,900，折单瓶 HK$650），且当前售罄；原价划线 HK$700"},
+  hk:{p:0, m:"thevintageclub.hk（整箱折算）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-bisseuil-1er-cru-nv", date:"2026-12-14", spec:"750ml · 整箱折算", note:"2026-12-15 降级：无单瓶在售（唯一渠道 thevintageclub 仅售整箱 6×75cl 且当前售罄），原主价 HK$650（整箱折单瓶）不作香港主价。原记录保留在 hk_offers"},
   cn_offers:[],
   hk_offers:[
    {p:"HK$3,900 / 整箱6瓶", ch:"thevintageclub.hk", spec:"6 x 75cl · 折单瓶 HK$650", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-bisseuil-1er-cru-nv", date:"2026-12-14", note:"SKU: VSSK-03156-Case (6 x 75CL)；划线原价 HK$700/瓶"}
@@ -1442,7 +1442,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
   image:"images/egly-ouriet-les-vignes-de-vrigny.webp",
   cn:{p:0, ch:"", url:"", date:"2026-12-14", spec:"", note:"2026-12-14 实测：京东全站无 Egly-Ouriet；淘宝未登录无法核验"},
-  hk:{p:690, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-les-vignes-de-vrigny-extra-brut-1er-cru-nv-7", date:"2026-12-14", spec:"750ml · 单瓶", note:"⚠️ 当前售罄；另 thevintageclub 整箱 6×75cl HK$3,600（折单瓶 HK$600）"},
+  hk:{p:0, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-les-vignes-de-vrigny-extra-brut-1er-cru-nv-7", date:"2026-12-14", spec:"750ml · 单瓶", note:"2026-12-15 降级：当前售罄（thevintageclub 整箱 6×75cl 亦售罄），原主价 HK$690 不作香港主价。原记录保留在 hk_offers"},
   cn_offers:[],
   hk_offers:[
    {p:"HK$690", ch:"ginsbergchan.com", spec:"750ml · 单瓶", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://ginsbergchan.com/products/egly-ouriet-les-vignes-de-vrigny-extra-brut-1er-cru-nv-7", date:"2026-12-14", note:"主价；同站另有 -nv-6 同款同价"},
@@ -1510,7 +1510,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Dosage Zéro", producerType:"RM", bottleSize:750, special:"",
  image:"images/cedric-bouchard-roses-de-jeanne.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地由红樽坊代理，公开渠道无标价现货页"},
- hk:{p:1620, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard", date:"2026-12-01", spec:"750ml · 2018", note:"2018 无货 · 2026-12-13 复核：lyndhurst 仅有 VV 2023（HK$1,850），无 2018；HK$1,620 为 12-01 最后报价"},
+ hk:{p:0, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard", date:"2026-12-01", spec:"750ml · 2018", note:"2026-12-15 降级：2018 无货（2026-12-13 复核 lyndhurst 仅 VV 2023 HK$1,850，无 2018），原主价 HK$1,620 系 12-01 最后报价，不作香港主价。原记录保留在 hk_offers"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],
@@ -1535,7 +1535,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/savart-louverture.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 酒庄约 70% 产量仅在法国境内销售"},
- hk:{p:490, m:"Burgundy Cave", url:"https://burgundycave.com/products/frederic-savart-louverture-blanc-de-noirs-premier-cru-brut-nv-1-75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核：价格未变，但 burgundycave 商品页 availability=OutOfStock（售罄）；此为售罄前报价，下单前需确认补货"},
+ hk:{p:0, m:"Burgundy Cave", url:"https://burgundycave.com/products/frederic-savart-louverture-blanc-de-noirs-premier-cru-brut-nv-1-75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-15 降级：burgundycave availability=OutOfStock（售罄），原主价 HK$490 系售罄前报价，不作香港主价。原记录保留在 hk_offers"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],
@@ -1702,9 +1702,9 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  styleTags:["混酿"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/delta-deutz-brut-classic.webp",
- cn:{p:412, ch:"德而塔酒窖 · 有赞预售", url:"",urlType:"channel", date:"2026-12-02", spec:"750ml",
+ cn:{p:0, ch:"德而塔酒窖 · 有赞预售", url:"",urlType:"channel", date:"2026-12-02", spec:"750ml",
      shipCostRange:"17-36",
-     note:"首付款 ¥206（服务费 61 + 预付 145）+ 尾款约 ¥351 → 到手 ¥412；运费 ¥17–36；已下架",
+     note:"2026-12-15 降级：该商品已下架，原主价 ¥412（首付款 ¥206 + 尾款约 ¥351 到手价，运费 ¥17–36）不作内地主价。原记录保留在 cn_offers",
      presale:{platform:"德而塔酒窖",mode:"deposit",currency:"CNY",payNow:206,serviceFee:61,prepayment:145,balance:351,shipCostMin:17,shipCostMax:36,arrive:"预计 2026年10-12月到港",orderRefundable:false,prepaymentRefundable:true,refundable:false,note:"预付款付尾款后原路退回；不支持整体退款；当前已下架，可能补货"}},
  hk:{p:329, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/deutz-brut-classic-champagne-nv-1x75cl", date:"2026-12-10", spec:"750ml", note:"原无香港报价；2026-12-10 补录"},
  cn_offers:[
@@ -1725,9 +1725,9 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  styleTags:["混酿"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/delta-ruinart-r-brut.webp",
- cn:{p:485, ch:"德而塔酒窖 · 有赞预售", url:"",urlType:"channel", date:"2026-12-02", spec:"750ml",
+ cn:{p:0, ch:"德而塔酒窖 · 有赞预售", url:"",urlType:"channel", date:"2026-12-02", spec:"750ml",
      shipCostRange:"17-36",
-     note:"首付款 ¥242（服务费 72 + 预付 170）+ 尾款约 ¥413 → 到手 ¥485；运费 ¥17–36；已下架",
+     note:"2026-12-15 降级：该商品已下架，原主价 ¥485（首付款 ¥242 + 尾款约 ¥413 到手价，运费 ¥17–36）不作内地主价。原记录保留在 cn_offers",
      presale:{platform:"德而塔酒窖",mode:"deposit",currency:"CNY",payNow:242,serviceFee:72,prepayment:170,balance:413,shipCostMin:17,shipCostMax:36,arrive:"预计 2026年10-12月到港",orderRefundable:false,prepaymentRefundable:true,refundable:false,note:"预付款付尾款后原路退回；不支持整体退款；当前已下架，可能补货"}},
  hk:{p:458, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/r-de-ruinart-brut-nv-1x75cl", date:"2026-12-10", spec:"750ml", note:"原无香港报价；2026-12-10 补录"},
  cn_offers:[
