@@ -309,6 +309,13 @@ def main():
                 print("      无 git remote，跳过（配置后 daily.py 会自动推送到 Cloudflare Pages）", flush=True)
             else:
                 files = ["data.js", "history.js", os.path.basename(dpath)]
+                # 2026-12-16: 采集/历史产物也入库（原先只 add data.js/history.js/日报，
+                # 漏了这三个 → 每天要手动补）。不存在的跳过：git add 遇失配 pathspec 会整体失败。
+                for extra in ["_batch1/price_history.json",
+                              f"_batch1/_shopify_{day}.json",
+                              f"_batch1/diff_{day}.md"]:
+                    if os.path.exists(os.path.join(ROOT, extra)):
+                        files.append(extra)
                 subprocess.run(["git", "add", "--"] + files, cwd=ROOT, timeout=30)
                 # 有暂存改动才 commit，避免空提交报错
                 st = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT, timeout=30)
