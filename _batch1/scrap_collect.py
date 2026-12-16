@@ -35,6 +35,7 @@ NOT_CHAMPAGNE = re.compile(
     # 2026-12-13：新站标题常写 "6x75cl"（无空格），原 "6 x" 漏掉；
     # 加 champagne 兜底后要防"香槟杯/大瓶/礼盒"混进来（实测 Lucaris Muse Champagne 295mL 是杯具）
     r"magnum|owc|jeroboam|methuselah|salmanazar|6\s*x|12\s*x|half\s*bottle|37\.5|1\.5l|"
+    r"6支|12支|6瓶|12瓶|整箱|"
     r"3000\s*ml|3\s*l\b|gift\s*(set|box)|cabinet|glass|flute|opener|tumbler|"
     r"\b295\s*ml|piece\b|cup\b|mug\b|"
     r"meursault|montrachet|bvillaine|gevrey|chambolle|nuits|pommard|"
@@ -66,7 +67,7 @@ C_DOMAINS = [
     "cuvees.com",
 ]
 # Shopify 系 C 类站：products.json 一次拿全（实测 lyndhurstwine 250 产品/4.1s，远快于逐页）
-C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com"]
+C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com", "winecenturyhk.com"]
 
 # 已知站点级不可采（每日默认跳过，省掉 5+ 分钟无效重试；--force-c 可强制）
 C_SKIP = {
