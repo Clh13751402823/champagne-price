@@ -434,6 +434,56 @@ def collect_c_shopify(day):
             gaps.append({"channel": host, "tier": "C", "url": f"https://{host}/products.json", "reason": err})
     return out, gaps
 
+C_WOO = ["msquarewine.com"]
+
+def collect_c_woo(day):
+    """C 类里的 WooCommerce 站：/wp-json/wc/store/products 分页拿全（JSON，含 name/prices/permalink/stock）
+       2026-12-16 新增：msquarewine.com（香港香槟 106 款）。
+       实测它多数低价是断货前标价（Charles Heidsieck / Bollinger LGA / DP 2017 全售罄），
+       所以只采 is_in_stock=True 的，避免把售罄价当有效价。"""
+    out, gaps = [], []
+    MAX_PAGE = 5
+    for host in C_WOO:
+        t = time.time()
+        prods, page, err = [], 1, None
+        while page <= MAX_PAGE:
+            url = f"https://{host}/wp-json/wc/store/products?per_page=100&page={page}"
+            try:
+                code, body, via = fetch_json(url)
+                if code != 200 or not isinstance(body, list):
+                    err = f"wc/store p{page} {code} via {via}"
+                    break
+                prods.extend(body)
+                if len(body) < 100:
+                    break
+                page += 1
+            except Exception as e:
+                err = str(e)[:120]
+                break
+        if not prods:
+            gaps.append({"channel": host, "tier": "C", "url": f"https://{host}/wp-json/wc/store/products", "reason": err or "no products"})
+            print(f"  [C-W] {host}: FAIL {str(err)[:60]}", flush=True)
+            continue
+        hits = 0
+        for p in prods:
+            title = p.get("name", "")
+            if not KW.search(title) or NOT_CHAMPAGNE.search(title):
+                continue
+            if not p.get("is_in_stock", False):      # 售罄不采
+                continue
+            pr = (p.get("prices") or {}).get("price")
+            if not pr:
+                continue
+            out.append({"site": host, "title": title, "price": str(int(pr) / 100),
+                        "url": p.get("permalink", ""),
+                        "available": True, "sourceType": "product", "date": day,
+                        "note": "C类WooCommerce站 REST 一手零售（仅采有货）；整箱/大瓶见标题"})
+            hits += 1
+        print(f"  [C-W] {host}: {len(prods)} 产品/{page} 页 → 有货命中 {hits} ({time.time()-t:.0f}s)", flush=True)
+        if err:
+            gaps.append({"channel": host, "tier": "C", "url": f"https://{host}/wp-json/wc/store/products", "reason": err})
+    return out, gaps
+
 def collect_c_generic(day, urls, concurrency=4):
     """C 类非 Shopify 站：逐页 fast 模式 + 并发（AsyncStealthySession）"""
     import asyncio
@@ -477,8 +527,9 @@ def collect_c_generic(day, urls, concurrency=4):
 
 
 def collect_c(day, max_urls, force=False, include_slow=False):
-    """C 类总入口：Shopify 支（products.json 秒采）+ 通用支（并发逐页）+ 慢站串行（仅 all 档）"""
+    """C 类总入口：Shopify 支（products.json 秒采）+ WooCommerce 支（REST JSON）+ 通用支（并发逐页）+ 慢站串行（仅 all 档）"""
     out, gaps = collect_c_shopify(day)
+    o3, g3 = collect_c_woo(day)
     all_urls = [u for u in load_c_urls(max_urls) if u["host"] not in C_SHOPIFY]
     skipped = [u for u in all_urls if u["host"] in C_SKIP and not force]
     live = [u for u in all_urls if u["host"] not in C_SKIP or force]
@@ -518,7 +569,7 @@ def collect_c(day, max_urls, force=False, include_slow=False):
         except Exception as e:
             gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "reason": str(e)[:110]})
             print(f"  [C慢] {u['host']}: FAIL {str(e)[:60]}", flush=True)
-    return out + o2, gaps + g2
+    return out + o2 + o3, gaps + g2 + g3
 
 
 def main():

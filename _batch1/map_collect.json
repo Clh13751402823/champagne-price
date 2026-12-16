@@ -1,8 +1,14 @@
 {
  "_note": "采集↔data.js 卡 的固化映射。by=title 时按采集 title 精确匹配，取当天 JSON 的价格写回 hk.p/date/note。只收录口径完全一致的卡（年份/版本/瓶型对得上）；口径不符的（如 6x75cl 整箱、174ème 版、Magnum）不映射，宁可不更新也不写错。",
  "version": 1,
- "confirmed_at": "2026-12-13",
+ "confirmed_at": "2026-12-16",
  "mapping": {
+  "dom-perignon-vintage-2018": {
+   "by": "title",
+   "key": "Dom Perignon 2018",
+   "site": "msquarewine.com",
+   "reason": "2026-12-16 实测有货 HK$1,380（现价 HK$1,398，低 1.3%）；WooCommerce REST 采集，仅采有货"
+  },
   "krug-clos-dambonnay": {
    "by": "title",
    "key": "krug-clos-dambonnay",
