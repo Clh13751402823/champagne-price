@@ -576,6 +576,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {sourceType:"channel",p:"¥339", ch:"京东 单支参考价", spec:"750ml", tax:"含税", stock:"需确认", url:"https://dir.jd.com/guide/jd-geo-guide-kai-ge-huang-pai-xiang-bin-v1", date:"2026-12-01", note:"京东决策页参考价；极干型 ¥329、有码磨码版 ¥325"},
    {p:"¥305", ch:"京东 · 凯歌黄牌自营/旗舰店", spec:"750ml 单支", tax:"含税，满 ¥21 减 ¥20", stock:"有货", url:"https://item.jd.com/10100795969031.html", date:"2026-12-09", note:"券后 ¥305（到手价 ¥325，满 21 减 20）"} /* FIX: 补京东券后价 2026-12-10 */ ],
  hk_offers:[
+   {p:"HK$365", ch:"msquarewine.com", spec:"750ml · NV 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/veuve-clicquot-ponsardin-brut-nv-gift-box/", date:"2026-12-16", note:"礼盒装（非单瓶，不参与主价）"},
    {p:"HK$285", ch:"HK Online Wine Shop", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$368", ch:"HK Liquor Store", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkliquorstore.com/shop?order=name+desc&category=102", date:"2026-12-01", note:"礼盒装 HK$388；375ml HK$268"},
    {p:"HK$1,697", ch:"hkonlinewineshop.com", spec:"6×750ml 整箱", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/veuve-clicquot-yellow-label-nv-6x75cl?_pos=9&_psq=6x75cl&_psid=ce62add1f&_ss=e", date:"2026-12-13", note:"6 支整箱 HK$1,697，折 HK$282.8/瓶；与单支基本持平（-0.4%）"},
@@ -737,6 +738,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
    {sourceType:"channel",p:"¥2,898.6", ch:"京东（2026-11-11 促销记录）", spec:"750ml · 2015 礼盒", tax:"含税", stock:"促销已结束", url:"https://m.smzdm.com/p/185888717", date:"2026-12-01", note:"历史促销价，未计入最低价"}
  ],
  hk_offers:[
+   {p:"HK$2,180", ch:"msquarewine.com", spec:"750ml · 2016 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/louis-roederer-cristal-brut-2016-gift-box/", date:"2026-12-16", note:"礼盒装（2016，非本卡 2015；不参与主价）"},
    {p:"HK$2,270", ch:"Millesima Hong Kong", spec:"750ml · 2015", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/bottle-champagne.html?page=4", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$4,850", ch:"RNG Wine", spec:"750ml · 2008 Late Release", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"不同年份，单独列示不与 2015 合并"},
    {p:"HK$1,950", ch:"hkonlinewineshop.com", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl", date:"2026-12-10", note:"礼盒装；价格低于原普通版记录 HK$2,270（2026-12-01），包装状态待复核（hkonline 429 限流未核实）"},
@@ -1166,6 +1168,7 @@ variants:{other_years:[], other_editions:[], related:[]},
    {sourceType:"channel",p:"¥2,079", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml · 2014 礼盒", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", note:"常卖价 ¥2,168；自营礼盒装"}
  ],
  hk_offers:[
+   {p:"HK$1,430", ch:"msquarewine.com", spec:"750ml · 2014 Rosé 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/perrier-jouet-belle-epoque-rose-gift-box-2014/", date:"2026-12-16", note:"礼盒装（Rosé 2014，非本卡 2013 普通版；不参与主价）"},
    {p:"HK$1,891", ch:"Millesima Hong Kong", spec:"750ml · 2013 GreenBox + 2 杯", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/bottle-champagne.html?page=4", date:"2026-12-01", note:"非直达商品页"},
  {p:"HK$1,349", ch:"hkonlinewineshop.com", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl", date:"2026-12-15", note:"直达商品页；2026-12-15 复核 HK$1,349（12-10 为 1,249，已上调）"} 
  ],
@@ -1759,7 +1762,8 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  cn_offers:[
    {p:"首付款 ¥326", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥97 + 预付款 ¥229；顺丰运费约 ¥17–36", stock:"在售，库存 4 件", url:"", date:"2026-12-02", note:"尾款约 ¥555；到手价约 ¥652，含运费约 ¥669–688；预计 2026年10-12月到港"}
  ],
- hk_offers:[ {p:"HK$588", ch:"lyndhurstwine.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/perrier-jouet-blanc-de-blancs", date:"2026-12-10", note:"补 HK 空缺，2026-12-10 收录"},
+ hk_offers:[ {p:"HK$558", ch:"msquarewine.com", spec:"750ml · NV 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/perrier-jouet-blanc-de-blancs-nv-gift-box/", date:"2026-12-16", note:"礼盒装（非单瓶，不参与主价）"},
+ {p:"HK$588", ch:"lyndhurstwine.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/perrier-jouet-blanc-de-blancs", date:"2026-12-10", note:"补 HK 空缺，2026-12-10 收录"},
  {p:"HK$500", ch:"price.com.hk 聚合", spec:"750ml", tax:"按页面运费规则", stock:"见商户页", url:"https://www.price.com.hk/product.php?p=617293", date:"2026-12-10", note:"price.com.hk 聚合价，具体商户需在页内查看；价格 HK$500（2026-12-10）"} ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
