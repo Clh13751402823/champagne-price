@@ -246,9 +246,9 @@ def main():
     ap.add_argument("--max-urls", type=int, default=24)
     ap.add_argument("--force-c", action="store_true")
     ap.add_argument("--no-push", action="store_true", help="跳过自动 git push（默认有 remote 时推送）")
-    ap.add_argument("--pricecomhk", action="store_true",
-                    help="跑 price.com.hk 补采（patchright + 本机 Chrome + headless=False + persistent context，"
-                         "需 GUI，约 1 分钟/5 个 URL；默认关，见 SOP §8.11）")
+    ap.add_argument("--no-pricecomhk", action="store_true",
+                    help="跳过 price.com.hk 补采（默认开：patchright + 本机 Chrome + headless=False + "
+                         "persistent context，需 GUI，约 1 分钟/5 个 URL；见 SOP §8.11）")
     args = ap.parse_args()
     day = args.date
     label = {"ac": "A+C 并行·每日主价快档", "all": "A+B+C 全量", "A": "A 类 Shopify",
@@ -290,7 +290,7 @@ def main():
 
     # [3.5/5] price.com.hk 补采（可选）：patchright 过 Turnstile，见 SOP §8.11
     # 放在 apply_prices 之后 —— 它只改"主价来源是 price.com.hk"的 5 个卡，幂等
-    if args.pricecomhk:
+    if not args.no_pricecomhk:
         r3 = subprocess.run([sys.executable, os.path.join(HERE, "fetch_pricecomhk.py"), "--write"],
                             capture_output=True, text=True, timeout=900)
         tail3 = [x for x in r3.stdout.strip().split("\n") if x.strip()][-1:] or ["无输出"]
