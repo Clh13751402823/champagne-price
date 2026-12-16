@@ -19,6 +19,8 @@ DATA = os.path.join(ROOT, "data.js")
 MAP = os.path.join(HERE, "map_collect.json")
 
 
+GIFT = re.compile(r"gift\s*box|greenbox|禮盒|礼盒", re.I)
+
 def num(v):
     m = re.search(r"[\d,]+(?:\.\d+)?", str(v))
     return float(m.group(0).replace(",", "")) if m else None
@@ -65,6 +67,7 @@ def main():
 
     s = io.open(DATA, encoding="utf8").read()
     todo, skip = [], []
+    meta = {}                  # cid → {site, url, gift}，礼盒当主价时同步渠道/链接/规格
     for cid, spec in mapping.items():
         hits = [p for p in prods if p.get("site") == spec.get("site") and p.get("title") == spec.get("key")]
         if not hits:
@@ -85,6 +88,8 @@ def main():
         if oldp is not None and abs(oldp - newp) < 0.01:
             skip.append((cid, f"价格未变（{newp:g}）"))
             continue
+        meta[cid] = {"site": p.get("site", ""), "url": p.get("url", ""),
+                     "gift": bool(GIFT.search(p.get("title", "")))}
         todo.append((cid, span, oldp, newp, p.get("site")))
 
     if not todo:
@@ -108,6 +113,16 @@ def main():
     for cid, (hs, he), oldp, newp, site in sorted(todo, key=lambda x: -x[1][0]):
         obj = s[hs:he]
         o2 = re.sub(r"\bp:[^,]+", f"p:{int(newp) if newp == int(newp) else newp}", obj, count=1)
+        mm = meta.get(cid, {})
+        if mm.get("gift"):     # B 规则：礼盒当主价，渠道/链接/规格/备注一起换，否则数据自相矛盾
+            if mm.get("site"):
+                o2 = re.sub(r'\bm:"[^"]*"', 'm:"' + mm["site"] + '"', o2, count=1)
+            if mm.get("url"):
+                o2 = re.sub(r'\burl:"[^"]*"', 'url:"' + mm["url"] + '"', o2, count=1)
+            if not re.search(r'spec:"[^"]*礼盒', o2):
+                o2 = re.sub(r'(spec:"[^"]*)(")', r'\1（礼盒）\2', o2, count=1)
+            if "礼盒当主价" not in o2:
+                o2 = re.sub(r'(note:"[^"]*)(")', r'\1；2026-12-16 起改用礼盒装主价\2', o2, count=1)
         if re.search(r'\bdate:"[^"]*"', o2):
             o2 = re.sub(r'\bdate:"[^"]*"', f'date:"{a.date}"', o2, count=1)
         else:

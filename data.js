@@ -294,7 +294,7 @@ const D = [
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.webp",
  cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$1,398 可参考）"},
- hk:{p:1398, m:"twomoreglasses.com", url:"https://twomoreglasses.com/products/dom-perignon-2018-1x75cl", date:"2026-12-13", spec:"750ml · 2018", note:"2026-12-13 拆卡自 dom-perignon-vintage"},
+ hk:{p:1380, m:"twomoreglasses.com", url:"https://twomoreglasses.com/products/dom-perignon-2018-1x75cl", date:"2026-12-16", spec:"750ml · 2018", note:"2026-12-13 拆卡自 dom-perignon-vintage"},
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -1069,7 +1069,7 @@ variants:{other_years:[{kind:"year", label:"1997", p:2650, currency:"HKD", ch:"V
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/dom-perignon-vintage.webp",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 亿点免税 ¥3,052.37（礼盒）标注无货，¥3,385 库存待确认"},
- hk:{p:3855, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-2008.html", date:"2026-12-12", spec:"750ml · 2008", note:"2026-12-12 主价改真实最低 HK$3,855（原 4,970 为 Watson's 礼盒价，非最低）；其他年份 1999/2000/2003 见 offers"},
+ hk:{p:3850, m:"msquarewine.com", url:"https://msquarewine.com/product/dom-perignon-plenitude-p2-2008-gift-box/", date:"2026-12-16", spec:"750ml · 2008（礼盒）", note:"2026-12-12 主价改真实最低 HK$3,855（原 4,970 为 Watson's 礼盒价，非最低）；其他年份 1999/2000/2003 见 offers；2026-12-16 起改用礼盒装主价"},
  cn_offers:[
    {p:"¥3,052.37（无货）", ch:"亿点免税 billiondf（跨境保税）", spec:"750ml 礼盒 · P2", tax:"包邮包税", stock:"无货", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-01", note:"无货，不计入最低价"},
    {p:"¥3,385", ch:"亿点免税 billiondf", spec:"750ml · P2", tax:"包邮包税", stock:"库存待确认", url:"https://www.billiondf.com/brand/brand_skus?brand_id=376", date:"2026-12-01", note:"页面未明确现货，需人工确认后使用"},

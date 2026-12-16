@@ -248,6 +248,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .srcbadge{font-size:var(--fs-2xs);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.5px 6px}
 /* 礼盒装标记（2026-12-16）：spec/note 含"礼盒/Gift Box"时在价格旁加金色小标，一眼区分非单瓶 */
 .giftbadge{font-size:var(--fs-2xs);color:var(--gold);border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);border-radius:var(--r-sm);padding:0 4px;margin-left:4px}
+/* C(2026-12-16)：礼盒比主价便宜时的提示行 */
+.gift-save{font-size:var(--fs-2xs);color:var(--gold);margin-top:4px}
 /* UI: #3 9px→10px */
 .wslink{font-size:var(--fs-2xs);line-height:1.2;text-align:center;color:var(--gold);text-decoration:none;
   border-bottom:1px dotted var(--gold-dim);display:inline-flex;align-items:center;justify-content:center;
@@ -1392,6 +1394,24 @@ function priceRows(it){
   const packCn = /整箱|6×|6 x|箱/.test(it.cn.spec||"");
   const packHk = /整箱|6×|6 x|箱/.test(it.hk.spec||"");
   const mo = it.mo || { p:0, currency:"MOP" };
+  /* C(2026-12-16): 礼盒比主价便宜 ≥5% 时提示。
+     B 规则下礼盒通常已是主价，这里是防御：漏映射 / 不同版本礼盒更便宜时，让用户看得见 */
+  const giftTip = (() => {
+    const hp = it.hk && it.hk.p;
+    if(!hp) return "";
+    let best = null;
+    const cy = String(it.vintage || "");
+    for(const o of (it.hk_offers||[])){
+      const os_ = String(o.spec||"")+String(o.note||"");
+      if(!/礼盒|gift\s*box|greenbox/i.test(os_)) continue;
+      if(cy && cy !== "NV" && !os_.includes(cy)) continue;   // 年份不符（如 krug-vintage 2011 礼盒）不算更划算
+      const v = parseFloat(String(o.p||"").replace(/[^\d.]/g, ""));
+      if(v > 0 && v < hp && (!best || v < best.v)) best = { v: v, ch: o.ch };
+    }
+    if(!best || best.v >= hp * 0.95) return "";
+    return '<div class="gift-save">礼盒装更划算：' + esc(best.ch) + ' HK$' + money(best.v) +
+           '（比主价省 HK$' + money(hp - best.v) + '）</div>';
+  })();
   const moCNY = mo.p ? mo.p * FX : 0;
 
   /* 2026-12-12：多报价摘要。原来 hk_offers 只在「明细」展开里，用户以为"其他年份没显示"。
@@ -1481,7 +1501,10 @@ function priceRows(it){
     const hkDirect = isProduct(it.hk);
     const hkHref = esc(safeUrl(it.hk.url) || "#");
     const hkHost = esc(host(it.hk.url));
-    hkHTML = '<div class="'+rowCls("hk")+'"><span class="lbl">香港最低</span><span class="amt'+(primary==='hk'?' gold':'')+'">'+hkMain+(packHk?'*':'')+'</span>'+ spark(it) + /* F2-fix2: 金色指向真实最低价，不再固定内地 */
+    hkHTML = '<div class="'+rowCls("hk")+'"><span class="lbl">香港最低</span><span class="amt'+(primary==='hk'?' gold':'')+'">'+hkMain+(packHk?'*':'')+'</span>'+
+      /* C(2026-12-16): 主价本身是礼盒（B 规则下常见）时，价格旁也打"礼盒"标 */
+      (/礼盒|gift\s*box/i.test(String(it.hk.spec||""))?'<span class="giftbadge">礼盒</span>':'')+
+      spark(it) + /* F2-fix2: 金色指向真实最低价，不再固定内地 */
       (hkAlt?'<span class="conv">'+hkAlt+'</span>':'')+ expBtn("hk") +
       '<div class="pmore" id="'+pid("hk")+'">'+
         '<a class="btn sec" href="'+hkHref+'" target="_blank" rel="noopener noreferrer" aria-label="'+(hkDirect?'查看酒商':'查看来源')+'（'+hkHost+'）">'+
@@ -1490,6 +1513,7 @@ function priceRows(it){
         '<a class="btn sec" href="'+priceSearchUrl+'" target="_blank" rel="noopener noreferrer">price.com.hk 更多报价 ↗</a>'+
       '</div>'+
       offSummary(it) +
+      giftTip +
       '<div class="ch">'+esc(it.hk.m)+'</div>'+
       (it.hk.note?'<div class="dnote">'+esc(it.hk.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else {
