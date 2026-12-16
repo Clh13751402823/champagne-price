@@ -972,11 +972,12 @@ variants:{other_years:[
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-vintage.webp",
  cn:{p:1599, ch:"淘宝 · EFW世界名庄甄选", url:"https://www.baidu.com/s?wd=%E5%BA%93%E5%85%8B%E6%A1%83%E7%BA%A2%E9%A6%99%E6%A7%9F%20%E4%BB%B7%E6%A0%BC", date:"2026-12-14", spec:"750ml · 礼盒装", sourceType:"channel", note:"2026-12-14 淘宝登录态实测：礼盒装，29人付款"},
- hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"无在售价：2026-12-12 核实 Maison One 有 29ème Édition HK$2,675 但显示无货，按纪律不作在售价"},
+ hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"无单瓶在售价：Maison One HK$2,675 显示无货（2026-12-12）；msquarewine.com 有 29ème 礼盒 HK$2,380（2026-12-16，礼盒装不计入主价）"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
- hk_offers:[{p:"HK$2,675（无货）", ch:"Maison One", spec:"750ml · 29ème Édition", tax:"按页面运费规则", stock:"无货", url:"https://hk.maisonone.com/products/krug-rose-29eme-edition", date:"2026-12-12", note:"无货，不计入最低价；2026-12-12 实测 products.json"}]
+ hk_offers:[{p:"HK$2,380", ch:"msquarewine.com", spec:"750ml · 29ème 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/krug-rose-29eme-edition-gift-box/", date:"2026-12-16", note:"礼盒装（非单瓶，不参与主价）"},
+   {p:"HK$2,675（无货）", ch:"Maison One", spec:"750ml · 29ème Édition", tax:"按页面运费规则", stock:"无货", url:"https://hk.maisonone.com/products/krug-rose-29eme-edition", date:"2026-12-12", note:"无货，不计入最低价；2026-12-12 实测 products.json"}]
 },
 {
  id:"krug-collection", group:"B", tier:"", status:"ok",
@@ -1077,6 +1078,7 @@ variants:{other_years:[{kind:"year", label:"1997", p:2650, currency:"HKD", ch:"V
    {p:"HK$3,855", ch:"Millesima Hong Kong", spec:"750ml · 2008", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-2008.html", date:"2026-12-01", note:"2008 礼盒装 HK$3,939；2000 年 HK$4,432"},
    {p:"HK$3,880", ch:"RNG Wine", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"原价 HK$4,380，现价 HK$3,880"},
    {p:"HK$4,080", ch:"Burgundy Cave", spec:"750ml · 2008 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/dom-perignon-p2-plenitude-brut-gift-box-2008-1-75cl", date:"2026-12-09", note:"2008 礼盒装，补空缺；直达商品页 "},
+   {p:"HK$3,850", ch:"msquarewine.com", spec:"750ml · 2008 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/dom-perignon-plenitude-p2-2008-gift-box/", date:"2026-12-16", note:"礼盒装（非单瓶，不参与主价）"},
    {p:"HK$3,710", ch:"Vintage Grand Cru", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2008", date:"2026-12-12", note:"渠道参考价（B 类）"}
   ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},

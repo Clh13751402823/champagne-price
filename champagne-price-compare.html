@@ -246,6 +246,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .wsrow .lbl{font-size:var(--fs-2xs);letter-spacing:.4px}
 /* UI: #3 中文小字下限 9px→10.5px，避免移动端笔画粘连 */
 .srcbadge{font-size:var(--fs-2xs);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.5px 6px}
+/* 礼盒装标记（2026-12-16）：spec/note 含"礼盒/Gift Box"时在价格旁加金色小标，一眼区分非单瓶 */
+.giftbadge{font-size:var(--fs-2xs);color:var(--gold);border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);border-radius:var(--r-sm);padding:0 4px;margin-left:4px}
 /* UI: #3 9px→10px */
 .wslink{font-size:var(--fs-2xs);line-height:1.2;text-align:center;color:var(--gold);text-decoration:none;
   border-bottom:1px dotted var(--gold-dim);display:inline-flex;align-items:center;justify-content:center;
@@ -1546,8 +1548,9 @@ function buyWarnHTML(it){
 function offerHTML(o, kind){
   /* 徽标文案统一走顶层 SRC_TXT（2026-12-15） */
   const srcTxt = SRC_TXT[o.sourceType] || "";
+  const isGift = /礼盒|gift\s*box|greenbox|禮盒/i.test(String(o.spec||"")+String(o.note||""));
   return '<div class="offer"><div class="ol1"><span class="op">'+esc(o.p)+'</span><span class="os">'+esc(o.spec)+'</span>'+
-    (srcTxt?'<span class="srcbadge">'+srcTxt+'</span>':'')+'</div>'+
+    (isGift?'<span class="giftbadge">礼盒</span>':'')+(srcTxt?'<span class="srcbadge">'+srcTxt+'</span>':'')+'</div>'+
     '<div class="om">'+esc(o.ch)+'</div>'+
     '<div class="on">税费/运费：'+esc(o.tax)+' ｜ 库存：'+esc(o.stock)+' ｜ 查询：'+esc(o.date)+'</div>'+
     (o.note?'<div class="on">备注：'+esc(o.note)+'</div>':'')+

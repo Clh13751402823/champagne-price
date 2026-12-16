@@ -435,6 +435,9 @@ def collect_c_shopify(day):
     return out, gaps
 
 C_WOO = ["msquarewine.com"]
+# 礼盒装：放行并标注（2026-12-16 用户要求）。整箱 6/12 瓶仍排除（规格不同，不能当单瓶价）
+GIFT_RE = re.compile(r"gift\s*(set|box)|greenbox|禮盒|礼盒", re.I)
+CASE_RE = re.compile(r"\b(6|12)\s*bottles?\b", re.I)
 
 def collect_c_woo(day):
     """C 类里的 WooCommerce 站：/wp-json/wc/store/products 分页拿全（JSON，含 name/prices/permalink/stock）
@@ -467,7 +470,12 @@ def collect_c_woo(day):
         hits = 0
         for p in prods:
             title = p.get("name", "")
-            if not KW.search(title) or NOT_CHAMPAGNE.search(title):
+            if not KW.search(title):
+                continue
+            if CASE_RE.search(title):               # 整箱 6/12 瓶仍排除
+                continue
+            is_gift = bool(GIFT_RE.search(title))
+            if not is_gift and NOT_CHAMPAGNE.search(title):
                 continue
             if not p.get("is_in_stock", False):      # 售罄不采
                 continue
@@ -477,7 +485,9 @@ def collect_c_woo(day):
             out.append({"site": host, "title": title, "price": str(int(pr) / 100),
                         "url": p.get("permalink", ""),
                         "available": True, "sourceType": "product", "date": day,
-                        "note": "C类WooCommerce站 REST 一手零售（仅采有货）；整箱/大瓶见标题"})
+                        "isGift": is_gift,
+                        "note": ("C类WooCommerce站 REST 一手零售；礼盒装（非单瓶，不参与主价）" if is_gift
+                                 else "C类WooCommerce站 REST 一手零售（仅采有货）；整箱/大瓶见标题")})
             hits += 1
         print(f"  [C-W] {host}: {len(prods)} 产品/{page} 页 → 有货命中 {hits} ({time.time()-t:.0f}s)", flush=True)
         if err:
