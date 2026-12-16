@@ -17,6 +17,9 @@ cases = [
     # ⑤ JSON-LD 价格异常（<100）应降级到兜底
     ('<script type="application/ld+json">{"@type":"Product","price":0}</script> HK$3,280.00 HK$3,280.00',
      "HK$3,280.00", "regex"),
+    # ⑥ ProductGroup + hasVariant（Millesima 242 变体结构）：价在 hasVariant[].offers
+    ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProductGroup","name":"Collection 242","hasVariant":[{"@type":"Product","name":"Collection 242 - Mathus","offers":{"@type":"Offer","price":5462,"priceCurrency":"HKD"}}]}</script>',
+     "HK$5,462.00", "json-ld"),
 ]
 
 ok = 0

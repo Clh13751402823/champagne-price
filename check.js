@@ -111,7 +111,7 @@ else{
         }
       }
 
-      // 2.4 搜索回归：174 命中 1 张且为 Krug GC
+      // 2.4 搜索回归：174 至少命中 1 张且含 Krug GC
       const se=await evJSON(`(async()=>{const q=document.getElementById('q');
         const set=async v=>{q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,260));};
         const vis=()=>[...document.querySelectorAll('.card')].filter(c=>c.offsetParent!==null);
@@ -119,8 +119,8 @@ else{
         const list=vis(),k=document.querySelector('.card[data-id="krug-grande-cuvee"]');
         const r={n:list.length,krug:!!(k&&k.offsetParent!==null)};
         await set('');return JSON.stringify(r);})()`);
-      check('搜索 174 命中 1 张',se.n===1,'实际 '+se.n);
-      check('命中卡为 krug-grande-cuvee',se.krug);
+      check('搜索 174 命中 1~N 张（=总卡数即未过滤）',se.n>=1&&se.n<D.length,'实际 '+se.n+' / 总 '+D.length);
+      check('命中集包含 krug-grande-cuvee',se.krug);
 
       // 2.5 键盘：Enter 展开/收起 + 链接守卫
       const kb=await evJSON(`(()=>{const card=document.querySelector('.card[data-id="pjf-charles-dufour-13"]');

@@ -113,7 +113,11 @@ def main():
         else:
             o2 = o2[:-1] + f', date:"{a.date}"}}'
         s = s[:hs] + o2 + s[he:]
-    io.open(DATA, "w", encoding="utf8").write(s)
+    # 原子写：先写临时文件再 os.replace，防止写一半崩溃留下半截 data.js
+    tmp = DATA + ".tmp"
+    with io.open(tmp, "w", encoding="utf8") as _f:
+        _f.write(s)
+    os.replace(tmp, DATA)
     print(f"\n已写入 {len(todo)} 处 → data.js")
     for cid, why in skip:
         print(f"  跳过 {cid}: {why}")

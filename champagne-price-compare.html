@@ -39,7 +39,7 @@
    本页品牌单暗色、未跟随系统 light appearance——记为 Low / 接受偏差；未提供 app 内外观开关
    （同页 "Avoid offering an app-specific appearance setting." 已满足），不新增 light 主题 */
 :root{
-  --bg:#0f1115; --bg2:#141821; --card:#171b24; --card2:#1c212c;
+  --bg:#0f1115; --card:#171b24; --card2:#1c212c;
   --line:#313846; --txt:#e9e7e3; --muted:#98a1b0; --dim:#8b95a6;
   /* UI: #1 --dim #6f7889→#828c9e，card2 背景上 3.62:1→4.75:1，bg/card/card2 三档全部 ≥4.5:1 */
   --gold:#d9b46a; --gold-dim:#8a7343; --red:#e07a6f; /* M-9: --green 死变量(0引用)已移除 */
@@ -92,7 +92,7 @@ header{
 
 .search-wrap{position:relative;margin-top:9px}
 .search-wrap input{
-  width:100%;padding:10px 34px 10px 34px;border-radius:10px;min-height:44px;
+  width:100%;padding:10px 34px 10px 34px;border-radius:var(--r-md);min-height:44px;
   background:var(--card);border:1px solid var(--line);color:var(--txt);
   font-size:16px; /* P1: 移除 outline:none，焦点环由分组规则 #q:focus-visible 提供 (2026-12-10) */
 }
@@ -105,7 +105,7 @@ header{
 .chips::-webkit-scrollbar{display:none}
 .chip{
   position:relative;flex:0 0 auto;border:1px solid var(--line);background:var(--card);
-  color:var(--muted);font-size:12.5px;padding:6px 11px;border-radius:999px;
+  color:var(--muted);font-size:12.5px;padding:6px 11px;border-radius:var(--r-pill);
   cursor:pointer;white-space:nowrap;transition:.15s;
 }
 .chip::after{content:"";position:absolute;inset:-6px;border-radius:inherit}
@@ -123,18 +123,18 @@ header{
 .fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex:1 1 auto;min-width:0;padding-bottom:2px}
 .fchips::-webkit-scrollbar{display:none}
 .facets .chip{font-size:var(--fs-2xs);padding:5px 9px}
-.fclear{border:1px solid var(--line);background:none;color:var(--gold);border-radius:999px;font-size:var(--fs-2xs);padding:5px 10px;cursor:pointer;flex:0 0 auto}
+.fclear{border:1px solid var(--line);background:none;color:var(--gold);border-radius:var(--r-pill);font-size:var(--fs-2xs);padding:5px 10px;cursor:pointer;flex:0 0 auto}
 .fclear:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
 
 .hd-ctrls{display:flex;gap:8px;align-items:center;padding:8px 0 10px;flex-wrap:wrap}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .seg button{
   border:0;background:none;color:var(--muted);font-size:12.5px;padding:7px 11px;cursor:pointer;
 }
 .seg button.on{background:rgba(217,180,106,.16);color:var(--gold)}
 select{
   background:var(--card);border:1px solid var(--line);color:var(--muted);
-  border-radius:10px;padding:7px 9px;font-size:12.5px;outline:none;max-width:190px;
+  border-radius:var(--r-md);padding:7px 9px;font-size:12.5px;outline:none;max-width:190px;
 }
 /* M-2: 价差视图下 #sort 禁用需明显置灰，避免用户误以为可用（读屏已播报 disabled，此处补视觉） */
 select:disabled{opacity:.5;color:var(--dim);cursor:not-allowed;border-color:var(--line)}
@@ -143,7 +143,7 @@ select:disabled{opacity:.5;color:var(--dim);cursor:not-allowed;border-color:var(
    display 交给 [hidden]，此处不设 display，避免覆盖 UA 的 [hidden]{display:none} */
 .sort-note{font-size:var(--fs-2xs);color:var(--dim);margin-left:6px}
 /* B1: 移动端筛选折叠开关与面板——默认 display:none，仅 ≤719px 启用（桌面现状不变） */
-.filter-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:9px 0 0;padding:0 14px;border-radius:999px;border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);color:var(--gold);font-size:12.5px;font-weight:600;cursor:pointer}
+.filter-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:9px 0 0;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);color:var(--gold);font-size:12.5px;font-weight:600;cursor:pointer}
 .filter-toggle:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
 .filter-panel{overflow:hidden;max-height:2000px;transition:max-height .2s ease}
 header.folded .filter-panel{max-height:0;visibility:hidden}
@@ -161,7 +161,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
    .pill 价差 signature、.defect-badge 瑕疵药丸形属独立语义档，不动 */
 .group-head h2 .tag{
   font-size:var(--fs-2xs);color:var(--gold);background:rgba(217,180,106,.13);
-  border:1px solid var(--gold-dim);border-radius:6px;padding:1.5px 6px;font-weight:500;letter-spacing:.5px;
+  border:1px solid var(--gold-dim);border-radius:var(--r-sm);padding:1.5px 6px;font-weight:500;letter-spacing:.5px;
 }
 .group-head p{margin:5px 0 0;font-size:var(--fs-2xs);color:var(--dim);line-height:1.5}
 
@@ -190,7 +190,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .thumbwrap{flex:0 0 84px;width:84px;min-width:0;display:flex;flex-direction:column;gap:4px}
 .thumb{
   /* FIX: P1-2 高度 105→120，竖长瓶有更多空间；.card-main 本就是 align-items:flex-start，对齐不受影响 */
-  flex:none;width:84px;height:120px;border-radius:10px;overflow:hidden;
+  flex:none;width:84px;height:120px;border-radius:var(--r-md);overflow:hidden;
   background:var(--card2);border:1px solid var(--line);
 }
 /* FIX: P1-2 cover→contain + 4px 内边距，保留整瓶不裁头尾（全局 border-box，padding 不撑破容器） */
@@ -199,7 +199,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .name-cn{font-size:14.5px;font-weight:600;line-height:1.35;margin:0}
 .name-en{font-size:var(--fs-2xs);color:var(--dim);margin:2px 0 0;word-break:break-word}
 .badges{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
-.badge{font-size:var(--fs-2xs);padding:1.5px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted);letter-spacing:.3px}
+.badge{font-size:var(--fs-2xs);padding:1.5px 6px;border-radius:var(--r-sm);border:1px solid var(--line);color:var(--muted);letter-spacing:.3px}
 /* F2-fix2: badge 非交互文本金色收敛（color.md›Best practices："using the same or similar color to stylize noninteractive text is confusing"；liquid-glass.md›Review checklist item 4 品牌色留给主操作与状态；边框/底色保留金色识别，仅降文字） */
 .badge.v{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.1)}
 /* UI: #6附 badge.none 加极淡底色确保"数据不足"状态可见（审计：1711/1728 行同条件渲染，dim 卡必挂此 badge；文字用 muted 保证新底色上 5.9:1） */
@@ -210,7 +210,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .prow{
   display:flex;flex-wrap:wrap;align-items:center;gap:5px;
   font-size:12.5px;line-height:1.45;overflow-wrap:anywhere;min-width:0;
-  background:var(--card2);border-radius:10px;padding:6px 8px;border:1px solid transparent;
+  background:var(--card2);border-radius:var(--r-md);padding:6px 8px;border:1px solid transparent;
 }
 /* UI: #7 三地色条 2px→3px，增强扫视区分（不动布局） */
 .prow.cn{border-left:3px solid #6f8fbf}
@@ -228,10 +228,10 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .prow .na{color:var(--dim);font-size:12px}
 /* ASTRA: WS 均价行（弱于三地报价） */
 .wsrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--fs-2xs);color:var(--dim);
-  background:rgba(255,255,255,.02);border:1px dashed var(--line);border-radius:10px;padding:6px 8px;margin-top:2px}
+  background:rgba(255,255,255,.02);border:1px dashed var(--line);border-radius:var(--r-md);padding:6px 8px;margin-top:2px}
 .wsrow .lbl{font-size:var(--fs-2xs);letter-spacing:.4px}
 /* UI: #3 中文小字下限 9px→10.5px，避免移动端笔画粘连 */
-.srcbadge{font-size:var(--fs-2xs);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1.5px 6px}
+.srcbadge{font-size:var(--fs-2xs);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.5px 6px}
 /* UI: #3 9px→10px */
 .wslink{font-size:var(--fs-2xs);line-height:1.2;text-align:center;color:var(--gold);text-decoration:none;
   border-bottom:1px dotted var(--gold-dim);display:inline-flex;align-items:center;justify-content:center;
@@ -240,7 +240,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 /* 2026-12-13: 版本价格条带（Krug GC 161-174ème 这类多版本 NV，11 个版本塞一张表太占空间） */
 .vstrip{display:flex;align-items:flex-end;gap:4px;height:92px;margin:10px 0 2px;padding:0 2px 4px;overflow-x:auto;overflow-y:hidden}
 .vstrip-col{flex:0 0 28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.vstrip-bar{width:100%;max-width:36px;border-radius:6px 3px 0 0;background:#9aa8bd;opacity:.55}
+.vstrip-bar{width:100%;max-width:36px;border-radius:var(--r-sm) 3px 0 0;background:#9aa8bd;opacity:.55}
 .vstrip-col.main .vstrip-bar{background:#c9a227;opacity:1}
 /* 收藏级老版（>¥2,000）：不同色，避免与现售版混读 */
 .vstrip-col.collect .vstrip-bar{background:#c47052;opacity:.75}
@@ -292,7 +292,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .prow.mo{border-left:3px solid #8f9fbf}
 .pmore{display:flex;flex-wrap:wrap;align-items:center;gap:5px;flex:1 1 100%;min-width:0}
 .pexp{display:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
-  font-size:var(--fs-2xs);padding:3px 8px;border-radius:6px;cursor:pointer;margin-left:auto;min-height:24px;min-width:44px;box-sizing:border-box}
+  font-size:var(--fs-2xs);padding:3px 8px;border-radius:var(--r-sm);cursor:pointer;margin-left:auto;min-height:24px;min-width:44px;box-sizing:border-box}
 .prow .btn:focus-visible,.pexp:focus-visible{outline:2px solid var(--gold-dim);outline-offset:2px}
 /* 窄屏：只展开最低价地区，其余折叠成摘要行 */
 @media(max-width:1079px){
@@ -320,7 +320,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .btn{
   display:inline-flex;align-items:center;gap:3px;
   background:rgba(217,180,106,.12);border:1px solid var(--gold-dim);color:var(--gold);
-  font-size:var(--fs-2xs);padding:3px 8px;border-radius:6px;text-decoration:none;white-space:nowrap;
+  font-size:var(--fs-2xs);padding:3px 8px;border-radius:var(--r-sm);text-decoration:none;white-space:nowrap;
 }
 .btn:hover{background:rgba(217,180,106,.2)}
 .btn.sec{color:var(--muted);border-color:var(--line);background:rgba(255,255,255,.03)}
@@ -342,7 +342,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
   margin-top:8px;font-size:var(--fs-2xs);color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
 }
 .diff .pill{
-  font-size:var(--fs-2xs);padding:2px 7px;border-radius:6px;border:1px solid var(--line);
+  font-size:var(--fs-2xs);padding:2px 7px;border-radius:var(--r-sm);border:1px solid var(--line);
 }
 .pill.cheap{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.1)}
 .pill.cheap,.pill.near{font-size:13px;padding:3px 7px;border-left:3px solid var(--gold)}
@@ -362,7 +362,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .details h4.hk{color:#c9907f}
 .details h4.mo{color:#8f9fbf}
 .offer{
-  border:1px solid var(--line);border-radius:10px;padding:8px 9px;margin-bottom:7px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r-md);padding:8px 9px;margin-bottom:7px;background:var(--card);
 }
 .offer .ol1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .offer .op{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
@@ -373,7 +373,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .notes{font-size:var(--fs-2xs);color:var(--dim);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.5}
 
 /* ---------- table ---------- */
-.table-wrap{overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.table-wrap{overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
 table{border-collapse:collapse;min-width:1120px;width:100%;font-size:var(--fs-2xs)}
 th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--card2);color:var(--muted);font-weight:600;font-size:var(--fs-2xs);position:sticky;top:0;z-index:2;white-space:nowrap}
@@ -417,7 +417,7 @@ footer a{color:var(--gold);text-decoration:none}
 .badge.dz{color:var(--gold);border-color:var(--gold-dim);background:rgba(217,180,106,.08);font-weight:600}
 .badge.ag{color:var(--muted);border-color:var(--line);background:rgba(111,120,137,.10);font-variant-numeric:tabular-nums}
 /* 可访问性：键盘焦点 */
-.card-main:focus-visible{outline:2px solid var(--gold-dim);outline-offset:-3px;border-radius:10px}
+.card-main:focus-visible{outline:2px solid var(--gold-dim);outline-offset:-3px;border-radius:var(--r-md)}
 /* HIG: A5 品牌焦点环统一——WCAG 2.4.7；focus-and-selection.md›Best practices："In general, use a focus ring for a text or search field…"（macOS 语境转译到 Web 键盘导航）。
    （.btn/.pexp/.fclear/.wslink/.card-main 原已覆盖，此处补齐其余可交互元素） */
 .chip:focus-visible,.seg button:focus-visible,select:focus-visible,.clr:focus-visible,
@@ -428,9 +428,9 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 /* 价差区补充说明行 */
 /* M-4: flex:1 1 100% 独占行的说明文字默认 min-width:auto，按不可断内容撑破 105px 窄列；
    min-width:0 + anywhere 允许收缩换行（pmore/.ch 同层已修，dnote 是最后一处漏网） */
-.scope-note{margin:10px 0 0;padding:9px 12px;border-left:3px solid var(--gold);background:rgba(217,180,106,.07);font-size:var(--fs-2xs);line-height:1.65;color:var(--dim);border-radius:6px}
+.scope-note{margin:10px 0 0;padding:9px 12px;border-left:3px solid var(--gold);background:rgba(217,180,106,.07);font-size:var(--fs-2xs);line-height:1.65;color:var(--dim);border-radius:var(--r-sm)}
 .scope-note b{color:var(--gold);font-weight:600}
-.scope-btn{margin-top:6px;padding:3px 10px;font-size:var(--fs-2xs);background:transparent;border:1px solid var(--gold-dim);color:var(--gold);border-radius:999px;cursor:pointer}
+.scope-btn{margin-top:6px;padding:3px 10px;font-size:var(--fs-2xs);background:transparent;border:1px solid var(--gold-dim);color:var(--gold);border-radius:var(--r-pill);cursor:pointer}
 .scope-btn:hover{background:rgba(217,180,106,.12)}
 .dnote{flex:1 1 100%;min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:var(--fs-2xs);color:var(--dim);line-height:1.45;margin-top:2px}
 /* 2026-12-14 P1：长 note 折叠（默认 3 行，点击展开）。只在 JS 判定 >80 字时加 .long，短 note 不受影响 */
@@ -441,7 +441,7 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 /* 梯队说明 & 价差视图提示 */
 .tnote{font-size:var(--fs-2xs);color:var(--dim);line-height:1.5;margin:-2px 0 9px;padding-left:11px}
 .gapnote{font-size:var(--fs-2xs);color:var(--muted);background:rgba(217,180,106,.07);border:1px solid var(--gold-dim);
-  border-radius:10px;padding:8px 10px;margin:14px 0 4px;line-height:1.5}
+  border-radius:var(--r-md);padding:8px 10px;margin:14px 0 4px;line-height:1.5}
 /* 回到顶部 */
 #toTop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;
   display:none;align-items:center;justify-content:center;background:var(--card);color:var(--gold);
@@ -509,7 +509,7 @@ footer .fnote{margin:0}
   .seg button{ padding:9px 12px; }
 }
 /* E 区：其他平台预售参考 */
-.ext-presale{margin:26px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.ext-presale{margin:26px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);overflow:hidden}
 .ext-presale summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:650;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px;min-height:24px}
 .var-defect>summary{min-height:24px} /* F2: 金色收敛——对齐 footer summary 的 muted+＋/－ 模式；color.md›Best practices（同 hd-meta b 引文） */
 .ext-presale summary::-webkit-details-marker{display:none}
@@ -518,7 +518,7 @@ footer .fnote{margin:0}
 .ext-presale[open] summary{border-bottom:1px solid var(--line)}
 .ext-presale .ep-body{padding:12px 14px}
 .ext-presale .ep-note{font-size:var(--fs-2xs);color:var(--dim);line-height:1.6;margin:0 0 10px}
-.ext-presale .ep-item{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;background:var(--card2)}
+.ext-presale .ep-item{border:1px solid var(--line);border-radius:var(--r-md);padding:9px 10px;margin-bottom:8px;background:var(--card2)}
 .ext-presale .ep-item:last-child{margin-bottom:0}
 .ext-presale .ep-name{font-size:12.5px;font-weight:650;color:var(--txt)}
 .ext-presale .ep-meta{font-size:var(--fs-2xs);color:var(--muted);margin-top:3px;line-height:1.5}
@@ -1477,9 +1477,7 @@ function priceRows(it){
       (ws.date?'<span>· '+esc(ws.date)+'</span>':'')+'</div>'
     : '';
 
-  /* ASTRA: ≥1080px 按有报价地区数动态 1/2/3 列 */
-  const cols = [it.cn.p, it.hk.p].filter(Boolean).length || 1;
-  return '<div class="prices" style="--price-cols:'+cols+'">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>'+freshHTML(it)+buyWarnHTML(it);
+  return '<div class="prices">'+cnHTML+hkHTML+moHTML+wsHTML+'</div>'+freshHTML(it)+buyWarnHTML(it);
 }
 
 /* 2026-12-14: 已过峰值款在价格旁明确劝阻饮用购买。
