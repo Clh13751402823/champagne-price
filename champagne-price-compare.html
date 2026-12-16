@@ -817,8 +817,17 @@ const FILTERS = [
   /* 2026-12-13：瑕疵款筛选。11 个香港站扫完只有 1 条真香槟瑕疵（Selosse Imperfect Label），
      零售端几乎没有，所以做成筛选 chip 而不是独立栏目（1 条数据的栏目像 bug） */
   {k:"gift", t:"礼盒装"},   /* P2(2026-12-16)：送礼场景找礼盒 */
+  {k:"instock", t:"只看有货"},   /* P3(2026-12-16)：排除无货/下架 */
   {k:"defect", t:"瑕疵款"},
   {k:"gap", t:"价差最大"}
+];
+
+/* P4(2026-12-16)：主筛选栏的 4 档价格（比 facets 的 5 档粗，适合快速浏览） */
+const PRICE_CHIPS = [
+  {k:"p:0-500", t:"入门 ≤¥500", min:0, max:500},
+  {k:"p:500-1500", t:"中端 ¥500–1,500", min:500, max:1500},
+  {k:"p:1500-5000", t:"高端 ¥1,500–5,000", min:1500, max:5000},
+  {k:"p:5000+", t:"顶奢 ¥5,000+", min:5000, max:Infinity}
 ];
 
 let state = {
@@ -834,6 +843,15 @@ const hasGift = it => {
   if(/礼盒|gift\s*box|greenbox/i.test(String((it.hk && it.hk.spec) || ""))) return true;
   return (it.hk_offers || []).some(o =>
     /礼盒|gift\s*box|greenbox/i.test(String(o.spec || "") + String(o.note || "")));
+};
+/* P3(2026-12-16)：只看有货 —— 任一侧有 stock:"有货"，或主价有价且 note 不含"无货/下架" */
+const hasStock = it => {
+  const ok = o => /有货|InStock|现货/i.test(String(o.stock || ""));
+  if((it.hk_offers || []).some(ok) || (it.cn_offers || []).some(ok)) return true;
+  const bad = /无货|已下架|停售|市面无货|No Longer/i;
+  if(it.hk && it.hk.p > 0 && !bad.test(String(it.hk.note || ""))) return true;
+  if(it.cn && it.cn.p > 0 && !bad.test(String(it.cn.note || ""))) return true;
+  return false;
 };
 
 /* 收藏（localStorage 持久，只存 id 列表；不参与比价口径、不上传） */
@@ -1906,6 +1924,13 @@ function match(it){
   if((f==="A"||f==="B1"||f==="B2"||f==="C") && it.group!==f) return false;
   if(f==="presale" && !isPresale(it)) return false;
   if(f==="gift" && !hasGift(it)) return false;
+  if(f==="instock" && !hasStock(it)) return false;
+  if(f.startsWith("p:")){
+    const band = PRICE_CHIPS.find(b => b.k === f);
+    const p = priceCNYForFilter(it);
+    if(!band || !p) return false;
+    if(p < band.min || p >= band.max) return false;
+  }
   /* 2026-12-13：瑕疵款——卡级 defect 或 variants 里有 defect 条目都算 */
   if(f==="defect"){
     const V = it.variants || {};
@@ -2153,7 +2178,7 @@ function render(){
 
 /* ---------- events ---------- */
 const chipsBox = document.getElementById("chips");
-FILTERS.forEach(f=>{
+[...FILTERS, ...PRICE_CHIPS].forEach(f=>{
   const b = document.createElement("button");
   b.type = "button";
   b.className = "chip" + (f.k==="all"?" on":"");
