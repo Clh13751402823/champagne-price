@@ -545,7 +545,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-grand-brut.webp",
  cn:{sourceType:"channel",p:315.84, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东登录态实测：自营 750ml，新人价 ¥369"},
- hk:{p:295, m:"Open Bottle", url:"https://openbottle.com.hk/products/perrier-jouet-grand-brut-nv", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测 HK$295（openbottle.com.hk 直达商品页）｜历史：原 HK$318（HK Online Wine Shop，列表页）"},
+ hk:{p:296, m:"Open Bottle", url:"https://openbottle.com.hk/products/perrier-jouet-grand-brut-nv", date:"2026-12-16", spec:"750ml", note:"2026-12-13 实测 HK$295（openbottle.com.hk 直达商品页）｜历史：原 HK$318（HK Online Wine Shop，列表页）"},
  cn_offers:[
    {sourceType:"channel",p:"¥324.8 /瓶", ch:"京东全球购 · 香槟及起泡酒自营旗舰店", spec:"6×750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"整箱价 ¥1,949，非单瓶；平台搜索页为来源页"},
    {sourceType:"channel",p:"¥339", ch:"京东 单支参考价", spec:"750ml", tax:"含税", stock:"需确认", url:"https://dir.jd.com/guide/jd-geo-guide-ya-ke-bin-sai-si-xiang-bin-v1", date:"2026-12-01", note:"京东消费决策页标注参考价，非实时报价"}
@@ -2020,7 +2020,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-13", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$479 可参考）"},
- hk:{p:480, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-grand-vintage-2012", date:"2026-12-15", spec:"750ml", note:"2026-12-13 实测；年份款"},
+ hk:{p:481, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-grand-vintage-2012", date:"2026-12-16", spec:"750ml", note:"2026-12-13 实测；年份款"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-13", note:"内地无一手零售"}],
  hk_offers:[{p:"HK$479", ch:"Open Bottle", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://openbottle.com.hk/products/moet-chandon-grand-vintage-2012", date:"2026-12-13", note:"2026-12-13 实测；年份款"}],
  variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
