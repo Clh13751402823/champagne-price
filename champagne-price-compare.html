@@ -816,6 +816,7 @@ const FILTERS = [
   {k:"C", t:"小农香槟"},
   /* 2026-12-13：瑕疵款筛选。11 个香港站扫完只有 1 条真香槟瑕疵（Selosse Imperfect Label），
      零售端几乎没有，所以做成筛选 chip 而不是独立栏目（1 条数据的栏目像 bug） */
+  {k:"gift", t:"礼盒装"},   /* P2(2026-12-16)：送礼场景找礼盒 */
   {k:"defect", t:"瑕疵款"},
   {k:"gap", t:"价差最大"}
 ];
@@ -828,6 +829,12 @@ let state = {
 /* P0(2026-12-16)：原 D 组是"有内地预售渠道"的渠道属性，和 A/B/C（酒款档次）不同维度。
    拆分后 group 只放 A/B/C，预售用 isPresale(it) 判断（cn.presale 存在即算）。 */
 const isPresale = it => !!(it.cn && it.cn.presale);
+/* P2(2026-12-16)：礼盒装筛选。主价 spec 或任一 hk_offer 的 spec/note 含"礼盒/Gift Box"即算 */
+const hasGift = it => {
+  if(/礼盒|gift\s*box|greenbox/i.test(String((it.hk && it.hk.spec) || ""))) return true;
+  return (it.hk_offers || []).some(o =>
+    /礼盒|gift\s*box|greenbox/i.test(String(o.spec || "") + String(o.note || "")));
+};
 
 /* 收藏（localStorage 持久，只存 id 列表；不参与比价口径、不上传） */
 const FAV_KEY = "champagne_fav_v1";
@@ -1898,6 +1905,7 @@ function match(it){
   if(f==="cmp" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if((f==="A"||f==="B1"||f==="B2"||f==="C") && it.group!==f) return false;
   if(f==="presale" && !isPresale(it)) return false;
+  if(f==="gift" && !hasGift(it)) return false;
   /* 2026-12-13：瑕疵款——卡级 defect 或 variants 里有 defect 条目都算 */
   if(f==="defect"){
     const V = it.variants || {};
