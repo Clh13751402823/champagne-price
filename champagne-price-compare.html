@@ -805,7 +805,7 @@ const FILTERS = [
   {k:"all", t:"全部"},
   /* 2026-12-14 P0：可比价（两地都有报价且年份一致）。此前该能力混在"价差最大"里，语义不清 */
   {k:"cmp", t:"可比价"},
-  {k:"D", t:"平台预售"},
+  {k:"presale", t:"平台预售"},
   {k:"A", t:"大厂标准"},
   {k:"B", t:"大厂顶级"},
   {k:"C", t:"小农香槟"},
@@ -819,6 +819,10 @@ let state = {
   f:"all", q:"", scope:"", sort:"default", view:"card", cur:"CNY", fav:false,
   facets:{ styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"" }
 };
+
+/* P0(2026-12-16)：原 D 组是"有内地预售渠道"的渠道属性，和 A/B/C（酒款档次）不同维度。
+   拆分后 group 只放 A/B/C，预售用 isPresale(it) 判断（cn.presale 存在即算）。 */
+const isPresale = it => !!(it.cn && it.cn.presale);
 
 /* 收藏（localStorage 持久，只存 id 列表；不参与比价口径、不上传） */
 const FAV_KEY = "champagne_fav_v1";
@@ -988,7 +992,7 @@ const REGION_KEYS = [
 
 /* 价格区间统一按 CNY 基准价计算，切换显示币种不影响筛选结果 */
 function priceCNYForFilter(it){
-  if(it.group === "D") return it.cn.p || 0;
+  if(isPresale(it)) return it.cn.p || 0;
   if(it.cn.p) return it.cn.p;
   if(it.hk.p) return it.hk.p * FX;
   return 0;
@@ -1166,8 +1170,8 @@ function dateAge(d){
 /* 价差说明：百分比与币种无关；绝对差额按当前显示币种输出，避免 HKD 模式下仍标“¥” */
 function diffHTML(it){
   /* D 组放在年份判断之前：D 组单项无香港报价，若先走 vintageMismatch 会显示“香港未标年份”，
-     掩盖“预售 · 首付款制”这一更重要的口径说明。此处只影响 group==="D"。 */
-  if(it.group === "D"){
+     掩盖“预售 · 首付款制”这一更重要的口径说明。此处只影响 isPresale 的款。 */
+  if(isPresale(it)){
     const ps = it.cn.presale || {};
     const MODE_CN = {deposit:"首付款制", full:"全款预付", "tax-opt":"未税/完税"};
     const modeTxt = MODE_CN[ps.mode] || "预售";
@@ -1517,7 +1521,7 @@ function priceRows(it){
       '<div class="ch">'+esc(it.hk.m)+'</div>'+
       (it.hk.note?'<div class="dnote">'+esc(it.hk.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else {
-    if(it.group === "D"){
+    if(isPresale(it)){
       hkHTML = '<div class="prow hk"><span class="lbl">香港报价</span><span class="na">内地预售商品，不适用香港比价</span></div>';
     } else {
       hkHTML = '<div class="prow hk"><span class="lbl">香港最低</span><span class="na">未查到稳定公开报价</span>'+
@@ -1590,7 +1594,7 @@ function detailsHTML(it){
     (it.cn_offers.length?it.cn_offers.map(o=>offerHTML(o,'cn')).join(''):'<div class="on">未查到</div>')+
     '<h4 class="hk">香港酒商 offer（'+it.hk_offers.length+'）</h4>'+
     (it.hk_offers.length?it.hk_offers.map(o=>offerHTML(o,'hk')).join(''):
-      (it.group==="D"?'<div class="on">内地预售商品，不适用香港比价</div>':'<div class="on">未查到</div>'))+
+      (isPresale(it)?'<div class="on">内地预售商品，不适用香港比价</div>':'<div class="on">未查到</div>'))+
     '<h4 class="mo">澳门渠道 offer（'+moOffers.length+'）</h4>'+
     (moOffers.length?moOffers.map(o=>offerHTML(o,'mo')).join(''):'<div class="on">未查到</div>')+
     variantHTML(it)+
@@ -1767,7 +1771,7 @@ function cardHTML(it, opts){
      导致 Krug Collection(仅 HK 8420)/Clos du Mesnil(仅 HK 15920) 被误标 */
   const onlyHk = !it.cn.p && it.hk.p > 0;
   const onlyCn = it.cn.p > 0 && !it.hk.p;
-  const isD = it.group === "D";
+  const isD = isPresale(it);
   /* 2026-12-12：阈值 30 天 → 7 天。实测 16 张卡的港价是 11 天前的，页面毫无提示。
      香槟价格波动快，7 天以上就该让用户知道"这是旧价"。 */
   /* 2026-12-13：note 已明确标注「无货/已下架」的，date 停在最后报价日是正常状态，
@@ -1802,7 +1806,7 @@ function cardHTML(it, opts){
         (it.ratingChip?'<span class="badge rt" title="专业评分：'+esc(it.ratingTitle)+(it.ratingSrc?'\n来源：'+esc(it.ratingSrc):'')+'">'+esc(it.ratingChip)+'</span>':'')+
         (!it.ratingChip&&it.ratingNote?'<span class="badge rt" title="'+esc(it.ratingNote)+'">暂无公开评分</span>':'')+
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
-         it.group==="D"?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
+         isPresale(it)?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+
         ((both||isD)?'':(onlyHk?'<span class="badge">仅香港有价</span>':
                           onlyCn?'<span class="badge">仅内地有价</span>':
@@ -1825,7 +1829,7 @@ function tableHTML(list){
     '<th scope="col">WS 均价</th><th scope="col">价差</th><th scope="col">查询日期</th>'+
     '</tr></thead><tbody>';
   list.forEach(it=>{
-    const isD = it.group === "D";
+    const isD = isPresale(it);
     const mo = it.mo || { p:0, currency:"MOP" };
     const moP = mo.p || 0;
     const moCell = moP
@@ -1878,7 +1882,7 @@ function match(it){
       (it.mo_offers || []).map(o => o.ch).join(" "),
       /* variants 的 label/ch/note 也进索引：搜"174"能命中 Krug GC 174ème，搜"2012"能命中 DP 年份 */
       vAll.map(o => [o.label, o.ch, o.note].join(" ")).join(" "),
-      it.group === "D" && it.platform ? it.platform : ""
+      isPresale(it) && it.platform ? it.platform : ""
     ].join(" ").toLowerCase();
     if(!qs.every(t => hay.includes(t))) return false;
   }
@@ -1887,7 +1891,8 @@ function match(it){
   const f = state.f;
   if(f==="gap" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if(f==="cmp" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
-  if((f==="A"||f==="B"||f==="C"||f==="D") && it.group!==f) return false;
+  if((f==="A"||f==="B"||f==="C") && it.group!==f) return false;
+  if(f==="presale" && !isPresale(it)) return false;
   /* 2026-12-13：瑕疵款——卡级 defect 或 variants 里有 defect 条目都算 */
   if(f==="defect"){
     const V = it.variants || {};
@@ -2431,7 +2436,7 @@ document.getElementById("fxsrc").textContent = FX_SOURCE;
 document.getElementById("upd").textContent = UPDATED;
 /* 页头条数动态化：总条数与 D 组（平台预售）条数均由 D 数组实时计算，扩条目后自动跟随 */
 document.getElementById("cnt-total").textContent = D.length;
-document.getElementById("cnt-d").textContent = D.filter(x => x.group === "D").length;
+document.getElementById("cnt-d").textContent = D.filter(isPresale).length;
 /* 2026-12-14 P0：可比价款数（两地有报价且年份/批次可比），页头与口径条共用 */
 (function(){
   var n = D.filter(function(x){ return x.cn.p && x.hk.p && !vintageMismatch(x); }).length;

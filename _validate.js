@@ -6,6 +6,7 @@ const dataJs=fs.readFileSync(path.join(__dirname,'data.js'),'utf8');
 const ctx={};vm.createContext(ctx);
 vm.runInContext(dataJs+'\n;globalThis.__D=D;globalThis.__LOG=EDIT_LOG;',ctx);
 const D=ctx.__D,e=[],ids=new Set();
+const isPresale=it=>!!(it.cn&&it.cn.presale);   /* P0(2026-12-16)：D 组拆为渠道属性，group 只放 A/B/C */
 const req=(o,k)=>{if(!o[k])e.push(o.id+': missing '+k)};
 /* EDIT_LOG：新增条目必须有「YYYY-MM-DD 新增」留档；基线为 2026-12-11 现存 46 id（已抽到 data.js） */
 const EDIT_LOG=ctx.__LOG;
@@ -13,7 +14,7 @@ const logged=new Set(EDIT_LOG.map(x=>x.id));
 const BASELINE_IDS=new Set(["krug-clos-dambonnay","jacques-selosse","egly-ouriet-les-crayeres","philipponnat-clos-des-goisses","salon-le-mesnil","krug-clos-du-mesnil","louis-roederer-collection-242","krug-grande-cuvee","bollinger-special-cuvee","dom-perignon-vintage","perrier-jouet-grand-brut","veuve-clicquot-yellow-label","moet-imperial","taittinger-brut-reserve","laurent-perrier-la-cuvee","lanson-black-label","charles-heidsieck-brut-reserve","louis-roederer-cristal","krug-vintage","krug-collection","bollinger-la-grande-annee","bollinger-rd","dom-perignon-p2","perrier-jouet-belle-epoque","veuve-clicquot-la-grande-dame","taittinger-comtes-de-champagne","laurent-perrier-grand-siecle","charles-heidsieck-blanc-des-millenaires","lanson-noble-cuvee","jacques-selosse-initial","egly-ouriet-les-premices","larmandier-bernier-latitude","georges-laval-les-chenes","cedric-bouchard-roses-de-jeanne","savart-louverture","pierre-peters-reserve-oger","ulysse-collin-les-pierrieres","jacquesson-cuvee-743","roger-coulon-heri-hodie","delta-delamotte-blanc-de-blancs","delta-deutz-brut-classic","delta-ruinart-r-brut","delta-perrier-jouet-blanc-de-blancs","delta-louis-roederer-vintage-2015","pjf-charles-dufour-13","pjf-bruno-paillard-2012"]);
 D.forEach(it=>{
  if(ids.has(it.id))e.push('dup '+it.id);ids.add(it.id);
- if(!['A','B','C','D'].includes(it.group))e.push(it.id+': group');
+ if(!['A','B','C'].includes(it.group))e.push(it.id+': group');
  ['house_cn','house_en','cuvee_cn','cuvee_en','vintage','image'].forEach(k=>req(it,k));
  if(it.image && !fs.existsSync(path.join(__dirname,it.image))) e.push(it.id+': image 文件不存在 '+it.image);
  if(!BASELINE_IDS.has(it.id) && !logged.has(it.id)) e.push(it.id+': 新增 id 未进 EDIT_LOG');
@@ -28,9 +29,9 @@ D.forEach(it=>{
    if(typeof o.p!=='string')return; let m;
    while((m=PRICE_RE.exec(o.p))){ if(/^\d{4,}$/.test(m[2])) e.push(it.id+' offer '+o.p+' 缺千分位'); }
  });});
- if(it.group!=='D'&&it.cn.p>0&&(!it.cn.date||(!it.cn.url&&it.cn.sourceType!=="user")))e.push(it.id+': cn date/url 或 sourceType=user');
+ if(!isPresale(it)&&it.cn.p>0&&(!it.cn.date||(!it.cn.url&&it.cn.sourceType!=="user")))e.push(it.id+': cn date/url 或 sourceType=user');
  if(it.hk.p>0&&(!it.hk.date||!it.hk.url))e.push(it.id+': hk date/url');
- if(it.group==='D'){const p=it.cn.presale;
+ if(isPresale(it)){const p=it.cn.presale;
   if(!p||typeof p!=='object')e.push(it.id+': presale');
   else{
    ['platform','mode','payNow','currency'].forEach(k=>{if(p[k]===undefined||p[k]==='')e.push(it.id+': presale.'+k)});

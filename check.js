@@ -44,8 +44,8 @@ if(Array.isArray(D)){
   check('卡片总数（非空数组）',D.length>0,'实际 '+D.length+' 张');
   const g={};D.forEach(x=>g[x.group]=(g[x.group]||0)+1);
   console.log('    分组计数: '+JSON.stringify(g));
-  dCount=D.filter(x=>x.group==='D').length;
-  check('D 组计数（非空）',dCount>0,'实际 '+dCount+' 张');
+  dCount=D.filter(x=>x.cn&&x.cn.presale).length;
+  check('平台预售计数（非空）',dCount>0,'实际 '+dCount+' 张');
   const missing=D.filter(x=>x.image&&!fs.existsSync(path.join(ROOT,x.image))).map(x=>x.id);
   check('引用图片文件存在',missing.length===0,missing.join(', '));
 }

@@ -1678,7 +1678,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
 },
 /* ================= D. 平台预售（跨境预售，首付款制；运费 ¥17–36/瓶） ================= */
 {
- id:"delta-delamotte-blanc-de-blancs", group:"D", tier:"", status:"ok",
+ id:"delta-delamotte-blanc-de-blancs", group:"A", tier:"", status:"ok",
  house_en:"Delamotte", house_cn:"德乐梦",
  cuvee_en:"Blanc de Blancs Brut", cuvee_cn:"白中白极干型香槟", vintage:"NV",
  vcn:"", vhk:"",
@@ -1701,7 +1701,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  notes:"平台预售，首付款制。到手价 ¥476=服务费 ¥71+尾款 ¥405；含运费总价约 ¥493–512（+运费 ¥17–36）。"
 },
 {
- id:"delta-deutz-brut-classic", group:"D", tier:"", status:"ok",
+ id:"delta-deutz-brut-classic", group:"A", tier:"", status:"ok",
  house_en:"Deutz", house_cn:"蒂姿",
  cuvee_en:"Brut Classic", cuvee_cn:"经典干型起泡葡萄酒", vintage:"NV",
  vcn:"", vhk:"",
@@ -1724,7 +1724,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  notes:"平台预售，首付款制。到手价 ¥412=服务费 ¥61+尾款约 ¥351；含运费总价约 ¥429–448（+运费 ¥17–36）。当前已下架，可关注补货。"
 },
 {
- id:"delta-ruinart-r-brut", group:"D", tier:"", status:"ok",
+ id:"delta-ruinart-r-brut", group:"A", tier:"", status:"ok",
  house_en:"Ruinart", house_cn:"汝纳特",
  cuvee_en:"R de Ruinart Brut", cuvee_cn:"R 香槟", vintage:"NV",
  vcn:"", vhk:"",
@@ -1747,7 +1747,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  notes:"平台预售，首付款制。到手价 ¥485=服务费 ¥72+尾款约 ¥413；含运费总价约 ¥502–521（+运费 ¥17–36）。当前已下架，可关注补货。"
 },
 {
- id:"delta-perrier-jouet-blanc-de-blancs", group:"D", tier:"", status:"ok",
+ id:"delta-perrier-jouet-blanc-de-blancs", group:"A", tier:"", status:"ok",
  house_en:"Perrier-Jouët", house_cn:"巴黎之花",
  cuvee_en:"Blanc de Blancs Brut", cuvee_cn:"白中白香槟", vintage:"NV",
  vcn:"", vhk:"",
@@ -1772,7 +1772,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  notes:"平台预售，首付款制。到手价 ¥652=服务费 ¥97+尾款约 ¥555；含运费总价约 ¥669–688（+运费 ¥17–36）。"
 },
 {
- id:"delta-louis-roederer-vintage-2015", group:"D", tier:"", status:"ok",
+ id:"delta-louis-roederer-vintage-2015", group:"A", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Vintage Brut 2015", cuvee_cn:"年份香槟 2015", vintage:"2015",
  vcn:"2015", vhk:"",
@@ -1795,7 +1795,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  notes:"平台预售，首付款制。到手价 ¥712=服务费 ¥106+尾款约 ¥606；含运费总价约 ¥729–748（+运费 ¥17–36）。年份 2015，不与其他年份合并比价。"
 },
 {
- id:"pjf-charles-dufour-13", group:"D", platform:"品酒坊 PJFWines", tier:"", status:"ok",
+ id:"pjf-charles-dufour-13", group:"C", platform:"品酒坊 PJFWines", tier:"第二梯队", status:"ok",
  house_en:"Charles Dufour", house_cn:"夏尔·杜福", cuvee_en:"Bulles de Comptoir #13", cuvee_cn:"布斯德孔图尔 #13", vintage:"NV",
  vcn:"", vcnSource:"unconfirmed", vhk:"", vhkSource:"unconfirmed",
  bottleSize:750, producerType:"RM", special:"", styleTags:["小农","混酿"],
@@ -1817,7 +1817,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  notes:"平台预售，全款预付；微信端入口，不参与两地价差比较。"
 },
 {
- id:"pjf-bruno-paillard-2012", group:"D", platform:"品酒坊 PJFWines", tier:"", status:"ok",
+ id:"pjf-bruno-paillard-2012", group:"A", platform:"品酒坊 PJFWines", tier:"", status:"ok",
  house_en:"Bruno Paillard", house_cn:"布鲁诺·帕亚尔", cuvee_en:"Brut Millésimé", cuvee_cn:"年份特干型", vintage:"2012",
  vcn:"", vcnSource:"unconfirmed", vhk:"", vhkSource:"unconfirmed",
  bottleSize:750, producerType:"RM", special:"", styleTags:["混酿","年份"],
