@@ -1262,7 +1262,7 @@ variants:{other_years:[{kind:"year", label:"2018", p:1588, currency:"HKD", ch:"H
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/taittinger-comtes-de-champagne.webp",
  cn:{p:1598, ch:"淘宝 · Wine Beacon白月光", url:"https://www.baidu.com/s?wd=%E6%B3%B0%E4%BA%AD%E5%93%B2%E4%BC%AF%E7%88%B5%E7%99%BD%E4%B8%AD%E7%99%BD%20%E4%BB%B7%E6%A0%BC", date:"2026-12-14", spec:"750ml", sourceType:"channel", note:"2026-12-14 淘宝登录态实测：优惠后价，同款另有 2006 版 ¥1,751"},
- hk:{p:1200, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/collections/taittinger/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015", date:"2026-12-07", spec:"750ml · 2015", note:"2026-12-07 复核：2015 现货 HK$1,200（原记录 HK$1,498，-298）；满 HK$1,000 免运；直达商品页"},
+ hk:{p:1130, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/collections/taittinger/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015", date:"2026-12-17", spec:"750ml · 2015", note:"2026-12-07 复核：2015 现货 HK$1,200（原记录 HK$1,498，-298）；满 HK$1,000 免运；直达商品页"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫；仅见 2024 年 ¥2,260 促销记录与淘宝“¥3,480 起”无法核验"}
  ],
