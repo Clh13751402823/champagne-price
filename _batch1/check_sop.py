@@ -82,7 +82,7 @@ raw = node_eval(
     'const fs=require("fs"),vm=require("vm");const c={};vm.createContext(c);'
     'vm.runInContext(fs.readFileSync("data.js","utf8")+";globalThis.__D=D;",c);'
     'const g={};c.__D.forEach(x=>g[x.group]=(g[x.group]||0)+1);'
-    'process.stdout.write(c.__D.length+"|"+["A","B","C"].map(k=>k+(g[k]||0)).join("/"));'
+    'process.stdout.write(c.__D.length+"|"+["A","B1","B2","C"].map(k=>k+"-"+(g[k]||0)).join("/"));'
 )
 n, dist = raw.split("|") if raw and "|" in raw else ("?", "?")
 check_all("卡数", n, r"(\d+)\s*卡", f"全文卡数改为 {n}")

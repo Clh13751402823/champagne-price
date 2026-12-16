@@ -14,7 +14,7 @@ const logged=new Set(EDIT_LOG.map(x=>x.id));
 const BASELINE_IDS=new Set(["krug-clos-dambonnay","jacques-selosse","egly-ouriet-les-crayeres","philipponnat-clos-des-goisses","salon-le-mesnil","krug-clos-du-mesnil","louis-roederer-collection-242","krug-grande-cuvee","bollinger-special-cuvee","dom-perignon-vintage","perrier-jouet-grand-brut","veuve-clicquot-yellow-label","moet-imperial","taittinger-brut-reserve","laurent-perrier-la-cuvee","lanson-black-label","charles-heidsieck-brut-reserve","louis-roederer-cristal","krug-vintage","krug-collection","bollinger-la-grande-annee","bollinger-rd","dom-perignon-p2","perrier-jouet-belle-epoque","veuve-clicquot-la-grande-dame","taittinger-comtes-de-champagne","laurent-perrier-grand-siecle","charles-heidsieck-blanc-des-millenaires","lanson-noble-cuvee","jacques-selosse-initial","egly-ouriet-les-premices","larmandier-bernier-latitude","georges-laval-les-chenes","cedric-bouchard-roses-de-jeanne","savart-louverture","pierre-peters-reserve-oger","ulysse-collin-les-pierrieres","jacquesson-cuvee-743","roger-coulon-heri-hodie","delta-delamotte-blanc-de-blancs","delta-deutz-brut-classic","delta-ruinart-r-brut","delta-perrier-jouet-blanc-de-blancs","delta-louis-roederer-vintage-2015","pjf-charles-dufour-13","pjf-bruno-paillard-2012"]);
 D.forEach(it=>{
  if(ids.has(it.id))e.push('dup '+it.id);ids.add(it.id);
- if(!['A','B','C'].includes(it.group))e.push(it.id+': group');
+ if(!['A','B1','B2','C'].includes(it.group))e.push(it.id+': group');
  ['house_cn','house_en','cuvee_cn','cuvee_en','vintage','image'].forEach(k=>req(it,k));
  if(it.image && !fs.existsSync(path.join(__dirname,it.image))) e.push(it.id+': image 文件不存在 '+it.image);
  if(!BASELINE_IDS.has(it.id) && !logged.has(it.id)) e.push(it.id+': 新增 id 未进 EDIT_LOG');

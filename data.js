@@ -5,7 +5,7 @@
  * ================================================================ */
 
 const D = [
-{id:"krug-clos-dambonnay", group:"B", tier:"", status:"ok",
+{id:"krug-clos-dambonnay", group:"B1", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克", cuvee_en:"Clos d'Ambonnay", cuvee_cn:"安博奈园", vintage:"2006", image:"images/krug-clos-dambonnay.webp",
  bottleSize:750, producerType:"NM", special:"", styleTags:["单一园","年份"],
   dosageLevel:"Brut", vcn:"", vhk:"2006",
@@ -81,7 +81,7 @@ const D = [
  },
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"}, mo_offers:[],
  notes:"此款为 NV 无年份，不同除渣批次/基酒年份见 variants。Egly 其他酒款（Les Vignes de Vrigny / Les Vignes de Bisseuil / Les Prémices / Grand Cru Millésime 等）非 Les Crayères，不混入本款。"},
-{id:"philipponnat-clos-des-goisses", group:"B", tier:"", status:"ok",
+{id:"philipponnat-clos-des-goisses", group:"B1", tier:"", status:"ok",
  house_en:"Philipponnat", house_cn:"菲丽宝娜", cuvee_en:"Clos des Goisses", cuvee_cn:"高士园", vintage:"2015", image:"images/philipponnat-clos-des-goisses.svg",
  bottleSize:750, producerType:"NM", special:"", styleTags:["单一园","年份"],
   dosageLevel:"Brut", vcn:"", vhk:"2015",
@@ -113,7 +113,7 @@ const D = [
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
  notes:"L.V. 为 Long Vieillissement 长陈年版，与普通年份分开列示；Millesima 2014 HK$2,288.50 / 2015 HK$2,273.50 为备选，未计入最低价；2012 Millesima 页面为 Jeroboam 3L 容量门不过，RNG HK$2,350 已售罄。2008/2003 全渠道无货。"},
- {id:"salon-le-mesnil", group:"B", status:"ok", house_en:"Salon", house_cn:"沙龙",
+ {id:"salon-le-mesnil", group:"B1", status:"ok", house_en:"Salon", house_cn:"沙龙",
   cuvee_en:"Le Mesnil 2013", cuvee_cn:"梅斯尼尔白中白 2013", vintage:"2013", image:"images/salon-le-mesnil.webp",
   bottleSize:750, producerType:"RM", special:"", styleTags:[],
   dosageLevel:"Brut", tier:"",
@@ -147,7 +147,7 @@ const D = [
   mo_offers:[],
   notes:"Salon 仅单一年份单一 cuvée，老年份主要在拍卖/二手流通；1964/1976 为 Magnum 容量不符未收录；1983/1988/1996/1997/1999/2002/2004/2006/2007 有售罄报价留档；1990/1995 全渠道查无。1971 为 Low Level 瑕疵品，单列瑕疵块不参与比价。"},
 
- {id:"krug-clos-du-mesnil", group:"B", status:"ok", house_en:"Krug", house_cn:"库克",
+ {id:"krug-clos-du-mesnil", group:"B1", status:"ok", house_en:"Krug", house_cn:"库克",
   cuvee_en:"Clos du Mesnil 2008", cuvee_cn:"梅斯尼尔园白中白 2008", vintage:"2008", image:"images/krug-clos-du-mesnil.webp",
   bottleSize:750, producerType:"NM", special:"", styleTags:[],
   dosageLevel:"Brut", tier:"",
@@ -180,7 +180,7 @@ const D = [
 
 /* ================= A. 大厂标准款 ================= */
 {
- id:"krug-clos-du-mesnil-1989", group:"B", tier:"", status:"ok",
+ id:"krug-clos-du-mesnil-1989", group:"B1", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Clos du Mesnil 1989", cuvee_cn:"梅斯尼尔园白中白 1989", vintage:"1989",
  vcn:"1989", vcnSource:"product-page", vhk:"1989", vhkSource:"product-page",
@@ -201,7 +201,7 @@ const D = [
  notes:"库克 梅斯尼尔园白中白 1989 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
 },
 {
- id:"krug-clos-du-mesnil-1996", group:"B", tier:"", status:"ok",
+ id:"krug-clos-du-mesnil-1996", group:"B1", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Clos du Mesnil 1996", cuvee_cn:"梅斯尼尔园白中白 1996", vintage:"1996",
  vcn:"1996", vcnSource:"product-page", vhk:"1996", vhkSource:"product-page",
@@ -222,7 +222,7 @@ const D = [
  notes:"库克 梅斯尼尔园白中白 1996 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
 },
 {
- id:"krug-clos-du-mesnil-2002", group:"B", tier:"", status:"ok",
+ id:"krug-clos-du-mesnil-2002", group:"B1", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Clos du Mesnil 2002", cuvee_cn:"梅斯尼尔园白中白 2002", vintage:"2002",
  vcn:"2002", vcnSource:"product-page", vhk:"2002", vhkSource:"product-page",
@@ -243,7 +243,7 @@ const D = [
  notes:"库克 梅斯尼尔园白中白 2002 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
 },
 {
- id:"krug-clos-du-mesnil-2003", group:"B", tier:"", status:"ok",
+ id:"krug-clos-du-mesnil-2003", group:"B1", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Clos du Mesnil 2003", cuvee_cn:"梅斯尼尔园白中白 2003", vintage:"2003",
  vcn:"2003", vcnSource:"product-page", vhk:"2003", vhkSource:"product-page",
@@ -264,7 +264,7 @@ const D = [
  notes:"库克 梅斯尼尔园白中白 2003 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。"
 },
 {
- id:"krug-clos-du-mesnil-2009", group:"B", tier:"", status:"ok",
+ id:"krug-clos-du-mesnil-2009", group:"B1", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Clos du Mesnil 2009", cuvee_cn:"梅斯尼尔园白中白 2009", vintage:"2009",
  vcn:"2009", vcnSource:"product-page", vhk:"2009", vhkSource:"product-page",
@@ -330,7 +330,7 @@ const D = [
  notes:"唐培里侬 年份香槟 2015 独立卡（2026-12-13 从 dom-perignon-vintage 拆出，原卡见同系列）。"
 },
 {
- id:"salon-le-mesnil-2015", group:"B", tier:"", status:"ok",
+ id:"salon-le-mesnil-2015", group:"B1", tier:"", status:"ok",
  house_en:"Salon", house_cn:"沙龙",
  cuvee_en:"Le Mesnil 2015", cuvee_cn:"梅斯尼尔白中白 2015", vintage:"2015",
  vcn:"2015", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
@@ -352,7 +352,7 @@ const D = [
  notes:"沙龙 梅斯尼尔白中白 2015 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。"
 },
 {
- id:"salon-le-mesnil-1959", group:"B", tier:"", status:"ok",
+ id:"salon-le-mesnil-1959", group:"B1", tier:"", status:"ok",
  house_en:"Salon", house_cn:"沙龙",
  cuvee_en:"Le Mesnil 1959", cuvee_cn:"梅斯尼尔白中白 1959", vintage:"1959",
  vcn:"1959", vcnSource:"unconfirmed", vhk:"1959", vhkSource:"product-page",
@@ -373,7 +373,7 @@ const D = [
  notes:"沙龙 梅斯尼尔白中白 1959 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。"
 },
 {
- id:"salon-le-mesnil-1971", group:"B", tier:"", status:"ok",
+ id:"salon-le-mesnil-1971", group:"B1", tier:"", status:"ok",
  house_en:"Salon", house_cn:"沙龙",
  cuvee_en:"Le Mesnil 1971", cuvee_cn:"梅斯尼尔白中白 1971", vintage:"1971",
  vcn:"1971", vcnSource:"unconfirmed", vhk:"1971", vhkSource:"product-page",
@@ -722,7 +722,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
 
 /* ================= B. 大厂进阶 / 顶级特酿 ================= */
 {
- id:"louis-roederer-cristal", group:"B", tier:"", status:"ok",
+ id:"louis-roederer-cristal", group:"B2", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Cristal 2015", cuvee_cn:"水晶香槟 2015", vintage:"2015",
  vcn:"2016", vhk:"2015",
@@ -765,7 +765,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  ],
  notes:"不同年份分别列示，不合并为单一最低价。Vinothèque 为晚除渣版本，与标准版同年份并存；2004 有货，2012/2008 无公开零售。ginsbergchan 2002 Vinothèque Magnum 售罄且 1500ml 容量门不过，未收录。"},
 {
- id:"louis-roederer-cristal-2014", group:"B", tier:"", status:"ok",
+ id:"louis-roederer-cristal-2014", group:"B2", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Cristal 2014", cuvee_cn:"水晶香槟 2014", vintage:"2014",
  vcn:"2014", vcnSource:"product-page", vhk:"2014", vhkSource:"product-page",
@@ -786,7 +786,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  notes:"路易王妃 水晶香槟 2014 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
 },
 {
- id:"louis-roederer-cristal-2013", group:"B", tier:"", status:"ok",
+ id:"louis-roederer-cristal-2013", group:"B2", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Cristal 2013", cuvee_cn:"水晶香槟 2013", vintage:"2013",
  vcn:"2013", vcnSource:"product-page", vhk:"2013", vhkSource:"product-page",
@@ -807,7 +807,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  notes:"路易王妃 水晶香槟 2013 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
 },
 {
- id:"louis-roederer-cristal-2012", group:"B", tier:"", status:"ok",
+ id:"louis-roederer-cristal-2012", group:"B2", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Cristal 2012", cuvee_cn:"水晶香槟 2012", vintage:"2012",
  vcn:"2012", vcnSource:"product-page", vhk:"2012", vhkSource:"product-page",
@@ -828,7 +828,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  notes:"路易王妃 水晶香槟 2012 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
 },
 {
- id:"louis-roederer-cristal-2009", group:"B", tier:"", status:"ok",
+ id:"louis-roederer-cristal-2009", group:"B2", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Cristal 2009", cuvee_cn:"水晶香槟 2009", vintage:"2009",
  vcn:"2009", vcnSource:"product-page", vhk:"2009", vhkSource:"product-page",
@@ -849,7 +849,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  notes:"路易王妃 水晶香槟 2009 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
 },
 {
- id:"louis-roederer-cristal-2006", group:"B", tier:"", status:"ok",
+ id:"louis-roederer-cristal-2006", group:"B2", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Cristal 2006", cuvee_cn:"水晶香槟 2006", vintage:"2006",
  vcn:"2006", vcnSource:"product-page", vhk:"2006", vhkSource:"product-page",
@@ -870,7 +870,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  notes:"路易王妃 水晶香槟 2006 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
 },
 {
- id:"louis-roederer-cristal-2005", group:"B", tier:"", status:"ok",
+ id:"louis-roederer-cristal-2005", group:"B2", tier:"", status:"ok",
  house_en:"Louis Roederer", house_cn:"路易王妃",
  cuvee_en:"Cristal 2005", cuvee_cn:"水晶香槟 2005", vintage:"2005",
  vcn:"2005", vcnSource:"product-page", vhk:"2005", vhkSource:"product-page",
@@ -891,7 +891,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  notes:"路易王妃 水晶香槟 2005 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。"
 },
 {
- id:"krug-vintage", group:"B", tier:"", status:"ok",
+ id:"krug-vintage", group:"B2", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Vintage 2008", cuvee_cn:"年份香槟 2008", vintage:"2008（另有 2011 / 2013）",
  vcn:"2008", vcnSource:"product-page", vhk:"2008", vhkSource:"product-page",
@@ -922,7 +922,7 @@ variants:{other_years:[
   notes:"按年份分别列示；内地无稳定公开一手零售渠道。"
 },
 {
- id:"krug-vintage-2004", group:"B", tier:"", status:"ok",
+ id:"krug-vintage-2004", group:"B2", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Vintage 2004", cuvee_cn:"年份香槟 2004", vintage:"2004",
  vcn:"", vcnSource:"unconfirmed", vhk:"2004", vhkSource:"product-page",
@@ -944,7 +944,7 @@ variants:{other_years:[
  notes:"Krug Vintage 2004 独立卡；同系列其他年份见 Krug Vintage 2004 / 2006 / 2008 卡。"
 },
 {
- id:"krug-vintage-2006", group:"B", tier:"", status:"ok",
+ id:"krug-vintage-2006", group:"B2", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Vintage 2006", cuvee_cn:"年份香槟 2006", vintage:"2006",
  vcn:"", vcnSource:"unconfirmed", vhk:"2006", vhkSource:"product-page",
@@ -967,7 +967,7 @@ variants:{other_years:[
  notes:"Krug Vintage 2006 独立卡；同系列其他年份见 Krug Vintage 2004 / 2006 / 2008 卡。"
 },
 {
- id:"krug-rose", group:"B", tier:"", status:"ok",
+ id:"krug-rose", group:"B2", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克", cuvee_en:"Rosé", cuvee_cn:"桃红香槟",
  vintage:"NV · 29ème Édition", vcn:"", vhk:"", vhkSource:"",
  styleTags:["混酿"],
@@ -982,7 +982,7 @@ variants:{other_years:[
    {p:"HK$2,675（无货）", ch:"Maison One", spec:"750ml · 29ème Édition", tax:"按页面运费规则", stock:"无货", url:"https://hk.maisonone.com/products/krug-rose-29eme-edition", date:"2026-12-12", note:"无货，不计入最低价；2026-12-12 实测 products.json"}]
 },
 {
- id:"krug-collection", group:"B", tier:"", status:"ok",
+ id:"krug-collection", group:"B2", tier:"", status:"ok",
  house_en:"Krug", house_cn:"库克",
  cuvee_en:"Collection", cuvee_cn:"窖藏系列（晚除渣）", vintage:"—（各年份释出）",
  vcn:"", vhk:"1995", vhkSource:"product-page",
@@ -1007,7 +1007,7 @@ variants:{other_years:[{kind:"year", label:"1979", p:54211, currency:"HKD", ch:"
  notes:"Krug Collection 为酒庄晚除渣窖藏释出（非 P2；P2 属唐培里侬）。2026-12-11 VGC 核验 Collection 1995 单瓶 750ml 现货 HK$8,420（Bottle/Normal condition/库存 1/ADD TO CART，CT94），作香港主价；内地仍无可核验现货页。友誠酒藏 HK$1,504.8 未标年份且远低于常规价位，仍判疑似异常不作数；Acker 为 1.5L 且非香港本地库存，仅参考。（图为同酒庄相近款示意）"
 },
 {
- id:"bollinger-la-grande-annee", group:"B", tier:"", status:"ok",
+ id:"bollinger-la-grande-annee", group:"B2", tier:"", status:"ok",
  house_en:"Bollinger", house_cn:"堡林爵",
  cuvee_en:"La Grande Année", cuvee_cn:"伟大年份香槟", vintage:"2015（另有 2018）",
  vcn:"", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
@@ -1033,7 +1033,7 @@ variants:{other_years:[{kind:"year", label:"2018", p:1500, currency:"HKD", ch:"�
  notes:"按年份分别列示；内地无稳定公开一手零售渠道。"
 },
 {
- id:"bollinger-rd", group:"B", tier:"", status:"ok",
+ id:"bollinger-rd", group:"B2", tier:"", status:"ok",
  house_en:"Bollinger", house_cn:"堡林爵",
  cuvee_en:"R.D. (Récemment Dégorgé)", cuvee_cn:"晚除渣年份香槟", vintage:"2008",
  vcn:"2008", vcnSource:"product-page", vhk:"2008", vhkSource:"product-page",
@@ -1061,7 +1061,7 @@ variants:{other_years:[{kind:"year", label:"1997", p:2650, currency:"HKD", ch:"V
  notes:""
 },
 {
- id:"dom-perignon-p2", group:"B", tier:"", status:"ok",
+ id:"dom-perignon-p2", group:"B2", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
  cuvee_en:"P2 · Plénitude 2 2008", cuvee_cn:"P2 二度绽放 2008", vintage:"2008",
  vcn:"", vcnSource:"unconfirmed", vhk:"2008", vhkSource:"product-page",
@@ -1091,7 +1091,7 @@ variants:{other_years:[], other_editions:[], related:[]},
  notes:"P2（Deuxième Plénitude）为唐培里侬的晚除渣系列；库克并无官方 P2 产品线，库克对应款为 Krug Collection。（图为同酒庄相近款示意）"
 },
 {
- id:"dom-perignon-p2-2003", group:"B", tier:"", status:"ok",
+ id:"dom-perignon-p2-2003", group:"B2", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
  cuvee_en:"P2 · Plénitude 2 2003", cuvee_cn:"P2 二度绽放 2003", vintage:"2003",
  vcn:"2003", vcnSource:"product-page", vhk:"2003", vhkSource:"product-page",
@@ -1112,7 +1112,7 @@ variants:{other_years:[], other_editions:[], related:[]},
  notes:"唐培里侬 P2 二度绽放 2003 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。"
 },
 {
- id:"dom-perignon-p2-2000", group:"B", tier:"", status:"ok",
+ id:"dom-perignon-p2-2000", group:"B2", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
  cuvee_en:"P2 · Plénitude 2 2000", cuvee_cn:"P2 二度绽放 2000", vintage:"2000",
  vcn:"2000", vcnSource:"product-page", vhk:"2000", vhkSource:"product-page",
@@ -1133,7 +1133,7 @@ variants:{other_years:[], other_editions:[], related:[]},
  notes:"唐培里侬 P2 二度绽放 2000 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。"
 },
 {
- id:"dom-perignon-p2-1999", group:"B", tier:"", status:"ok",
+ id:"dom-perignon-p2-1999", group:"B2", tier:"", status:"ok",
  house_en:"Dom Pérignon", house_cn:"唐培里侬",
  cuvee_en:"P2 · Plénitude 2 1999", cuvee_cn:"P2 二度绽放 1999", vintage:"1999",
  vcn:"1999", vcnSource:"product-page", vhk:"1999", vhkSource:"product-page",
@@ -1154,7 +1154,7 @@ variants:{other_years:[], other_editions:[], related:[]},
  notes:"唐培里侬 P2 二度绽放 1999 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。"
 },
 {
- id:"perrier-jouet-belle-epoque", group:"B", tier:"", status:"ok",
+ id:"perrier-jouet-belle-epoque", group:"B2", tier:"", status:"ok",
  house_en:"Perrier-Jouët", house_cn:"巴黎之花",
  cuvee_en:"Belle Époque", cuvee_cn:"美丽时光年份香槟", vintage:"2013",
  vcn:"2014", vhk:"2013",
@@ -1183,7 +1183,7 @@ variants:{other_years:[
   notes:"不同年份（2013/2014）分别列示。内地主价 1,333.44 为京东自营 2014 版（2026-12-14）；明细 ¥1,680（樾熠旗舰店，2026-12-01，未标年份）与 ¥2,079（自营 2014 礼盒）分属不同店铺/包装，价差不代表同款。"
 },
 {
- id:"veuve-clicquot-vintage", group:"B", tier:"", status:"ok",
+ id:"veuve-clicquot-vintage", group:"B2", tier:"", status:"ok",
  house_en:"Veuve Clicquot", house_cn:"凯歌", cuvee_en:"Vintage Brut", cuvee_cn:"年份香槟",
  vintage:"2015", vcn:"", vhk:"2015", vhkSource:"product-page",
  styleTags:["混酿","年份"],
@@ -1198,7 +1198,7 @@ variants:{other_years:[
  notes:"年份香槟，2015 年（另有其他年份分别列示）。"
 },
 {
- id:"veuve-clicquot-vintage-rose", group:"B", tier:"", status:"ok",
+ id:"veuve-clicquot-vintage-rose", group:"B2", tier:"", status:"ok",
  house_en:"Veuve Clicquot", house_cn:"凯歌", cuvee_en:"Vintage Rosé", cuvee_cn:"年份桃红",
  vintage:"2015", vcn:"", vhk:"2015", vhkSource:"product-page",
  styleTags:["混酿","年份"],
@@ -1213,7 +1213,7 @@ variants:{other_years:[
  notes:"年份桃红。桃红无对应 styleTag，按既有约定归入「混酿」。"
 },
 {
- id:"veuve-clicquot-la-grande-dame-rose", group:"B", tier:"", status:"ok",
+ id:"veuve-clicquot-la-grande-dame-rose", group:"B2", tier:"", status:"ok",
  house_en:"Veuve Clicquot", house_cn:"凯歌", cuvee_en:"La Grande Dame Rosé", cuvee_cn:"贵妇桃红",
  vintage:"2012（另有 2006）", vcn:"", vhk:"2012", vhkSource:"product-page",
  styleTags:["混酿","年份"],
@@ -1229,7 +1229,7 @@ variants:{other_years:[{kind:"year", label:"2006", p:1920, currency:"HKD", ch:"M
  notes:"不同年份分别列示。2012 为主价口径，2006 在 offers。"
 },
 {
- id:"veuve-clicquot-la-grande-dame", group:"B", tier:"", status:"ok",
+ id:"veuve-clicquot-la-grande-dame", group:"B2", tier:"", status:"ok",
  house_en:"Veuve Clicquot", house_cn:"凯歌",
  cuvee_en:"La Grande Dame", cuvee_cn:"贵妇年份香槟", vintage:"2015（另有 2018）",
  vcn:"", vcnSource:"unconfirmed", vhk:"2015", vhkSource:"product-page",
@@ -1254,7 +1254,7 @@ variants:{other_years:[{kind:"year", label:"2018", p:1588, currency:"HKD", ch:"H
  notes:"不同年份分别列示。"
 },
 {
- id:"taittinger-comtes-de-champagne", group:"B", tier:"", status:"ok",
+ id:"taittinger-comtes-de-champagne", group:"B2", tier:"", status:"ok",
  house_en:"Taittinger", house_cn:"泰亭哲",
  cuvee_en:"Comtes de Champagne Blanc de Blancs", cuvee_cn:"香槟伯爵白中白", vintage:"2015（另有 2012 / 2006）",
  vcn:"", vhk:"2015",
@@ -1282,7 +1282,7 @@ variants:{other_years:[{kind:"year", label:"2012", p:9755, currency:"HKD", ch:"M
  notes:"不同年份分别列示，不合并最低价。"
 },
 {
- id:"laurent-perrier-grand-siecle", group:"B", tier:"", status:"ok",
+ id:"laurent-perrier-grand-siecle", group:"B2", tier:"", status:"ok",
  house_en:"Laurent-Perrier", house_cn:"罗兰百悦",
  cuvee_en:"Grand Siècle", cuvee_cn:"盛世香槟", vintage:"N°25（多年份混酿，无年份）",
  vcn:"", vhk:"N°25",
@@ -1307,7 +1307,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Itération N°
  notes:"本款为无年份顶级款（多年份混酿），按需求注明“顶级款 / 多年份混酿”；N°25 与 N°26 为不同 Iteration，分别列示。"
 },
 {
- id:"charles-heidsieck-blanc-des-millenaires", group:"B", tier:"", status:"ok",
+ id:"charles-heidsieck-blanc-des-millenaires", group:"B2", tier:"", status:"ok",
  house_en:"Charles Heidsieck", house_cn:"哈雪",
  cuvee_en:"Blanc des Millénaires", cuvee_cn:"千年白中白年份香槟", vintage:"2004（另有 2017）",
  vcn:"", vcnSource:"unconfirmed", vhk:"2004", vhkSource:"product-page",
@@ -1340,7 +1340,7 @@ variants:{other_years:[{kind:"year", label:"2017", p:1400, currency:"HKD", ch:"W
  notes:"不同年份分别列示。"
 },
 {
- id:"lanson-noble-cuvee", group:"B", tier:"", status:"ok",
+ id:"lanson-noble-cuvee", group:"B2", tier:"", status:"ok",
  house_en:"Lanson", house_cn:"朗颂",
  cuvee_en:"Noble Cuvée Brut Millésimé", cuvee_cn:"贵族特酿年份香槟", vintage:"2008",
  vcn:"", vcnSource:"unconfirmed", vhk:"2008", vhkSource:"product-page",
@@ -1929,7 +1929,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  mo_offers:[],
 },
 {
- id:"philipponnat-reserve-perpetuelle", group:"B",
+ id:"philipponnat-reserve-perpetuelle", group:"B2",
  house_en:"Philipponnat", house_cn:"菲丽宝娜",
  cuvee_en:"Reserve Perpetuelle Brut", cuvee_cn:"永恒珍藏特干型",
  vintage:"NV", vcn:"", vhk:"",
@@ -1944,7 +1944,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  mo_offers:[],
 },
 {
- id:"philipponnat-mareuil-sur-ay-2014", group:"B",
+ id:"philipponnat-mareuil-sur-ay-2014", group:"B1",
  house_en:"Philipponnat", house_cn:"菲丽宝娜",
  cuvee_en:"Mareuil-sur-Ay 1er Cru Extra Brut", cuvee_cn:"马勒伊一级园特干型",
  vintage:"2014", vcn:"", vhk:"2014",

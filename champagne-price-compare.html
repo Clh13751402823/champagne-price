@@ -788,6 +788,9 @@ const GROUPS = {
      A 组（大厂标准款）才是最该先看的，D 组挪到最后。 */
   A:{name:"A · 大厂标准款", tag:"11款", desc:"各名庄的无年份/入门标准款，风格与价格带最可比。"},
   B:{name:"B · 大厂进阶 / 顶级特酿", tag:"12款", desc:"Prestige Cuvée 与晚除渣稀有款。年份差异极大，多个年份分别列出，不合并最低价。"},
+  /* P1(2026-12-16)：B 组 41 张拆为 B1 单一园 / B2 年份顶级 */
+  B1:{name:"B1 · 单一园 / 园地款", tag:"", desc:"Clos 与单一葡萄园特酿：Krug Clos d'Ambonnay / Clos du Mesnil、Salon Mesnil、Philipponnat Clos des Goisses。产量极小，价格由稀缺性主导。"},
+  B2:{name:"B2 · 年份顶级", tag:"", desc:"各名庄 Prestige Cuvée 与晚除渣年份款：Cristal、Krug Vintage、DP P2、Grande Dame、Comtes de Champagne、Grand Siècle 等。年份差异极大，多个年份分别列出，不合并最低价。"},
   C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne）。按第一/第二/第三梯队分三层展示，梯队仅为展示标签，不改变比价逻辑；受批次、除渣日与配额影响大，可比性弱。"},
   D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"}
 };
@@ -807,7 +810,9 @@ const FILTERS = [
   {k:"cmp", t:"可比价"},
   {k:"presale", t:"平台预售"},
   {k:"A", t:"大厂标准"},
-  {k:"B", t:"大厂顶级"},
+  /* P1(2026-12-16)：B 组拆为单一园 / 年份顶级 —— 41 张里价格差 13 倍，混一起没信息量 */
+  {k:"B1", t:"单一园"},
+  {k:"B2", t:"年份顶级"},
   {k:"C", t:"小农香槟"},
   /* 2026-12-13：瑕疵款筛选。11 个香港站扫完只有 1 条真香槟瑕疵（Selosse Imperfect Label），
      零售端几乎没有，所以做成筛选 chip 而不是独立栏目（1 条数据的栏目像 bug） */
@@ -1891,7 +1896,7 @@ function match(it){
   const f = state.f;
   if(f==="gap" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if(f==="cmp" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
-  if((f==="A"||f==="B"||f==="C") && it.group!==f) return false;
+  if((f==="A"||f==="B1"||f==="B2"||f==="C") && it.group!==f) return false;
   if(f==="presale" && !isPresale(it)) return false;
   /* 2026-12-13：瑕疵款——卡级 defect 或 variants 里有 defect 条目都算 */
   if(f==="defect"){
@@ -2104,7 +2109,8 @@ function render(){
   }
 
   /* 2026-12-13：原为 ["D","A","B","C"]，D 组（平台预售）占首屏。改成 A→B→C→D。 */
-  const groups = ["A","B","C","D"];
+  /* P1(2026-12-16)：B 拆为 B1/B2；D 组已拆为渠道属性（isPresale），不再渲染 */
+  const groups = ["A","B1","B2","C"];
   let html = state.f==="gap"
     ? '<div class="gapnote">价差参考：仅列出两地均有报价且年份对等的酒款，在各自 A/B/C 组内按价差比例排序。跨组不作优劣比较。</div>'
     : "";
