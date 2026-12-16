@@ -151,6 +151,11 @@ header:not(.filter-ready) .filter-panel{transition:none}
 
 /* ---------- main ---------- */
 main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
+/* A1(2026-12-16): 卡片列表由 JS 填充 #cardview，首帧 main 仅 ~86px；
+   JS 渲染 86 卡后 main 涨到 600+，把 footer / ext-presale 推入视口 → CLS 0.645。
+   空态占位 80vh 让 footer 首帧就在视口外；渲染后 #cardview 非空，:empty 自动失效，
+   不影响筛选空态/单卡态的高度。 */
+#cardview:empty{min-height:80vh}
 
 .group-head{margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .group-head h2{font-size:14px;margin:0;font-weight:650;letter-spacing:.4px;display:flex;align-items:center;gap:8px}
