@@ -954,8 +954,9 @@ variants:{other_years:[
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
- hk_offers:[
-   {p:"HK$3,380", ch:"hkonlinewineshop.com", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/krug-vintage-2006-1x75cl?_pos=1&_psq=Krug+Vintage+2006&_psid=1cf413737&_ss=e", date:"2026-12-13", note:"2026-12-13 实测"},
+  hk_offers:[
+    {p:"HK$2,650", ch:"burgundycave.com", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/krug-vintage-brut-2006-1-75cl-2?_pos=1&_psq=Krug+Vintage+2006&_psid=4d4089b34&_ss=e", date:"2026-12-13", note:"主价：7 站实测最低"},
+    {p:"HK$3,380", ch:"hkonlinewineshop.com", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/krug-vintage-2006-1x75cl?_pos=1&_psq=Krug+Vintage+2006&_psid=1cf413737&_ss=e", date:"2026-12-13", note:"2026-12-13 实测"},
    {p:"HK$4,280", ch:"twomoreglasses.com", spec:"750ml · 2006", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/krug-vintage-2006-1x75cl?_pos=1&_psq=Krug+Vintage+2006&_psid=f32b17e1e&_ss=e", date:"2026-12-13", note:"2026-12-13 实测"}
  ],
  cn_offers:[],
@@ -1159,7 +1160,7 @@ variants:{other_years:[], other_editions:[], related:[]},
  cn:{sourceType:"channel",p:1333.44, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-14", spec:"750ml · 2014", note:"2026-12-14 京东实测：自营 2014 版，新人价 ¥1499"},
  hk:{p:1349, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl", date:"2026-12-15", spec:"750ml · 2013", note:"直达商品页（/products/ 单品页，可加入购物车）；2026-12-15 复核现价 HK$1,349（页面 JSON-LD price），12-10 为 HK$1,249 已上调；原记录 HK$1,891（Millesima，12-01）"}, /* FIX: 主价渠道名同步 2026-12-10 */
  cn_offers:[
-   {sourceType:"channel",p:"¥1,680", ch:"京东 · 樾熠旗舰店", spec:"750ml", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", note:"平台搜索页为来源页"},
+   {sourceType:"channel",p:"¥1,680", ch:"京东 · 樾熠旗舰店", spec:"750ml", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", note:"平台搜索页为来源页；年份未标（仅 750ml），仅参考、不参与主价判定"},
    {sourceType:"channel",p:"¥2,079", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml · 2014 礼盒", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89", date:"2026-12-01", note:"常卖价 ¥2,168；自营礼盒装"}
  ],
  hk_offers:[
@@ -1174,7 +1175,7 @@ variants:{other_years:[
    {kind:"year", label:"2015", p:1199, currency:"HKD", ch:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2015-1x75cl", urlType:"product", sourceType:"channel", date:"2026-12-13", note:""},
    {kind:"year", label:"2014", p:1485, currency:"HKD", ch:"twomoreglasses.com", url:"https://twomoreglasses.com/products/perrier-jouet-belle-epoque-2014-1x75cl", urlType:"product", sourceType:"channel", date:"2026-12-13", note:""},
   ], other_editions:[], related:[]},
- notes:"不同年份（2013/2014）分别列示。"
+  notes:"不同年份（2013/2014）分别列示。内地主价 1,333.44 为京东自营 2014 版（2026-12-14）；明细 ¥1,680（樾熠旗舰店，2026-12-01，未标年份）与 ¥2,079（自营 2014 礼盒）分属不同店铺/包装，价差不代表同款。"
 },
 {
  id:"veuve-clicquot-vintage", group:"B", tier:"", status:"ok",
