@@ -30,3 +30,6 @@ _batch1/_h_cur.js
 # 2026-12-15 整理：归档区临时产物
 _archive/_tmp/
 _batch1/.workbuddy/
+
+# 2026-12-17 price.com.hk 补采输出（运行产物）
+_batch1/pricecomhk.json
