@@ -23,8 +23,8 @@ TODAY = _date.today().isoformat()
 KW = re.compile(
     r"dom[ -]?perignon|krug|salon|selosse|cristal|goisses|egly|"
     r"jacquesson|bollinger|heidsieck|grande dame|comtes de champagne|grand si[eè]cle|"
-    r"noble cuv[eé]e|larmandier|bouchard|ursules|collin|clicquot|mo[eë]t|"
-    r"perrier|roederer|taittinger|laurent-perrier|lanson|philipponnat|veuve|"
+    r"noble cuv[eé]e|larmandier|c[ée]dric\s+bouchard|ursules|collin|clicquot|mo[eë]t|"
+    r"perrier[ -]?jou[eë]t|roederer|taittinger|laurent-perrier|lanson|philipponnat|veuve|"
     # 2026-12-13 补：新站（cellar-door/jebsen 等）里出现但原白名单漏掉的品牌；
     # 末尾 champagne 兜底（标题几乎都含），NOT_CHAMPAGNE 负责排除波尔多/勃艮第误命中
     r"deutz|ruinart|delamotte|savart|pierre peters|coulon|laval|champagne",
@@ -470,6 +470,7 @@ def collect_c_woo(day):
             print(f"  [C-W] {host}: FAIL {str(err)[:60]}", flush=True)
             continue
         hits = 0
+        seen = set()
         for p in prods:
             title = p.get("name", "")
             if not KW.search(title):
@@ -481,6 +482,9 @@ def collect_c_woo(day):
                 continue
             if not p.get("is_in_stock", False):      # 售罄不采
                 continue
+            if title in seen:                        # 2026-12-17：同款多规格去重（winebuff 的 Ulysse Collin / Pajon Selosse 各 2 条）
+                continue
+            seen.add(title)
             pr = (p.get("prices") or {}).get("price")
             if not pr:
                 continue
