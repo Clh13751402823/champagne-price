@@ -13,7 +13,7 @@ scrap_collect.py —— 香槟比价站每日采集（Scrapling 版）
 输出：collect_scrapling_<日期>_<tier>.json（默认写本脚本同目录）
 纪律：只采公开一手零售价；Sold/无货标注；整箱/礼盒口径写 note；不编造 url；日期用实际查询日。
 """
-import argparse, json, os, re, sys, time
+import argparse, html, json, os, re, sys, time
 from datetime import date as _date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -436,7 +436,7 @@ def collect_c_shopify(day):
             gaps.append({"channel": host, "tier": "C", "url": f"https://{host}/products.json", "reason": err})
     return out, gaps
 
-C_WOO = ["msquarewine.com"]
+C_WOO = ["msquarewine.com", "winebuff.com.hk"]
 # 礼盒装：放行并标注（2026-12-16 用户要求）。整箱 6/12 瓶仍排除（规格不同，不能当单瓶价）
 GIFT_RE = re.compile(r"gift\s*(set|box)|greenbox|禮盒|礼盒", re.I)
 CASE_RE = re.compile(r"\b(6|12)\s*bottles?\b", re.I)
@@ -484,7 +484,13 @@ def collect_c_woo(day):
             pr = (p.get("prices") or {}).get("price")
             if not pr:
                 continue
-            out.append({"site": host, "title": title, "price": str(int(pr) / 100),
+            # 2026-12-17：currency_minor_unit 各站不同（msquare=2 → /100，winebuff=0 → /1）
+            minor = (p.get("prices") or {}).get("currency_minor_unit", 2)
+            try:
+                price_val = int(pr) / (10 ** int(minor))
+            except (TypeError, ValueError):
+                continue
+            out.append({"site": host, "title": html.unescape(title), "price": str(price_val),
                         "url": p.get("permalink", ""),
                         "available": True, "sourceType": "product", "date": day,
                         "isGift": is_gift,
