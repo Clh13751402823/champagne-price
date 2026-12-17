@@ -55,6 +55,8 @@ SHOPIFY = [
     ("jebsenwinesandspirits.com", "https://jebsenwinesandspirits.com/products.json?limit=250"),
     ("cellar-door.wine", "https://cellar-door.wine/products.json?limit=250"),
     ("mywineman.com", "https://mywineman.com/products.json?limit=250"),
+    # 2026-12-18 新探测（965 商品；有 Roederer Collection 242 礼盒 HK$780，其余 13 站均无）
+    ("bidvino.com", "https://bidvino.com/products.json?limit=250"),
 ]
 # B 类：VGC portfolio 6 页
 VGC_PAGES = [f"https://www.vintagegrandcru.com/portfolio?region=champagne&page={p}" for p in range(1, 7)]
@@ -65,6 +67,8 @@ C_DOMAINS = [
     "eastpowerhk.com", "rngwine.com", "kerrywines.com", "y18.hk",
     "vynluna.com", "watsonswine.com", "hkairportshop.com", "95bd.com", "solera.com.hk",
     "cuvees.com",
+    # 2026-12-18：12 张卡以它为唯一主价来源，但商品数 >250，A 类 products.json 首屏抓不到
+    "hkonlinewineshop.com",
 ]
 # Shopify 系 C 类站：products.json 一次拿全（实测 lyndhurstwine 250 产品/4.1s，远快于逐页）
 C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com", "winecenturyhk.com",
@@ -99,7 +103,8 @@ def verify_title(item_id, body):
     tokens = [t for t in re.split(r"[-_]", item_id.lower()) if len(t) >= 3 and t not in STOPWORDS]
     if not tokens:
         return True, "id 无有效关键词，跳过校验"
-    low = body.lower()
+    # 2026-12-18：去掉撇号再比，避免 "L'Ouverture" 匹配不上 id 里的 "louverture"
+    low = re.sub(r"['’‘`]", "", body.lower())
     hit = sum(1 for t in tokens if t in low)
     need = min(2, len(tokens))
     if hit >= need:
@@ -362,6 +367,10 @@ def load_c_urls(max_urls):
             except Exception:
                 continue
             if any(host == d or host.endswith("." + d) for d in C_DOMAINS):
+                if host in C_SHOPIFY or host in C_WOO:
+                    break   # 2026-12-18 修：Shopify/Woo 站已由 products.json / REST 支采集，
+                            # 不该占通用支名额（原来 24 个名额里 14 个被 lyndhurst/burgundy 白占，
+                            # millesima 的 URL 被 [:max_urls] 截掉，映射回写报“当天未采到该条目”）
                 seen.add(u)
                 urls.append({"id": it["id"], "url": u, "host": host, "slot": k})
                 break  # 每条卡只取一个 C 类 url（优先 HK）

@@ -27,14 +27,29 @@ def num(v):
 
 
 def offers_min(s, cid, hk_end):
-    """从 hk 对象结束后找 hk_offers，返回最低价（2026-12-17 新增，供主价为 0 时补价）"""
+    """从 hk 对象结束后找 hk_offers，返回**有货**报价的最低价
+
+    2026-12-17 新增（主价高于 offers 最低时拉回）。
+    2026-12-18 修：原来不分有货/无货，savart-louverture 的售罄价 HK$490 会把
+    新采到的 HK$620 强行压回 490（页面显示买不到的价）。现在跳过 stock 含
+    无货/售罄/缺货/OutOfStock 的报价。"""
     seg = s[hk_end:hk_end + 4000]
     m = re.search(r'hk_offers:\[(.*?)\]', seg, re.S)
     if not m:
         return None
-    prices = [num(x) for x in re.findall(r'\bp:"([^"]+)"', m.group(1))]
-    prices = [p for p in prices if p]
-    return min(prices) if prices else None
+    out = []
+    for blk in m.group(1).split("{"):
+        pm = re.search(r'\bp:"([^"]+)"', blk)
+        if not pm:
+            continue
+        sm = re.search(r'stock:"([^"]*)"', blk)
+        stock = sm.group(1) if sm else ""
+        if re.search(r"无货|售罄|缺货|已下架|已停售|sold\s*out|OutOfStock|Out of Stock", stock, re.I):
+            continue
+        v = num(pm.group(1))
+        if v:
+            out.append(v)
+    return min(out) if out else None
 
 
 def hk_span(s, cid):
@@ -98,11 +113,27 @@ def main():
         oldp = num(m.group(1)) if m else None
         # 2026-12-17：采集价高于 offers 最低时，取 offers 最低（不把高价写成主价）
         # 无条件比较 —— 原写成"oldp 为 0 才检查"，结果 B 修好 3650 后 oldp≠0 就漏判了
-        om = offers_min(s, cid, span[1])
-        if om and newp > om:
-            newp = om
+        # 2026-12-18 修：只在「主价原本为 0」时用 offers 最低补价。
+        # 原来无条件比较，导致 krug-vintage 3,780 被 2011 礼盒的 2,390 压掉、
+        # bollinger-rd 3,000 被 The Club 的 1,968 压掉、selosse 12,690 被 8,500 压掉
+        # —— offers 里混着别的年份/版次/渠道，不能当作本卡的价格上限。
+        if oldp is None or oldp == 0:
+            om = offers_min(s, cid, span[1])
+            if om and newp > om:
+                newp = om
         if oldp is not None and abs(oldp - newp) < 0.01:
             skip.append((cid, f"价格未变（{newp:g}）"))
+            continue
+        # 2026-12-18 加：跨渠道不抬高主价。
+        # jacques-selosse-initial 主价来自 East Power 3,650，映射源 winebuff 是 4,980，
+        # 直接写会把页面价从 3,650 抬到 4,980（买贵的那个）。只有当映射站点就是
+        # 当前主价渠道、或新价更低时才允许改写。
+        oldm = re.search(r'm:"([^"]*)"', obj)
+        oldm_s = oldm.group(1) if oldm else ""
+        site = p.get("site", "")
+        same_channel = bool(oldm_s) and site.split(".")[0].lower() in oldm_s.lower()
+        if oldp and newp > oldp + 0.01 and not same_channel:
+            skip.append((cid, f"映射源 {site} 价 {newp:g} 高于当前主价渠道「{oldm_s}」的 {oldp:g}，不抬高"))
             continue
         meta[cid] = {"site": p.get("site", ""), "url": p.get("url", ""),
                      "gift": bool(GIFT.search(p.get("title", "")))}

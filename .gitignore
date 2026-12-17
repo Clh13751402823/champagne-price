@@ -44,3 +44,6 @@ _batch1/tb_items_*.json
 # 2026-12-18 缺口搜索产物（运行结果，不入库）
 _batch1/gap_hunt_result.json
 _batch1/pc_gap_candidates.json
+
+# 2026-12-18 Millesima 缺口搜索产物
+_batch1/ms_gap_result.json

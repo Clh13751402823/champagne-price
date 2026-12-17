@@ -29,9 +29,9 @@
   },
   "louis-roederer-collection-242": {
    "by": "title",
-   "key": "louis-roederer-collection-242",
-   "site": "millesima.com.hk",
-   "reason": "精确命中（卡为 Collection 242，采集页也是 242）"
+   "key": "Louis Roederer Collection 242 Gift Box (with 2 Champagne Flutes)",
+   "site": "bidvino.com",
+   "reason": "2026-12-18 换源：原 millesima 映射失效（Millesima 该款只有 6L Mathusalem HK$5,462，无 750ml）；bidvino 现货礼盒装 750ml 单瓶 + 2 杯 HK$780"
   },
   "georges-laval-les-chenes": {
    "by": "title",
@@ -209,15 +209,27 @@
   },
   "egly-ouriet-les-vignes-de-bisseuil": {
    "by": "title",
-   "key": "EGLY OURIET, 1er Cru Les Vignes de Bisseuil (Dig. 2026) (1x75cl)",
+   "key": "egly-ouriet-les-vignes-de-bisseuil",
    "site": "hkonlinewineshop.com",
-   "reason": "2026-12-18 补：hkonlinewineshop 单瓶现货 HK$748（NV，Dig. 2026）。注意 key 含除渣年份，新批次除渣后标题会变，届时需更新 key"
+   "reason": "2026-12-18 补：hkonlinewineshop 单瓶现货 HK$748（NV，Dig. 2026）。该站走 C 类通用支（title 即卡 id），故 key 用卡 id；hkonline 商品数超 250，A 类 products.json 首屏抓不到"
   },
   "delta-delamotte-blanc-de-blancs": {
    "by": "title",
-   "key": "Delamotte Blanc de Blancs NV (1x75cl)",
+   "key": "delta-delamotte-blanc-de-blancs",
    "site": "hkonlinewineshop.com",
-   "reason": "2026-12-18 补：hkonlinewineshop 单瓶现货 HK$613。altayawines 同款 HK$290 疑 375ml 半瓶、HK$550 未验规格，均不采"
+   "reason": "2026-12-18 补：hkonlinewineshop 单瓶现货 HK$613。altayawines 同款 HK$290 疑 375ml 半瓶、HK$550 未验规格，均不采；该站走 C 类通用支（title 即卡 id）"
+  },
+  "krug-rose": {
+   "by": "title",
+   "key": "Krug Rose 29eme Edition",
+   "site": "msquarewine.com",
+   "reason": "2026-12-18 实测有货 HK$2,250（29ème 单瓶，非礼盒）；同站礼盒版 2,380 见 hk_offers"
+  },
+  "delta-louis-roederer-vintage-2015": {
+   "by": "title",
+   "key": "delta-louis-roederer-vintage-2015",
+   "site": "millesima.com.hk",
+   "reason": "2026-12-18 补：Millesima 该年份仅 75CL 礼盒装（1 瓶 + 2 杯）HK$1,019 现货；1.5L 洋装不采。C 类通用支 title 即卡 id"
   }
  },
  "excluded": {

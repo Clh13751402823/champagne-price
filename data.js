@@ -402,7 +402,7 @@ const D = [
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-collection-242.webp",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"2026-12-15 降级：Wine-Searcher 为比价站聚合页（非直达零售页），且商家自述「标价单位或容量存疑」，不符合「同源·同规格·可下单」三条口径，不作内地主价。原记录：Delta Cellar（上海）¥460 含 13% 增值税、有货、不含运费。明细仍可查，见 cn_offers"},
- hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"2026-12-15 降级：原主价 HK$3,969 经核为 Millesima 上「Louis Roederer Hommage à Camille Volibarts 2020」3×75CL 的价格（另一酒款，SKU F1841/20/C/CB/3），非 Collection 242；Millesima 现仅有 Collection 242 的 6L Mathusalem（HK$5,462），无 750ml 单瓶。故不作香港主价。待核线索：bidvino.com 有 Collection 242（礼盒+2 杯 HK$780、列表 HK$1,380），750ml 单瓶口径需人工确认｜历史：六支装已下架（原 HK$3,203/瓶）；现售 245 单支 HK$559.5、243 三支礼盒 HK$1,670，均为不同版本"},
+ hk:{p:780, m:"bidvino.com", url:"https://bidvino.com/products/louis-roederer-collection-242-box-with-2-glass", date:"2026-12-18", spec:"750ml · NV（礼盒 + 2 杯）", note:"2026-12-18 补：bidvino 现货礼盒装（750ml 单瓶 + 2 杯）HK$780，按 B 规则作主价；Millesima 该款只有 6L Mathusalem 不采｜历史：2026-12-15 降级：原主价 HK$3,969 经核为 Millesima 上「Louis Roederer Hommage à Camille Volibarts 2020」3×75CL 的价格（另一酒款，SKU F1841/20/C/CB/3），非 Collection 242；Millesima 现仅有 Collection 242 的 6L Mathusalem（HK$5,462），无 750ml 单瓶。故不作香港主价。待核线索：bidvino.com 有 Collection 242（礼盒+2 杯 HK$780、列表 HK$1,380），750ml 单瓶口径需人工确认｜历史：六支装已下架（原 HK$3,203/瓶）；现售 245 单支 HK$559.5、243 三支礼盒 HK$1,670，均为不同版本"},
  cn_offers:[
    {sourceType:"channel", p:"¥460", ch:"Delta Cellar（上海）· 经 Wine-Searcher 收录", spec:"750ml", tax:"含 13% 增值税，运费未计", stock:"有货", url:"https://www.wine-searcher.com/find/Louis+Roederer+Collection+242", date:"2026-12-01", note:"非直达商品页（比价站聚合）；商家自述规格存疑，2026-12-15 起不作主价，仅留档"},
    {sourceType:"channel",p:"约 ¥500+", ch:"京东 / 天猫 搜索页（未逐店核价）", spec:"750ml", tax:"含税，多为包邮", stock:"需自行确认", url:"https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20242", date:"2026-12-01", note:"平台搜索页，非直达商品页；价格区间波动大，未纳入最低价"}
@@ -974,11 +974,13 @@ variants:{other_years:[
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/krug-vintage.webp",
  cn:{p:1599, ch:"淘宝 · EFW世界名庄甄选", url:"https://www.baidu.com/s?wd=%E5%BA%93%E5%85%8B%E6%A1%83%E7%BA%A2%E9%A6%99%E6%A7%9F%20%E4%BB%B7%E6%A0%BC", date:"2026-12-14", spec:"750ml · 礼盒装", sourceType:"channel", note:"2026-12-14 淘宝登录态实测：礼盒装，29人付款"},
- hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"无单瓶在售价：Maison One HK$2,675 显示无货（2026-12-12）；msquarewine.com 有 29ème 礼盒 HK$2,380（2026-12-16，礼盒装不计入主价）"},
+ hk:{p:2250, m:"msquarewine.com", url:"https://msquarewine.com/product/krug-rose-29eme-edition/", date:"2026-12-18", spec:"750ml · 29ème Édition", note:"2026-12-18 补：msquare 单瓶现货 HK$2,250（29ème，非礼盒，直达商品页）；礼盒版 HK$2,380 / Millesima HK$2,801 见 hk_offers｜历史：Maison One HK$2,675 于 2026-12-12 实测无货"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-12", note:"京东 / 天猫站内检索未见可核验现货页"}],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
- hk_offers:[{p:"HK$2,380", ch:"msquarewine.com", spec:"750ml · 29ème 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/krug-rose-29eme-edition-gift-box/", date:"2026-12-16", note:"礼盒装（非单瓶，不参与主价）"},
+ hk_offers:[
+   {p:"HK$2,801", ch:"Millesima Hong Kong", spec:"750ml · 29ème Édition", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-krug-rose-29eme-edition-0000-c-cc-1.html", date:"2026-12-18", note:"2026-12-18 实测 75CL 现货；单瓶非礼盒"},
+   {p:"HK$2,380", ch:"msquarewine.com", spec:"750ml · 29ème 礼盒", tax:"按页面运费规则", stock:"有货", url:"https://msquarewine.com/product/krug-rose-29eme-edition-gift-box/", date:"2026-12-18", note:"礼盒装（单瓶 750ml + 礼盒）；2026-12-18 起作主价"},
    {p:"HK$2,675（无货）", ch:"Maison One", spec:"750ml · 29ème Édition", tax:"按页面运费规则", stock:"无货", url:"https://hk.maisonone.com/products/krug-rose-29eme-edition", date:"2026-12-12", note:"无货，不计入最低价；2026-12-12 实测 products.json"}]
 },
 {
@@ -1378,7 +1380,7 @@ variants:{other_years:[
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/jacques-selosse-initial.webp",
  cn:{sourceType:"channel",p:0, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"2026-12-15 降级：京东全站搜索无结果（2026-12-14 复核），原主价 ¥4,999 无来源页且无法下单，不作内地主价。原记录保留在 cn_offers"},
- hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"2026-12-18 更新：市面有货，主价取 East Power HK$3,650（2026-12-01 报价，库存 6 支）；同款在售：Vintage Grand Cru HK$3,970（12-11，36 瓶）/ Ginsberg+Chan HK$4,300 / winebuff HK$4,980（2009 除渣）｜历史：2026-12-15 曾因「复核 9 站无 Initial」降级为 0，原 HK$3,650 记录保留在 hk_offers"},
+ hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 更新：市面有货，主价取 East Power HK$3,650（2026-12-01 报价，库存 6 支）；同款在售：Vintage Grand Cru HK$3,970（12-11，36 瓶）/ Ginsberg+Chan HK$4,300 / winebuff HK$4,980（2009 除渣）｜历史：2026-12-15 曾因「复核 9 站无 Initial」降级为 0，原 HK$3,650 记录保留在 hk_offers"},
  cn_offers:[
    {sourceType:"channel",p:"¥4,999", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"}
  ],
@@ -1543,12 +1545,13 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/savart-louverture.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 酒庄约 70% 产量仅在法国境内销售"},
- hk:{p:0, m:"Burgundy Cave", url:"https://burgundycave.com/products/frederic-savart-louverture-blanc-de-noirs-premier-cru-brut-nv-1-75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-15 降级：burgundycave availability=OutOfStock（售罄），原主价 HK$490 系售罄前报价，不作香港主价。原记录保留在 hk_offers"},
+ hk:{p:620, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-savart-l-ouverture-premier-cru-brut-blanc-de-noirs-0000-cu-cc-1.html", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 补：Millesima HK 单瓶现货 HK$620（直达商品页，75CL 有货）｜历史：burgundycave 2026-12-15 实测 OutOfStock（售罄），原 HK$490 不作主价；CBT HK$550 / RNG HK$560 均为非直达页面报价"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],
  hk_offers:[
-   {p:"HK$490", ch:"Burgundy Cave", spec:"750ml", tax:"运费结账计算", stock:"24 支", url:"https://burgundycave.com/products/frederic-savart-louverture-blanc-de-noirs-premier-cru-brut-nv-1-75cl", date:"2026-12-01", note:"直达商品页"},
+   {p:"HK$620", ch:"Millesima Hong Kong", spec:"750ml · NV", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-savart-l-ouverture-premier-cru-brut-blanc-de-noirs-0000-cu-cc-1.html", date:"2026-12-18", note:"2026-12-18 实测 75CL 现货（同页 6 瓶装 HK$3,613 不采）"},
+   {p:"HK$490", ch:"Burgundy Cave", spec:"750ml", tax:"运费结账计算", stock:"售罄（2026-12-15 实测 OutOfStock）", url:"https://burgundycave.com/products/frederic-savart-louverture-blanc-de-noirs-premier-cru-brut-nv-1-75cl", date:"2026-12-01", note:"直达商品页"},
    {p:"HK$550", ch:"CBT Wines", spec:"750ml", tax:"按页面运费规则", stock:"新到货", url:"https://cbtwines.co/new-arrivals", date:"2026-12-01", note:"原价 HK$620；非直达商品页（新品列表）"},
    {p:"HK$560", ch:"RNG Wine", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/zh-hant/pages/frederic-savart", date:"2026-12-01", note:"原价 HK$680；非直达商品页（品牌页）"}
  ],
@@ -1787,11 +1790,13 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
      shipCostRange:"17-36",
      note:"首付款 ¥356（服务费 106 + 预付 250）+ 尾款约 ¥606 → 到手 ¥712；运费 ¥17–36；库存 8",
      presale:{platform:"德而塔酒窖",mode:"deposit",currency:"CNY",payNow:356,serviceFee:106,prepayment:250,balance:606,shipCostMin:17,shipCostMax:36,arrive:"预计 2026年10-12月到港",orderRefundable:false,prepaymentRefundable:true,refundable:false,note:"预付款付尾款后原路退回；不支持整体退款；库存 8 件"}},
- hk:{p:0, m:"", url:"", date:"", spec:"", note:"德而塔为内地有赞店铺，无香港报价。"},
+ hk:{p:1019, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-louis-roederer-coffret-vintage-2-flutes-2015-cc-cc-1.html", date:"2026-12-18", spec:"750ml · 2015（礼盒 + 2 杯）", note:"2026-12-18 补：Millesima 该年份仅 75CL 礼盒装（1 瓶 + 2 杯）HK$1,019 现货；同款 1.5L 洋装 HK$1,621 规格不同不采。内地德而塔为预售渠道，见 cn_offers"},
  cn_offers:[
    {p:"首付款 ¥356", ch:"德而塔酒窖", spec:"750ml · 2015", tax:"服务费 ¥106 + 预付款 ¥250；顺丰运费约 ¥17–36", stock:"在售，库存 8 件", url:"", date:"2026-12-02", note:"尾款约 ¥606；到手价约 ¥712，含运费约 ¥729–748；预计 2026年10-12月到港"}
  ],
- hk_offers:[],
+ hk_offers:[
+   {p:"HK$1,019", ch:"Millesima Hong Kong", spec:"750ml · 2015（礼盒 + 2 杯）", tax:"不含运费", stock:"有货", url:"https://www.millesima.com.hk/champagne-louis-roederer-coffret-vintage-2-flutes-2015-cc-cc-1.html", date:"2026-12-18", note:"2026-12-18 实测；无裸瓶 750ml 在售，仅 1.5L 洋装 HK$1,621"}
+ ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -2016,7 +2021,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
   dosageLevel:"Demi-Sec", producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-13", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$318 可参考）"},
- hk:{p:320, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-17", spec:"750ml", note:"2026-12-13 实测；加冰饮用法"},
+ hk:{p:319, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-18", spec:"750ml", note:"2026-12-13 实测；加冰饮用法"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-13", note:"内地无一手零售"}],
  hk_offers:[{p:"HK$318", ch:"Open Bottle", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-13", note:"2026-12-13 实测；加冰饮用法"}],
  variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},

@@ -243,7 +243,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tier", default="ac", choices=["ac", "all", "A", "B", "C"])
     ap.add_argument("--date", default=_date.today().isoformat())
-    ap.add_argument("--max-urls", type=int, default=24)
+    ap.add_argument("--max-urls", type=int, default=40)
     ap.add_argument("--force-c", action="store_true")
     ap.add_argument("--no-push", action="store_true", help="跳过自动 git push（默认有 remote 时推送）")
     ap.add_argument("--no-pricecomhk", action="store_true",
