@@ -1041,11 +1041,12 @@ variants:{other_years:[{kind:"year", label:"2018", p:1500, currency:"HKD", ch:"�
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-rd.webp",
  cn:{p:0, ch:"京东", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", spec:"750ml · 2008 单支", note:"2026-12-15 降级：京东全站搜索无结果（2026-12-14 复核），原主价 ¥2,269 系 12-09 最后报价、已无法下单，不作内地主价。原记录保留在 cn_offers"},
- hk:{p:0, m:"RNG Wine", url:"https://www.rngwine.com/products/bollinger-rd-extra-brut-2008-rp98", date:"2026-12-13", spec:"750ml · 2008", note:"2026-12-15 降级：rngwine 商品页 availability=OutOfStock（售罄），原主价 HK$2,350 系售罄前报价，不作香港主价。原记录保留在 hk_offers"},
+ hk:{p:3000, m:"Jebsen Wines & Spirits 捷成", url:"https://jebsenwinesandspirits.com/products/bollinger-r-d-2008-3rd-disgorgement-750ml", date:"2026-12-18", spec:"750ml · 2008 · 3rd Disgorgement", note:"2026-12-18 补：gap_hunt 全站搜索命中 jebsen 现货 HK$3,000（R.D. 2008 3rd Disgorgement，捷成行货）｜历史：rngwine 商品页 OutOfStock（售罄），原 HK$2,350 不作主价；同站 2nd Disgorgement HK$2,578 当时无货未采"},
  cn_offers:[
  {p:"¥2,269", ch:"京东", spec:"750ml · 2008 单支", tax:"含税包邮", stock:"有货", url:"https://item.jd.com/10136065567947.html", date:"2026-12-09", note:"新人价（¥2,399−首购礼金10−每500减30）；搜索卡 DOM，建议复核 "}
  ],
  hk_offers:[
+   {p:"HK$3,000", ch:"Jebsen Wines & Spirits 捷成", spec:"750ml · 2008 · 3rd Disgorgement", tax:"按页面运费规则", stock:"有货", url:"https://jebsenwinesandspirits.com/products/bollinger-r-d-2008-3rd-disgorgement-750ml", date:"2026-12-18", note:"2026-12-18 补采，gap_hunt 全站搜索命中"},
    {p:"HK$2,350", ch:"RNG Wine", spec:"750ml · 2008", tax:"按页面运费规则", stock:"有货", url:"https://www.rngwine.com/categories/2008", date:"2026-12-01", note:"非直达商品页"},
    {p:"HK$1,968", ch:"The Club（HKTV 会员平台）", spec:"750ml · 2008", tax:"按平台运费", stock:"有货", url:"https://shop.theclub.com.hk/bollinger-r-d-extra-brut-2008-cr-jb-bol-rdeb", date:"2026-12-01", note:"需指定信用卡/The Club 会员资格，属会员价，未计入最低价"},
    {p:"HK$2,980", ch:"HKairport Shop", spec:"750ml · 2008", tax:"机场店自取", stock:"有货", url:"https://hkairportshop.com/eshop_en/mgs_bollinger", date:"2026-12-01", note:"非直达商品页"}
@@ -1377,7 +1378,7 @@ variants:{other_years:[
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/jacques-selosse-initial.webp",
  cn:{sourceType:"channel",p:0, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"2026-12-15 降级：京东全站搜索无结果（2026-12-14 复核），原主价 ¥4,999 无来源页且无法下单，不作内地主价。原记录保留在 cn_offers"},
- hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"2026-12-15 降级：市面无货（2026-12-13 复核 9 站均无 Initial），原主价 HK$3,650 系 12-01 最后报价，不作香港主价。原记录保留在 hk_offers"},
+ hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"2026-12-18 更新：市面有货，主价取 East Power HK$3,650（2026-12-01 报价，库存 6 支）；同款在售：Vintage Grand Cru HK$3,970（12-11，36 瓶）/ Ginsberg+Chan HK$4,300 / winebuff HK$4,980（2009 除渣）｜历史：2026-12-15 曾因「复核 9 站无 Initial」降级为 0，原 HK$3,650 记录保留在 hk_offers"},
  cn_offers:[
    {sourceType:"channel",p:"¥4,999", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"}
  ],
@@ -1428,9 +1429,10 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
   image:"images/egly-ouriet-les-vignes-de-bisseuil.webp",
   cn:{p:0, ch:"", url:"", date:"2026-12-14", spec:"", note:"2026-12-14 实测：京东全站（Egly / Egly-Ouriet / 欧格丽 / Bisseuil 四种关键词）均无结果；淘宝未登录无法核验"},
-  hk:{p:0, m:"thevintageclub.hk（整箱折算）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-bisseuil-1er-cru-nv", date:"2026-12-14", spec:"750ml · 整箱折算", note:"2026-12-15 降级：无单瓶在售（唯一渠道 thevintageclub 仅售整箱 6×75cl 且当前售罄），原主价 HK$650（整箱折单瓶）不作香港主价。原记录保留在 hk_offers"},
+  hk:{p:748, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/egly-ouriet-1er-cru-les-vignes-de-bisseuil-dig-2026-1x75cl", date:"2026-12-18", spec:"750ml · NV（Dig. 2026）", note:"2026-12-18 补：gap_hunt 全站搜索命中 hkonlinewineshop 单瓶现货 HK$748（NV，Dig. 2026）｜历史：thevintageclub 仅售整箱且售罄，原 HK$650（整箱折单瓶）不作主价，记录保留在 hk_offers"},
   cn_offers:[],
   hk_offers:[
+   {p:"HK$748", ch:"HK Online Wine Shop", spec:"750ml · NV（Dig. 2026）", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/egly-ouriet-1er-cru-les-vignes-de-bisseuil-dig-2026-1x75cl", date:"2026-12-18", note:"2026-12-18 补采，gap_hunt 全站搜索命中（单瓶，非整箱）"},
    {p:"HK$3,900 / 整箱6瓶", ch:"thevintageclub.hk", spec:"6 x 75cl · 折单瓶 HK$650", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-bisseuil-1er-cru-nv", date:"2026-12-14", note:"SKU: VSSK-03156-Case (6 x 75CL)；划线原价 HK$700/瓶"}
   ],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
@@ -1689,11 +1691,13 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
      shipCostRange:"17-36",
      note:"2026-12-14 复核：槟客生活馆同款仅 2018 年份 ¥1,080（年份不符，不作主价）；德而塔 NV 预售 ¥476（12-02）无公开页可复核",
      presale:{platform:"德而塔酒窖",mode:"deposit",currency:"CNY",payNow:238,serviceFee:71,prepayment:167,balance:405,shipCostMin:17,shipCostMax:36,arrive:"预计 2026年10-12月到港",orderRefundable:false,prepaymentRefundable:true,refundable:false,note:"预付款付尾款后原路退回；不支持整体退款；库存 5 件"}},
- hk:{p:0, m:"", url:"", date:"", spec:"", note:"德而塔为内地有赞店铺，无香港报价。"},
+ hk:{p:613, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/delamotte-blanc-de-blancs-nv-1x75cl", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 补：gap_hunt 全站搜索命中 hkonlinewineshop 单瓶现货 HK$613；altayawines 另有 HK$290（疑 375ml 半瓶）未采用。内地德而塔仍为预售渠道，见 cn_offers"},
  cn_offers:[
    {p:"首付款 ¥238", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥71 + 预付款 ¥167；顺丰运费约 ¥17–36", stock:"在售，库存 5 件", url:"", date:"2026-12-02", note:"尾款 ¥405；到手价约 ¥476，含运费约 ¥493–512；预计 2026年10-12月到港"}
  ],
- hk_offers:[],
+ hk_offers:[
+   {p:"HK$613", ch:"HK Online Wine Shop", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/delamotte-blanc-de-blancs-nv-1x75cl", date:"2026-12-18", note:"2026-12-18 补采；altayawines 另有 HK$290（疑 375ml 半瓶）与 HK$550，未采用"}
+ ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},

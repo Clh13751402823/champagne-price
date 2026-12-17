@@ -197,9 +197,27 @@
   },
   "jacques-selosse-initial": {
    "by": "title",
-   "key": "Jacques Selosse – Initial-Grand Cru (Disgorged 2009)",
+   "key": "Jacques Selosse – Initial-Grand Cru (Disgorged 2009 )",
    "site": "winebuff.com.hk",
    "reason": "2026-12-17 实测有货 HK$4,980；WooCommerce REST 采集；卡为 Initial NV（各批次除渣日不同），2009 除渣版口径一致。注意：现有 offers 里 East Power HK$3,650 更低，本映射只补主价（原为 0），不覆盖 offers"
+  },
+  "bollinger-rd": {
+   "by": "title",
+   "key": "Bollinger R.D. 2008 3rd Disgorgement - 750ml",
+   "site": "jebsenwinesandspirits.com",
+   "reason": "2026-12-18 补：gap_hunt 全站搜索命中，jebsen 现货 HK$3,000（3rd Disgorgement）。同站 2nd Disgorgement HK$2,578 无货不采"
+  },
+  "egly-ouriet-les-vignes-de-bisseuil": {
+   "by": "title",
+   "key": "EGLY OURIET, 1er Cru Les Vignes de Bisseuil (Dig. 2026) (1x75cl)",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：hkonlinewineshop 单瓶现货 HK$748（NV，Dig. 2026）。注意 key 含除渣年份，新批次除渣后标题会变，届时需更新 key"
+  },
+  "delta-delamotte-blanc-de-blancs": {
+   "by": "title",
+   "key": "Delamotte Blanc de Blancs NV (1x75cl)",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：hkonlinewineshop 单瓶现货 HK$613。altayawines 同款 HK$290 疑 375ml 半瓶、HK$550 未验规格，均不采"
   }
  },
  "excluded": {
