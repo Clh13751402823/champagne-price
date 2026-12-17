@@ -33,3 +33,7 @@ _batch1/.workbuddy/
 
 # 2026-12-17 price.com.hk 补采输出（运行产物）
 _batch1/pricecomhk.json
+
+# 2026-12-17 推送状态（运行产物）
+push_state.json
+_batch1/_push_preview.txt

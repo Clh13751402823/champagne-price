@@ -1,0 +1,12 @@
+{
+  "channel": "dry",
+  "telegram": {
+    "bot_token": "",
+    "chat_id": ""
+  },
+  "wecom": {
+    "webhook": ""
+  },
+  "drop_min_pct": 3,
+  "max_items": 8
+}
