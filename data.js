@@ -2012,7 +2012,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
   dosageLevel:"Demi-Sec", producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-13", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$318 可参考）"},
- hk:{p:319, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-15", spec:"750ml", note:"2026-12-13 实测；加冰饮用法"},
+ hk:{p:320, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-17", spec:"750ml", note:"2026-12-13 实测；加冰饮用法"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-13", note:"内地无一手零售"}],
  hk_offers:[{p:"HK$318", ch:"Open Bottle", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-13", note:"2026-12-13 实测；加冰饮用法"}],
  variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
