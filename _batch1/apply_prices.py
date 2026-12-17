@@ -26,6 +26,17 @@ def num(v):
     return float(m.group(0).replace(",", "")) if m else None
 
 
+def offers_min(s, cid, hk_end):
+    """从 hk 对象结束后找 hk_offers，返回最低价（2026-12-17 新增，供主价为 0 时补价）"""
+    seg = s[hk_end:hk_end + 4000]
+    m = re.search(r'hk_offers:\[(.*?)\]', seg, re.S)
+    if not m:
+        return None
+    prices = [num(x) for x in re.findall(r'\bp:"([^"]+)"', m.group(1))]
+    prices = [p for p in prices if p]
+    return min(prices) if prices else None
+
+
 def hk_span(s, cid):
     """返回该卡 hk 对象的 [start, end) 区间"""
     i = s.find(f'id:"{cid}"')
@@ -85,6 +96,11 @@ def main():
         obj = s[span[0]:span[1]]
         m = re.search(r"\bp:([^,]+)", obj)
         oldp = num(m.group(1)) if m else None
+        # 2026-12-17：采集价高于 offers 最低时，取 offers 最低（不把高价写成主价）
+        # 无条件比较 —— 原写成"oldp 为 0 才检查"，结果 B 修好 3650 后 oldp≠0 就漏判了
+        om = offers_min(s, cid, span[1])
+        if om and newp > om:
+            newp = om
         if oldp is not None and abs(oldp - newp) < 0.01:
             skip.append((cid, f"价格未变（{newp:g}）"))
             continue

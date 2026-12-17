@@ -338,7 +338,7 @@ const D = [
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/salon-le-mesnil.webp",
  cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 独立卡；与 2013 同为常规年份"},
- hk:{p:7500, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/salon-2031", date:"2026-12-13", spec:"750ml · 2015", note:"2026-12-13 拆卡自 salon-le-mesnil"},
+ hk:{p:9900, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/salon-2031", date:"2026-12-17", spec:"750ml · 2015", note:"2026-12-13 拆卡自 salon-le-mesnil"},
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -1377,7 +1377,7 @@ variants:{other_years:[
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/jacques-selosse-initial.webp",
  cn:{sourceType:"channel",p:0, ch:"京东 · 名庄葡萄酒自营旗舰店", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml", note:"2026-12-15 降级：京东全站搜索无结果（2026-12-14 复核），原主价 ¥4,999 无来源页且无法下单，不作内地主价。原记录保留在 cn_offers"},
- hk:{p:0, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"2026-12-15 降级：市面无货（2026-12-13 复核 9 站均无 Initial），原主价 HK$3,650 系 12-01 最后报价，不作香港主价。原记录保留在 hk_offers"},
+ hk:{p:3650, m:"East Power Vins 力東貿易", url:"http://www.eastpowerhk.com?lang_id=2/", date:"2026-12-01", spec:"750ml · NV", note:"2026-12-15 降级：市面无货（2026-12-13 复核 9 站均无 Initial），原主价 HK$3,650 系 12-01 最后报价，不作香港主价。原记录保留在 hk_offers"},
  cn_offers:[
    {sourceType:"channel",p:"¥4,999", ch:"京东 · 名庄葡萄酒自营旗舰店", spec:"750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E7%91%9F%E6%B4%9B%E6%96%AF%20%E6%9C%80%E5%88%9D%E7%99%BD%E4%B8%AD%E7%99%BD%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"}
  ],
@@ -1469,7 +1469,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/larmandier-bernier-latitude.webp",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
- hk:{p:490, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut", date:"2026-12-07", spec:"750ml", note:"2026-12-07 复核：Ten Cellars 已缺货且不标价，原 HK$395 无法下单；Lyndhurst 现货 HK$490（WA 91）；满 HK$1,000 免运"},
+ hk:{p:595, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut", date:"2026-12-17", spec:"750ml", note:"2026-12-07 复核：Ten Cellars 已缺货且不标价，原 HK$395 无法下单；Lyndhurst 现货 HK$490（WA 91）；满 HK$1,000 免运"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Latitude 现货页"}
  ],
