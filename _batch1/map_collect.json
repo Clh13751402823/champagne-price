@@ -194,6 +194,12 @@
    "key": "Louis Roederer Cristal",
    "site": "finewineasia.com",
    "reason": "2026-12-17 实测有货 HK$2,735；Shopify products.json 采集；标题为纯 Cristal（非 excluded 里那条 Brut BdB 2016 误配）"
+  },
+  "jacques-selosse-initial": {
+   "by": "title",
+   "key": "Jacques Selosse – Initial-Grand Cru (Disgorged 2009)",
+   "site": "winebuff.com.hk",
+   "reason": "2026-12-17 实测有货 HK$4,980；WooCommerce REST 采集；卡为 Initial NV（各批次除渣日不同），2009 除渣版口径一致。注意：现有 offers 里 East Power HK$3,650 更低，本映射只补主价（原为 0），不覆盖 offers"
   }
  },
  "excluded": {
