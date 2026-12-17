@@ -175,7 +175,25 @@
    "by": "title",
    "key": "Louis Roederer Cristal 2006 (1*75cl)",
    "site": "burgundycave.com",
-   "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 1850 与卡 HK 价 1850 差 0%（≤3% 视为同源同款）"
+    "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 1850 与卡 HK 价 1850 差 0%（≤3% 视为同源同款）"
+  },
+  "salon-le-mesnil-2015": {
+   "by": "title",
+   "key": "Salon 2015",
+   "site": "altayawines.com",
+   "reason": "2026-12-17 实测有货 HK$9,900；Shopify products.json 采集；卡为 2015 年份款，标题精确命中"
+  },
+  "larmandier-bernier-latitude": {
+   "by": "title",
+   "key": "Larmandier Bernier Latitude Extra Brut NV",
+   "site": "altayawines.com",
+   "reason": "2026-12-17 实测有货 HK$595；Shopify products.json 采集；标题含 Latitude Extra Brut NV，与卡口径一致"
+  },
+  "louis-roederer-cristal": {
+   "by": "title",
+   "key": "Louis Roederer Cristal",
+   "site": "finewineasia.com",
+   "reason": "2026-12-17 实测有货 HK$2,735；Shopify products.json 采集；标题为纯 Cristal（非 excluded 里那条 Brut BdB 2016 误配）"
   }
  },
  "excluded": {
