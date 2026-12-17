@@ -67,7 +67,8 @@ C_DOMAINS = [
     "cuvees.com",
 ]
 # Shopify 系 C 类站：products.json 一次拿全（实测 lyndhurstwine 250 产品/4.1s，远快于逐页）
-C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com", "winecenturyhk.com"]
+C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com", "winecenturyhk.com",
+             "altayawines.com", "finewineasia.com"]
 
 # 已知站点级不可采（每日默认跳过，省掉 5+ 分钟无效重试；--force-c 可强制）
 C_SKIP = {
