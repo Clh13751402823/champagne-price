@@ -32,16 +32,42 @@ KW = re.compile(
 )
 # 明确非香槟的产区/形态（防 Comtes Lafon 勃艮第等误命中）
 NOT_CHAMPAGNE = re.compile(
-    # 2026-12-13：新站标题常写 "6x75cl"（无空格），原 "6 x" 漏掉；
-    # 加 champagne 兜底后要防"香槟杯/大瓶/礼盒"混进来（实测 Lucaris Muse Champagne 295mL 是杯具）
-    r"magnum|owc|jeroboam|methuselah|salmanazar|6\s*x|12\s*x|half\s*bottle|37\.5|1\.5l|"
-    r"6支|12支|6瓶|12瓶|整箱|"
-    r"3000\s*ml|3\s*l\b|gift\s*(set|box)|cabinet|glass|flute|opener|tumbler|"
+    # 2026-12-13：加 champagne 兜底后要防"香槟杯/礼盒"混进来（实测 Lucaris Muse Champagne 295mL 是杯具）
+    # 2026-12-18：把"整箱/大瓶"从本正则里拆出去 ——
+    #   整箱（6/12 瓶、OWC）由 CASE_RE 排除，口径确实不同；
+    #   单瓶大规格（magnum/1.5L/3L/375ml）改为放行，由 parse_size 标容量后入库。
+    r"gift\s*(set|box)|cabinet|glass|flute|opener|tumbler|"
     r"\b295\s*ml|piece\b|cup\b|mug\b|"
     r"meursault|montrachet|bvillaine|gevrey|chambolle|nuits|pommard|"
     r"barolo|brunello|rioja|bordeaux|pauillac|margaux|sauternes|cognac",
     re.I,
 )
+
+# 整箱（6/12 瓶、原木箱 OWC）：仍是不同规格，不入库 —— 否则"整箱总价"会被当成单瓶价
+CASE_RE = re.compile(
+    r"\b(6|12)\s*(x|bottles?|\*)\b|(6|12)\s*(支|瓶)|整箱|原箱|\bowc\b", re.I)
+
+# 单瓶容量（ml）。默认 750；magnum/jeroboam 等行话也要认
+_SIZE_WORDS = [
+    (15000, r"15\s*l\b|nabuchodonosor|nebuchadnezzar"),
+    (18000, r"18\s*l\b|salmanazar\s*\(18"),
+    (12000, r"12\s*l\b|balthazar"),
+    (9000,  r"9\s*l\b|salmanazar"),
+    (6000,  r"6\s*l\b|mathusalem|methuselah|600\s*cl"),
+    (3000,  r"3\s*l\b|jeroboam|300\s*cl|3000\s*ml"),
+    (1500,  r"1[.,]5\s*l\b|magnum|150\s*cl|1500\s*ml"),
+    (375,   r"375\s*ml|37[.,]5\s*cl|half\s*bottle|demi[- ]bouteille"),
+]
+_SIZE_RE = [(ml, re.compile(p, re.I)) for ml, p in _SIZE_WORDS]
+
+
+def parse_size(title):
+    """从标题解析单瓶容量（ml），默认 750。
+    必须先过 CASE_RE，否则 "6 x 75cl" 会被误判成 750 单瓶。"""
+    for ml, rx in _SIZE_RE:
+        if rx.search(title):
+            return ml
+    return 750
 
 # A 类：Shopify products.json（实测静态 Fetcher 被 403，统一用 StealthyFetcher）
 SHOPIFY = [
@@ -259,8 +285,8 @@ def collect_a(day):
             hits = []
             for p in products:
                 title = p.get("title", "")
-                if not KW.search(title) or NOT_CHAMPAGNE.search(title):
-                    continue
+                if not KW.search(title) or NOT_CHAMPAGNE.search(title) or CASE_RE.search(title):
+                    continue        # 2026-12-18：整箱仍排除；单瓶大规格放行，容量见 size 字段
                 variants = p.get("variants") or []
                 avail = [v for v in variants if v.get("available")]
                 if not avail:
@@ -269,6 +295,7 @@ def collect_a(day):
                 hits.append({
                     "site": site, "title": title,
                     "price": avail[0].get("price"),
+                    "size": parse_size(title),
                     "url": f"https://{site}/products/{handle}",
                     "available": True, "sourceType": "product",
                     "date": day,
@@ -430,12 +457,13 @@ def collect_c_shopify(day):
         hits = 0
         for p in prods:
             title = p.get("title", "")
-            if not KW.search(title) or NOT_CHAMPAGNE.search(title):
-                continue
+            if not KW.search(title) or NOT_CHAMPAGNE.search(title) or CASE_RE.search(title):
+                continue        # 2026-12-18：整箱排除，单瓶大规格放行
             avail = [v for v in (p.get("variants") or []) if v.get("available")]
             if not avail:
                 continue
             out.append({"site": host, "title": title, "price": avail[0].get("price"),
+                        "size": parse_size(title),
                         "url": f"https://{host}/products/{p.get('handle','')}",
                         "available": True, "sourceType": "product", "date": day,
                         "note": "C类Shopify站 products.json 一手零售；整箱/大瓶见标题"})
@@ -448,7 +476,7 @@ def collect_c_shopify(day):
 C_WOO = ["msquarewine.com", "winebuff.com.hk"]
 # 礼盒装：放行并标注（2026-12-16 用户要求）。整箱 6/12 瓶仍排除（规格不同，不能当单瓶价）
 GIFT_RE = re.compile(r"gift\s*(set|box)|greenbox|禮盒|礼盒", re.I)
-CASE_RE = re.compile(r"\b(6|12)\s*bottles?\b", re.I)
+# CASE_RE 定义在文件顶部（第 47 行），此处不再重复定义，否则会把宽版本覆盖回窄版本
 
 def collect_c_woo(day):
     """C 类里的 WooCommerce 站：/wp-json/wc/store/products 分页拿全（JSON，含 name/prices/permalink/stock）
@@ -504,11 +532,12 @@ def collect_c_woo(day):
             except (TypeError, ValueError):
                 continue
             out.append({"site": host, "title": html.unescape(title), "price": str(price_val),
+                        "size": parse_size(html.unescape(title)),
                         "url": p.get("permalink", ""),
                         "available": True, "sourceType": "product", "date": day,
                         "isGift": is_gift,
                         "note": ("C类WooCommerce站 REST 一手零售；礼盒装（非单瓶，不参与主价）" if is_gift
-                                 else "C类WooCommerce站 REST 一手零售（仅采有货）；整箱/大瓶见标题")})
+                                 else "C类WooCommerce站 REST 一手零售（仅采有货）；容量见 size 字段（非 750ml 不入主价）")})
             hits += 1
         print(f"  [C-W] {host}: {len(prods)} 产品/{page} 页 → 有货命中 {hits} ({time.time()-t:.0f}s)", flush=True)
         if err:
@@ -538,6 +567,7 @@ def collect_c_generic(day, urls, concurrency=4):
                               "reason": "页面无可靠价格"}
             extra = ("；" + SITE_NOTE[item["host"]]) if item["host"] in SITE_NOTE else ""
             return ({"site": item["host"], "title": item["id"], "price": price,
+                     "size": 750,   # 该支 URL 来自卡的主价链接，口径固定 750ml 单瓶
                      "url": item["url"], "available": True, "sourceType": "product", "date": day,
                      "note": f"C类商品页价格({method})；{why}；多为HKD，下单前复核币种/口径{extra}"}, None)
         except Exception as e:

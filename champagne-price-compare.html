@@ -248,6 +248,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .srcbadge{font-size:var(--fs-2xs);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.5px 6px}
 /* 礼盒装标记（2026-12-16）：spec/note 含"礼盒/Gift Box"时在价格旁加金色小标，一眼区分非单瓶 */
 .giftbadge{font-size:var(--fs-2xs);color:var(--gold);border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);border-radius:var(--r-sm);padding:0 4px;margin-left:4px}
+/* 2026-12-18：非 750ml 标准瓶标记（大瓶/半瓶），提醒价格不可与单瓶直接比 */
+.szbadge{font-size:var(--fs-2xs);color:#7fd1c4;border:1px solid rgba(127,209,196,.45);background:rgba(127,209,196,.12);border-radius:var(--r-sm);padding:0 4px;margin-left:4px;letter-spacing:.02em}
 /* C(2026-12-16)：礼盒比主价便宜时的提示行 */
 .gift-save{font-size:var(--fs-2xs);color:var(--gold);margin-top:4px}
 /* UI: #3 9px→10px */
@@ -1464,9 +1466,11 @@ function priceRows(it){
     }
     const arr = it.hk_offers;
     if(!arr || arr.length < 2) return "";
-    /* 2026-12-13：整箱报价（6×750ml）不能并入单支价区间，否则凯歌黄牌会显示 "HK$284–1,788" */
+    /* 2026-12-13：整箱报价（6×750ml）不能并入单支价区间，否则凯歌黄牌会显示 "HK$284–1,788"
+       2026-12-18：大瓶/半瓶同理（1.5L 是 2 倍多的价），一并排除出"单支价区间" */
     const valid = arr.filter(o => o.p && !/下架|无货/.test((o.stock||"") + (o.p||""))
-      && !/整箱|6\s*[×x]\s*(?:75|750)/i.test(o.spec||""));
+      && !/整箱|6\s*[×x]\s*(?:75|750)/i.test(o.spec||"")
+      && offerSize(o) === 750);
     if(valid.length < 2) return "";
     const ps = valid.map(o => parseFloat(String(o.p).replace(/[^\d.]/g, ""))).filter(v => v > 0);
     if(!ps.length) return "";
@@ -1603,12 +1607,39 @@ function buyWarnHTML(it){
     '<b>不建议饮用购买</b><span>已过适饮峰值，仅具收藏／拍卖意义</span></div>';
 }
 
+/* 2026-12-18：容量识别。优先读结构化 o.size，没有就从 spec/note 文本兜底。
+   默认 750 —— 主价与比价只认 750ml，大瓶/半瓶只在明细里展示并打标。 */
+const SIZE_RULES = [
+  [15000, /15\s*l\b|nabuchodonosor|nebuchadnezzar/i],
+  [18000, /18\s*l\b/i],
+  [12000, /12\s*l\b|balthazar/i],
+  [9000,  /9\s*l\b|salmanazar/i],
+  [6000,  /6\s*l\b|mathusalem|methuselah/i],
+  [3000,  /3\s*l\b|jeroboam|300\s*cl/i],
+  [1500,  /1[.,]5\s*l\b|magnum|150\s*cl/i],
+  [375,   /375\s*ml|37[.,]5\s*cl|half\s*bottle|半瓶|小瓶/i]
+];
+function offerSize(o){
+  if(o && o.size) return Number(o.size);
+  const s = String((o && o.spec) || "") + " " + String((o && o.note) || "");
+  for(const [ml, rx] of SIZE_RULES){ if(rx.test(s)) return ml; }
+  return 750;
+}
+function sizeLabel(ml){
+  if(ml === 375) return "375ml";
+  if(ml === 750) return "750ml";
+  return (ml / 1000) + "L";
+}
+
 function offerHTML(o, kind){
   /* 徽标文案统一走顶层 SRC_TXT（2026-12-15） */
   const srcTxt = SRC_TXT[o.sourceType] || "";
   const isGift = /礼盒|gift\s*box|greenbox|禮盒/i.test(String(o.spec||"")+String(o.note||""));
+  const sz = offerSize(o);
+  const szBadge = sz !== 750
+    ? '<span class="szbadge" title="非 750ml 标准瓶，价格不可与单瓶直接比较">'+sizeLabel(sz)+'</span>' : '';
   return '<div class="offer"><div class="ol1"><span class="op">'+esc(o.p)+'</span><span class="os">'+esc(o.spec)+'</span>'+
-    (isGift?'<span class="giftbadge">礼盒</span>':'')+(srcTxt?'<span class="srcbadge">'+srcTxt+'</span>':'')+'</div>'+
+    szBadge+(isGift?'<span class="giftbadge">礼盒</span>':'')+(srcTxt?'<span class="srcbadge">'+srcTxt+'</span>':'')+'</div>'+
     '<div class="om">'+esc(o.ch)+'</div>'+
     '<div class="on">税费/运费：'+esc(o.tax)+' ｜ 库存：'+esc(o.stock)+' ｜ 查询：'+esc(o.date)+'</div>'+
     (o.note?'<div class="on">备注：'+esc(o.note)+'</div>':'')+

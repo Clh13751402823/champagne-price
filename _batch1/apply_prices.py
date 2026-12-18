@@ -26,6 +26,30 @@ def num(v):
     return float(m.group(0).replace(",", "")) if m else None
 
 
+# 2026-12-18：主价只认 750ml 单瓶。大瓶（magnum/1.5L/3L）与半瓶（375ml）
+# 是不同规格，价格不可直接比，一律不参与主价与 offers 补价。
+_SZ_RULES = [
+    (15000, r"15\s*l\b|nabuchodonosor|nebuchadnezzar"),
+    (18000, r"18\s*l\b"),
+    (12000, r"12\s*l\b|balthazar"),
+    (9000,  r"9\s*l\b|salmanazar"),
+    (6000,  r"6\s*l\b|mathusalem|methuselah"),
+    (3000,  r"3\s*l\b|jeroboam|300\s*cl"),
+    (1500,  r"1[.,]5\s*l\b|magnum|150\s*cl"),
+    (375,   r"375\s*ml|37[.,]5\s*cl|half\s*bottle|半瓶|小瓶"),
+]
+_SZ_RE = [(ml, re.compile(p, re.I)) for ml, p in _SZ_RULES]
+
+
+def spec_size(spec):
+    """从 spec 文本推断容量（ml），默认 750"""
+    s = str(spec or "")
+    for ml, rx in _SZ_RE:
+        if rx.search(s):
+            return ml
+    return 750
+
+
 def offers_min(s, cid, hk_end):
     """从 hk 对象结束后找 hk_offers，返回**有货**报价的最低价
 
@@ -45,6 +69,10 @@ def offers_min(s, cid, hk_end):
         sm = re.search(r'stock:"([^"]*)"', blk)
         stock = sm.group(1) if sm else ""
         if re.search(r"无货|售罄|缺货|已下架|已停售|sold\s*out|OutOfStock|Out of Stock", stock, re.I):
+            continue
+        # 2026-12-18：大瓶/半瓶报价不能当 750ml 主价的上限
+        specm = re.search(r'spec:"([^"]*)"', blk)
+        if spec_size(specm.group(1) if specm else "") != 750:
             continue
         v = num(pm.group(1))
         if v:
@@ -95,7 +123,9 @@ def main():
     todo, skip = [], []
     meta = {}                  # cid → {site, url, gift}，礼盒当主价时同步渠道/链接/规格
     for cid, spec in mapping.items():
-        hits = [p for p in prods if p.get("site") == spec.get("site") and p.get("title") == spec.get("key")]
+        hits = [p for p in prods
+                if p.get("site") == spec.get("site") and p.get("title") == spec.get("key")
+                and int(p.get("size") or 750) == 750]   # 大瓶/半瓶不写主价
         if not hits:
             skip.append((cid, "当天未采到该条目"))
             continue
