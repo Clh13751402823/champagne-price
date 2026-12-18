@@ -51,6 +51,15 @@ TARGETS = {
     # 2026-12-18：香港暂无在售，卡上标了【待补采】，进港后这里能第一时间扫到
     "egly-ouriet-brut-rose": (["egly", "rose"], "Brut Rosé Grand Cru"),
     "egly-ouriet-les-bussets": (["egly", "bussets"], "Les Bussets BdB"),
+    # 2026-12-18 Selosse：香港暂无在售，卡上标【待补采】
+    "jacques-selosse-vo": (["selosse", "v.o."], "V.O. Version Originale"),
+    "jacques-selosse-substance": (["selosse", "substance"], "Substance (Solera)"),
+    "jacques-selosse-sous-le-mont": (["selosse", "sous le mont"], "Sous le Mont"),
+    "jacques-selosse-les-chantereines": (["selosse", "chantereines"], "Les Chantereines"),
+    "jacques-selosse-les-carelles": (["selosse", "carelles"], "Les Carelles（勿取 Leclerc-Briant）"),
+    "jacques-selosse-chemin-de-chalons": (["selosse", "chemin"], "Chemin de Chalons"),
+    "jacques-selosse-la-cote-faron": (["selosse", "faron"], "La Cote Faron"),
+    "jacques-selosse-le-bout-du-clos": (["selosse", "bout"], "Le Bout du Clos"),
 }
 
 

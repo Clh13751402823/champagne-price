@@ -5,7 +5,7 @@
    ratingSrc 来源可追溯；ratingChip/ratingTitle 为预计算展示串（页面不做逻辑） */
 const ENRICH = {
   "krug-clos-dambonnay": { dosageRange: "6–12", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", aging: "2028–2048 · 需时间打开", production: "约 4,000 瓶/年", ratingSrc: "2006: WA 98 / Vinous 98", ratingChip: "WA 98 · Vinous 98", ratingTitle: "Wine Advocate 98 / Vinous 98", ratings: { wa: 98, ag: 98 } },
-  "jacques-selosse": { lineTier: "年份", dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
+  "jacques-selosse": { line: "Millesime", lineTier: "年份", dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
   "egly-ouriet-les-crayeres": { line: "Les Crayeres", lineTier: "单一地块", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", ratingSrc: "NV（2019+2018）: WA 98+ / Vinous 98.25+", ratingChip: "WA 98 · Vinous 98", ratingTitle: "Wine Advocate 98 / Vinous 98", ratings: { wa: 98, ag: 98 } },
   "philipponnat-clos-des-goisses": { dosageRange: "6–12", village: "Mareuil-sur-Aÿ", region: "Vallée de la Marne", cru: "Grand Cru", ratingSrc: "2015: WA 97+ / Vinous 96 / WS 97 / JS 96", ratingChip: "WA 97 · WS 97", ratingTitle: "Wine Advocate 97 / Wine Spectator 97 / Vinous 96 / James Suckling 96", ratings: { wa: 97, ag: 96, ws: 97, js: 96 } },
   "salon-le-mesnil": { dosageRange: "6–12", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru", aging: "2032–2052 · 需长期陈年", production: "约 6,000 瓶/年", ratingSrc: "2013: WA 97 / JS 97 / Vinous 99 / Decanter 97（另有渠道标 WA 95+/JS 95，取多数）", ratingChip: "Vinous 99 · WA 97", ratingTitle: "Vinous 99 / Wine Advocate 97 / James Suckling 97 / Decanter 97", ratings: { wa: 97, js: 97, ag: 99, dec: 97 } },
@@ -58,7 +58,7 @@ const ENRICH = {
   "laurent-perrier-grand-siecle": { dosageRange: "6–12", region: "多产区混酿", baseNote: "N°25 为三年份混酿，无单一基年", ratingSrc: "N°25（2008/2007/2006 混酿）: WA 97（WK）/ JS 99 / Vinous 95 / WS 95 / Decanter 95", ratingChip: "JS 99 · WA 97", ratingTitle: "James Suckling 99 / Wine Advocate 97 / Vinous 95 / Wine Spectator 95 / Decanter 95", baseVintage: null, ratings: { wa: 97, js: 99, ag: 95, ws: 95, dec: 95 } },
   "charles-heidsieck-blanc-des-millenaires": { dosageRange: "6–12", region: "多产区混酿", ratingSrc: "2004: WA 95（WK）/ JS 95 / Vinous 93 / WS 95 / Decanter 95", ratingChip: "WA 95 · JS 95", ratingTitle: "Wine Advocate 95 / James Suckling 95 / Wine Spectator 95 / Decanter 95 / Vinous 93", ratings: { wa: 95, js: 95, ag: 93, ws: 95, dec: 95 } },
   "lanson-noble-cuvee": { dosageRange: "6–12", region: "多产区混酿" },
-  "jacques-selosse-initial": { lineTier: "入门", dosageRange: "6–12", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru", ratingSrc: "当前版（基年2019）: WA 95 / Vinous 95 / WS 95", ratingChip: "WA 95 · Vinous 95", ratingTitle: "Wine Advocate 95 / Vinous 95 / Wine Spectator 95", ratings: { wa: 95, ag: 95, ws: 95 } },
+  "jacques-selosse-initial": { line: "Initial", lineTier: "入门", dosageRange: "6–12", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru", ratingSrc: "当前版（基年2019）: WA 95 / Vinous 95 / WS 95", ratingChip: "WA 95 · Vinous 95", ratingTitle: "Wine Advocate 95 / Vinous 95 / Wine Spectator 95", ratings: { wa: 95, ag: 95, ws: 95 } },
   "egly-ouriet-les-premices": { line: "Les Premices", lineTier: "入门", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
   "egly-ouriet-les-vignes-de-bisseuil": { line: "Les Vignes de Bisseuil", lineTier: "一级园", dosageRange: "0–6", village: "Bisseuil", region: "Montagne de Reims", cru: "Premier Cru" },
   "egly-ouriet-les-vignes-de-vrigny": { line: "Les Vignes de Vrigny", lineTier: "一级园", dosageRange: "0–6", village: "Vrigny", region: "Vallée de la Marne", cru: "Premier Cru" },
@@ -96,6 +96,15 @@ const ENRICH = {
   "egly-ouriet-vp": { line: "V.P.", lineTier: "旗舰", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", aging: "约 88 个月酒泥陈酿" },
   "egly-ouriet-brut-rose": { line: "Brut Rose Grand Cru", lineTier: "特级园", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
   "egly-ouriet-les-bussets": { line: "Les Bussets", lineTier: "单一地块", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
+  "jacques-selosse-vo": { line: "Version Originale", lineTier: "特级园", dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
+  "jacques-selosse-substance": { line: "Substance", lineTier: "旗舰", dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
+  "jacques-selosse-rose": { line: "Rose", lineTier: "特级园", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
+  "jacques-selosse-sous-le-mont": { line: "Sous le Mont", lineTier: "单一地块", dosageRange: "0–6", village: "Mareuil-sur-Aÿ", region: "Vallée de la Marne", cru: "Premier Cru" },
+  "jacques-selosse-les-chantereines": { line: "Les Chantereines", lineTier: "单一地块", dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
+  "jacques-selosse-les-carelles": { line: "Les Carelles", lineTier: "单一地块", dosageRange: "0–6", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru" },
+  "jacques-selosse-chemin-de-chalons": { line: "Chemin de Chalons", lineTier: "单一地块", dosageRange: "0–6", village: "Oger", region: "Côte des Blancs", cru: "Grand Cru" },
+  "jacques-selosse-la-cote-faron": { line: "La Cote Faron", lineTier: "单一地块", dosageRange: "0–6", village: "Aÿ", region: "Montagne de Reims", cru: "Grand Cru" },
+  "jacques-selosse-le-bout-du-clos": { line: "Le Bout du Clos", lineTier: "单一地块", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
 };
 
 /* 2026-12-18：C 组品牌聚合用 —— 酒庄一句话定位（按 house_en 存，不按卡存）
@@ -103,7 +112,7 @@ const ENRICH = {
    只写有据可查的风土与工艺事实，不写营销话术。 */
 const HOUSE_NOTE = {
   "Egly-Ouriet":       { cn: "欧格丽", note: "Ambonnay 特级村 · 黑皮诺为主 · 橡木桶发酵 · 超长酒泥陈酿" },
-  "Jacques Selosse":   { cn: "雅克·瑟洛斯", note: "Avize 特级村 · 白中白 · 氧化风格 · 补糖极低 · 配额极紧" },
+  "Jacques Selosse":   { cn: "雅克·瑟洛斯", note: "Avize 特级村 · 白中白为主（6 款单一园含 2 款黑中白）· 氧化风格 · 补糖极低 · 配额极紧" },
   "Roger Coulon":      { cn: "罗杰古龙", note: "Vrigny 一级村 · 家族七代 · 单地块与零补糖特酿" },
   "Philipponnat":      { cn: "菲丽宝娜", note: "Mareuil-sur-Aÿ · Clos des Goisses 单一园 · 低补糖" },
   "Deutz":             { cn: "蒂姿", note: "Aÿ 老牌名庄（1838）· William Deutz 家族系列" },
