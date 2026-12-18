@@ -53,3 +53,8 @@ _batch1/link_audit_*.json
 
 # 2026-12-18 批量改档前的一次性备份（data.before_*.js，不入库）
 data.before_*.js
+
+# 2026-12-19 spread_hunt 运行产物
+_batch1/spread_hunt_result.json
+_batch1/_spread_run.log
+_batch1/cards_index.json

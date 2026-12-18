@@ -1,0 +1,506 @@
+[
+ {
+  "id": "louis-roederer-collection-242",
+  "group": "A",
+  "house": "Louis Roederer",
+  "cuvee_en": "Collection 242",
+  "cuvee_cn": "珍藏系列 242",
+  "n750": 0,
+  "hkP": 780
+ },
+ {
+  "id": "pjf-bruno-paillard-2012",
+  "group": "A",
+  "house": "Bruno Paillard",
+  "cuvee_en": "Brut Millésimé",
+  "cuvee_cn": "年份特干型",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "dom-perignon-vintage-2015",
+  "group": "A",
+  "house": "Dom Pérignon",
+  "cuvee_en": "Vintage 2015",
+  "cuvee_cn": "年份香槟 2015",
+  "n750": 1,
+  "hkP": 1270
+ },
+ {
+  "id": "delta-delamotte-blanc-de-blancs",
+  "group": "A",
+  "house": "Delamotte",
+  "cuvee_en": "Blanc de Blancs Brut",
+  "cuvee_cn": "白中白极干型香槟",
+  "n750": 1,
+  "hkP": 613
+ },
+ {
+  "id": "delta-deutz-brut-classic",
+  "group": "A",
+  "house": "Deutz",
+  "cuvee_en": "Brut Classic",
+  "cuvee_cn": "经典干型起泡葡萄酒",
+  "n750": 1,
+  "hkP": 329
+ },
+ {
+  "id": "delta-ruinart-r-brut",
+  "group": "A",
+  "house": "Ruinart",
+  "cuvee_en": "R de Ruinart Brut",
+  "cuvee_cn": "R 香槟",
+  "n750": 1,
+  "hkP": 458
+ },
+ {
+  "id": "delta-louis-roederer-vintage-2015",
+  "group": "A",
+  "house": "Louis Roederer",
+  "cuvee_en": "Vintage Brut 2015",
+  "cuvee_cn": "年份香槟 2015",
+  "n750": 1,
+  "hkP": 1019
+ },
+ {
+  "id": "philipponnat-royale-reserve-rose",
+  "group": "A",
+  "house": "Philipponnat",
+  "cuvee_en": "Royale Reserve Rosé",
+  "cuvee_cn": "皇家珍藏桃红",
+  "n750": 1,
+  "hkP": 2970
+ },
+ {
+  "id": "bollinger-pn-ayc21",
+  "group": "A",
+  "house": "Bollinger",
+  "cuvee_en": "PN AYC 21",
+  "cuvee_cn": "PN 系列 AYC21",
+  "n750": 1,
+  "hkP": 1200
+ },
+ {
+  "id": "bollinger-lga-rose-2014",
+  "group": "A",
+  "house": "Bollinger",
+  "cuvee_en": "La Grande Année Rosé",
+  "cuvee_cn": "伟大年份桃红",
+  "n750": 1,
+  "hkP": 1485
+ },
+ {
+  "id": "louis-roederer-bdb-2016",
+  "group": "A",
+  "house": "Louis Roederer",
+  "cuvee_en": "Brut Blanc de Blancs",
+  "cuvee_cn": "白中白特干型",
+  "n750": 1,
+  "hkP": 980
+ },
+ {
+  "id": "moet-ice-imperial",
+  "group": "A",
+  "house": "Moët & Chandon",
+  "cuvee_en": "Ice Impérial",
+  "cuvee_cn": "冰镇帝国",
+  "n750": 1,
+  "hkP": 319
+ },
+ {
+  "id": "moet-grand-vintage-2012",
+  "group": "A",
+  "house": "Moët & Chandon",
+  "cuvee_en": "Grand Vintage",
+  "cuvee_cn": "年份香槟",
+  "n750": 1,
+  "hkP": 481
+ },
+ {
+  "id": "krug-clos-dambonnay",
+  "group": "B1",
+  "house": "Krug",
+  "cuvee_en": "Clos d'Ambonnay",
+  "cuvee_cn": "安博奈园",
+  "n750": 1,
+  "hkP": 24528
+ },
+ {
+  "id": "krug-clos-du-mesnil-1989",
+  "group": "B1",
+  "house": "Krug",
+  "cuvee_en": "Clos du Mesnil 1989",
+  "cuvee_cn": "梅斯尼尔园白中白 1989",
+  "n750": 1,
+  "hkP": 19760
+ },
+ {
+  "id": "krug-clos-du-mesnil-1996",
+  "group": "B1",
+  "house": "Krug",
+  "cuvee_en": "Clos du Mesnil 1996",
+  "cuvee_cn": "梅斯尼尔园白中白 1996",
+  "n750": 1,
+  "hkP": 23480
+ },
+ {
+  "id": "krug-clos-du-mesnil-2002",
+  "group": "B1",
+  "house": "Krug",
+  "cuvee_en": "Clos du Mesnil 2002",
+  "cuvee_cn": "梅斯尼尔园白中白 2002",
+  "n750": 1,
+  "hkP": 14870
+ },
+ {
+  "id": "krug-clos-du-mesnil-2003",
+  "group": "B1",
+  "house": "Krug",
+  "cuvee_en": "Clos du Mesnil 2003",
+  "cuvee_cn": "梅斯尼尔园白中白 2003",
+  "n750": 1,
+  "hkP": 10090
+ },
+ {
+  "id": "salon-le-mesnil-1959",
+  "group": "B1",
+  "house": "Salon",
+  "cuvee_en": "Le Mesnil 1959",
+  "cuvee_cn": "梅斯尼尔白中白 1959",
+  "n750": 1,
+  "hkP": 74700
+ },
+ {
+  "id": "salon-le-mesnil-1971",
+  "group": "B1",
+  "house": "Salon",
+  "cuvee_en": "Le Mesnil 1971",
+  "cuvee_cn": "梅斯尼尔白中白 1971",
+  "n750": 1,
+  "hkP": 31350
+ },
+ {
+  "id": "philipponnat-les-cintres-2012",
+  "group": "B1",
+  "house": "Philipponnat",
+  "cuvee_en": "Les Cintres",
+  "cuvee_cn": "辛特园",
+  "n750": 1,
+  "hkP": 4400
+ },
+ {
+  "id": "philipponnat-mareuil-sur-ay-2014",
+  "group": "B1",
+  "house": "Philipponnat",
+  "cuvee_en": "Mareuil-sur-Ay 1er Cru Extra Brut",
+  "cuvee_cn": "马勒伊一级园特干型",
+  "n750": 1,
+  "hkP": 1370
+ },
+ {
+  "id": "louis-roederer-cristal-2014",
+  "group": "B2",
+  "house": "Louis Roederer",
+  "cuvee_en": "Cristal 2014",
+  "cuvee_cn": "水晶香槟 2014",
+  "n750": 1,
+  "hkP": 1890
+ },
+ {
+  "id": "louis-roederer-cristal-2013",
+  "group": "B2",
+  "house": "Louis Roederer",
+  "cuvee_en": "Cristal 2013",
+  "cuvee_cn": "水晶香槟 2013",
+  "n750": 1,
+  "hkP": 1980
+ },
+ {
+  "id": "louis-roederer-cristal-2012",
+  "group": "B2",
+  "house": "Louis Roederer",
+  "cuvee_en": "Cristal 2012",
+  "cuvee_cn": "水晶香槟 2012",
+  "n750": 1,
+  "hkP": 1880
+ },
+ {
+  "id": "louis-roederer-cristal-2009",
+  "group": "B2",
+  "house": "Louis Roederer",
+  "cuvee_en": "Cristal 2009",
+  "cuvee_cn": "水晶香槟 2009",
+  "n750": 1,
+  "hkP": 1900
+ },
+ {
+  "id": "louis-roederer-cristal-2006",
+  "group": "B2",
+  "house": "Louis Roederer",
+  "cuvee_en": "Cristal 2006",
+  "cuvee_cn": "水晶香槟 2006",
+  "n750": 1,
+  "hkP": 1850
+ },
+ {
+  "id": "louis-roederer-cristal-2005",
+  "group": "B2",
+  "house": "Louis Roederer",
+  "cuvee_en": "Cristal 2005",
+  "cuvee_cn": "水晶香槟 2005",
+  "n750": 1,
+  "hkP": 2050
+ },
+ {
+  "id": "dom-perignon-p2-2003",
+  "group": "B2",
+  "house": "Dom Pérignon",
+  "cuvee_en": "P2 · Plénitude 2 2003",
+  "cuvee_cn": "P2 二度绽放 2003",
+  "n750": 1,
+  "hkP": 3300
+ },
+ {
+  "id": "dom-perignon-p2-2000",
+  "group": "B2",
+  "house": "Dom Pérignon",
+  "cuvee_en": "P2 · Plénitude 2 2000",
+  "cuvee_cn": "P2 二度绽放 2000",
+  "n750": 1,
+  "hkP": 3520
+ },
+ {
+  "id": "dom-perignon-p2-1999",
+  "group": "B2",
+  "house": "Dom Pérignon",
+  "cuvee_en": "P2 · Plénitude 2 1999",
+  "cuvee_cn": "P2 二度绽放 1999",
+  "n750": 1,
+  "hkP": 5050
+ },
+ {
+  "id": "veuve-clicquot-vintage",
+  "group": "B2",
+  "house": "Veuve Clicquot",
+  "cuvee_en": "Vintage Brut",
+  "cuvee_cn": "年份香槟",
+  "n750": 1,
+  "hkP": 560
+ },
+ {
+  "id": "veuve-clicquot-vintage-rose",
+  "group": "B2",
+  "house": "Veuve Clicquot",
+  "cuvee_en": "Vintage Rosé",
+  "cuvee_cn": "年份桃红",
+  "n750": 1,
+  "hkP": 605
+ },
+ {
+  "id": "lanson-noble-cuvee",
+  "group": "B2",
+  "house": "Lanson",
+  "cuvee_en": "Noble Cuvée Brut Millésimé",
+  "cuvee_cn": "贵族特酿年份香槟",
+  "n750": 1,
+  "hkP": 0
+ },
+ {
+  "id": "deutz-hommage-william-deutz-2015",
+  "group": "B2",
+  "house": "Deutz",
+  "cuvee_en": "Hommage à William Deutz",
+  "cuvee_cn": "致敬威廉·蒂姿",
+  "n750": 1,
+  "hkP": 1415
+ },
+ {
+  "id": "deutz-amour-de-deutz-2013",
+  "group": "B2",
+  "house": "Deutz",
+  "cuvee_en": "Amour de Deutz Blanc de Blancs",
+  "cuvee_cn": "蒂姿之爱白中白",
+  "n750": 1,
+  "hkP": 1920
+ },
+ {
+  "id": "philipponnat-reserve-perpetuelle",
+  "group": "B2",
+  "house": "Philipponnat",
+  "cuvee_en": "Reserve Perpetuelle Brut",
+  "cuvee_cn": "永恒珍藏特干型",
+  "n750": 1,
+  "hkP": 450
+ },
+ {
+  "id": "jacques-selosse-vo",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Version Originale (V.O.) Blanc de Blancs Grand Cru",
+  "cuvee_cn": "原版白中白",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-substance",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Substance Grand Cru (Solera)",
+  "cuvee_cn": "本质特级园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-sous-le-mont",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Sous le Mont (Lieu-Dit) Extra Brut",
+  "cuvee_cn": "山麓单一园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-les-chantereines",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Les Chantereines (Lieu-Dit) Blanc de Blancs",
+  "cuvee_cn": "尚特琳单一园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-les-carelles",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Les Carelles (Lieu-Dit) Blanc de Blancs",
+  "cuvee_cn": "卡雷勒单一园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-chemin-de-chalons",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Chemin de Chalons (Lieu-Dit) Blanc de Blancs",
+  "cuvee_cn": "沙隆之路单一园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-la-cote-faron",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "La Cote Faron (Lieu-Dit) Blanc de Noirs",
+  "cuvee_cn": "法隆坡单一园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-le-bout-du-clos",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Le Bout du Clos (Lieu-Dit) Blanc de Noirs",
+  "cuvee_cn": "园末单一园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "egly-ouriet-vp",
+  "group": "C",
+  "house": "Egly-Ouriet",
+  "cuvee_en": "V.P. (Vieillissement Prolonge) Grand Cru",
+  "cuvee_cn": "延长陈酿特级园",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "egly-ouriet-brut-rose",
+  "group": "C",
+  "house": "Egly-Ouriet",
+  "cuvee_en": "Brut Rose Grand Cru",
+  "cuvee_cn": "特级园桃红",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "egly-ouriet-les-bussets",
+  "group": "C",
+  "house": "Egly-Ouriet",
+  "cuvee_en": "Les Bussets Blanc de Blancs Grand Cru",
+  "cuvee_cn": "布塞白中白",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "larmandier-bernier-special-club",
+  "group": "C",
+  "house": "Larmandier-Bernier",
+  "cuvee_en": "Special Club (Trait d'Union)",
+  "cuvee_cn": "特别俱乐部",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "pierre-peters-reserve-oger",
+  "group": "C",
+  "house": "Pierre Péters",
+  "cuvee_en": "Réserve Oger Blanc de Blancs Grand Cru",
+  "cuvee_cn": "珍藏奥热白中白特级园香槟",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "pjf-charles-dufour-13",
+  "group": "C",
+  "house": "Charles Dufour",
+  "cuvee_en": "Bulles de Comptoir #13",
+  "cuvee_cn": "布斯德孔图尔 #13",
+  "n750": 0,
+  "hkP": 0
+ },
+ {
+  "id": "jacques-selosse-rose",
+  "group": "C",
+  "house": "Jacques Selosse",
+  "cuvee_en": "Brut Rose Grand Cru",
+  "cuvee_cn": "桃红特级园",
+  "n750": 1,
+  "hkP": 6380
+ },
+ {
+  "id": "egly-ouriet-les-vignes-de-vrigny",
+  "group": "C",
+  "house": "Egly-Ouriet",
+  "cuvee_en": "Les Vignes de Vrigny 1er Cru",
+  "cuvee_cn": "维里尼一级园",
+  "n750": 1,
+  "hkP": 680
+ },
+ {
+  "id": "egly-ouriet-brut-millesime-2016",
+  "group": "C",
+  "house": "Egly-Ouriet",
+  "cuvee_en": "Brut Millesime Grand Cru 2016",
+  "cuvee_cn": "年份特级园 2016",
+  "n750": 1,
+  "hkP": 3050
+ },
+ {
+  "id": "roger-coulon-vindemia",
+  "group": "C",
+  "house": "Roger Coulon",
+  "cuvee_en": "Vindemia Zero Dosage 1er Cru",
+  "cuvee_cn": "维德米亚零补糖",
+  "n750": 1,
+  "hkP": 2394
+ },
+ {
+  "id": "roger-coulon-les-hauts-partas",
+  "group": "C",
+  "house": "Roger Coulon",
+  "cuvee_en": "Les Hauts Partas Grand Cru Blanc de Blancs",
+  "cuvee_cn": "上帕尔塔特级园白中白",
+  "n750": 1,
+  "hkP": 5187
+ }
+]

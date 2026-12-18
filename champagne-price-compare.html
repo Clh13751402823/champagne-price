@@ -1728,12 +1728,18 @@ const isMultiPack = o => packCount(o) > 1;
    ③ 取"报价条数最多的那一组"，≥2 家才算；再剔除 > 组内中位 2.5 倍的离群值
       （数据里仍有未标整箱的高价，宁可少算也不错算）
    只做展示与筛选，不改主价、不进历史、不进两地价差。 */
+/* 2026-12-19：分组键从「只取年份」收紧为「spec 归一后完全一致」。
+   只按年份分会把三种东西混成一组，实测出三条假价差：
+     Jacquesson「Cuvée 743 / 743 延迟除渣 / Cuvée 748」→ 743 和 748 是不同编号
+     Ulysse Collin「2019 / NV / Les Maillons V19」→ 不同地块
+     PJ Belle Époque「2013 / 2014 Rosé 礼盒 / 2013 GreenBox」→ 不同款式
+   现在把容量去掉后整串比，未标批次按 nv 归（256 条 hk_offers 里 53 条只写 "750ml"）。 */
 function specBatchKey(o){
-  const s = String((o && o.spec) || "");
-  const y = s.match(/\b(19|20)\d{2}\b/);
-  if(y) return "y" + y[0];
-  if(/NV|无年份/i.test(s)) return "NV";
-  return "";                        /* 未标批次：与同为未标的归一组 */
+  let t = String((o && o.spec) || "").toLowerCase().replace(/\s+/g, " ").trim();
+  t = t.replace(/^(750\s*ml|75\s*cl)\s*[·|]?\s*/, "");          /* 去容量 */
+  t = t.replace(/\bnv\b|non[- ]vintage/g, "nv");
+  t = t.replace(/[·|]/g, " ").replace(/\s+/g, " ").trim();
+  return t || "nv";
 }
 /* 缓存：同一张卡会被排序、组头、卡面各调一次，WeakMap 以卡对象为键，D 是常量不会变 */
 const _spCache = new WeakMap();
@@ -1774,7 +1780,8 @@ function spreadLine(it){
   const s = shopSpread(it);
   if(!s) return "";
   const hot = s.pct >= 20;
-  const bt = s.batch ? " · " + (s.batch === "NV" ? "NV" : s.batch.slice(1) + " 版") : "";
+  const bt = s.batch === "nv" ? " · NV"
+           : (/^(19|20)\d{2}$/.test(s.batch) ? " · " + s.batch + " 版" : "");
   return '<div class="spread' + (hot ? ' hot' : '') + '" title="同款同规格（750ml 单瓶）'+s.n+' 家报价'+bt+
     '：最低 '+esc(s.lowCh)+' HK$'+money(s.lo)+'，最高 '+esc(s.highCh)+' HK$'+money(s.hi)+
     '，差价 HK$'+money(s.save)+'。整箱与大瓶已排除。">'+

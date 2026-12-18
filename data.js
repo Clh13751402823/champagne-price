@@ -326,7 +326,9 @@ const D = [
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  hk_offers:[
-   {p:"HK$1,270", ch:"price.com.hk 聚合", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-10", note:"来自原卡 variants"}
+   {p:"HK$1,270", ch:"price.com.hk 聚合", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-10", note:"来自原卡 variants"},
+  {p:"HK$1,638", ch:"HK Online Wine Shop", spec:"750ml · 2015", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Dom Perignon 2015 (1x75cl)」，规格由标题判定"},
+  {p:"HK$1,780", ch:"Two More Glasses", spec:"750ml · 2015", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Dom Perignon 2015 (1x75cl)」，规格由标题判定"}
  ],
  cn_offers:[],
  mo_offers:[],
@@ -790,8 +792,10 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  hk_offers:[
-   {p:"HK$1,890", ch:"burgundycave.com", spec:"750ml · 2014", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2014-1-75cl-1", date:"2026-12-10", note:"来自原卡 variants"}
-  ],
+   {p:"HK$1,890", ch:"burgundycave.com", spec:"750ml · 2014", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2014-1-75cl-1", date:"2026-12-10", note:"来自原卡 variants"},
+  {p:"HK$1,980", ch:"HK Online Wine Shop", spec:"750ml · 2014", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Louis Roederer Cristal Brut 2014 (1x75cl)」，规格由标题判定"},
+  {p:"HK$2,480", ch:"Two More Glasses", spec:"750ml · 2014", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Louis Roederer Cristal 2014 (1x75cl)」，规格由标题判定"}
+ ],
  cn_offers:[],
  mo_offers:[],
  variants:{other_years:[], other_editions:[], related:[]},
@@ -2148,7 +2152,8 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
    {p:"首付款 ¥238", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥71 + 预付款 ¥167；顺丰运费约 ¥17–36", stock:"在售，库存 5 件", url:"", date:"2026-12-02", note:"尾款 ¥405；到手价约 ¥476，含运费约 ¥493–512；预计 2026年10-12月到港"}
  ],
  hk_offers:[
-   {p:"HK$613", ch:"HK Online Wine Shop", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/delamotte-blanc-de-blancs-nv-1x75cl", date:"2026-12-18", note:"2026-12-18 补采；altayawines 另有 HK$290（疑 375ml 半瓶）与 HK$550，未采用"}
+   {p:"HK$613", ch:"HK Online Wine Shop", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/delamotte-blanc-de-blancs-nv-1x75cl", date:"2026-12-18", note:"2026-12-18 补采；altayawines 另有 HK$290（疑 375ml 半瓶）与 HK$550，未采用"},
+  {p:"HK$620", ch:"Two More Glasses", spec:"750ml · NV", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Delamotte Blanc de Blancs NV (1x75cl)」，规格由标题判定"}
  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
@@ -2199,7 +2204,10 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  cn_offers:[
    {p:"首付款 ¥242", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥72 + 预付款 ¥170；顺丰运费约 ¥17–36", stock:"已下架，可能补货", url:"", date:"2026-12-02", note:"尾款约 ¥413；到手价约 ¥485，含运费约 ¥502–521；预计 2026年10-12月到港"}
  ],
- hk_offers:[ {p:"HK$458", ch:"hkonlinewineshop.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/r-de-ruinart-brut-nv-1x75cl", date:"2026-12-10", note:"补 HK 空缺，2026-12-10 收录"} ],
+ hk_offers:[ {p:"HK$458", ch:"hkonlinewineshop.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/r-de-ruinart-brut-nv-1x75cl", date:"2026-12-10", note:"补 HK 空缺，2026-12-10 收录"},
+  {p:"HK$458", ch:"HK Online Wine Shop", spec:"750ml · NV", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「R de Ruinart Brut NV (1x75cl)」，规格由标题判定"},
+  {p:"HK$550", ch:"Two More Glasses", spec:"750ml · NV", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「R de Ruinart Brut NV (1x75cl)」，规格由标题判定"}
+ ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -2431,7 +2439,8 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  cn:{p:0, ch:"", url:"", date:"2026-12-13", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$1,200 可参考）"},
  hk:{p:1200, m:"Jebsen Wines", url:"https://jebsenwinesandspirits.com/products/bollinger-pn-ayc21", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；100% Pinot Noir 单一地块系列"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-13", note:"内地无一手零售"}],
- hk_offers:[{p:"HK$1,200", ch:"Jebsen Wines", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://jebsenwinesandspirits.com/products/bollinger-pn-ayc21", date:"2026-12-13", note:"2026-12-13 实测；100% Pinot Noir 单一地块系列"}],
+ hk_offers:[{p:"HK$1,200", ch:"Jebsen Wines", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://jebsenwinesandspirits.com/products/bollinger-pn-ayc21", date:"2026-12-13", note:"2026-12-13 实测；100% Pinot Noir 单一地块系列"}
+ ],
  variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
 },
