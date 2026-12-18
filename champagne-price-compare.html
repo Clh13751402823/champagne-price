@@ -451,6 +451,12 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 .scope-btn{margin-top:6px;padding:3px 10px;font-size:var(--fs-2xs);background:transparent;border:1px solid var(--gold-dim);color:var(--gold);border-radius:var(--r-pill);cursor:pointer}
 .scope-btn:hover{background:rgba(217,180,106,.12)}
 .dnote{flex:1 1 100%;min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:var(--fs-2xs);color:var(--dim);line-height:1.45;margin-top:2px}
+/* 2026-12-18：卡内"另有 X 容量"一行（大瓶/半瓶），与主价分离，不参与比价 */
+.sizes{flex:1 1 100%;font-size:var(--fs-2xs);color:#7fd1c4;line-height:1.5;margin-top:3px;padding-left:2px}
+.sizes b{font-weight:600}
+/* 明细里"其他容量"分组小标题 */
+.szgrp{font-size:var(--fs-2xs);color:#7fd1c4;margin:8px 0 4px;padding-top:6px;border-top:1px dashed rgba(127,209,196,.3)}
+.szgrp span{color:var(--dim);margin-left:6px}
 /* 2026-12-14 P1：长 note 折叠（默认 3 行，点击展开）。只在 JS 判定 >80 字时加 .long，短 note 不受影响 */
 .dnote.long{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
 .dnote.long::after{content:"…展开";position:absolute;right:0;bottom:0;padding-left:14px;background:linear-gradient(90deg,transparent,var(--bg,#12100e) 40%);color:var(--gold);font-size:10px}
@@ -1010,7 +1016,7 @@ const PRODUCER_KEYS = [
   {k:"CM", t:"合作社（CM）"}, {k:"UNKNOWN", t:"未标注"}
 ];
 const BOTTLE_KEYS = [
-  {k:"375", t:"375ml 小瓶"}, {k:"750", t:"750ml 标准"}, {k:"1500", t:"1.5L 大瓶"}
+  {k:"375", t:"375ml 小瓶"}, {k:"750", t:"750ml 标准"}, {k:"1500", t:"1.5L 大瓶"}, {k:"3000", t:"3L 大瓶"}
 ];
 const SPECIAL_KEYS = [
   {k:"静态红", t:"静态红"}, {k:"静态白", t:"静态白"},
@@ -1078,7 +1084,12 @@ function matchesFacets(it){
     if(p < band.min || p >= band.max) return false;
   }
   if(f.producer && (it.producerType || "UNKNOWN") !== f.producer) return false;
-  if(f.bottle && String(it.bottleSize) !== f.bottle) return false;
+  /* 2026-12-18 Step 2：瓶型筛选从"卡的 bottleSize"改成"卡内是否有该容量的在售报价"。
+     原来 bottleSize 全是 750，375/1500 的 chip 永远是空的。 */
+  if(f.bottle){
+    if(f.bottle === "750"){ if(!(it.hk.p > 0)) return false; }
+    else if(!otherSizes(it).some(s => String(s.size) === f.bottle)) return false;
+  }
   if(f.special){
     if(f.special === "any"){ if(!it.special) return false; }
     else if(it.special !== f.special) return false;
@@ -1282,7 +1293,7 @@ function packSummary(it){
     && /整箱|6\s*[×x]\s*(?:75|750)/i.test(o.spec||"")
     && !/下架|无货|Sold|sold out/i.test((o.stock||"") + (o.p||"") + (o.spec||"") + (o.note||"")));
   if(!packs.length) return "";
-  const num = o => parseFloat(String(o.p).replace(/[^\d.]/g, "")) || 0;
+  const num = o => priceOf(o) || 0;
   const best = packs.reduce((a,b)=> (num(a) && num(a) <= num(b)) ? a : b);
   const raw = num(best);
   if(!raw) return "";
@@ -1441,7 +1452,8 @@ function priceRows(it){
       const os_ = String(o.spec||"")+String(o.note||"");
       if(!/礼盒|gift\s*box|greenbox/i.test(os_)) continue;
       if(cy && cy !== "NV" && !os_.includes(cy)) continue;   // 年份不符（如 krug-vintage 2011 礼盒）不算更划算
-      const v = parseFloat(String(o.p||"").replace(/[^\d.]/g, ""));
+      if(offerSize(o) !== 750) continue;                     // 2026-12-18：大瓶礼盒不能与单瓶主价比
+      const v = priceOf(o);
       if(v > 0 && v < hp && (!best || v < best.v)) best = { v: v, ch: o.ch };
     }
     if(!best || best.v >= hp * 0.95) return "";
@@ -1472,7 +1484,7 @@ function priceRows(it){
       && !/整箱|6\s*[×x]\s*(?:75|750)/i.test(o.spec||"")
       && offerSize(o) === 750);
     if(valid.length < 2) return "";
-    const ps = valid.map(o => parseFloat(String(o.p).replace(/[^\d.]/g, ""))).filter(v => v > 0);
+    const ps = valid.map(priceOf).filter(v => v > 0);
     if(!ps.length) return "";
     const lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
     const yrs = [];
@@ -1552,6 +1564,7 @@ function priceRows(it){
       '</div>'+
       offSummary(it) +
       giftTip +
+      sizesLine(it) +
       '<div class="ch">'+esc(it.hk.m)+'</div>'+
       (it.hk.note?'<div class="dnote">'+esc(it.hk.note)+'</div>':'')+'</div>'; /* EDIT: 2026-12-09 有价主价行补渲染 note */
   } else {
@@ -1621,7 +1634,9 @@ const SIZE_RULES = [
 ];
 function offerSize(o){
   if(o && o.size) return Number(o.size);
-  const s = String((o && o.spec) || "") + " " + String((o && o.note) || "");
+  /* 只认 spec，**绝不读 note**：note 里经常提到别的容量（"疑 375ml 半瓶"、"1.5L 装 HK$945"），
+     读了会把 750ml 报价误判成大瓶 —— 2026-12-18 实测 Delamotte 613 / PJ 398 就是这么错标的。 */
+  const s = String((o && o.spec) || "");
   for(const [ml, rx] of SIZE_RULES){ if(rx.test(s)) return ml; }
   return 750;
 }
@@ -1629,6 +1644,36 @@ function sizeLabel(ml){
   if(ml === 375) return "375ml";
   if(ml === 750) return "750ml";
   return (ml / 1000) + "L";
+}
+/* 2026-12-18：从 offer 的 p 串里取价。**不能**用 replace(/[^\d.]/g,"") ——
+   "HK$686（1.5L）" 会被剥成 6861.5（把容量 1.5 也算进价格）。必须只取第一个数字段。 */
+function priceOf(o){
+  const m = String((o && o.p) || "").match(/(?:HK\$|US\$|¥|€|\$)?\s*([\d,]+(?:\.\d+)?)/);
+  return m ? parseFloat(m[1].replace(/,/g, "")) : NaN;
+}
+/* 2026-12-18 Step 2：卡内"其他容量"汇总。只统计有货且有价的非 750 报价，
+   主价口径不受影响（大瓶不进主价、不进比价、不进历史）。 */
+function otherSizes(it){
+  const acc = new Map();
+  for(const o of (it.hk_offers || [])){
+    const sz = offerSize(o);
+    if(sz === 750) continue;
+    if(!o.p || /下架|无货|售罄|缺货/i.test(String(o.stock||"") + String(o.p||""))) continue;
+    const v = priceOf(o);
+    if(!(v > 0)) continue;
+    const cur = acc.get(sz);
+    if(cur){ cur.n++; if(v < cur.low) cur.low = v; }
+    else acc.set(sz, { size: sz, low: v, n: 1 });
+  }
+  return [...acc.values()].sort((a, b) => a.size - b.size);
+}
+function sizesLine(it){
+  const arr = otherSizes(it);
+  if(!arr.length) return "";
+  const txt = arr.map(s => sizeLabel(s.size) + ' <b>HK$' + money(s.low) + '</b>').join(' · ');
+  const n = arr.reduce((a, s) => a + s.n, 0);
+  return '<div class="sizes" title="非 750ml 标准瓶，共 ' + n + ' 个报价，价格不与单瓶直接比较；展开「明细」查看">另有 ' +
+         txt + '</div>';
 }
 
 function offerHTML(o, kind){
@@ -1654,8 +1699,18 @@ function detailsHTML(it){
   return '<h4>国内渠道 offer（'+it.cn_offers.length+'）</h4>'+
     (it.cn_offers.length?it.cn_offers.map(o=>offerHTML(o,'cn')).join(''):'<div class="on">未查到</div>')+
     '<h4 class="hk">香港酒商 offer（'+it.hk_offers.length+'）</h4>'+
-    (it.hk_offers.length?it.hk_offers.map(o=>offerHTML(o,'hk')).join(''):
-      (isPresale(it)?'<div class="on">内地预售商品，不适用香港比价</div>':'<div class="on">未查到</div>'))+
+    (function(){
+      /* 2026-12-18 Step 2：750ml 在前，其他容量单独成组（避免大瓶价混进单瓶列表） */
+      const all = it.hk_offers || [];
+      if(!all.length) return isPresale(it) ? '<div class="on">内地预售商品，不适用香港比价</div>' : '<div class="on">未查到</div>';
+      const btl = all.filter(o => offerSize(o) === 750);
+      const oth = all.filter(o => offerSize(o) !== 750).sort((a, b) => offerSize(a) - offerSize(b));
+      return btl.map(o => offerHTML(o, 'hk')).join('') +
+        (oth.length
+          ? '<div class="szgrp">其他容量（'+oth.length+'）<span>非 750ml 标准瓶，价格不与单瓶比较</span></div>' +
+            oth.map(o => offerHTML(o, 'hk')).join('')
+          : '');
+    })()+
     '<h4 class="mo">澳门渠道 offer（'+moOffers.length+'）</h4>'+
     (moOffers.length?moOffers.map(o=>offerHTML(o,'mo')).join(''):'<div class="on">未查到</div>')+
     variantHTML(it)+
