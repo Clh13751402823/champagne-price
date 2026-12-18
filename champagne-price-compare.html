@@ -250,6 +250,24 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .giftbadge{font-size:var(--fs-2xs);color:var(--gold);border:1px solid var(--gold-dim);background:rgba(217,180,106,.12);border-radius:var(--r-sm);padding:0 4px;margin-left:4px}
 /* 2026-12-18：非 750ml 标准瓶标记（大瓶/半瓶），提醒价格不可与单瓶直接比 */
 .szbadge{font-size:var(--fs-2xs);color:#7fd1c4;border:1px solid rgba(127,209,196,.45);background:rgba(127,209,196,.12);border-radius:var(--r-sm);padding:0 4px;margin-left:4px;letter-spacing:.02em}
+/* 2026-12-18：C 组品牌块（同酒庄多产品线聚合）+ 卡内互跳 */
+.brand-head{margin:14px 0 8px;padding:8px 10px;border-left:2px solid var(--gold-dim);background:rgba(217,180,106,.05);border-radius:var(--r-sm)}
+.bh-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bh-name{font-weight:600;font-size:var(--fs-md)}
+.bh-cn{color:var(--muted);font-size:var(--fs-sm)}
+.bh-cnt{margin-left:auto;font-size:var(--fs-2xs);color:var(--gold);border:1px solid var(--gold-dim);border-radius:var(--r-sm);padding:0 5px;white-space:nowrap}
+.bh-meta{font-size:var(--fs-2xs);color:var(--dim);margin-top:3px;line-height:1.5}
+.bh-tier{font-size:var(--fs-2xs);color:var(--muted);margin-top:2px}
+.badge.line{color:var(--muted);border-color:var(--line);background:rgba(255,255,255,.04)}
+.siblings{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:4px 0 10px}
+.siblings a{display:flex;gap:6px;align-items:baseline;text-decoration:none;padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:rgba(255,255,255,.02);font-size:var(--fs-xs);color:var(--txt)}
+.siblings a:hover,.siblings a:focus-visible{border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
+.sb-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-line{font-size:var(--fs-2xs);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-sm);padding:0 4px;white-space:nowrap}
+.sb-p{font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+.sb-p.na{color:var(--dim)}
+.card.flash{animation:cardflash 1.5s ease-out}
+@keyframes cardflash{0%{box-shadow:0 0 0 2px var(--gold)}100%{box-shadow:0 0 0 2px transparent}}
 /* C(2026-12-16)：礼盒比主价便宜时的提示行 */
 .gift-save{font-size:var(--fs-2xs);color:var(--gold);margin-top:4px}
 /* UI: #3 9px→10px */
@@ -799,7 +817,7 @@ const GROUPS = {
   /* P1(2026-12-16)：B 组 41 张拆为 B1 单一园 / B2 年份顶级 */
   B1:{name:"B1 · 单一园 / 园地款", tag:"", desc:"Clos 与单一葡萄园特酿：Krug Clos d'Ambonnay / Clos du Mesnil、Salon Mesnil、Philipponnat Clos des Goisses。产量极小，价格由稀缺性主导。"},
   B2:{name:"B2 · 年份顶级", tag:"", desc:"各名庄 Prestige Cuvée 与晚除渣年份款：Cristal、Krug Vintage、DP P2、Grande Dame、Comtes de Champagne、Grand Siècle 等。年份差异极大，多个年份分别列出，不合并最低价。"},
-  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne）。按第一/第二/第三梯队分三层展示，梯队仅为展示标签，不改变比价逻辑；受批次、除渣日与配额影响大，可比性弱。"},
+  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne）。按酒庄归并展示：同一酒庄的多条产品线相邻成一个品牌块，块内按产品线层级（入门 → 一级园 → 单一地块 → 年份/旗舰）排列；梯队（第一/第二/第三）仅作卡内标签，不改变比价逻辑。受批次、除渣日与配额影响大，可比性弱。"},
   D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"}
 };
 /* tag 计数动态化：不再写死"5款/11款…"，按 D 数组分组实时计算，扩条目后自动跟随 */
@@ -1713,6 +1731,7 @@ function detailsHTML(it){
     })()+
     '<h4 class="mo">澳门渠道 offer（'+moOffers.length+'）</h4>'+
     (moOffers.length?moOffers.map(o=>offerHTML(o,'mo')).join(''):'<div class="on">未查到</div>')+
+    siblingsHTML(it)+
     variantHTML(it)+
     (wsv.length?'<details class="wsv"><summary>WS 其他年份均价（'+wsv.length+'）</summary><div class="wsv-body"></div></details>':'')+
     (it.notes?'<div class="notes">备注：'+esc(it.notes)+'</div>':'');
@@ -1904,7 +1923,7 @@ function cardHTML(it, opts){
   /* ASTRA: 仅做 Wine-Searcher 深链接，不下载或嵌入其图片 */
   const wsParts = String(it.house_en+" "+it.cuvee_en).trim().split(/\s+/).filter(Boolean);
   const wsUrl = "https://www.wine-searcher.com/find/" + wsParts.map(encodeURIComponent).join("+");
-  return '<article class="'+cls+'" data-id="'+cid+'">'+
+  return '<article class="'+cls+'" id="card-'+cid+'" data-id="'+cid+'">'+
     '<div class="card-main" tabindex="0" role="button" aria-expanded="false" aria-controls="d-'+cid+'" aria-label="'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'">'+
       '<div class="thumbwrap"><button class="fav" type="button" data-fav="'+cid+'" aria-pressed="'+(isFav(it.id)?'true':'false')+'" aria-label="收藏 '+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'">'+(isFav(it.id)?'★':'☆')+'</button><div class="thumb"><img src="'+esc(it.image)+'" alt="'+altTxt+'" loading="lazy" decoding="async"></div>'+
       '<a class="wslink" href="'+esc(safeUrl(wsUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Wine-Searcher 查酒标图">查酒标图 → Wine-Searcher</a></div>'+
@@ -1921,6 +1940,7 @@ function cardHTML(it, opts){
         (it.baseVintage===null&&it.baseNote?'<span class="badge bv" title="'+esc(it.baseNote)+'">无单一基年</span>':'')+
         (it.ratingChip?'<span class="badge rt" title="专业评分：'+esc(it.ratingTitle)+(it.ratingSrc?'\n来源：'+esc(it.ratingSrc):'')+'">'+esc(it.ratingChip)+'</span>':'')+
         (!it.ratingChip&&it.ratingNote?'<span class="badge rt" title="'+esc(it.ratingNote)+'">暂无公开评分</span>':'')+
+        (it.group==="C"&&it.lineTier?'<span class="badge line" title="产品线层级（描述性标签，不参与价格与比价计算）">'+esc(it.lineTier)+'</span>':'')+
         (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
          isPresale(it)?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+
@@ -2108,6 +2128,104 @@ const $cnt  = document.getElementById("cnt");
 const $cv   = document.getElementById("cardview");
 const $tv   = document.getElementById("tableview");
 
+/* ========== 2026-12-18：C 组「同酒庄多产品线」聚合 ==========
+   只影响展示：不动 data.js、不动主价/比价/历史。
+   lineTier（产品线层级）与 HOUSE_NOTE（酒庄定位）是描述性字段，不参与任何价格计算。
+   为什么不是「梯队块里再套品牌块」：Egly-Ouriet 的 Prémices 在第一梯队、
+   Crayères/Bisseuil/Vrigny 在第三梯队，套在梯队里会被拆成两个欧格丽，目标落空。
+   所以改成「品牌块优先，块内按产品线层级排序」，梯队信息留在卡内 badge 与品牌头。 */
+const LINE_RANK = { "入门":1, "一级园":2, "特级园":3, "单一地块":4, "年份":5, "旗舰":6 };
+const TIER_RANK = { "第一梯队":1, "第二梯队":2, "第三梯队":3 };
+const lineRank = it => LINE_RANK[it.lineTier] || 9;
+const tierRank = it => TIER_RANK[it.tier] || 9;
+const houseNoteOf = h => (typeof HOUSE_NOTE !== "undefined" && HOUSE_NOTE[h]) || {};
+
+function houseBlocks(items, mode){
+  /* 排序模式下（按评分/香港价/内地价/澳门价），块内必须沿用该排序，不能强行按产品线层级，
+     否则「组内降序」会断掉（test_sortfilter.js 按 div.grid 分段校验）。 */
+  const cmpItem = (a,b)=>{
+    if(mode === "rating"){
+      const ra = maxRating(a), rb = maxRating(b);
+      if(ra === null && rb === null) return 0;
+      if(ra === null) return 1;
+      if(rb === null) return -1;
+      return rb - ra;
+    }
+    if(mode === "hk") return ((a.hk.p||1e9) - (b.hk.p||1e9));
+    if(mode === "cn") return ((a.cn.p||1e9) - (b.cn.p||1e9));
+    if(mode === "mo") return (((a.mo&&a.mo.p)||1e9) - ((b.mo&&b.mo.p)||1e9));
+    if(mode === "gap"){
+      const ga = vintageMismatch(a) ? null : gapPct(a), gb = vintageMismatch(b) ? null : gapPct(b);
+      if(ga === null && gb === null) return 0;
+      if(ga === null) return 1;
+      if(gb === null) return -1;
+      return Math.abs(gb) - Math.abs(ga);
+    }
+    return lineRank(a)-lineRank(b) || tierRank(a)-tierRank(b) || ((a.hk.p||Infinity)-(b.hk.p||Infinity));
+  };
+  const by = new Map();
+  for(const it of items){
+    const k = it.house_en || it.id;
+    if(!by.has(k)) by.set(k, []);
+    by.get(k).push(it);
+  }
+  const blocks = [...by.entries()].map(([house, arr])=>{
+    arr.sort(cmpItem);
+    const ranks = [...new Set(arr.map(tierRank))].sort((x,y)=>x-y);
+    const tiers = ranks.map(r=>Object.keys(TIER_RANK).find(k=>TIER_RANK[k]===r));
+    const ps = arr.map(i=>i.hk.p||0).filter(v=>v>0);
+    const rs = arr.map(maxRating).filter(v=>v!==null);
+    const gs = arr.map(i => vintageMismatch(i) ? 0 : Math.abs(gapPct(i) || 0));
+    return { house, cn: houseNoteOf(house).cn || arr[0].house_cn, note: houseNoteOf(house).note || "",
+             items: arr, tiers, top: Math.min(...arr.map(tierRank)),
+             best: rs.length ? Math.max(...rs) : -1,
+             gBest: gs.length ? Math.max(...gs) : 0,
+             total: D.filter(x => x.group === "C" && (x.house_en || x.id) === house).length,
+             lo: ps.length ? Math.min(...ps) : 0, hi: ps.length ? Math.max(...ps) : 0 };
+  });
+  /* 多产品线酒庄在前（款多者先），单款酒庄在后统一平铺 */
+  blocks.sort((a,b)=>{
+    const am = a.total > 1 ? 0 : 1, bm = b.total > 1 ? 0 : 1;
+    if(am !== bm) return am - bm;
+    if(mode === "rating" && a.best !== b.best) return b.best - a.best;
+    if(mode === "gap" && a.gBest !== b.gBest) return b.gBest - a.gBest;
+    if(a.top !== b.top) return a.top - b.top;
+    if(a.items.length !== b.items.length) return b.items.length - a.items.length;
+    return (a.lo || Infinity) - (b.lo || Infinity);
+  });
+  return blocks;
+}
+
+function brandHeadHTML(b){
+  const priceTxt = b.lo ? (b.hi > b.lo ? "HK$"+money(b.lo)+"–"+money(b.hi) : "HK$"+money(b.lo)) : "暂无香港报价";
+  const tierTxt = b.tiers.length > 1 ? b.tiers.join(" / ")+" · 跨梯队" : (b.tiers[0] || "");
+  const cntTxt = b.items.length === b.total ? b.total+" 款产品线" : "可见 "+b.items.length+" / 共 "+b.total+" 款";
+  return '<div class="brand-head">'+
+    '<div class="bh-top"><span class="bh-name">'+esc(b.house)+'</span><span class="bh-cn">'+esc(b.cn)+'</span>'+
+      '<span class="bh-cnt">'+esc(cntTxt)+'</span></div>'+
+    '<div class="bh-meta">'+esc(priceTxt)+(b.note?' · '+esc(b.note):'')+'</div>'+
+    (tierTxt?'<div class="bh-tier">'+esc(tierTxt)+'</div>':'')+
+    '</div>';
+}
+
+/* 卡内「同酒庄其他产品线」—— 用 data-target 跳转（卡片没有原生 id 锚点，见 cardHTML） */
+function siblingsHTML(it){
+  if(it.group !== "C" || !it.house_en) return "";
+  const sib = D.filter(x => x.group === "C" && x.house_en === it.house_en && x.id !== it.id)
+               .sort((a,b)=> lineRank(a)-lineRank(b) || tierRank(a)-tierRank(b));
+  if(!sib.length) return "";
+  return '<h4>同酒庄其他产品线（'+sib.length+'）</h4>'+
+    '<div class="siblings">'+sib.map(x=>{
+      const p = x.hk.p ? "HK$"+money(x.hk.p) : "暂无报价";
+      const cn = String(x.cuvee_cn || x.cuvee_en || "");
+      const showLine = x.lineTier && cn.indexOf(x.lineTier) < 0;   /* 款名里已含"一级园"就不再重复 */
+      return '<a href="#card-'+esc(x.id)+'" data-target="'+esc(x.id)+'">'+
+        '<span class="sb-name">'+esc(cn)+'</span>'+
+        (showLine?'<span class="sb-line">'+esc(x.lineTier)+'</span>':'')+
+        '<span class="sb-p'+(x.hk.p?'':' na')+'">'+p+'</span></a>';
+    }).join("")+'</div>';
+}
+
 function render(){
   saveState();
   $sort.disabled = state.f === "gap";
@@ -2246,14 +2364,22 @@ function render(){
         html += '<p class="tnote" style="margin:2px 0 10px">本组 ' + items.length + ' 款中 <b>' + noCnCnt +
           '</b> 款仅香港有报价；内地需通过 Wine-Searcher 检索或香港代购，无稳定一手零售渠道。</p>';
       }
-      TIERS.forEach(t=>{
-        const ti = items.filter(i=>i.tier===t);
-        if(!ti.length) return;
-        html += '<div class="tsub"><span class="tname">'+esc(t)+'</span><span class="tdesc">'+esc(TIER_DESC[t]||"")+
-          '</span><span class="tcount">'+ti.length+' 款</span></div>'+
-          '<div class="tnote">梯队为业内共识分类，反映市场认知与流通性，不代表价格高低或投资建议。</div>';
-        html += '<div class="grid">'+ti.map(cardHTML).join('')+'</div>';
+      /* 2026-12-18：原来按梯队分三层 grid，会把同酒庄拆到不同层（Egly 的 Prémices 在第一梯队、
+         Crayères/Bisseuil/Vrigny 在第三梯队 → 用户看到两个欧格丽）。改为品牌块优先：
+         多产品线酒庄各成一块（块内按产品线层级排），单款酒庄最后统一平铺。 */
+      const blocks = houseBlocks(items, state.sort);
+      const multi  = blocks.filter(b => b.total > 1);
+      const single = blocks.filter(b => b.total <= 1);
+      html += '<p class="tnote" style="margin:2px 0 10px">梯队为业内共识分类（产量规模 / 香港供给稳定性 / 配额稀缺度），'+
+        '仅作展示标签，不代表价格高低；<b>同一酒庄的多款已归并为一个品牌块</b>，块内按产品线层级排列。</p>';
+      multi.forEach(b=>{
+        html += brandHeadHTML(b) + '<div class="grid">'+b.items.map(cardHTML).join('')+'</div>';
       });
+      if(single.length){
+        html += '<div class="tsub"><span class="tname">单一产品线酒庄</span><span class="tdesc">本组只收录 1 款，无可聚合的产品线</span>'+
+          '<span class="tcount">'+single.length+' 家</span></div>';
+        html += '<div class="grid">'+single.flatMap(b=>b.items).map(cardHTML).join('')+'</div>';
+      }
       return;
     }
     html += '<div class="grid">'+items.map(cardHTML).join('')+'</div>';
@@ -2516,6 +2642,25 @@ document.getElementById("cardview").addEventListener("click", e=>{
   if(e.target.closest("a, button")) return;
   const main = e.target.closest(".card-main");
   if(main) toggleCard(main);
+});
+
+/* 2026-12-18：C 组卡内「同酒庄其他产品线」跳转。
+   目标卡的详情是按需渲染的（fillDetails + dataset.loaded 守卫），
+   所以必须先展开再滚动，否则滚过去是一片空白。 */
+$cv.addEventListener("click", e=>{
+  const a = e.target.closest("[data-target]");
+  if(!a) return;
+  const tgt = String(a.dataset.target || "").replace(/["'\\]/g, "");
+  const card = $cv.querySelector('.card[data-id="'+tgt+'"]');
+  if(!card) return;
+  e.preventDefault();
+  if(!card.classList.contains("open")){
+    const m = card.querySelector(".card-main");
+    if(m) toggleCard(m);
+  }
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.classList.add("flash");
+  setTimeout(()=>card.classList.remove("flash"), 1500);
 });
 
 /* 键盘：Enter / Space 展开（role=button 的应有行为） */
