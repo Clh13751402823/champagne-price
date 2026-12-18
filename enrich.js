@@ -62,7 +62,7 @@ const ENRICH = {
   "egly-ouriet-les-premices": { line: "Les Premices", lineTier: "入门", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
   "egly-ouriet-les-vignes-de-bisseuil": { line: "Les Vignes de Bisseuil", lineTier: "一级园", dosageRange: "0–6", village: "Bisseuil", region: "Montagne de Reims", cru: "Premier Cru" },
   "egly-ouriet-les-vignes-de-vrigny": { line: "Les Vignes de Vrigny", lineTier: "一级园", dosageRange: "0–6", village: "Vrigny", region: "Vallée de la Marne", cru: "Premier Cru" },
-  "larmandier-bernier-latitude": { lineTier: "入门", dosageRange: "0–6", village: "Cramant", region: "Côte des Blancs", cru: "Grand Cru", ratingSrc: "NV 当前版: WA 91 / Vinous 94 / JS 92 / Decanter 94", ratingChip: "Vinous 94 · Dec 94", ratingTitle: "Vinous 94 / Decanter 94 / James Suckling 92 / Wine Advocate 91", ratings: { wa: 91, ag: 94, js: 92, dec: 94 } },
+  "larmandier-bernier-latitude": { line: "Latitude", lineTier: "入门", dosageRange: "0–6", village: "Vertus", region: "Côte des Blancs", cru: "Premier Cru", ratingSrc: "NV 当前版: WA 91 / Vinous 94 / JS 92 / Decanter 94", ratingChip: "Vinous 94 · Dec 94", ratingTitle: "Vinous 94 / Decanter 94 / James Suckling 92 / Wine Advocate 91", ratings: { wa: 91, ag: 94, js: 92, dec: 94 } },
   "georges-laval-les-chenes": { lineTier: "单一地块", dosageRange: "0–3", village: "Cumières", region: "Vallée de la Marne", cru: "Premier Cru", ratingNote: "仅 John Gilman 97+（View From The Cellar）与 CellarTracker 用户均分 92.7，均非本站收录的六家评论家" },
   "cedric-bouchard-roses-de-jeanne": { lineTier: "单一地块", dosageRange: "0–3", village: "Celles-sur-Ource", region: "Côte des Bar", ratingSrc: "2018: WA 96（WK）/ Vinous 94（AG）", ratingChip: "WA 96 · Vinous 94", ratingTitle: "Wine Advocate 96 / Vinous 94", ratings: { wa: 96, ag: 94 } },
   "savart-louverture": { lineTier: "入门", dosageRange: "6–12", village: "Écueil", region: "Vallée de la Marne", cru: "Premier Cru" },
@@ -105,6 +105,12 @@ const ENRICH = {
   "jacques-selosse-chemin-de-chalons": { line: "Chemin de Chalons", lineTier: "单一地块", dosageRange: "0–6", village: "Oger", region: "Côte des Blancs", cru: "Grand Cru" },
   "jacques-selosse-la-cote-faron": { line: "La Cote Faron", lineTier: "单一地块", dosageRange: "0–6", village: "Aÿ", region: "Montagne de Reims", cru: "Grand Cru" },
   "jacques-selosse-le-bout-du-clos": { line: "Le Bout du Clos", lineTier: "单一地块", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
+  "larmandier-bernier-longitude": { line: "Longitude", lineTier: "入门", dosageRange: "0–6", region: "Côte des Blancs", cru: "Premier Cru" },
+  "larmandier-bernier-terre-de-vertus": { line: "Terre de Vertus", lineTier: "单一地块", dosageRange: "0–3", village: "Vertus", region: "Côte des Blancs", cru: "Premier Cru" },
+  "larmandier-bernier-les-chemins-davize": { line: "Les Chemins d'Avize", lineTier: "单一地块", dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
+  "larmandier-bernier-vieille-vigne-du-levant": { line: "Vieille Vigne du Levant", lineTier: "旗舰", dosageRange: "0–6", region: "Côte des Blancs", cru: "Grand Cru" },
+  "larmandier-bernier-rose-de-saignee": { line: "Rose de Saignee", lineTier: "一级园", dosageRange: "0–6", village: "Vertus", region: "Côte des Blancs", cru: "Premier Cru" },
+  "larmandier-bernier-special-club": { line: "Special Club", lineTier: "年份", dosageRange: "0–6", region: "Côte des Blancs" },
 };
 
 /* 2026-12-18：C 组品牌聚合用 —— 酒庄一句话定位（按 house_en 存，不按卡存）
@@ -116,7 +122,7 @@ const HOUSE_NOTE = {
   "Roger Coulon":      { cn: "罗杰古龙", note: "Vrigny 一级村 · 家族七代 · 单地块与零补糖特酿" },
   "Philipponnat":      { cn: "菲丽宝娜", note: "Mareuil-sur-Aÿ · Clos des Goisses 单一园 · 低补糖" },
   "Deutz":             { cn: "蒂姿", note: "Aÿ 老牌名庄（1838）· William Deutz 家族系列" },
-  "Larmandier-Bernier":{ cn: "拉芒迪-贝尼耶", note: "Cramant 特级村 · 生物动力 · 低补糖白中白" },
+  "Larmandier-Bernier":{ cn: "拉芒迪-贝尼耶", note: "生物动力 · 低补糖 · 以白中白为轴的风土实验室（Vertus / Cramant / Avize 平行展开 7 条线）" },
   "Georges Laval":     { cn: "乔治拉瓦", note: "Cumières 一级村 · 自然派先驱 · 单地块老藤" },
   "Cédric Bouchard":   { cn: "珍妮玫瑰", note: "Aube 单地块 · 单一品种单一园 · 无补糖" },
   "Savart":            { cn: "赛万", note: "Écueil 一级村 · 黑皮诺为主 · 小产量" },

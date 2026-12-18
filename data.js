@@ -1788,14 +1788,16 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/larmandier-bernier-latitude.webp",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地无一手零售报价，需海淘或香港购买"},
- hk:{p:595, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut", date:"2026-12-17", spec:"750ml", note:"2026-12-07 复核：Ten Cellars 已缺货且不标价，原 HK$395 无法下单；Lyndhurst 现货 HK$490（WA 91）；满 HK$1,000 免运"},
+ hk:{p:470, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut", date:"2026-12-18", spec:"750ml", note:"2026-12-18 实测 Lyndhurst HK$470（Default Title 单瓶）；Two More Glasses 498 / Altaya 595 均在售｜历史：2026-12-07 Lyndhurst HK$490、Ten Cellars 缺货无标价"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫，无 Latitude 现货页"}
  ],
  hk_offers:[
    {p:"已缺货，无标价", ch:"Ten Cellars", spec:"750ml", tax:"—", stock:"缺货（页面提示 request it）", url:"https://www.tencellars.hk/champagne-extra-brut-latitude-larmandier-bernier.html", date:"2026-12-07", note:"2026-12-07 复核：缺货，页面不再显示价格"},
-   {p:"HK$490", ch:"Lyndhurst Wine", spec:"750ml", tax:"满 HK$1,000 免运", stock:"有货", url:"https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut", date:"2026-12-07", note:"WA 91；2026-12-07 复核价，作为当前最低"},
-   {p:"HK$3,391.5", ch:"The Vintage Club", spec:"1.5L · NV", size:1500, tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-latitude-blanc-de-blancs-extra-brut-nv-magnum", date:"2026-12-18", note:"1.5L 装，非 750ml 标准瓶：只作明细，不参与主价与比价"}
+   {p:"HK$470", ch:"Lyndhurst Wine", spec:"750ml", tax:"满 HK$1,000 免运", stock:"有货", url:"https://lyndhurstwine.com/products/larmandier-bernier-latitude-extra-brut", date:"2026-12-18", note:"主价；2026-12-18 实测（WA 91）"},
+   {p:"HK$498", ch:"Two More Glasses", spec:"750ml · 1x75cl", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/larmandier-bernier-latitude-extra-brut-nv-1x75cl", date:"2026-12-18", note:"2026-12-18 实测 available"},
+   {p:"HK$595", ch:"Altaya Wines", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://altayawines.com/products/lar0106c01nv00", date:"2026-12-18", note:"2026-12-18 实测 available；同站 1.5L 1,190"},
+   {p:"HK$1,190", ch:"The Vintage Club", spec:"1.5L · NV", size:1500, tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-latitude-blanc-de-blancs-extra-brut-nv-magnum", date:"2026-12-18", note:"1 Magnum 单支；3,391.5 是 3 支箱装价，已更正为单支 1,190。大瓶只作明细，不参与主价与比价"}
  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
@@ -1803,6 +1805,137 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
  mo_offers:[],
  notes:""
 },
+ {
+  id:"larmandier-bernier-longitude", group:"C", tier:"第一梯队", status:"ok",
+  house_en:"Larmandier-Bernier", house_cn:"拉芒迪-贝尼耶",
+  cuvee_en:"Longitude Blanc de Blancs Premier Cru Extra Brut", cuvee_cn:"经线白中白",
+  vintage:"NV", vcn:"", vhk:"",
+  styleTags:["小农","一级园","白中白"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/larmandier-bernier-longitude.png",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:538, m:"Altaya Wines", url:"https://altayawines.com/products/lar0107c01nv00", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 实测现货 HK$538（Altaya 750ML）；Two More Glasses 538 / Lyndhurst 550 / HK Online 552 / The Vintage Club 590 均在售"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$538", ch:"Altaya Wines", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://altayawines.com/products/lar0107c01nv00", date:"2026-12-18", note:"主价；750ML 单瓶"},
+   {p:"HK$538", ch:"Two More Glasses", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/larmandier-bernier-longitude-blanc-de-blancs-premier-cru-extra-brut-nv-1x75cl", date:"2026-12-18", note:"同价；1x75cl"},
+   {p:"HK$550", ch:"Lyndhurst Wine", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/larmandier-bernier-longitude-blanc-de-blancs-premier-cru-extra-brut", date:"2026-12-18", note:"满 HK$1,000 免运"},
+   {p:"HK$552", ch:"HK Online Wine Shop", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/larmandier-bernier-longitude-blanc-de-blancs-premier-cru-extra-brut-nv-1x75cl", date:"2026-12-18", note:"1x75cl"},
+   {p:"HK$590", ch:"The Vintage Club", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-longitude-blanc-de-blancs-extra-brut-1er-cru-nv", date:"2026-12-18", note:"1 Bottle (75 CL)；同站 6 支箱装更贵，不采"},
+   {p:"HK$1,390", ch:"The Vintage Club", spec:"1.5L · Magnum", size:1500, tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-longitude-blanc-de-blancs-extra-brut-1er-cru-nv-magnum", date:"2026-12-18", note:"1 Magnum 单支；3 支箱装 HK$3,781，非单支价"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。Longitude 取自 Vertus / Oger / Avize / Cramant 沿第四经线分布的霞多丽，风格线性、矿物感强，与 Latitude 的圆润形成对照。"
+ },
+ {
+  id:"larmandier-bernier-terre-de-vertus", group:"C", tier:"第二梯队", status:"ok",
+  house_en:"Larmandier-Bernier", house_cn:"拉芒迪-贝尼耶",
+  cuvee_en:"Terre de Vertus Non Dose Premier Cru", cuvee_cn:"韦尔蒂风土无补糖",
+  vintage:"2017", vcn:"", vhk:"",
+  styleTags:["小农","单一园","白中白"],
+  dosageLevel:"Dosage Zéro", producerType:"RM", bottleSize:750, special:"",
+  image:"images/larmandier-bernier-terre-de-vertus.jpg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:830, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/larmandier-bernier-terre-de-vertus-non-dose-1er-cru-2017", date:"2026-12-18", spec:"750ml · 2017", note:"2026-12-18 实测现货 HK$830（Lyndhurst，2017）；The Vintage Club 2017 HK$880 在售；Burgundy Cave 另有 2009 HK$1,100"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$830", ch:"Lyndhurst Wine", spec:"750ml · 2017", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/larmandier-bernier-terre-de-vertus-non-dose-1er-cru-2017", date:"2026-12-18", note:"主价；2017 年份"},
+   {p:"HK$880", ch:"The Vintage Club", spec:"750ml · 2017", tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-terre-de-vertus-non-dose-1er-cru-2017", date:"2026-12-18", note:"1 Bottle (75 CL)"},
+   {p:"HK$1,100", ch:"Burgundy Cave", spec:"750ml · 2009", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/ch-tdvlrb09", date:"2026-12-18", note:"2009 年份，老年份溢价；不参与主价比较"},
+   {p:"HK$1,590", ch:"The Vintage Club", spec:"1.5L · 2015 Magnum", size:1500, tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-terre-de-vertus-non-dose-1er-cru-2015-magnum", date:"2026-12-18", note:"1 Magnum 单支；3 支箱装 HK$4,650"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。来自 Vertus 一级村中坡 Les Barillers 单一地块，不补糖（Non-Dose），是酒庄最早的单一园香槟之一，咸鲜感与纯净度是标志。"
+ },
+ {
+  id:"larmandier-bernier-les-chemins-davize", group:"C", tier:"第二梯队", status:"ok",
+  house_en:"Larmandier-Bernier", house_cn:"拉芒迪-贝尼耶",
+  cuvee_en:"Les Chemins d'Avize Grand Cru Blanc de Blancs", cuvee_cn:"阿维兹之路",
+  vintage:"2016", vcn:"", vhk:"",
+  styleTags:["小农","单一园","白中白"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/larmandier-bernier-les-chemins-davize.png",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:1290, m:"Altaya Wines", url:"https://altayawines.com/products/lar0109c012016", date:"2026-12-18", spec:"750ml · 2016", note:"2026-12-18 实测现货 HK$1,290（Altaya，2016）；Lyndhurst / Two More Glasses / The Vintage Club 同为 2016，均 HK$1,380"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$1,290", ch:"Altaya Wines", spec:"750ml · 2016", tax:"按页面运费规则", stock:"有货", url:"https://altayawines.com/products/lar0109c012016", date:"2026-12-18", note:"主价；750ML"},
+   {p:"HK$1,380", ch:"Lyndhurst Wine", spec:"750ml · 2016", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/larmandier-bernier-chemin-davize-grand-cru-extra-brut-2016", date:"2026-12-18", note:"标题写 Chemin（单数），同一款"},
+   {p:"HK$1,380", ch:"Two More Glasses", spec:"750ml · 2016", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/larmandier-bernier-les-chemins-davize-millesime-2016-1x75cl", date:"2026-12-18", note:"1x75cl"},
+   {p:"HK$1,380", ch:"The Vintage Club", spec:"750ml · 2016", tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-les-chemins-davize-grand-cru-blanc-de-blancs-extra-brut-2016", date:"2026-12-18", note:"1 Bottle (75 CL)；6 支箱装 HK$7,878"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。Avize 特级园单一园（地块级表达），2016 年份；ginsbergchan 另有 2011–2016 多条挂单但全部售罄，未采入主价。"
+ },
+ {
+  id:"larmandier-bernier-vieille-vigne-du-levant", group:"C", tier:"第一梯队", status:"ok",
+  house_en:"Larmandier-Bernier", house_cn:"拉芒迪-贝尼耶",
+  cuvee_en:"Vieille Vigne du Levant Grand Cru Blanc de Blancs", cuvee_cn:"黎凡特老藤",
+  vintage:"2014", vcn:"", vhk:"",
+  styleTags:["小农","特级园","老藤"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/larmandier-bernier-vieille-vigne-du-levant.jpg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:1210, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/larmandier-bernier-vieilles-vignes-du-levant-extra-brut-2014", date:"2026-12-18", spec:"750ml · 2014", note:"2026-12-18 实测现货 HK$1,210（Lyndhurst，2014）；The Vintage Club 2015 HK$1,300 在售"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$1,210", ch:"Lyndhurst Wine", spec:"750ml · 2014", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/larmandier-bernier-vieilles-vignes-du-levant-extra-brut-2014", date:"2026-12-18", note:"主价；2014 年份"},
+   {p:"HK$1,300", ch:"The Vintage Club", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-vieille-vigne-du-levant-grand-cru-blanc-de-blancs-2015", date:"2026-12-18", note:"2015 年份，跨年份参考"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。50–80 年老藤（Cramant / Oger / Avize 特级园），曾名 Vieille Vigne de Cramant；酒庄旗舰与声誉基石，Côte des Blancs 标杆之一。"
+ },
+ {
+  id:"larmandier-bernier-rose-de-saignee", group:"C", tier:"第二梯队", status:"ok",
+  house_en:"Larmandier-Bernier", house_cn:"拉芒迪-贝尼耶",
+  cuvee_en:"Rose de Saignee Extra Brut Premier Cru", cuvee_cn:"放血桃红",
+  vintage:"NV", vcn:"", vhk:"",
+  styleTags:["小农","一级园","桃红"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/larmandier-bernier-rose-de-saignee.png",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:790, m:"The Vintage Club", url:"https://thevintageclub.hk/products/larmandier-bernier-champagne-1er-cru-rose-de-saignee-extra-brut-nv", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 实测现货 HK$790（The Vintage Club，1 Bottle 75CL）；Lyndhurst HK$830 在售；6 支箱装 HK$4,503 不作单支价"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$790", ch:"The Vintage Club", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/larmandier-bernier-champagne-1er-cru-rose-de-saignee-extra-brut-nv", date:"2026-12-18", note:"主价；1 Bottle (75 CL)"},
+   {p:"HK$830", ch:"Lyndhurst Wine", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/larmandier-bernier-rose-de-saignee-extra-brut-1er-cru", date:"2026-12-18", note:"满 HK$1,000 免运"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。放血法（Saignée）酿造的桃红，Vertus 一级村黑皮诺，产量极少，果味鲜活、结构严谨。"
+ },
+ {
+  id:"larmandier-bernier-special-club", group:"C", tier:"第三梯队", status:"ok",
+  house_en:"Larmandier-Bernier", house_cn:"拉芒迪-贝尼耶",
+  cuvee_en:"Special Club (Trait d'Union)", cuvee_cn:"特别俱乐部",
+  vintage:"年份版", vcn:"", vhk:"",
+  styleTags:["小农","年份","特酿"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/placeholder.svg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"【待补采 2026-12-18】香港 15 站 + Millesima + price.com.hk 均无挂单（Trait d'Union 联盟成员特酿，只在优秀年份生产，流通极少）｜补采：python _batch1/gap_hunt.py --only larmandier-bernier-special-club"},
+  cn_offers:[],
+  hk_offers:[],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。法国 Trait d'Union 顶尖独立香槟联盟成员特酿，只在优秀年份生产；风格介于 Terre de Vertus 与 Vieille Vigne du Levant 之间。"
+ },
 {
  id:"georges-laval-les-chenes", group:"C", tier:"第二梯队",
  house_en:"Georges Laval", house_cn:"乔治拉瓦",
@@ -2366,4 +2499,4 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
 
 /* EDIT_LOG：历史编辑备注留档（必修3 从展示字段迁出，不参与渲染） */
 const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"},{"id":"krug-rose","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"taittinger-comtes-de-champagne","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"bollinger-rd","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"savart-louverture","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 换渠道 1190→1330（hkairportshop 验证码→Lyndhurst）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 补 2014/2017 offers（主价 2004 未复核）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 标注该年份市面无货"},{"id":"jacques-selosse-initial","edit":"2026-12-13 标注该年份市面无货"},{"id":"cedric-bouchard-roses-de-jeanne","edit":"2026-12-13 标注该年份市面无货"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 variants 补 N°26 批次（从现有 offers 生成）"},{"id":"louis-roederer-collection-242","edit":"2026-12-13 variants 补 Collection 245/246（750ml 已核验；247 半瓶/244 Magnum 排除）"},{"id":"krug-vintage-2004","edit":"2026-12-13 新增（7站实测 HK$3,180，拆独立卡）"},{"id":"krug-vintage-2006","edit":"2026-12-13 新增（7站实测 HK$2,650，拆独立卡）"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2018）"},{"id":"dom-perignon-vintage-2015","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2015）"},{"id":"salon-le-mesnil-2015","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 2015）"},{"id":"salon-le-mesnil-1959","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1959）"},{"id":"salon-le-mesnil-1971","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1971）"},{"id":"krug-clos-du-mesnil-2009","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2009）"},{"id":"krug-clos-du-mesnil-2003","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2003）"},{"id":"krug-clos-du-mesnil-2002","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2002）"},{"id":"krug-clos-du-mesnil-1996","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1996）"},{"id":"krug-clos-du-mesnil-1989","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1989）"},{"id":"louis-roederer-cristal-2005","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2005）"},{"id":"louis-roederer-cristal-2006","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2006）"},{"id":"louis-roederer-cristal-2009","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2009）"},{"id":"louis-roederer-cristal-2012","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2012）"},{"id":"louis-roederer-cristal-2013","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2013）"},{"id":"louis-roederer-cristal-2014","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2014）"},{"id":"dom-perignon-p2-1999","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 1999）"},{"id":"dom-perignon-p2-2000","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2000）"},{"id":"dom-perignon-p2-2003","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2003）"},{"id":"krug-grande-cuvee","edit":"2026-12-13 补 162/165/172 版本；164 改 6200（原 1100 已售罄）；174 换 lyndhurst 1450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 新增 Open Bottle 渠道 HK$295"},{"id":"moet-imperial","edit":"2026-12-13 新增 Open Bottle 渠道 HK$253"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"louis-roederer-cristal-2014","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"louis-roederer-cristal-2013","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-vintage","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"}
-,{"id":"philipponnat-royale-reserve-rose","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-les-cintres-2012","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-vindemia","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-les-hauts-partas","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-hommage-william-deutz-2015","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-amour-de-deutz-2013","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-reserve-perpetuelle","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"philipponnat-mareuil-sur-ay-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-pn-ayc21","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-lga-rose-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"louis-roederer-bdb-2016","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-ice-imperial","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-grand-vintage-2012","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"egly-ouriet-les-vignes-de-bisseuil","edit":"2026-12-14 新增（thevintageclub 整箱 6×75cl HK$3,900 折单瓶 HK$650，售罄；京东全站无）"},{"id":"egly-ouriet-les-vignes-de-vrigny","edit":"2026-12-14 新增（ginsbergchan 单瓶 HK$690 售罄 / thevintageclub 整箱 HK$3,600 折 600；京东全站无）"},{"id":"lanson-black-label","edit":"2026-12-14 note 精简 230→89 字（历次编辑历史归 EDIT_LOG，note 只留当前状态）"},{"id":"jacques-selosse-initial","edit":"2026-12-14 note 精简 176→56 字（9 站名合并）"},{"id":"*batch-note-slim","edit":"2026-12-14 批量精简 10 条超长 note（dp-vintage/lp-cuvee/lanson/lr-cristal/ch-blanc/delta×4），全部 ≤90 字"},{"id":"*dosage-level","edit":"2026-12-14 新增 dosageLevel 字段 86/86 覆盖（自动推导 29 + 酒庄默认 56 + 特例 1：酩悦Ice=Demi-Sec）"},{"id":"egly-ouriet-brut-grand-cru","edit":"2026-12-18 新增（ginsbergchan HK$850 现货 / kingswine 950 现货；thevintageclub 750 售罄）"},{"id":"egly-ouriet-brut-millesime-2016","edit":"2026-12-18 新增（ginsbergchan HK$3,050 现货，全渠道唯一 2016）"},{"id":"egly-ouriet-brut-millesime-2014","edit":"2026-12-18 新增（ginsbergchan HK$4,100 / thevintageclub 4,880，均现货）"},{"id":"egly-ouriet-vp","edit":"2026-12-18 新增（750ml 全渠道售罄，仅 1.5L Magnum HK$2,700 有货，大瓶不作主价）"},{"id":"egly-ouriet-brut-rose","edit":"2026-12-18 新增（香港 15 站 + price.com.hk 均无在售，占位卡，有货即补）"},{"id":"egly-ouriet-les-bussets","edit":"2026-12-18 新增（2026 年首发第一款白中白，香港未进，占位卡）"},{"id":"jacques-selosse-vo","edit":"2026-12-18 新增（V.O.；ginsbergchan 7 条挂单 1,900–4,500 全售罄，待补采）"},{"id":"jacques-selosse-substance","edit":"2026-12-18 新增（Substance 索雷拉；10 条挂单 2,250–6,100 全售罄，待补采）"},{"id":"jacques-selosse-rose","edit":"2026-12-18 新增（Burgundy Cave HK$6,380 现货，Disg. 2014）"},{"id":"jacques-selosse-sous-le-mont","edit":"2026-12-18 新增（Sous le Mont 单一园；4 条挂单全售罄，待补采）"},{"id":"jacques-selosse-les-chantereines","edit":"2026-12-18 新增（Lieux-Dits：Avize GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-les-carelles","edit":"2026-12-18 新增（Lieux-Dits：Le Mesnil GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-chemin-de-chalons","edit":"2026-12-18 新增（Lieux-Dits：Oger GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-la-cote-faron","edit":"2026-12-18 新增（Lieux-Dits：Ay GC BdN，香港无挂单，待补采）"},{"id":"jacques-selosse-le-bout-du-clos","edit":"2026-12-18 新增（Lieux-Dits：Ambonnay GC BdN，香港无挂单，待补采）"}];
+,{"id":"philipponnat-royale-reserve-rose","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-les-cintres-2012","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-vindemia","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-les-hauts-partas","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-hommage-william-deutz-2015","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-amour-de-deutz-2013","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-reserve-perpetuelle","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"philipponnat-mareuil-sur-ay-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-pn-ayc21","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-lga-rose-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"louis-roederer-bdb-2016","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-ice-imperial","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-grand-vintage-2012","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"egly-ouriet-les-vignes-de-bisseuil","edit":"2026-12-14 新增（thevintageclub 整箱 6×75cl HK$3,900 折单瓶 HK$650，售罄；京东全站无）"},{"id":"egly-ouriet-les-vignes-de-vrigny","edit":"2026-12-14 新增（ginsbergchan 单瓶 HK$690 售罄 / thevintageclub 整箱 HK$3,600 折 600；京东全站无）"},{"id":"lanson-black-label","edit":"2026-12-14 note 精简 230→89 字（历次编辑历史归 EDIT_LOG，note 只留当前状态）"},{"id":"jacques-selosse-initial","edit":"2026-12-14 note 精简 176→56 字（9 站名合并）"},{"id":"*batch-note-slim","edit":"2026-12-14 批量精简 10 条超长 note（dp-vintage/lp-cuvee/lanson/lr-cristal/ch-blanc/delta×4），全部 ≤90 字"},{"id":"*dosage-level","edit":"2026-12-14 新增 dosageLevel 字段 86/86 覆盖（自动推导 29 + 酒庄默认 56 + 特例 1：酩悦Ice=Demi-Sec）"},{"id":"egly-ouriet-brut-grand-cru","edit":"2026-12-18 新增（ginsbergchan HK$850 现货 / kingswine 950 现货；thevintageclub 750 售罄）"},{"id":"egly-ouriet-brut-millesime-2016","edit":"2026-12-18 新增（ginsbergchan HK$3,050 现货，全渠道唯一 2016）"},{"id":"egly-ouriet-brut-millesime-2014","edit":"2026-12-18 新增（ginsbergchan HK$4,100 / thevintageclub 4,880，均现货）"},{"id":"egly-ouriet-vp","edit":"2026-12-18 新增（750ml 全渠道售罄，仅 1.5L Magnum HK$2,700 有货，大瓶不作主价）"},{"id":"egly-ouriet-brut-rose","edit":"2026-12-18 新增（香港 15 站 + price.com.hk 均无在售，占位卡，有货即补）"},{"id":"egly-ouriet-les-bussets","edit":"2026-12-18 新增（2026 年首发第一款白中白，香港未进，占位卡）"},{"id":"jacques-selosse-vo","edit":"2026-12-18 新增（V.O.；ginsbergchan 7 条挂单 1,900–4,500 全售罄，待补采）"},{"id":"jacques-selosse-substance","edit":"2026-12-18 新增（Substance 索雷拉；10 条挂单 2,250–6,100 全售罄，待补采）"},{"id":"jacques-selosse-rose","edit":"2026-12-18 新增（Burgundy Cave HK$6,380 现货，Disg. 2014）"},{"id":"jacques-selosse-sous-le-mont","edit":"2026-12-18 新增（Sous le Mont 单一园；4 条挂单全售罄，待补采）"},{"id":"jacques-selosse-les-chantereines","edit":"2026-12-18 新增（Lieux-Dits：Avize GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-les-carelles","edit":"2026-12-18 新增（Lieux-Dits：Le Mesnil GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-chemin-de-chalons","edit":"2026-12-18 新增（Lieux-Dits：Oger GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-la-cote-faron","edit":"2026-12-18 新增（Lieux-Dits：Ay GC BdN，香港无挂单，待补采）"},{"id":"jacques-selosse-le-bout-du-clos","edit":"2026-12-18 新增（Lieux-Dits：Ambonnay GC BdN，香港无挂单，待补采）"},{"id":"larmandier-bernier-longitude","edit":"2026-12-18 新增（Altaya HK$538 现货，5 家 538–590 均在售）"},{"id":"larmandier-bernier-terre-de-vertus","edit":"2026-12-18 新增（Lyndhurst 2017 HK$830；另 2009 / 2015 Magnum）"},{"id":"larmandier-bernier-les-chemins-davize","edit":"2026-12-18 新增（Altaya 2016 HK$1,290；另 3 家 1,380）"},{"id":"larmandier-bernier-vieille-vigne-du-levant","edit":"2026-12-18 新增（Lyndhurst 2014 HK$1,210；TVC 2015 1,300）"},{"id":"larmandier-bernier-rose-de-saignee","edit":"2026-12-18 新增（TVC HK$790 / Lyndhurst 830）"},{"id":"larmandier-bernier-special-club","edit":"2026-12-18 新增（香港无挂单，待补采）"},{"id":"larmandier-bernier-latitude","edit":"2026-12-18 主价 595→470（Lyndhurst 实测）；1.5L 3,391.5→1,190（原为 3 支箱装价）"}];

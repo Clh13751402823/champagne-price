@@ -60,6 +60,8 @@ TARGETS = {
     "jacques-selosse-chemin-de-chalons": (["selosse", "chemin"], "Chemin de Chalons"),
     "jacques-selosse-la-cote-faron": (["selosse", "faron"], "La Cote Faron"),
     "jacques-selosse-le-bout-du-clos": (["selosse", "bout"], "Le Bout du Clos"),
+    # 2026-12-18 Larmandier-Bernier：Special Club 香港无挂单
+    "larmandier-bernier-special-club": (["larmandier", "special club"], "Special Club（Trait d'Union）"),
 }
 
 
