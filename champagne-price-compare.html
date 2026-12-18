@@ -110,6 +110,18 @@ header{
 }
 .chip::after{content:"";position:absolute;inset:-6px;border-radius:inherit}
 .chip.on{background:rgba(217,180,106,.14);border-color:var(--gold-dim);color:var(--gold)}
+/* 2026-12-18：梯队 chip 是「小农香槟」的子筛选（⊂ C），不是一级分类。
+   用虚线框把 C 之后的三个梯队整体包起来并标注，避免被读成并列的第 4/5/6 类。
+   选中任一梯队时，父级 C chip 加 parent-on 显示「仍在 C 组内」。 */
+.chip-subgroup{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+  padding:2px 7px 2px 8px;margin-left:-3px;
+  border:1px dashed var(--gold-dim);border-radius:var(--r-pill);
+}
+.chip-subgroup .lab{font-size:var(--fs-2xs);color:var(--dim);white-space:nowrap;letter-spacing:.3px}
+.chip-subgroup[hidden]{display:none}   /* inline-flex 会盖掉 UA 的 [hidden]，必须显式关 */
+.chip.sub{font-size:var(--fs-2xs);padding:4px 9px;background:transparent}
+.chip.parent-on{color:var(--gold);border-color:var(--gold-dim)}
 /* M-8: 统一可交互元素 hover/active 反馈（焦点环规则保持不动）。
    hover 提亮到金色、active 轻微按压；只作用于鼠标可见反馈，不新增颜色变量 */
 .chip:not(.on):hover,.fclear:hover{border-color:var(--gold-dim);color:var(--gold)}
@@ -846,11 +858,12 @@ const FILTERS = [
   /* P1(2026-12-16)：B 组拆为单一园 / 年份顶级 —— 41 张里价格差 13 倍，混一起没信息量 */
   {k:"B1", t:"单一园"},
   {k:"B2", t:"年份顶级"},
-  {k:"C", t:"小农香槟"},
-  /* 2026-12-18：梯队筛选（酒庄级，与 C 组同一套 HOUSE_TIER） */
-  {k:"t1", t:"第一梯队"},
-  {k:"t2", t:"第二梯队"},
-  {k:"t3", t:"第三梯队"},
+  {k:"C", t:"小农香槟 ▾"},
+  /* 2026-12-18：梯队是小农香槟的子维度（sub:"C"），渲染时被虚线框包进 C chip 之后，
+     不再作为并列的一级分类。选中任一时父级 C 显示 parent-on。 */
+  {k:"t1", t:"第一梯队", sub:"C"},
+  {k:"t2", t:"第二梯队", sub:"C"},
+  {k:"t3", t:"第三梯队", sub:"C"},
   /* 2026-12-13：瑕疵款筛选。11 个香港站扫完只有 1 条真香槟瑕疵（Selosse Imperfect Label），
      零售端几乎没有，所以做成筛选 chip 而不是独立栏目（1 条数据的栏目像 bug） */
   {k:"gift", t:"礼盒装"},   /* P2(2026-12-16)：送礼场景找礼盒 */
@@ -2304,12 +2317,7 @@ function render(){
         state.q = ""; state.scope = ""; state.sort = "default";
         qEl.value = ""; document.getElementById("scope").value = ""; $sort.value = "default";
         sw.classList.remove("has");
-        [...chipsBox.children].forEach(c=>{
-          if(c.dataset.k === "fav") return;
-          const on = c.dataset.k === "all";
-          c.classList.toggle("on", on);
-          c.setAttribute("aria-pressed", on ? "true" : "false");
-        });
+        syncChipState();
         syncFacetUI();
         chipsBox.dispatchEvent(new Event("change"));   // 触发 IIFE 里已挂的 syncBtn
         render();
@@ -2386,8 +2394,13 @@ function render(){
     const items = g==="all" ? sorted : sorted.filter(i=>i.group===g);
     if(!items.length) return;
     const meta = GROUPS[g];
+    /* 2026-12-18：梯队 chip 是 C 的子筛选，组头要标出「当前在哪一档」，
+       否则用户只看到 28 款、以为 C 组少了酒。 */
+    const tierCtx = g==="C" ? ({t1:"第一梯队", t2:"第二梯队", t3:"第三梯队"}[state.f] || "") : "";
     html += '<div class="group-head"><h2><span class="tag">'+esc(g)+'</span>'+esc(meta.name.replace(/^[A-Z] · /,""))+
-      '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2><p>'+esc(meta.desc)+'</p></div>';
+      (tierCtx?'<span class="badge tier">'+esc(tierCtx)+'</span>':'')+
+      '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2>'+
+      '<p>'+esc(tierCtx ? (TIER_DESC[tierCtx]||"")+" · 当前仅显示该梯队；点「小农香槟」可看全部三档。" : meta.desc)+'</p></div>';
     if(g==="C"){
       /* 2026-12-13：C 组 11/12 无内地价，卡内不再逐张渲染"国内最低 无正规零售渠道"，改由组头统一说明 */
       const noCnCnt = items.filter(i => !i.cn.p).length;
@@ -2431,24 +2444,56 @@ function render(){
 
 /* ---------- events ---------- */
 const chipsBox = document.getElementById("chips");
+
+/* chip 激活态唯一同步点。梯队 chip 逻辑上属于 C 组（⊂ 小农香槟）：
+   选中任一梯队时，C chip 挂 parent-on，提示「仍在 C 组内，只是收窄到某档」。 */
+function syncChipState(){
+  [...chipsBox.querySelectorAll(".chip")].forEach(c=>{
+    if(c.dataset.k === "fav") return;
+    const on = c.dataset.k === state.f;
+    c.classList.toggle("on", on);
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const cChip = chipsBox.querySelector('.chip[data-k="C"]');
+  if(cChip) cChip.classList.toggle("parent-on", ["t1","t2","t3"].includes(state.f));
+  /* 梯队子分组默认收起：只有落在 C 组（或其中某一档）时才展开。
+     默认视图少 3 个 chip，也让「梯队 ⊂ 小农」这层关系靠交互本身表达。 */
+  if(tierBox) tierBox.hidden = !["C","t1","t2","t3"].includes(state.f);
+}
+/* 连续出现的 sub 项共用一个 .chip-subgroup 容器（带「小农梯队」标签），
+   遇到非 sub 项即关闭，保证梯队不会和「礼盒装」等一级分类混在一个框里。 */
+let subBox = null;   /* 构建期游标：连续 sub 项共用，遇到非 sub 项即置 null */
+let tierBox = null;  /* 容器引用：构建结束后保留，供 syncChipState 控制显隐 */
 [...FILTERS, ...PRICE_CHIPS].forEach(f=>{
   const b = document.createElement("button");
   b.type = "button";
-  b.className = "chip" + (f.k==="all"?" on":"");
+  b.className = "chip" + (f.k==="all"?" on":"") + (f.sub?" sub":"");
   b.textContent = f.t; b.dataset.k = f.k;
   b.setAttribute("aria-pressed", f.k === "all" ? "true" : "false");
   b.onclick = ()=>{
     state.f = f.k;
-    [...chipsBox.children].forEach(c=>{
-      if(c.dataset.k === "fav") return;
-      const on = c.dataset.k === f.k;
-      c.classList.toggle("on", on);
-      c.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+    syncChipState();
     render();
   };
-  chipsBox.appendChild(b);
+  if(f.sub){
+    if(!subBox){
+      subBox = document.createElement("div");
+      subBox.className = "chip-subgroup";
+      subBox.setAttribute("role", "group");
+      subBox.setAttribute("aria-label", "小农香槟 · 梯队（子筛选）");
+      const lab = document.createElement("span");
+      lab.className = "lab"; lab.textContent = "小农梯队";
+      subBox.appendChild(lab);
+      chipsBox.appendChild(subBox);
+      tierBox = subBox;
+    }
+    subBox.appendChild(b);
+  }else{
+    subBox = null;
+    chipsBox.appendChild(b);
+  }
 });
+syncChipState();   /* 初始态按 state.f 同步：默认 all → 梯队子分组收起 */
 
 /* 只看收藏：独立维度（不是 state.f），挂在 chips 末尾 */
 (function(){
