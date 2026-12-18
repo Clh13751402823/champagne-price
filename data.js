@@ -1554,7 +1554,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
   dosageLevel:"Brut", producerType:"RM", bottleSize:750, special:"",
  image:"images/savart-louverture.webp", status:"ok",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 酒庄约 70% 产量仅在法国境内销售"},
- hk:{p:620, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-savart-l-ouverture-premier-cru-brut-blanc-de-noirs-0000-cu-cc-1.html", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 补：Millesima HK 单瓶现货 HK$620（直达商品页，75CL 有货）｜历史：burgundycave 2026-12-15 实测 OutOfStock（售罄），原 HK$490 不作主价；CBT HK$550 / RNG HK$560 均为非直达页面报价"},
+ hk:{p:620.4, m:"Millesima Hong Kong", url:"https://www.millesima.com.hk/champagne-savart-l-ouverture-premier-cru-brut-blanc-de-noirs-0000-cu-cc-1.html", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 补：Millesima HK 单瓶现货 HK$620（直达商品页，75CL 有货）｜历史：burgundycave 2026-12-15 实测 OutOfStock（售罄），原 HK$490 不作主价；CBT HK$550 / RNG HK$560 均为非直达页面报价"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东 / 天猫站内检索未见可核验现货页"}
  ],

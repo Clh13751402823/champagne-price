@@ -230,13 +230,59 @@
    "key": "delta-louis-roederer-vintage-2015",
    "site": "millesima.com.hk",
    "reason": "2026-12-18 补：Millesima 该年份仅 75CL 礼盒装（1 瓶 + 2 杯）HK$1,019 现货；1.5L 洋装不采。C 类通用支 title 即卡 id"
+  },
+  "veuve-clicquot-yellow-label": {
+   "by": "title",
+   "key": "veuve-clicquot-yellow-label",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支（title=卡 id）HK$284，与卡一致。历史：excluded 曾记「A 类匹配到 1990s 老酒 2000」，那是标题模糊匹配的问题，走 cid 后不存在"
+  },
+  "charles-heidsieck-brut-reserve": {
+   "by": "title",
+   "key": "charles-heidsieck-brut-reserve",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支 HK$348，与卡一致。历史：excluded 曾记「采集到 6x75cl 整箱 1980」，同为标题匹配误伤"
+  },
+  "krug-vintage-2004": {
+   "by": "title",
+   "key": "krug-vintage-2004",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支 HK$3,180，与卡一致（2004 年份）"
+  },
+  "perrier-jouet-belle-epoque": {
+   "by": "title",
+   "key": "perrier-jouet-belle-epoque",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支 HK$1,349（2013 GreenBox + 2 杯），与卡一致"
+  },
+  "charles-heidsieck-blanc-des-millenaires": {
+   "by": "title",
+   "key": "charles-heidsieck-blanc-des-millenaires",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支 HK$1,714（2004），与卡一致"
+  },
+  "savart-louverture": {
+   "by": "title",
+   "key": "savart-louverture",
+   "site": "millesima.com.hk",
+   "reason": "2026-12-18 补：C 类通用支 HK$620（75CL 现货），与卡一致"
+  },
+  "delta-deutz-brut-classic": {
+   "by": "title",
+   "key": "delta-deutz-brut-classic",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支 HK$329，与卡一致"
+  },
+  "delta-ruinart-r-brut": {
+   "by": "title",
+   "key": "delta-ruinart-r-brut",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支 HK$458，与卡一致"
   }
  },
  "excluded": {
-  "charles-heidsieck-brut-reserve": "采集为 6x75cl 整箱 1980/1979，卡为单瓶 314，口径不符",
   "dom-perignon-vintage": "卡主口径 2017（现价 1309），采集到 2018（1480）年份不符，另 2008 那条误配到 P2",
   "louis-roederer-cristal": "采集到的是 Brut Blanc de Blancs 2016，非 Cristal；Cristal 2008 那条价格为 0",
-  "veuve-clicquot-yellow-label": "采集到 Released in 1990s 老酒 2000，卡为现售 NV 285，口径不符",
   "krug-vintage-2011-2013": "卡主口径 2008，采集 2013(2395)/2011(2390)/2006(2650) 年份不符",
   "dom-perignon-p2": "采集 Vintage 2008 1480 误配 P2；P2 实为 Watsons 4970（已手工更新）"
  }
