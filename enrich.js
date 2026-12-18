@@ -113,6 +113,28 @@ const ENRICH = {
   "larmandier-bernier-special-club": { line: "Special Club", lineTier: "年份", dosageRange: "0–6", region: "Côte des Blancs" },
 };
 
+/* 2026-12-18：C 组梯队 —— 酒庄级（按 house_en 存，不按卡存）
+   为什么改成酒庄级：梯队是"这家酒庄在二级市场的地位"，不是"这一款酒"的属性。
+   旧写法按卡存，Egly 的 Prémices 在第一梯队、Crayères 在第三梯队，同一家被拆成两处；
+   Selosse/Egly/Larmandier 三家还被整体误标为第三梯队。改成按酒庄取，一家一个梯队。
+   basis 只写可核对的公开事实（产量 / 认证 / 评分 / 渠道），不写营销话术；不参与任何价格计算。 */
+const HOUSE_TIER = {
+  "Jacques Selosse":   { tier:"第一梯队", tag:"硬通货",   basis:"年约 5.7 万瓶，需求远超供给；Initial / Substance / 单一园在二级市场最抗跌" },
+  "Egly-Ouriet":       { tier:"第一梯队", tag:"硬通货",   basis:"晚采收 + 橡木桶发酵 + 超长酒泥陈酿；特级园与年份款评分常年高位，抗跌性与 Selosse 同档" },
+  "Larmandier-Bernier":{ tier:"第一梯队", tag:"硬通货",   basis:"生物动力种植 + 极低补糖；与小农三巨头中的另两家并列，风格纯净精准" },
+
+  "Georges Laval":     { tier:"第二梯队", tag:"cult",     basis:"香槟区最早获有机认证的酒庄之一，风土小农的启蒙宗师；产量极小，老派圈层地位极高" },
+  "Cédric Bouchard":   { tier:"第二梯队", tag:"cult",     basis:"单一园 + 单一品种 + 零补糖的极致路线；Les Ursules 曾获 Robert Parker 满分，粉丝忠诚度极高" },
+  "Savart":            { tier:"第二梯队", tag:"cult",     basis:"勃艮第式矿物感与优雅；产量极低（约七成在法国本土消化），资深圈层追捧" },
+  "Pierre Péters":     { tier:"第二梯队", tag:"cult",     basis:"白丘特级村白中白标杆，家族六代传承；霞多丽风土表达稳定" },
+  "Ulysse Collin":     { tier:"第二梯队", tag:"cult",     basis:"Les Pierrières / Les Maons 等单一地块的极致表达；市场热度已接近第一梯队" },
+
+  "Jacquesson":        { tier:"第三梯队", tag:"价值洼地", basis:"Chiquet 家族接手后复兴；以编号制无年份（700 系列）与风土精准表达重新定价，仍属价值洼地" },
+  "Roger Coulon":      { tier:"第三梯队", tag:"潜力股",   basis:"Solera 系统熟化老年份基酒，基础款熟化 ≥36 个月、旗舰款可达 96 个月；价位仍在 1–2 千区间" },
+  /* 原梯队名单未列，按 Côte des Bar 自然派新锐归入第三梯队；如需另立一档请改这里 */
+  "Charles Dufour":    { tier:"第三梯队", tag:"新锐",     basis:"Côte des Bar 自然派，Bulles de Comptoir 系列小批量；尚未形成二级市场共识" }
+};
+
 /* 2026-12-18：C 组品牌聚合用 —— 酒庄一句话定位（按 house_en 存，不按卡存）
    只用于品牌头 tagline，不参与价格/比价/排序任何计算。
    只写有据可查的风土与工艺事实，不写营销话术。 */

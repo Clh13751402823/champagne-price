@@ -50,3 +50,6 @@ _batch1/ms_gap_result.json
 
 # 2026-12-18 链接体检产物
 _batch1/link_audit_*.json
+
+# 2026-12-18 批量改档前的一次性备份（data.before_*.js，不入库）
+data.before_*.js

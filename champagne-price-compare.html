@@ -817,18 +817,25 @@ const GROUPS = {
   /* P1(2026-12-16)：B 组 41 张拆为 B1 单一园 / B2 年份顶级 */
   B1:{name:"B1 · 单一园 / 园地款", tag:"", desc:"Clos 与单一葡萄园特酿：Krug Clos d'Ambonnay / Clos du Mesnil、Salon Mesnil、Philipponnat Clos des Goisses。产量极小，价格由稀缺性主导。"},
   B2:{name:"B2 · 年份顶级", tag:"", desc:"各名庄 Prestige Cuvée 与晚除渣年份款：Cristal、Krug Vintage、DP P2、Grande Dame、Comtes de Champagne、Grand Siècle 等。年份差异极大，多个年份分别列出，不合并最低价。"},
-  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne）。按酒庄归并展示：同一酒庄的多条产品线相邻成一个品牌块，块内按产品线层级（入门 → 一级园 → 单一地块 → 年份/旗舰）排列；梯队（第一/第二/第三）仅作卡内标签，不改变比价逻辑。受批次、除渣日与配额影响大，可比性弱。"},
+  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne），按酒庄分梯队。第一梯队 Selosse / Egly-Ouriet / Larmandier-Bernier（硬通货，二级市场最抗跌）；第二梯队 Georges Laval / Cédric Bouchard / Savart / Pierre Péters / Ulysse Collin（风格鲜明、各有拥趸）；第三梯队 Jacquesson / Roger Coulon（口碑上升、价格尚未被完全发掘）。梯队看共识度与流动性，不看单款价格；同一酒庄的多款归并为一个品牌块，块内按产品线层级（入门 → 一级园 → 单一地块 → 年份/旗舰）排列。受批次、除渣日与配额影响大，可比性弱。"},
   D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"}
 };
 /* tag 计数动态化：不再写死"5款/11款…"，按 D 数组分组实时计算，扩条目后自动跟随 */
 Object.keys(GROUPS).forEach(gk => { GROUPS[gk].tag = D.filter(x => x.group === gk).length + "款"; });
 const TIERS = ["第一梯队","第二梯队","第三梯队"];
-/* 2026-12-13：原来只有"蓝筹股 / 八仙过海 / 潜力概念股"这类股市黑话，买家看不出凭什么是这档。
-   换成可判断的特征：产量规模 + 香港供给稳定性 + 配额稀缺度。 */
+/* 2026-12-18：梯队口径改为「二级市场共识度」而不是产量。
+   原按产量写（<5 万瓶 / 5-20 万瓶），与业内实际分档冲突：Georges Laval 产量比 Egly 更小，
+   却因流通极少、共识圈层窄而在第二梯队。产量已下沉到各酒庄 basis 里逐家说明。 */
 const TIER_DESC = {
-  "第一梯队":"产量 <5 万瓶 · 香港常年有货 · 二级市场流动性好",
-  "第二梯队":"产量 5-20 万瓶 · 时有时无 · 需盯盘",
-  "第三梯队":"新兴酒农 / 老藤单一园 · 配额极少 · 多靠预订"
+  "第一梯队":"二级市场共识度最高 · 转手不愁买家 · 价格底线硬",
+  "第二梯队":"风格极鲜明 · 各有忠实拥趸 · 共识度与流动性略逊",
+  "第三梯队":"口碑快速上升 · 价格尚未被完全发掘"
+};
+/* 业内叫法，只在分区标题里出现，不参与任何逻辑 */
+const TIER_ALIAS = {
+  "第一梯队":"硬通货 / 蓝筹股",
+  "第二梯队":"cult / specialty",
+  "第三梯队":"潜力概念股"
 };
 const FILTERS = [
   {k:"all", t:"全部"},
@@ -840,6 +847,10 @@ const FILTERS = [
   {k:"B1", t:"单一园"},
   {k:"B2", t:"年份顶级"},
   {k:"C", t:"小农香槟"},
+  /* 2026-12-18：梯队筛选（酒庄级，与 C 组同一套 HOUSE_TIER） */
+  {k:"t1", t:"第一梯队"},
+  {k:"t2", t:"第二梯队"},
+  {k:"t3", t:"第三梯队"},
   /* 2026-12-13：瑕疵款筛选。11 个香港站扫完只有 1 条真香槟瑕疵（Selosse Imperfect Label），
      零售端几乎没有，所以做成筛选 chip 而不是独立栏目（1 条数据的栏目像 bug） */
   {k:"gift", t:"礼盒装"},   /* P2(2026-12-16)：送礼场景找礼盒 */
@@ -1942,7 +1953,7 @@ function cardHTML(it, opts){
         (it.ratingChip?'<span class="badge rt" title="专业评分：'+esc(it.ratingTitle)+(it.ratingSrc?'\n来源：'+esc(it.ratingSrc):'')+'">'+esc(it.ratingChip)+'</span>':'')+
         (!it.ratingChip&&it.ratingNote?'<span class="badge rt" title="'+esc(it.ratingNote)+'">暂无公开评分</span>':'')+
         (it.group==="C"&&it.lineTier?'<span class="badge line" title="产品线层级（描述性标签，不参与价格与比价计算）">'+esc(it.lineTier)+'</span>':'')+
-        (it.group==="C"&&it.tier?'<span class="badge tier">小农·'+esc(it.tier)+'</span>':
+        (it.group==="C"&&houseTierOf(it)?'<span class="badge tier" title="梯队（酒庄级，仅作展示，不参与价格与比价）· '+esc(houseTierOf(it))+(tierMetaOf(it).basis?'\n依据：'+esc(tierMetaOf(it).basis):'')+'">小农·'+esc(houseTierOf(it))+'</span>':
          isPresale(it)?'<span class="badge tier">预售 · '+esc((it.cn&&it.cn.presale&&it.cn.presale.platform)||it.platform||"平台")+'</span>':
          '<span class="badge">'+esc(it.group)+' 组</span>')+
         ((both||isD)?'':(onlyHk?'<span class="badge">仅香港有价</span>':
@@ -1989,7 +2000,7 @@ function tableHTML(list){
     /* D 组没有香港报价，表格里明确写“不适用”，且空 URL 不生成 href="#" 的假链接 */
     if(isD) diff = '<span class="na">预售 · 不比较</span>';
     h += '<tr>'+
-      '<td><div class="tname">'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'</div><div class="ten">'+esc(it.vintage)+(it.dosageLevel?' · '+esc(it.dosageLevel):'')+(it.group==="C"&&it.tier?' · '+esc(it.tier):'')+'</div></td>'+
+      '<td><div class="tname">'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'</div><div class="ten">'+esc(it.vintage)+(it.dosageLevel?' · '+esc(it.dosageLevel):'')+(it.group==="C"&&houseTierOf(it)?' · '+esc(houseTierOf(it)):'')+'</div></td>'+
       '<td><div class="ten">'+esc(it.house_en)+'<br>'+esc(it.cuvee_en)+'</div></td>'+
       '<td class="num">'+(it.cn.p?'¥'+money(it.cn.p)+(isD&&shipR[0]&&shipR[1]?'<div class="ten">含运 ¥'+money(it.cn.p+shipR[0])+'–'+money(it.cn.p+shipR[1])+'</div>':''):'<span class="na">未查到</span>')+'</td>'+
       '<td>'+(it.cn.p?esc(it.cn.ch):'<span class="na">未查到</span>')+'</td>'+
@@ -2029,6 +2040,11 @@ function match(it){
   if(f==="gap" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if(f==="cmp" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if((f==="A"||f==="B1"||f==="B2"||f==="C") && it.group!==f) return false;
+  /* 2026-12-18：梯队筛选（酒庄级）。非 C 组酒庄没有梯队，任何梯队筛选都不命中 */
+  if(f==="t1"||f==="t2"||f==="t3"){
+    const want = { t1:"第一梯队", t2:"第二梯队", t3:"第三梯队" }[f];
+    if(houseTierOf(it) !== want) return false;
+  }
   if(f==="presale" && !isPresale(it)) return false;
   if(f==="gift" && !hasGift(it)) return false;
   if(f==="instock" && !hasStock(it)) return false;
@@ -2137,8 +2153,12 @@ const $tv   = document.getElementById("tableview");
    所以改成「品牌块优先，块内按产品线层级排序」，梯队信息留在卡内 badge 与品牌头。 */
 const LINE_RANK = { "入门":1, "一级园":2, "特级园":3, "单一地块":4, "年份":5, "旗舰":6 };
 const TIER_RANK = { "第一梯队":1, "第二梯队":2, "第三梯队":3 };
+/* 2026-12-18：梯队是「酒庄」属性，统一从 enrich.js 的 HOUSE_TIER 取，卡上的 tier 只作兜底。
+   按卡存会出事：同一家酒庄的不同款被分到两个梯队，页面上拆成两个品牌块。 */
+const tierMetaOf = it => (typeof HOUSE_TIER !== "undefined" && it.house_en && HOUSE_TIER[it.house_en]) || {};
+const houseTierOf = it => tierMetaOf(it).tier || it.tier || "";
 const lineRank = it => LINE_RANK[it.lineTier] || 9;
-const tierRank = it => TIER_RANK[it.tier] || 9;
+const tierRank = it => TIER_RANK[houseTierOf(it)] || 9;
 const houseNoteOf = h => (typeof HOUSE_NOTE !== "undefined" && HOUSE_NOTE[h]) || {};
 
 function houseBlocks(items, mode){
@@ -2184,13 +2204,14 @@ function houseBlocks(items, mode){
              total: D.filter(x => x.group === "C" && (x.house_en || x.id) === house).length,
              lo: ps.length ? Math.min(...ps) : 0, hi: ps.length ? Math.max(...ps) : 0 };
   });
-  /* 多产品线酒庄在前（款多者先），单款酒庄在后统一平铺 */
+  /* 2026-12-18：梯队升为主序 —— 第一梯队整块在最前，梯队内再"多产品线在前、款多者先"。
+     原来 a.top 排在 am/bm 之后，跨梯队的顺序会被款数打乱，梯队就不再是"排"出来的。 */
   blocks.sort((a,b)=>{
+    if(a.top !== b.top) return a.top - b.top;
     const am = a.total > 1 ? 0 : 1, bm = b.total > 1 ? 0 : 1;
     if(am !== bm) return am - bm;
     if(mode === "rating" && a.best !== b.best) return b.best - a.best;
     if(mode === "gap" && a.gBest !== b.gBest) return b.gBest - a.gBest;
-    if(a.top !== b.top) return a.top - b.top;
     if(a.items.length !== b.items.length) return b.items.length - a.items.length;
     return (a.lo || Infinity) - (b.lo || Infinity);
   });
@@ -2199,7 +2220,10 @@ function houseBlocks(items, mode){
 
 function brandHeadHTML(b){
   const priceTxt = b.lo ? (b.hi > b.lo ? "HK$"+money(b.lo)+"–"+money(b.hi) : "HK$"+money(b.lo)) : "暂无香港报价";
-  const tierTxt = b.tiers.length > 1 ? b.tiers.join(" / ")+" · 跨梯队" : (b.tiers[0] || "");
+  /* 2026-12-18：梯队是酒庄级，一个品牌块只可能有一个梯队，不再有"跨梯队"。
+     品牌头直接写"梯队 · 短标签 — 凭什么在这一档"，比藏在 title 里可读。 */
+  const tm = tierMetaOf(b.items[0] || {});
+  const tierTxt = tm.tier ? tm.tier + (tm.tag ? " · " + tm.tag : "") + (tm.basis ? " — " + tm.basis : "") : "";
   /* 产品线 ≠ 卡数：年份款会拆多张卡（Egly 的 2014/2016 同属 Brut Millésime）。
      line 字段由 enrich.js 提供；没有时退回 cuvee_cn，一个款算一条线。 */
   const lineKey = x => x.line || x.cuvee_cn || x.id;
@@ -2374,19 +2398,29 @@ function render(){
       /* 2026-12-18：原来按梯队分三层 grid，会把同酒庄拆到不同层（Egly 的 Prémices 在第一梯队、
          Crayères/Bisseuil/Vrigny 在第三梯队 → 用户看到两个欧格丽）。改为品牌块优先：
          多产品线酒庄各成一块（块内按产品线层级排），单款酒庄最后统一平铺。 */
+      /* 2026-12-18：改成三梯队分区。梯队按「酒庄」定（enrich.js HOUSE_TIER），
+         所以一家酒庄只会出现在一个梯队里，不会再被拆成两个品牌块。
+         区内仍按品牌块聚合：多产品线酒庄各成一块，块内按产品线层级排。 */
       const blocks = houseBlocks(items, state.sort);
-      const multi  = blocks.filter(b => b.total > 1);
-      const single = blocks.filter(b => b.total <= 1);
-      html += '<p class="tnote" style="margin:2px 0 10px">梯队为业内共识分类（产量规模 / 香港供给稳定性 / 配额稀缺度），'+
-        '仅作展示标签，不代表价格高低；<b>同一酒庄的多款已归并为一个品牌块</b>，块内按产品线层级排列。</p>';
-      multi.forEach(b=>{
-        html += brandHeadHTML(b) + '<div class="grid">'+b.items.map(cardHTML).join('')+'</div>';
+      html += '<p class="tnote" style="margin:2px 0 10px">梯队按<b>酒庄</b>分：看二级市场共识度与流动性，<b>不看单款价格</b>；'+
+        '同一酒庄的多款已归并为品牌块，块内按产品线层级排列。梯队仅作展示，不参与比价。</p>';
+      ["第一梯队","第二梯队","第三梯队"].forEach(tier=>{
+        const tb = blocks.filter(b => b.top === TIER_RANK[tier]);
+        if(!tb.length) return;
+        const cnt = tb.reduce((n,b)=>n+b.items.length, 0);
+        html += '<div class="tsub"><span class="tname">'+esc(tier+(TIER_ALIAS[tier]?' · '+TIER_ALIAS[tier]:''))+'</span>'+
+          '<span class="tdesc">'+esc(TIER_DESC[tier]||"")+'</span>'+
+          '<span class="tcount">'+tb.length+' 家 · '+cnt+' 款</span></div>';
+        const multi  = tb.filter(b => b.total > 1);
+        const single = tb.filter(b => b.total <= 1);
+        multi.forEach(b=>{
+          html += brandHeadHTML(b) + '<div class="grid">'+b.items.map(cardHTML).join('')+'</div>';
+        });
+        if(single.length){
+          html += '<p class="tnote" style="margin:6px 0 8px">单一产品线酒庄（本组仅收录 1 款，无可聚合的产品线）</p>';
+          html += '<div class="grid">'+single.flatMap(b=>b.items).map(cardHTML).join('')+'</div>';
+        }
       });
-      if(single.length){
-        html += '<div class="tsub"><span class="tname">单一产品线酒庄</span><span class="tdesc">本组只收录 1 款，无可聚合的产品线</span>'+
-          '<span class="tcount">'+single.length+' 家</span></div>';
-        html += '<div class="grid">'+single.flatMap(b=>b.items).map(cardHTML).join('')+'</div>';
-      }
       return;
     }
     html += '<div class="grid">'+items.map(cardHTML).join('')+'</div>';

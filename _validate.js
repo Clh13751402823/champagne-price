@@ -6,6 +6,11 @@ const dataJs=fs.readFileSync(path.join(__dirname,'data.js'),'utf8');
 const ctx={};vm.createContext(ctx);
 vm.runInContext(dataJs+'\n;globalThis.__D=D;globalThis.__LOG=EDIT_LOG;',ctx);
 const D=ctx.__D,e=[],ids=new Set();
+/* 2026-12-18：梯队是酒庄级（enrich.js HOUSE_TIER 为唯一真相），C 组卡上的 tier 只是冗余副本，
+   必须与表一致 —— 否则同一家酒庄会被拆到两个梯队，前端品牌块跟着裂开。 */
+const ec={};vm.createContext(ec);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'enrich.js'),'utf8')+';globalThis.__T=HOUSE_TIER;',ec);
+const HOUSE_TIER=ec.__T;
 const isPresale=it=>!!(it.cn&&it.cn.presale);   /* P0(2026-12-16)：D 组拆为渠道属性，group 只放 A/B/C */
 const req=(o,k)=>{if(!o[k])e.push(o.id+': missing '+k)};
 /* EDIT_LOG：新增条目必须有「YYYY-MM-DD 新增」留档；基线为 2026-12-11 现存 46 id（已抽到 data.js） */
@@ -20,7 +25,14 @@ D.forEach(it=>{
  if(!BASELINE_IDS.has(it.id) && !logged.has(it.id)) e.push(it.id+': 新增 id 未进 EDIT_LOG');
  if(!Array.isArray(it.styleTags))e.push(it.id+': styleTags');
  if(typeof it.bottleSize!=='number')e.push(it.id+': bottleSize');
- if(it.group==='C'&&!['第一梯队','第二梯队','第三梯队'].includes(it.tier))e.push(it.id+': C tier');
+ if(it.group==='C'){
+  const ht=HOUSE_TIER[it.house_en];
+  if(!ht) e.push(it.id+': C 组酒庄未在 HOUSE_TIER 登记（'+(it.house_en||'空 house_en')+'）');
+  else{
+   if(!['第一梯队','第二梯队','第三梯队'].includes(ht.tier)) e.push(it.id+': HOUSE_TIER tier 枚举');
+   if(it.tier!==ht.tier) e.push(it.id+': tier 与 HOUSE_TIER 不一致（卡「'+it.tier+'」/ 表「'+ht.tier+'」）');
+  }
+ }
  ['cn','hk','mo'].forEach(r=>{if(!it[r]||typeof it[r].p!=='number')e.push(it.id+': '+r+'.p')});
  ['cn_offers','hk_offers','mo_offers'].forEach(k=>{if(!Array.isArray(it[k]))e.push(it.id+': '+k)});
  /* offer 字符串价格：4 位及以上必须带千分位逗号 */
