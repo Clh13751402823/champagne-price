@@ -484,6 +484,13 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 /* 2026-12-18：卡内"另有 X 容量"一行（大瓶/半瓶），与主价分离，不参与比价 */
 .sizes{flex:1 1 100%;font-size:var(--fs-2xs);color:#7fd1c4;line-height:1.5;margin-top:3px;padding-left:2px}
 .sizes b{font-weight:600}
+/* 2026-12-18：卡面「同款跨店价差」条。≥20% 加金边 + 金字，一眼挑出值得比价的款 */
+.spread{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-top:7px;padding:5px 8px;
+  font-size:var(--fs-2xs);color:var(--dim);background:var(--card2);border-radius:var(--r-sm);border:1px solid transparent}
+.spread.hot{border-color:var(--gold-dim)}
+.spread b{color:var(--txt);font-weight:600}
+.spread.hot b{color:var(--gold)}
+.spread .sp-tag{color:var(--gold);white-space:nowrap}
 /* 明细里"其他容量"分组小标题 */
 .szgrp{font-size:var(--fs-2xs);color:#7fd1c4;margin:8px 0 4px;padding-top:6px;border-top:1px dashed rgba(127,209,196,.3)}
 .szgrp span{color:var(--dim);margin-left:6px}
@@ -653,6 +660,7 @@ footer .fnote{margin:0}
         <option value="cn">组内：国内价低→高</option>
         <option value="hk">组内：香港价低→高</option>
         <option value="gap">组内：价差大→小</option>
+        <option value="spread">组内：跨店价差大→小</option>
         <option value="rating">组内：评分高→低</option>
       </select>
       <span class="sort-note" id="sortNote" hidden>价差视图下不可排序</span>
@@ -869,7 +877,9 @@ const FILTERS = [
   {k:"gift", t:"礼盒装"},   /* P2(2026-12-16)：送礼场景找礼盒 */
   {k:"instock", t:"只看有货"},   /* P3(2026-12-16)：排除无货/下架 */
   {k:"defect", t:"瑕疵款"},
-  {k:"gap", t:"价差最大"}
+  {k:"gap", t:"价差最大"},
+  /* 2026-12-18：跨店价差（同一款在不同香港酒商之间），与上面"价差最大"（内地 vs 香港）不是一回事 */
+  {k:"spread", t:"跨店价差 ≥20%"}
 ];
 
 /* P4(2026-12-16)：主筛选栏的 4 档价格（比 facets 的 5 档粗，适合快速浏览） */
@@ -938,7 +948,7 @@ function restoreState(){
     const s = JSON.parse(raw);
     if(typeof s.q === "string")       state.q = s.q;
     if(typeof s.scope === "string")   state.scope = s.scope;
-    if(["default","gapUp","gapDown","priceUp","priceDown","rating"].includes(s.sort)) state.sort = s.sort;
+    if(["default","cn","hk","mo","gap","rating","spread"].includes(s.sort)) state.sort = s.sort;
     if(s.facets && typeof s.facets === "object"){
       const F = state.facets;
       if(Array.isArray(s.facets.styles)) F.styles = s.facets.styles.filter(x=>typeof x === "string");
@@ -963,7 +973,9 @@ const HASH_WHITELIST = {
   viewseg: [["card","table"], "view", "card"],
   curseg:  [["CNY","HKD"],    "cur",  "CNY"],
   scope:   [["","cn","hk","mo","both","three","moany"], "scope", ""],
-  sort:    [["default","cn","hk","mo","gap"], "sort", "default"],
+  /* 2026-12-18：白名单补 cn/hk/mo/gap/rating/spread —— 原来只有 gapUp/gapDown 这套旧值，
+     而 <select> 实际发的是 cn/hk/gap/rating，导致价格排序刷新后全部丢失。 */
+  sort:    [["default","cn","hk","mo","gap","rating","spread"], "sort", "default"],
   /* P0+P1 补全 (2026-12-10)：q=搜索词。自由文本无固定枚举，vals=null 表示"非空即合法"，
      空值回退默认 ""。解析后由 syncSegUI 回填 qEl.value。 */
   q:       [null, "q", ""]
@@ -1695,6 +1707,84 @@ function priceOf(o){
 }
 /* 2026-12-18 Step 2：卡内"其他容量"汇总。只统计有货且有价的非 750 报价，
    主价口径不受影响（大瓶不进主价、不进比价、不进历史）。 */
+/* 2026-12-18：整箱/多支装倍数。offerSize 只认单瓶容量，遇到 "6×750ml 整箱" 会返回 750，
+   整箱价就被当成单瓶价 —— 跨店价差会算出 500%+ 的假价差（实测 Veuve YL 285→1,788、
+   Charles Heidsieck 314→1,979、Bollinger 400→2,268 全是 6 支箱装）。
+   这里把倍数单独取出来，凡 packCount>1 一律不进单瓶比价。 */
+const PACK_RE = /(\d+)\s*[×xX*]\s*(\d+(?:\.\d+)?)\s*(ml|cl|l)\b/i;
+function packCount(o){
+  const s = String((o && o.spec) || "");
+  const m = s.match(PACK_RE);
+  if(m) return Math.max(1, Number(m[1]));
+  const m2 = s.match(/(\d+)\s*[支瓶]\s*(?:装|箱|套)/);
+  return m2 ? Math.max(1, Number(m2[1])) : 1;
+}
+const isMultiPack = o => packCount(o) > 1;
+
+/* 2026-12-18：跨店价差 —— 同款、同规格（750ml 单瓶）、同批次内的最低/最高价。
+   ① 只取 750ml 单瓶：整箱/大瓶不进（否则价差虚高）
+   ② 按批次分组：hk_offers 常混着 "750ml · 2020" 与 "750ml · NV"，
+      直接取 min/max 会把 2020 版和 NV 版比出 30% 假价差
+   ③ 取"报价条数最多的那一组"，≥2 家才算；再剔除 > 组内中位 2.5 倍的离群值
+      （数据里仍有未标整箱的高价，宁可少算也不错算）
+   只做展示与筛选，不改主价、不进历史、不进两地价差。 */
+function specBatchKey(o){
+  const s = String((o && o.spec) || "");
+  const y = s.match(/\b(19|20)\d{2}\b/);
+  if(y) return "y" + y[0];
+  if(/NV|无年份/i.test(s)) return "NV";
+  return "";                        /* 未标批次：与同为未标的归一组 */
+}
+/* 缓存：同一张卡会被排序、组头、卡面各调一次，WeakMap 以卡对象为键，D 是常量不会变 */
+const _spCache = new WeakMap();
+function shopSpread(it){
+  if(_spCache.has(it)) return _spCache.get(it);
+  const res = _shopSpread(it);
+  _spCache.set(it, res);
+  return res;
+}
+function _shopSpread(it){
+  const pool = (it.hk_offers || []).filter(o =>
+    offerSize(o) === 750 && !isMultiPack(o) && o.p && priceOf(o) > 0 &&
+    !/下架|无货|售罄|缺货|已售|Sold/i.test(String(o.stock || "") + String(o.p || ""))
+  );
+  if(pool.length < 2) return null;
+  const g = new Map();
+  for(const o of pool){
+    const k = specBatchKey(o);
+    if(!g.has(k)) g.set(k, []);
+    g.get(k).push(o);
+  }
+  const best = [...g.values()].sort((a, b) => b.length - a.length)[0];
+  if(!best || best.length < 2) return null;
+  const sorted = best.map(o => ({ p: priceOf(o), ch: o.ch })).sort((a, b) => a.p - b.p);
+  const med = sorted[Math.floor(sorted.length / 2)].p;
+  const kept = sorted.filter(x => x.p <= med * 2.5);
+  if(kept.length < 2) return null;
+  const lo = kept[0], hi = kept[kept.length - 1];
+  if(!(hi.p > lo.p)) return null;
+  return { lo: lo.p, hi: hi.p, n: kept.length, save: hi.p - lo.p,
+           pct: (hi.p - lo.p) / lo.p * 100, lowCh: lo.ch, highCh: hi.ch,
+           batch: specBatchKey(best[0]) };
+}
+
+/* 卡面一行：同款跨店价差。≥20% 用金色标出来（这才是"值得跑一趟"的款）。
+   完整报价明细不在这里展开，点卡片看「香港酒商 offer」。 */
+function spreadLine(it){
+  const s = shopSpread(it);
+  if(!s) return "";
+  const hot = s.pct >= 20;
+  const bt = s.batch ? " · " + (s.batch === "NV" ? "NV" : s.batch.slice(1) + " 版") : "";
+  return '<div class="spread' + (hot ? ' hot' : '') + '" title="同款同规格（750ml 单瓶）'+s.n+' 家报价'+bt+
+    '：最低 '+esc(s.lowCh)+' HK$'+money(s.lo)+'，最高 '+esc(s.highCh)+' HK$'+money(s.hi)+
+    '，差价 HK$'+money(s.save)+'。整箱与大瓶已排除。">'+
+    '<span>同款 '+s.n+' 家'+bt+'</span>'+
+    '<b>HK$'+money(s.lo)+'–'+money(s.hi)+'</b>'+
+    (hot ? '<span class="sp-tag">最高贵 '+Math.round(s.pct)+'%</span>'
+         : '<span>价差 '+Math.round(s.pct)+'%</span>')+
+    '</div>';
+}
+
 function otherSizes(it){
   const acc = new Map();
   for(const o of (it.hk_offers || [])){
@@ -1973,6 +2063,7 @@ function cardHTML(it, opts){
                           onlyCn?'<span class="badge">仅内地有价</span>':
                           '<span class="badge none">数据不足</span>'))+chgBadge+'</div>'+
         priceRows(it)+
+        spreadLine(it)+
         /* 2026-12-13：C 组无内地价时不生成价差块（组头已统一说明，避免每张卡都写"数据不足"） */
         (it.group === "C" && !it.cn.p ? "" : diffHTML(it))+
         packSummary(it)+
@@ -2051,6 +2142,11 @@ function match(it){
   if(state.fav && !isFav(it.id)) return false;
   const f = state.f;
   if(f==="gap" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
+  /* 2026-12-18：跨店价差筛选 —— 同款 750ml 单瓶、同批次、≥2 家在售，且价差 ≥20% */
+  if(f==="spread"){
+    const sp = shopSpread(it);
+    if(!sp || sp.pct < 20) return false;
+  }
   if(f==="cmp" && !(it.cn.p && it.hk.p && !vintageMismatch(it))) return false;
   if((f==="A"||f==="B1"||f==="B2"||f==="C") && it.group!==f) return false;
   /* 2026-12-18：梯队筛选（酒庄级）。非 C 组酒庄没有梯队，任何梯队筛选都不命中 */
@@ -2139,6 +2235,14 @@ function sortList(list){
     if(gb===null) return -1;
     return Math.abs(gb)-Math.abs(ga);
   });
+  /* 2026-12-18：跨店价差大→小。没有可算价差（<2 家同批次报价）的款沉底，不拿 0 冒充 */
+  if(s==="spread") arr.sort((a,b)=>{
+    const sa=shopSpread(a), sb=shopSpread(b);
+    if(!sa&&!sb) return 0;
+    if(!sa) return 1;
+    if(!sb) return -1;
+    return sb.pct-sa.pct;
+  });
   return arr;
 }
 
@@ -2195,6 +2299,14 @@ function houseBlocks(items, mode){
       if(gb === null) return -1;
       return Math.abs(gb) - Math.abs(ga);
     }
+    /* 2026-12-18：跨店价差模式，块内同样按价差降序（梯队仍是块间主序，见下方 sort） */
+    if(mode === "spread"){
+      const sa = shopSpread(a), sb = shopSpread(b);
+      if(!sa && !sb) return 0;
+      if(!sa) return 1;
+      if(!sb) return -1;
+      return sb.pct - sa.pct;
+    }
     return lineRank(a)-lineRank(b) || tierRank(a)-tierRank(b) || ((a.hk.p||Infinity)-(b.hk.p||Infinity));
   };
   const by = new Map();
@@ -2225,6 +2337,12 @@ function houseBlocks(items, mode){
     if(am !== bm) return am - bm;
     if(mode === "rating" && a.best !== b.best) return b.best - a.best;
     if(mode === "gap" && a.gBest !== b.gBest) return b.gBest - a.gBest;
+    /* 2026-12-18：块间按首款跨店价差排（梯队仍是第一主序，不会打散三梯队分区） */
+    if(mode === "spread"){
+      const sa = shopSpread(a.items[0]), sb = shopSpread(b.items[0]);
+      const va = sa ? sa.pct : -1, vb = sb ? sb.pct : -1;
+      if(va !== vb) return vb - va;
+    }
     if(a.items.length !== b.items.length) return b.items.length - a.items.length;
     return (a.lo || Infinity) - (b.lo || Infinity);
   });
@@ -2390,7 +2508,9 @@ function render(){
   const groups = ["A","B1","B2","C"];
   let html = state.f==="gap"
     ? '<div class="gapnote">价差参考：仅列出两地均有报价且年份对等的酒款，在各自 A/B/C 组内按价差比例排序。跨组不作优劣比较。</div>'
-    : "";
+    : (state.sort==="spread" || state.f==="spread"
+        ? '<div class="gapnote">跨店价差：同一款、同一规格（750ml 单瓶）、同一批次，在不同香港酒商之间的最低/最高价；整箱与大瓶已排除，离群报价已剔除。排序只在 A / B1 / B2 / C <b>各组内</b>生效，跨组不合并——组头的「本组最高」是各组的真实上限。</div>'
+        : "");
   groups.forEach(g=>{
     const items = g==="all" ? sorted : sorted.filter(i=>i.group===g);
     if(!items.length) return;
@@ -2398,8 +2518,13 @@ function render(){
     /* 2026-12-18：梯队 chip 是 C 的子筛选，组头要标出「当前在哪一档」，
        否则用户只看到 28 款、以为 C 组少了酒。 */
     const tierCtx = g==="C" ? ({t1:"第一梯队", t2:"第二梯队", t3:"第三梯队"}[state.f] || "") : "";
+    /* 2026-12-18：跨店价差视图下，组头标本组最高价差 —— 排序是组内的，
+       不标的话用户会问「为什么 64% 的款排在 44% 后面」。 */
+    const spShow = state.f==="spread" || state.sort==="spread";
+    const spTop = spShow ? items.map(shopSpread).filter(Boolean).sort((a,b)=>b.pct-a.pct)[0] : null;
     html += '<div class="group-head"><h2><span class="tag">'+esc(g)+'</span>'+esc(meta.name.replace(/^[A-Z] · /,""))+
       (tierCtx?'<span class="badge tier">'+esc(tierCtx)+'</span>':'')+
+      (spTop?'<span class="badge tier">本组最高 '+Math.round(spTop.pct)+'%</span>':'')+
       '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2>'+
       '<p>'+esc(tierCtx ? (TIER_DESC[tierCtx]||"")+" · 当前仅显示该梯队；点「小农香槟」可看全部三档。" : meta.desc)+'</p></div>';
     if(g==="C"){
