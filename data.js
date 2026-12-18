@@ -1573,14 +1573,14 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"", producerType:"RM", bottleSize:750, special:"",
   image:"images/placeholder.svg",
   cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
-  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18 实测：15 个香港渠道（Shopify 全站 suggest 搜索）+ price.com.hk 搜索均无在售，Egly 桃红配额极少、常年缺货"},
+  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"【待补采 2026-12-18】15 个香港渠道（Shopify 全站 suggest 搜索）+ price.com.hk 搜索均无在售，Egly 桃红配额极少、常年缺货｜补采：python _batch1/gap_hunt.py --only egly-ouriet-brut-rose"},
   cn_offers:[],
   hk_offers:[],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
   ws_vintages:[],
   mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
   mo_offers:[],
-  notes:"2026-12-18 新增卡。Brut Rose Grand Cru 为黑皮诺+霞多丽混酿的特级园桃红；2026-12 香港无任何渠道在售，卡先建、价留空，有货即补。"
+  notes:"2026-12-18 新增卡。Brut Rose Grand Cru 为黑皮诺+霞多丽混酿的特级园桃红；2026-12 香港无任何渠道在售，卡先建、价留空。【待补采】主价与渠道一有货即补，别用别的酒庄桃红凑价。"
  },
  {
   id:"egly-ouriet-les-bussets", group:"C", tier:"第三梯队", status:"ok",
@@ -1591,14 +1591,14 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
   image:"images/placeholder.svg",
   cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
-  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18 实测：香港 15 个渠道 + price.com.hk 均无此款（2026 年首发，尚未进香港）"},
+  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"【待补采 2026-12-18】香港 15 个渠道 + price.com.hk 均无此款（2026 年首发，尚未进香港）｜补采：python _batch1/gap_hunt.py --only egly-ouriet-les-bussets"},
   cn_offers:[],
   hk_offers:[],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
   ws_vintages:[],
   mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
   mo_offers:[],
-  notes:"2026-12-18 新增卡。Les Bussets 是酒庄第一款白中白：霞多丽来自 1902 年种植的老藤（Ambonnay），酒泥陈酿 7 年后除渣，补糖 1 g/L；2026 年首次发布。"
+  notes:"2026-12-18 新增卡。Les Bussets 是酒庄第一款白中白：霞多丽来自 1902 年种植的老藤（Ambonnay），酒泥陈酿 7 年后除渣，补糖 1 g/L；2026 年首次发布。【待补采】尚未进香港，进港后补主价。"
  },
  {
  id:"larmandier-bernier-latitude", group:"C", tier:"第一梯队", status:"ok",
