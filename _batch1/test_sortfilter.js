@@ -87,8 +87,10 @@ async function t(name, fn) {
     await settle();
     const ids = await ev(`${VISIBLE}.map(c=>c.dataset.id)`);
     assert(ids.length > 0, "Grand Cru 筛选后无卡");
+    /* 2026-12-18：多村混酿卡（如 Egly Brut Grand Cru = Ambonnay/Bouzy/Verzenay）没有单一村庄，
+       徽标退化成「级别：Grand Cru」，所以两种 title 都认 */
     const bad = await ev(`${VISIBLE}.filter(c=>{
-      const b=[...c.querySelectorAll('.badge')].find(x=>/村庄/.test(x.getAttribute('title')||''));
+      const b=[...c.querySelectorAll('.badge')].find(x=>/村庄|级别/.test(x.getAttribute('title')||''));
       return !(b && /Grand Cru/.test(b.getAttribute('title')||''));
     }).map(c=>c.dataset.id)`);
     assert.strictEqual(bad.length, 0, "混入非 Grand Cru：" + bad.slice(0, 5).join(","));

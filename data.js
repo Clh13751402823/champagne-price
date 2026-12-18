@@ -69,8 +69,12 @@ const D = [
  hk:{p:2050, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-les-crayeres-blanc-de-noirs-grand-cru-extra-brut-nv", date:"2026-12-11", spec:"750ml · NV", note:"此款为 NV 无年份，不同除渣批次/基酒年份见 variants；当前有货最低"}, 
  cn_offers:[],
  hk_offers:[
-  {p:"HK$2,050", ch:"ginsbergchan.com", spec:"750ml · Les Crayères BdB NV", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/egly-ouriet-les-crayeres-blanc-de-noirs-grand-cru-extra-brut-nv", date:"2026-12-11", note:"主价；NV 无年份"}
- ],
+   {p:"HK$2,050", ch:"ginsbergchan.com", spec:"750ml · Les Crayeres BdB NV", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/egly-ouriet-les-crayeres-blanc-de-noirs-grand-cru-extra-brut-nv", date:"2026-12-11", note:"主价；NV 无年份"},
+   {p:"HK$2,300", ch:"Lyndhurst Wine", spec:"750ml · Base 2017", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/egly-ouriet-blanc-de-noirs-vieilles-vignes-grand-cru-brut", date:"2026-12-18", note:"2026-12-18 实测 available"},
+   {p:"HK$2,376", ch:"HK Online Wine Shop", spec:"750ml · Base 2017", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/egly-ouriet-blanc-de-noirs-vieilles-vignes-grand-cru-brut-base-2017-1x75cl", date:"2026-12-18", note:"2026-12-18 实测 available"},
+   {p:"HK$2,475", ch:"Two More Glasses", spec:"750ml · Base 2017", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/egly-ouriet-blanc-de-noirs-vieilles-vignes-grand-cru-brut-base-2017-1x75cl", date:"2026-12-18", note:"2026-12-18 suggest 显示有货（商品页对脚本 403，用户浏览器可开）"},
+   {p:"HK$2,640", ch:"kingswine.hk", spec:"750ml · Base 2014", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://kingswine.hk/products/33417900000btb2014", date:"2026-12-18", note:"2026-12-18 实测售罄"}
+  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"}, ws_vintages:[],
  variants:{ /* VARIANT: egly-ouriet-les-crayeres 批次 */
   other_years:[
@@ -1420,10 +1424,11 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"京东第三方所售 ¥1,599 为 Les Vignes de Bisseuil 一级园，非 Les Prémices，不可混用"}
  ],
  hk_offers:[
-   {p:"HK$530", ch:"Lyndhurst Wine", spec:"750ml", tax:"满 HK$1,000 免运", stock:"有货", url:"https://lyndhurstwine.com/zh/collections/egly-ouriet/products/egly-ouriet-les-premices-brut", date:"2026-12-01", note:"直达商品页"},
+   {p:"HK$530", ch:"Lyndhurst Wine", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/egly-ouriet-les-premices-brut", date:"2026-12-18", note:"2026-12-18 实测 available；主价"},
    {p:"HK$540", ch:"友和 YOHO（云窖供货）", spec:"750ml", tax:"满 HK$800 免运", stock:"现货 3–5 工作日", url:"https://www.yohohongkong.com/zh-cn/product/211292", date:"2026-12-01", note:"原价 HK$594"},
-   {p:"HK$3,762", ch:"The Vintage Club", spec:"1.5L · NV", size:1500, tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/egly-ouriet-les-premices-nv-magnum-1-5l", date:"2026-12-18", note:"1.5L 装，非 750ml 标准瓶：只作明细，不参与主价与比价"}
- ],
+   {p:"HK$588", ch:"kingswine.hk", spec:"750ml · 单瓶", tax:"按页面运费规则", stock:"有货", url:"https://kingswine.hk/products/champagne-egly-ouriet-les-premices-brut-nv-330163610075", date:"2026-12-18", note:"2026-12-18 实测 available"},
+   {p:"HK$1,320", ch:"The Vintage Club", spec:"1.5L · Magnum", size:1500, tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/egly-ouriet-les-premices-nv-magnum-1-5l", date:"2026-12-18", note:"1 x 1.5L 单支；同站 3×1.5L 箱装 HK$3,762（此前误记为 1.5L 单支价，已修正）"}
+  ],
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -1443,7 +1448,8 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   cn_offers:[],
   hk_offers:[
    {p:"HK$748", ch:"HK Online Wine Shop", spec:"750ml · NV（Dig. 2026）", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/egly-ouriet-1er-cru-les-vignes-de-bisseuil-dig-2026-1x75cl", date:"2026-12-18", note:"2026-12-18 补采，gap_hunt 全站搜索命中（单瓶，非整箱）"},
-   {p:"HK$3,900 / 整箱6瓶", ch:"thevintageclub.hk", spec:"6 x 75cl · 折单瓶 HK$650", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-bisseuil-1er-cru-nv", date:"2026-12-14", note:"SKU: VSSK-03156-Case (6 x 75CL)；划线原价 HK$700/瓶"}
+   {p:"HK$778", ch:"Two More Glasses", spec:"750ml · NV（Dig. 2026）", tax:"按页面运费规则", stock:"有货", url:"https://twomoreglasses.com/products/egly-ouriet-1er-cru-les-vignes-de-bisseuil-dig-2026-1x75cl", date:"2026-12-18", note:"2026-12-18 suggest 显示有货"},
+   {p:"HK$3,900 / 整箱6瓶", ch:"thevintageclub.hk", spec:"6 x 75cl · 折单瓶 HK$650", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-bisseuil-1er-cru-nv", date:"2026-12-18", note:"SKU: VSSK-03156-Case (6 x 75CL)；划线原价 HK$700/瓶"}
   ],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
   ws_vintages:[],
@@ -1460,17 +1466,139 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
   image:"images/egly-ouriet-les-vignes-de-vrigny.webp",
   cn:{p:0, ch:"", url:"", date:"2026-12-14", spec:"", note:"2026-12-14 实测：京东全站无 Egly-Ouriet；淘宝未登录无法核验"},
-  hk:{p:0, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-les-vignes-de-vrigny-extra-brut-1er-cru-nv-7", date:"2026-12-14", spec:"750ml · 单瓶", note:"2026-12-15 降级：当前售罄（thevintageclub 整箱 6×75cl 亦售罄），原主价 HK$690 不作香港主价。原记录保留在 hk_offers"},
+  hk:{p:680, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/egly-ouriet-les-vignes-de-vrigny-1er-cru", date:"2026-12-18", spec:"750ml · 单瓶", note:"2026-12-18 补：Lyndhurst 单瓶现货 HK$680（100% Pinot Meunier 黑中白），主价由 0 恢复；此前 12-15 因全渠道断货降级｜历史：ginsbergchan HK$690 售罄、thevintageclub 整箱折 600 售罄，原记录见 hk_offers"},
   cn_offers:[],
   hk_offers:[
-   {p:"HK$690", ch:"ginsbergchan.com", spec:"750ml · 单瓶", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://ginsbergchan.com/products/egly-ouriet-les-vignes-de-vrigny-extra-brut-1er-cru-nv-7", date:"2026-12-14", note:"主价；同站另有 -nv-6 同款同价"},
-   {p:"HK$3,600 / 整箱6瓶", ch:"thevintageclub.hk", spec:"6 x 75cl · 折单瓶 HK$600", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-vrigny-1er-cru-nv", date:"2026-12-14", note:"SKU: 33980478-Case (6 x 75 CL)；划线原价 HK$620/瓶"}
+   {p:"HK$680", ch:"Lyndhurst Wine", spec:"750ml · 单瓶", tax:"按页面运费规则", stock:"有货", url:"https://lyndhurstwine.com/products/egly-ouriet-les-vignes-de-vrigny-1er-cru", date:"2026-12-18", note:"2026-12-18 实测 available；主价改用它"},
+   {p:"HK$690", ch:"ginsbergchan.com", spec:"750ml · 单瓶", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://ginsbergchan.com/products/egly-ouriet-les-vignes-de-vrigny-extra-brut-1er-cru-nv-7", date:"2026-12-18", note:"原主价；2026-12-18 实测仍售罄"},
+   {p:"HK$810", ch:"kingswine.hk", spec:"750ml · Base 2017", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://kingswine.hk/products/33453150000btb2017", date:"2026-12-18", note:"2026-12-18 实测售罄"},
+   {p:"HK$620", ch:"thevintageclub.hk", spec:"750ml · 单瓶", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://thevintageclub.hk/products/egly-ouriet-les-vignes-de-vrigny-1er-cru-nv", date:"2026-12-18", note:"2026-12-18 实测售罄；整箱 6×75cl 亦售罄"}
   ],
   ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
   ws_vintages:[],
   mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
   mo_offers:[],
   notes:"2026-12-14 新增卡。Les Vignes de Vrigny 为 1er Cru 单一园（Vrigny 村），100% Pinot Meunier 黑中白。与 Roger Coulon 'Esprit de Vrigny' 是同村不同酒庄，不可混用。"
+ },
+ {
+  id:"egly-ouriet-brut-grand-cru", group:"C", tier:"第一梯队", status:"ok",
+  house_en:"Egly-Ouriet", house_cn:"欧格丽",
+  cuvee_en:"Brut Grand Cru (Tradition / Extra Brut)", cuvee_cn:"特级园经典干型",
+  vintage:"NV", vcn:"", vhk:"NV",
+  styleTags:["小农","特级园","混酿"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/egly-ouriet-brut-grand-cru.jpg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:850, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-grand-cru-brut-nv-6", date:"2026-12-18", spec:"750ml · NV", note:"2026-12-18 实测现货 HK$850（ginsbergchan 单瓶）；kingswine 同款称 Tradition Grand Cru HK$950 在售｜历史：thevintageclub 单瓶 HK$750 于 2026-12-18 实测售罄"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$850", ch:"ginsbergchan.com", spec:"750ml · NV", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/egly-ouriet-grand-cru-brut-nv-6", date:"2026-12-18", note:"主价；商品页 Default Title 单瓶，实测 available"},
+   {p:"HK$950", ch:"kingswine.hk", spec:"750ml · Tradition Grand Cru", tax:"按页面运费规则", stock:"有货", url:"https://kingswine.hk/products/champagne-egly-ouriet-tradition-grand-cru-brut-nv-330129310075", date:"2026-12-18", note:"同款另称 Tradition Grand Cru Brut，香港渠道命名差异"},
+   {p:"HK$750", ch:"thevintageclub.hk", spec:"750ml · Base 2015 / Disg. 2020", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://thevintageclub.hk/products/egly-ouriet-champagne-grand-cru-brut-nv-base-15-disg-jul-2020", date:"2026-12-18", note:"单瓶与 6×75cl 箱装均售罄"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。Brut Grand Cru 是酒庄基石款（香港渠道常称 Brut Tradition / Extra Brut），混酿自 Ambonnay / Bouzy / Verzenay 等特级村，黑皮诺约 70%。与 Les Crayères（Ambonnay 老藤单一地块）不是同一款，不可合并最低价。"
+ },
+ {
+  id:"egly-ouriet-brut-millesime-2016", group:"C", tier:"第二梯队", status:"ok",
+  house_en:"Egly-Ouriet", house_cn:"欧格丽",
+  cuvee_en:"Brut Millesime Grand Cru 2016", cuvee_cn:"年份特级园 2016",
+  vintage:"2016", vcn:"", vhk:"2016",
+  styleTags:["小农","特级园","年份"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/egly-ouriet-brut-millesime-2016.jpg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:3050, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-grand-cru-extra-brut-millesime-2016", date:"2026-12-18", spec:"750ml · 2016", note:"2026-12-18 实测现货 HK$3,050（ginsbergchan，单瓶 Default Title）；全渠道仅此一家有 2016"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$3,050", ch:"ginsbergchan.com", spec:"750ml · 2016", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/egly-ouriet-grand-cru-extra-brut-millesime-2016", date:"2026-12-18", note:"主价；2026-12-18 实测 available"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。年份香槟只在优秀年份生产；2016 为酒庄近年代表作之一。年份款单独列卡，不与 NV 款混算最低价。"
+ },
+ {
+  id:"egly-ouriet-brut-millesime-2014", group:"C", tier:"第二梯队", status:"ok",
+  house_en:"Egly-Ouriet", house_cn:"欧格丽",
+  cuvee_en:"Brut Millesime Grand Cru 2014", cuvee_cn:"年份特级园 2014",
+  vintage:"2014", vcn:"", vhk:"2014",
+  styleTags:["小农","特级园","年份"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/egly-ouriet-brut-millesime-2014.jpg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:4100, m:"ginsbergchan.com", url:"https://ginsbergchan.com/products/egly-ouriet-grand-cru-millesime-extra-brut-2014", date:"2026-12-18", spec:"750ml · 2014", note:"2026-12-18 实测现货 HK$4,100（ginsbergchan 单瓶）；thevintageclub 单瓶 HK$4,880 亦在售"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$4,100", ch:"ginsbergchan.com", spec:"750ml · 2014", tax:"按页面运费规则", stock:"有货", url:"https://ginsbergchan.com/products/egly-ouriet-grand-cru-millesime-extra-brut-2014", date:"2026-12-18", note:"主价；2026-12-18 实测 available"},
+   {p:"HK$4,880", ch:"thevintageclub.hk", spec:"750ml · 2014", tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/egly-ouriet-millesime-2014-grand-cru", date:"2026-12-18", note:"1 x 0,75 L 单瓶；同站 6 瓶箱装 HK$27,876"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。2014 年份特级园；与 2016 分列两张卡（年份差异大，不合并最低价）。"
+ },
+ {
+  id:"egly-ouriet-vp", group:"C", tier:"第三梯队", status:"ok",
+  house_en:"Egly-Ouriet", house_cn:"欧格丽",
+  cuvee_en:"V.P. (Vieillissement Prolonge) Grand Cru", cuvee_cn:"延长陈酿特级园",
+  vintage:"NV", vcn:"", vhk:"NV",
+  styleTags:["小农","特级园","超长陈酿"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/egly-ouriet-vp.webp",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18 实测：750ml 全渠道无在售（kingswine Base 2013 HK$1,500 售罄、ginsbergchan 4 条 VP 均售罄）；仅 thevintageclub 有 1.5L Magnum HK$2,700，按规则大瓶不作主价，见 hk_offers"},
+  cn_offers:[],
+  hk_offers:[
+   {p:"HK$2,700", ch:"thevintageclub.hk", spec:"1.5L · Magnum", tax:"按页面运费规则", stock:"有货", url:"https://thevintageclub.hk/products/egly-ouriet-vp-grand-cru-nv-magnum", date:"2026-12-18", note:"1 Magnum 单支；同站 3×1.5L 箱装 HK$7,710。大瓶不作主价"},
+   {p:"HK$1,500", ch:"kingswine.hk", spec:"750ml · Base 2013", tax:"按页面运费规则", stock:"售罄（sold out）", url:"https://kingswine.hk/products/33451070000btb2013", date:"2026-12-18", note:"750ml 最低历史报价，当前售罄"}
+  ],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。V.P. = Vieillissement Prolonge，超长酒泥陈酿（约 88 个月）的无年份特级园，定位在 Les Crayeres 之上；香港 750ml 长期缺货，仅有 Magnum。"
+ },
+ {
+  id:"egly-ouriet-brut-rose", group:"C", tier:"第三梯队", status:"ok",
+  house_en:"Egly-Ouriet", house_cn:"欧格丽",
+  cuvee_en:"Brut Rose Grand Cru", cuvee_cn:"特级园桃红",
+  vintage:"NV", vcn:"", vhk:"NV",
+  styleTags:["小农","特级园","桃红"],
+  dosageLevel:"", producerType:"RM", bottleSize:750, special:"",
+  image:"images/placeholder.svg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18 实测：15 个香港渠道（Shopify 全站 suggest 搜索）+ price.com.hk 搜索均无在售，Egly 桃红配额极少、常年缺货"},
+  cn_offers:[],
+  hk_offers:[],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。Brut Rose Grand Cru 为黑皮诺+霞多丽混酿的特级园桃红；2026-12 香港无任何渠道在售，卡先建、价留空，有货即补。"
+ },
+ {
+  id:"egly-ouriet-les-bussets", group:"C", tier:"第三梯队", status:"ok",
+  house_en:"Egly-Ouriet", house_cn:"欧格丽",
+  cuvee_en:"Les Bussets Blanc de Blancs Grand Cru", cuvee_cn:"布塞白中白",
+  vintage:"NV", vcn:"", vhk:"NV",
+  styleTags:["小农","单一园","白中白"],
+  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
+  image:"images/placeholder.svg",
+  cn:{p:0, ch:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18：内地无该款一手零售；京东/淘宝未逐一核验"},
+  hk:{p:0, m:"", url:"", date:"2026-12-18", spec:"", note:"2026-12-18 实测：香港 15 个渠道 + price.com.hk 均无此款（2026 年首发，尚未进香港）"},
+  cn_offers:[],
+  hk_offers:[],
+  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
+  ws_vintages:[],
+  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+  mo_offers:[],
+  notes:"2026-12-18 新增卡。Les Bussets 是酒庄第一款白中白：霞多丽来自 1902 年种植的老藤（Ambonnay），酒泥陈酿 7 年后除渣，补糖 1 g/L；2026 年首次发布。"
  },
  {
  id:"larmandier-bernier-latitude", group:"C", tier:"第一梯队", status:"ok",
@@ -2059,4 +2187,4 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
 
 /* EDIT_LOG：历史编辑备注留档（必修3 从展示字段迁出，不参与渲染） */
 const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"},{"id":"krug-rose","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"taittinger-comtes-de-champagne","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"bollinger-rd","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"savart-louverture","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 换渠道 1190→1330（hkairportshop 验证码→Lyndhurst）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 补 2014/2017 offers（主价 2004 未复核）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 标注该年份市面无货"},{"id":"jacques-selosse-initial","edit":"2026-12-13 标注该年份市面无货"},{"id":"cedric-bouchard-roses-de-jeanne","edit":"2026-12-13 标注该年份市面无货"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 variants 补 N°26 批次（从现有 offers 生成）"},{"id":"louis-roederer-collection-242","edit":"2026-12-13 variants 补 Collection 245/246（750ml 已核验；247 半瓶/244 Magnum 排除）"},{"id":"krug-vintage-2004","edit":"2026-12-13 新增（7站实测 HK$3,180，拆独立卡）"},{"id":"krug-vintage-2006","edit":"2026-12-13 新增（7站实测 HK$2,650，拆独立卡）"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2018）"},{"id":"dom-perignon-vintage-2015","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2015）"},{"id":"salon-le-mesnil-2015","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 2015）"},{"id":"salon-le-mesnil-1959","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1959）"},{"id":"salon-le-mesnil-1971","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1971）"},{"id":"krug-clos-du-mesnil-2009","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2009）"},{"id":"krug-clos-du-mesnil-2003","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2003）"},{"id":"krug-clos-du-mesnil-2002","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2002）"},{"id":"krug-clos-du-mesnil-1996","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1996）"},{"id":"krug-clos-du-mesnil-1989","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1989）"},{"id":"louis-roederer-cristal-2005","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2005）"},{"id":"louis-roederer-cristal-2006","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2006）"},{"id":"louis-roederer-cristal-2009","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2009）"},{"id":"louis-roederer-cristal-2012","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2012）"},{"id":"louis-roederer-cristal-2013","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2013）"},{"id":"louis-roederer-cristal-2014","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2014）"},{"id":"dom-perignon-p2-1999","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 1999）"},{"id":"dom-perignon-p2-2000","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2000）"},{"id":"dom-perignon-p2-2003","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2003）"},{"id":"krug-grande-cuvee","edit":"2026-12-13 补 162/165/172 版本；164 改 6200（原 1100 已售罄）；174 换 lyndhurst 1450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 新增 Open Bottle 渠道 HK$295"},{"id":"moet-imperial","edit":"2026-12-13 新增 Open Bottle 渠道 HK$253"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"louis-roederer-cristal-2014","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"louis-roederer-cristal-2013","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-vintage","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"}
-,{"id":"philipponnat-royale-reserve-rose","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-les-cintres-2012","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-vindemia","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-les-hauts-partas","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-hommage-william-deutz-2015","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-amour-de-deutz-2013","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-reserve-perpetuelle","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"philipponnat-mareuil-sur-ay-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-pn-ayc21","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-lga-rose-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"louis-roederer-bdb-2016","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-ice-imperial","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-grand-vintage-2012","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"egly-ouriet-les-vignes-de-bisseuil","edit":"2026-12-14 新增（thevintageclub 整箱 6×75cl HK$3,900 折单瓶 HK$650，售罄；京东全站无）"},{"id":"egly-ouriet-les-vignes-de-vrigny","edit":"2026-12-14 新增（ginsbergchan 单瓶 HK$690 售罄 / thevintageclub 整箱 HK$3,600 折 600；京东全站无）"},{"id":"lanson-black-label","edit":"2026-12-14 note 精简 230→89 字（历次编辑历史归 EDIT_LOG，note 只留当前状态）"},{"id":"jacques-selosse-initial","edit":"2026-12-14 note 精简 176→56 字（9 站名合并）"},{"id":"*batch-note-slim","edit":"2026-12-14 批量精简 10 条超长 note（dp-vintage/lp-cuvee/lanson/lr-cristal/ch-blanc/delta×4），全部 ≤90 字"},{"id":"*dosage-level","edit":"2026-12-14 新增 dosageLevel 字段 86/86 覆盖（自动推导 29 + 酒庄默认 56 + 特例 1：酩悦Ice=Demi-Sec）"}];
+,{"id":"philipponnat-royale-reserve-rose","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-les-cintres-2012","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-vindemia","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-les-hauts-partas","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-hommage-william-deutz-2015","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-amour-de-deutz-2013","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-reserve-perpetuelle","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"philipponnat-mareuil-sur-ay-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-pn-ayc21","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-lga-rose-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"louis-roederer-bdb-2016","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-ice-imperial","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-grand-vintage-2012","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"egly-ouriet-les-vignes-de-bisseuil","edit":"2026-12-14 新增（thevintageclub 整箱 6×75cl HK$3,900 折单瓶 HK$650，售罄；京东全站无）"},{"id":"egly-ouriet-les-vignes-de-vrigny","edit":"2026-12-14 新增（ginsbergchan 单瓶 HK$690 售罄 / thevintageclub 整箱 HK$3,600 折 600；京东全站无）"},{"id":"lanson-black-label","edit":"2026-12-14 note 精简 230→89 字（历次编辑历史归 EDIT_LOG，note 只留当前状态）"},{"id":"jacques-selosse-initial","edit":"2026-12-14 note 精简 176→56 字（9 站名合并）"},{"id":"*batch-note-slim","edit":"2026-12-14 批量精简 10 条超长 note（dp-vintage/lp-cuvee/lanson/lr-cristal/ch-blanc/delta×4），全部 ≤90 字"},{"id":"*dosage-level","edit":"2026-12-14 新增 dosageLevel 字段 86/86 覆盖（自动推导 29 + 酒庄默认 56 + 特例 1：酩悦Ice=Demi-Sec）"},{"id":"egly-ouriet-brut-grand-cru","edit":"2026-12-18 新增（ginsbergchan HK$850 现货 / kingswine 950 现货；thevintageclub 750 售罄）"},{"id":"egly-ouriet-brut-millesime-2016","edit":"2026-12-18 新增（ginsbergchan HK$3,050 现货，全渠道唯一 2016）"},{"id":"egly-ouriet-brut-millesime-2014","edit":"2026-12-18 新增（ginsbergchan HK$4,100 / thevintageclub 4,880，均现货）"},{"id":"egly-ouriet-vp","edit":"2026-12-18 新增（750ml 全渠道售罄，仅 1.5L Magnum HK$2,700 有货，大瓶不作主价）"},{"id":"egly-ouriet-brut-rose","edit":"2026-12-18 新增（香港 15 站 + price.com.hk 均无在售，占位卡，有货即补）"},{"id":"egly-ouriet-les-bussets","edit":"2026-12-18 新增（2026 年首发第一款白中白，香港未进，占位卡）"}];

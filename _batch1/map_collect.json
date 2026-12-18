@@ -278,6 +278,30 @@
    "key": "delta-ruinart-r-brut",
    "site": "hkonlinewineshop.com",
    "reason": "2026-12-18 补：C 类通用支 HK$458，与卡一致"
+  },
+  "egly-ouriet-brut-grand-cru": {
+   "by": "title",
+   "key": "Egly Ouriet Grand Cru Extra Brut NV",
+   "site": "ginsbergchan.com",
+   "reason": "2026-12-18 新增卡；ginsbergchan A 类采集命中 HK$850（Default Title 单瓶），与卡一致"
+  },
+  "egly-ouriet-brut-millesime-2016": {
+   "by": "title",
+   "key": "Egly Ouriet Grand Cru Extra Brut Millesime 2016",
+   "site": "ginsbergchan.com",
+   "reason": "2026-12-18 新增卡；ginsbergchan A 类采集命中 HK$3,050，与卡一致"
+  },
+  "egly-ouriet-les-vignes-de-vrigny": {
+   "by": "title",
+   "key": "Egly-Ouriet Les Vignes de Vrigny 1er Cru",
+   "site": "lyndhurstwine.com",
+   "reason": "2026-12-18 主价由 0 恢复为 HK$680，改用 Lyndhurst 现货；此前映射缺位导致长期停在 0"
+  },
+  "egly-ouriet-les-vignes-de-bisseuil": {
+   "by": "title",
+   "key": "egly-ouriet-les-vignes-de-bisseuil",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-18 补：C 类通用支 HK$748，与卡一致"
   }
  },
  "excluded": {

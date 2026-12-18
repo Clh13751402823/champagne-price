@@ -1934,7 +1934,8 @@ function cardHTML(it, opts){
            把「小农·第一梯队」挤到第二行；括号内说明移到 title（长按可见） */
         '<div class="badges"><span class="badge v" title="'+esc(it.vintage)+'">'+esc(window.innerWidth<640?String(it.vintage||"").replace(/[（(][^)）]*[)）]/g,"").trim():it.vintage)+'</span>'+
         (it.dosageLevel?'<span class="badge dz" title="补糖量等级：'+esc(it.dosageLevel)+'">'+esc(it.dosageLevel)+'</span>':'')+
-        (it.village?'<span class="badge" title="村庄：'+esc(it.village)+' · '+esc(it.region||"")+(it.cru?' · '+esc(it.cru):'')+'">'+esc(it.village)+'</span>':'')+
+        (it.village?'<span class="badge" title="村庄：'+esc(it.village)+' · '+esc(it.region||"")+(it.cru?' · '+esc(it.cru):'')+'">'+esc(it.village)+'</span>':
+         it.cru?'<span class="badge" title="级别：'+esc(it.cru)+' · 多村混酿（无单一村庄，大区见 '+esc(it.region||"—")+'）">'+esc(it.cru)+'</span>':'')+
         (it.aging?'<span class="badge ag" title="适饮期：'+esc(it.aging)+(it.production?' · 产量 '+esc(it.production):'')+'">'+esc(it.aging.split("·")[0].trim())+'</span>':'')+
         (it.baseVintage?'<span class="badge bv" title="NV 基年：'+esc(String(it.baseVintage))+(it.baseNote?' · '+esc(it.baseNote):'')+'">基年 '+esc(String(it.baseVintage))+'</span>':'')+
         (it.baseVintage===null&&it.baseNote?'<span class="badge bv" title="'+esc(it.baseNote)+'">无单一基年</span>':'')+
@@ -2199,7 +2200,13 @@ function houseBlocks(items, mode){
 function brandHeadHTML(b){
   const priceTxt = b.lo ? (b.hi > b.lo ? "HK$"+money(b.lo)+"–"+money(b.hi) : "HK$"+money(b.lo)) : "暂无香港报价";
   const tierTxt = b.tiers.length > 1 ? b.tiers.join(" / ")+" · 跨梯队" : (b.tiers[0] || "");
-  const cntTxt = b.items.length === b.total ? b.total+" 款产品线" : "可见 "+b.items.length+" / 共 "+b.total+" 款";
+  /* 产品线 ≠ 卡数：年份款会拆多张卡（Egly 的 2014/2016 同属 Brut Millésime）。
+     line 字段由 enrich.js 提供；没有时退回 cuvee_cn，一个款算一条线。 */
+  const lineKey = x => x.line || x.cuvee_cn || x.id;
+  const linesAll = new Set(D.filter(x => x.group === "C" && (x.house_en || x.id) === b.house).map(lineKey)).size;
+  const cntTxt = b.items.length === b.total
+    ? linesAll + " 条产品线" + (b.total > linesAll ? " · " + b.total + " 款" : "")
+    : "可见 " + b.items.length + " / 共 " + b.total + " 款";
   return '<div class="brand-head">'+
     '<div class="bh-top"><span class="bh-name">'+esc(b.house)+'</span><span class="bh-cn">'+esc(b.cn)+'</span>'+
       '<span class="bh-cnt">'+esc(cntTxt)+'</span></div>'+

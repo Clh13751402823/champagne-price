@@ -6,7 +6,7 @@
 const ENRICH = {
   "krug-clos-dambonnay": { dosageRange: "6–12", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", aging: "2028–2048 · 需时间打开", production: "约 4,000 瓶/年", ratingSrc: "2006: WA 98 / Vinous 98", ratingChip: "WA 98 · Vinous 98", ratingTitle: "Wine Advocate 98 / Vinous 98", ratings: { wa: 98, ag: 98 } },
   "jacques-selosse": { lineTier: "年份", dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru" },
-  "egly-ouriet-les-crayeres": { lineTier: "单一地块", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", ratingSrc: "NV（2019+2018）: WA 98+ / Vinous 98.25+", ratingChip: "WA 98 · Vinous 98", ratingTitle: "Wine Advocate 98 / Vinous 98", ratings: { wa: 98, ag: 98 } },
+  "egly-ouriet-les-crayeres": { line: "Les Crayeres", lineTier: "单一地块", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", ratingSrc: "NV（2019+2018）: WA 98+ / Vinous 98.25+", ratingChip: "WA 98 · Vinous 98", ratingTitle: "Wine Advocate 98 / Vinous 98", ratings: { wa: 98, ag: 98 } },
   "philipponnat-clos-des-goisses": { dosageRange: "6–12", village: "Mareuil-sur-Aÿ", region: "Vallée de la Marne", cru: "Grand Cru", ratingSrc: "2015: WA 97+ / Vinous 96 / WS 97 / JS 96", ratingChip: "WA 97 · WS 97", ratingTitle: "Wine Advocate 97 / Wine Spectator 97 / Vinous 96 / James Suckling 96", ratings: { wa: 97, ag: 96, ws: 97, js: 96 } },
   "salon-le-mesnil": { dosageRange: "6–12", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru", aging: "2032–2052 · 需长期陈年", production: "约 6,000 瓶/年", ratingSrc: "2013: WA 97 / JS 97 / Vinous 99 / Decanter 97（另有渠道标 WA 95+/JS 95，取多数）", ratingChip: "Vinous 99 · WA 97", ratingTitle: "Vinous 99 / Wine Advocate 97 / James Suckling 97 / Decanter 97", ratings: { wa: 97, js: 97, ag: 99, dec: 97 } },
   "krug-clos-du-mesnil": { dosageRange: "6–12", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru", aging: "2030–2050 · 仍在发展", production: "约 8,000 瓶/年", ratingSrc: "2008: WA 98+ / WS 98 / JS 99 / Vinous 99", ratingChip: "JS 99 · Vinous 99", ratingTitle: "James Suckling 99 / Vinous 99 / Wine Advocate 98 / Wine Spectator 98", ratings: { wa: 98, ws: 98, js: 99, ag: 99 } },
@@ -59,9 +59,9 @@ const ENRICH = {
   "charles-heidsieck-blanc-des-millenaires": { dosageRange: "6–12", region: "多产区混酿", ratingSrc: "2004: WA 95（WK）/ JS 95 / Vinous 93 / WS 95 / Decanter 95", ratingChip: "WA 95 · JS 95", ratingTitle: "Wine Advocate 95 / James Suckling 95 / Wine Spectator 95 / Decanter 95 / Vinous 93", ratings: { wa: 95, js: 95, ag: 93, ws: 95, dec: 95 } },
   "lanson-noble-cuvee": { dosageRange: "6–12", region: "多产区混酿" },
   "jacques-selosse-initial": { lineTier: "入门", dosageRange: "6–12", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru", ratingSrc: "当前版（基年2019）: WA 95 / Vinous 95 / WS 95", ratingChip: "WA 95 · Vinous 95", ratingTitle: "Wine Advocate 95 / Vinous 95 / Wine Spectator 95", ratings: { wa: 95, ag: 95, ws: 95 } },
-  "egly-ouriet-les-premices": { lineTier: "入门", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
-  "egly-ouriet-les-vignes-de-bisseuil": { lineTier: "一级园", dosageRange: "0–6", village: "Bisseuil", region: "Montagne de Reims", cru: "Premier Cru" },
-  "egly-ouriet-les-vignes-de-vrigny": { lineTier: "一级园", dosageRange: "0–6", village: "Vrigny", region: "Vallée de la Marne", cru: "Premier Cru" },
+  "egly-ouriet-les-premices": { line: "Les Premices", lineTier: "入门", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
+  "egly-ouriet-les-vignes-de-bisseuil": { line: "Les Vignes de Bisseuil", lineTier: "一级园", dosageRange: "0–6", village: "Bisseuil", region: "Montagne de Reims", cru: "Premier Cru" },
+  "egly-ouriet-les-vignes-de-vrigny": { line: "Les Vignes de Vrigny", lineTier: "一级园", dosageRange: "0–6", village: "Vrigny", region: "Vallée de la Marne", cru: "Premier Cru" },
   "larmandier-bernier-latitude": { lineTier: "入门", dosageRange: "0–6", village: "Cramant", region: "Côte des Blancs", cru: "Grand Cru", ratingSrc: "NV 当前版: WA 91 / Vinous 94 / JS 92 / Decanter 94", ratingChip: "Vinous 94 · Dec 94", ratingTitle: "Vinous 94 / Decanter 94 / James Suckling 92 / Wine Advocate 91", ratings: { wa: 91, ag: 94, js: 92, dec: 94 } },
   "georges-laval-les-chenes": { lineTier: "单一地块", dosageRange: "0–3", village: "Cumières", region: "Vallée de la Marne", cru: "Premier Cru", ratingNote: "仅 John Gilman 97+（View From The Cellar）与 CellarTracker 用户均分 92.7，均非本站收录的六家评论家" },
   "cedric-bouchard-roses-de-jeanne": { lineTier: "单一地块", dosageRange: "0–3", village: "Celles-sur-Ource", region: "Côte des Bar", ratingSrc: "2018: WA 96（WK）/ Vinous 94（AG）", ratingChip: "WA 96 · Vinous 94", ratingTitle: "Wine Advocate 96 / Vinous 94", ratings: { wa: 96, ag: 94 } },
@@ -90,6 +90,12 @@ const ENRICH = {
   "louis-roederer-bdb-2016": { dosageRange: "0–6", region: "多产区混酿", ratingSrc: "2016 BdB: WA 94（WK）/ JS 96 / Vinous 94 / WS 92 / Decanter 94", ratingChip: "JS 96 · WA 94", ratingTitle: "James Suckling 96 / Wine Advocate 94 / Vinous 94 / Decanter 94 / Wine Spectator 92", ratings: { wa: 94, js: 96, ag: 94, ws: 92, dec: 94 } },
   "moet-ice-imperial": { dosageRange: "32–50", region: "多产区混酿" },
   "moet-grand-vintage-2012": { dosageRange: "6–12", region: "多产区混酿" },
+  "egly-ouriet-brut-grand-cru": { line: "Brut Grand Cru", lineTier: "特级园", dosageRange: "0–6", region: "Montagne de Reims", cru: "Grand Cru" },
+  "egly-ouriet-brut-millesime-2016": { line: "Brut Millesime", lineTier: "年份", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
+  "egly-ouriet-brut-millesime-2014": { line: "Brut Millesime", lineTier: "年份", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
+  "egly-ouriet-vp": { line: "V.P.", lineTier: "旗舰", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru", aging: "约 88 个月酒泥陈酿" },
+  "egly-ouriet-brut-rose": { line: "Brut Rose Grand Cru", lineTier: "特级园", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
+  "egly-ouriet-les-bussets": { line: "Les Bussets", lineTier: "单一地块", dosageRange: "0–6", village: "Ambonnay", region: "Montagne de Reims", cru: "Grand Cru" },
 };
 
 /* 2026-12-18：C 组品牌聚合用 —— 酒庄一句话定位（按 house_en 存，不按卡存）
