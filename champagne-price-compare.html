@@ -489,7 +489,7 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 .szgrp span{color:var(--dim);margin-left:6px}
 /* 2026-12-14 P1：长 note 折叠（默认 3 行，点击展开）。只在 JS 判定 >80 字时加 .long，短 note 不受影响 */
 .dnote.long{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
-.dnote.long::after{content:"…展开";position:absolute;right:0;bottom:0;padding-left:14px;background:linear-gradient(90deg,transparent,var(--bg,#12100e) 40%);color:var(--gold);font-size:10px}
+.dnote.long::after{content:"…展开";position:absolute;right:0;bottom:0;padding-left:14px;background:linear-gradient(90deg,transparent,var(--card) 40%);color:var(--gold);font-size:10px}
 .dnote.long.open{display:block;-webkit-line-clamp:unset;overflow:visible}
 .dnote.long.open::after{content:"收起";position:static;background:none;padding:0;display:block;text-align:right;margin-top:2px}
 /* 梯队说明 & 价差视图提示 */
@@ -2381,6 +2381,7 @@ function render(){
     });
     $cv.innerHTML = h2;
     $tv.innerHTML = "";
+    if(window.__foldNotes) window.__foldNotes();   /* 2026-12-18：动态渲染后重跑长 note 折叠 */
     return;
   }
 
@@ -2440,6 +2441,7 @@ function render(){
   });
   $cv.innerHTML = html;
   $tv.innerHTML = "";
+  if(window.__foldNotes) window.__foldNotes();   /* 2026-12-18：动态渲染后重跑长 note 折叠 */
 }
 
 /* ---------- events ---------- */
@@ -2725,6 +2727,8 @@ document.getElementById("cardview").addEventListener("click", e=>{
     if(state.fav) render();
     return;
   }
+  /* 2026-12-18：点长 note 只展开这段文字，不连带展开整张卡的明细（原来两个一起开，页面会跳） */
+  if(e.target.closest(".dnote.long")) return;
   if(e.target.closest("a, button")) return;
   const main = e.target.closest(".card-main");
   if(main) toggleCard(main);
@@ -2882,13 +2886,21 @@ render();
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ header.classList.add("filter-ready"); }); });
 })();
 
-/* 2026-12-14 P1：长 note 折叠。事件委托，避免给每个 .dnote 绑监听。 */
+/* 2026-12-14 P1：长 note 折叠。事件委托，避免给每个 .dnote 绑监听。
+   2026-12-18 修：fold 原来只在 DOMContentLoaded 跑一次，而卡片是 render() 动态生成的，
+   后续渲染出来的 .dnote 永远拿不到 .long —— C 组 hk.note（100+ 字，含【待补采】+ 站点明细）
+   在 356px 卡宽下被压成 5 行竖排，把卡片撑到 900px。现在每次 render 后由 __foldNotes() 重跑。 */
 (function(){
   var fold=function(){
     document.querySelectorAll('.dnote').forEach(function(el){
       if(el.classList.contains('long')||el.closest('.dnote.long')) return;
       var t=(el.textContent||'').trim();
-      if(t.length>80){ el.classList.add('long'); el.title='点击展开全文'; }
+      if(t.length<=60) return;                     /* 短 note 不用折，省一次 reflow */
+      /* 字符数只是粗筛：列宽从 90px（C 组单列）到 300px（A/B 组两列）不等，
+         真正判定看是否超出 3 行，避免窄列里 60 字就折、宽列里 120 字反而不折 */
+      el.classList.add('long');
+      if(el.scrollHeight <= el.clientHeight + 2){ el.classList.remove('long'); return; }
+      el.title='点击展开全文';
     });
   };
   if(document.readyState!=='loading') fold(); else document.addEventListener('DOMContentLoaded',fold);
