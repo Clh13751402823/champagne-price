@@ -328,7 +328,13 @@ const D = [
  hk_offers:[
    {p:"HK$1,270", ch:"price.com.hk 聚合", spec:"750ml · 2015", tax:"按页面运费规则", stock:"有货", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-10", note:"来自原卡 variants"},
   {p:"HK$1,638", ch:"HK Online Wine Shop", spec:"750ml · 2015", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Dom Perignon 2015 (1x75cl)」，规格由标题判定"},
-  {p:"HK$1,780", ch:"Two More Glasses", spec:"750ml · 2015", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Dom Perignon 2015 (1x75cl)」，规格由标题判定"}
+  {p:"HK$1,780", ch:"Two More Glasses", spec:"750ml · 2015", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Dom Perignon 2015 (1x75cl)」，规格由标题判定"},
+  {p:"HK$1,000", ch:"順悅洋酒（price.com.hk）", spec:"750ml · 2015", tax:"按页面规则", stock:"少量", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-19", note:"price.com.hk 平台报价；商家自更新 2026-12-19；价格来自平台聚合列表"},
+  {p:"HK$1,270", ch:"文熙酒業（price.com.hk）", spec:"750ml · 2015", tax:"按页面规则", stock:"查詢", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-19", note:"price.com.hk 平台报价；商家自更新 2026-12-19；价格来自平台聚合列表"},
+  {p:"HK$1,280", ch:"Wine Galaxy 酒海（price.com.hk）", spec:"750ml · 2015", tax:"按页面规则", stock:"查詢", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-15", note:"price.com.hk 平台报价；商家自更新 2026-12-15；价格来自平台聚合列表"},
+  {p:"HK$1,380", ch:"保森國際（price.com.hk）", spec:"750ml · 2015", tax:"按页面规则", stock:"查詢", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-10-14", note:"price.com.hk 平台报价；商家自更新 2026-10-14；价格来自平台聚合列表"},
+  {p:"HK$1,400", ch:"Star4U 傳聲精品（price.com.hk）", spec:"750ml · 2015", tax:"按页面规则", stock:"大量", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-11-14", note:"price.com.hk 平台报价；商家自更新 2026-11-14；价格来自平台聚合列表"},
+  {p:"HK$1,450", ch:"Leighton Wine（price.com.hk）", spec:"750ml · 2015", tax:"按页面规则", stock:"大量", url:"https://www.price.com.hk/product.php?p=656013", date:"2026-12-18", note:"price.com.hk 平台报价；商家自更新 2026-12-18；价格来自平台聚合列表"}
  ],
  cn_offers:[],
  mo_offers:[],
@@ -794,7 +800,9 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  hk_offers:[
    {p:"HK$1,890", ch:"burgundycave.com", spec:"750ml · 2014", tax:"按页面运费规则", stock:"有货", url:"https://burgundycave.com/products/louis-roederer-cristal-2014-1-75cl-1", date:"2026-12-10", note:"来自原卡 variants"},
   {p:"HK$1,980", ch:"HK Online Wine Shop", spec:"750ml · 2014", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Louis Roederer Cristal Brut 2014 (1x75cl)」，规格由标题判定"},
-  {p:"HK$2,480", ch:"Two More Glasses", spec:"750ml · 2014", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Louis Roederer Cristal 2014 (1x75cl)」，规格由标题判定"}
+  {p:"HK$2,480", ch:"Two More Glasses", spec:"750ml · 2014", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「Louis Roederer Cristal 2014 (1x75cl)」，规格由标题判定"},
+  {p:"HK$2,280", ch:"Star4U 傳聲精品（price.com.hk）", spec:"750ml · 2014", tax:"按页面规则", stock:"查詢", url:"https://www.price.com.hk/product.php?p=554076", date:"2026-11-14", note:"price.com.hk 平台报价；商家自更新 2026-11-14；价格来自平台聚合列表"},
+  {p:"HK$2,400", ch:"Leighton Wine（price.com.hk）", spec:"750ml · 2014", tax:"按页面规则", stock:"少量", url:"https://www.price.com.hk/product.php?p=554076", date:"2026-12-18", note:"price.com.hk 平台报价；商家自更新 2026-12-18；价格来自平台聚合列表"}
  ],
  cn_offers:[],
  mo_offers:[],
@@ -815,8 +823,11 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  hk_offers:[
-   {p:"HK$1,980", ch:"price.com.hk 聚合", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://www.price.com.hk/", date:"2026-12-10", note:"来自原卡 variants"}
-  ],
+   {p:"HK$1,980", ch:"price.com.hk 聚合", spec:"750ml · 2013", tax:"按页面运费规则", stock:"有货", url:"https://www.price.com.hk/", date:"2026-12-10", note:"来自原卡 variants"},
+  {p:"HK$1,980", ch:"天玥酒莊 Moonlight Wine（price.com.hk）", spec:"750ml · 2013", tax:"按页面规则", stock:"少量", url:"https://www.price.com.hk/product.php?p=523058", date:"2026-12-02", note:"price.com.hk 平台报价；商家自更新 2026-12-02；价格来自平台聚合列表"},
+  {p:"HK$1,980", ch:"臻橋酒行（price.com.hk）", spec:"750ml · 2013", tax:"按页面规则", stock:"少量", url:"https://www.price.com.hk/product.php?p=523058", date:"2026-10-21", note:"price.com.hk 平台报价；商家自更新 2026-10-21；价格来自平台聚合列表"},
+  {p:"HK$2,380", ch:"Opak Cellar（price.com.hk）", spec:"750ml · 2013", tax:"按页面规则", stock:"查詢", url:"https://www.price.com.hk/product.php?p=523058", date:"2026-08-27", note:"price.com.hk 平台报价；商家自更新 2026-08-27；价格来自平台聚合列表"}
+ ],
  cn_offers:[],
  mo_offers:[],
  variants:{other_years:[], other_editions:[], related:[]},

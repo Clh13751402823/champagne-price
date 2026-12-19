@@ -58,3 +58,5 @@ data.before_*.js
 _batch1/spread_hunt_result.json
 _batch1/_spread_run.log
 _batch1/cards_index.json
+_batch1/_pc_run.log
+_batch1/pc_spread_result.json
