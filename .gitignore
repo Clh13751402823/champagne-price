@@ -66,3 +66,9 @@ _batch1/_tb_run.log
 _batch1/tb_search_result.json
 _batch1/_tbv.log
 _batch1/tb_verify_result.json
+
+# 2026-12-19 SOP 拆分后的 3 份根目录内部文档（同原 SOP，不入公开仓库）
+# docs/ 下的两份已被上面的 docs/ 规则忽略
+README.md
+SOP_采集.md
+CHANGELOG.md

@@ -18,12 +18,32 @@ import io, os, re, sys, json, glob, subprocess
 # 2026-12-14: 从脚本自身位置推导（本文件在 _batch1/ 下，上两级即项目根），
 # 不再写死本机绝对路径 —— 换 clone 目录 / 换机器 / Linux CI 都能直接用。
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOP = os.path.join(ROOT, "每日采集SOP_Scrapling版.md")
+# 2026-12-19 v2.19：SOP 已拆成 5 份，全部纳入自检；
+# 原 `每日采集SOP_Scrapling版.md` 只剩指针桩，不再作为真值来源。
+SOP_FILES = (
+    "README.md",
+    "SOP_采集.md",
+    "docs/数据建模.md",
+    "docs/部署与移动端.md",
+    "CHANGELOG.md",
+)
+# 文档按内部约定不入公开仓库：全部缺失（外部 clone）时只跑数据真值；
+# 部分缺失（本地误删）视为漂移并报错，避免静默漏检。
+DOCS = []
+MISSING_DOCS = []
+for _rel in SOP_FILES:
+    _path = os.path.join(ROOT, _rel)
+    if os.path.exists(_path):
+        DOCS.append((_rel, io.open(_path, encoding="utf8", newline="").read().replace("\r\n", "\n")))
+    else:
+        MISSING_DOCS.append(_rel)
+if MISSING_DOCS:
+    print("⚠ 以下 SOP 文档未找到: " + ", ".join(MISSING_DOCS))
 MAP = os.path.join(ROOT, "_batch1", "map_collect.json")
 COLLECT = os.path.join(ROOT, "_batch1", "scrap_collect.py")
 VERIFY = os.path.join(ROOT, "_batch1", "verify_dom.py")
 
-sop = io.open(SOP, encoding="utf8").read()
+sop = "\n".join(text for _, text in DOCS)   # 全局存在性检查用；行级检查遍历 DOCS 以便报出文件名
 results = []
 
 
@@ -37,35 +57,35 @@ def check(name, truth, sop_re, hint):
 
 
 FIX = "--fix" in sys.argv
-FIXES = []   # [(行号, 新行内容)]
+FIXES = []   # [(相对路径, 行号, 新行内容)]
 
 
 def check_all(name, truth, capture_re, hint, skip_kw=("作废", "旧数据", "历史", "原记录")):
     """全量检查：SOP 里所有该类数字都必须等于真值（排除标注历史的行）。
     负向测试证明：只查'真值存在'不够，改坏一处仍会通过。"""
     found, bad = 0, []
-    lines_all = sop.splitlines()
-    for ln, line in enumerate(lines_all, 1):
-        orig_line = line
-        if any(k in line for k in skip_kw):
-            continue
-        for mm in re.finditer(capture_re, line):
-            found += 1
-            val = next((g for g in mm.groups() if g is not None), None)
-            if val != truth:
-                bad.append((val, ln))
-                if FIX:
-                    seg = mm.group(0)
-                    nums = list(re.finditer(r"\d+", seg))
-                    if nums:
-                        last = nums[-1]
-                        seg2 = seg[:last.start()] + str(truth) + seg[last.end():]
-                        line = line.replace(seg, seg2, 1)
-        if FIX and line != orig_line:
-            FIXES.append((ln, line))
+    for rel, text_all in DOCS:
+        for ln, line in enumerate(text_all.splitlines(), 1):
+            orig_line = line
+            if any(k in line for k in skip_kw):
+                continue
+            for mm in re.finditer(capture_re, line):
+                found += 1
+                val = next((g for g in mm.groups() if g is not None), None)
+                if val != truth:
+                    bad.append((val, rel, ln))
+                    if FIX:
+                        seg = mm.group(0)
+                        nums = list(re.finditer(r"\d+", seg))
+                        if nums:
+                            last = nums[-1]
+                            seg2 = seg[:last.start()] + str(truth) + seg[last.end():]
+                            line = line.replace(seg, seg2, 1)
+            if FIX and line != orig_line:
+                FIXES.append((rel, ln, line))
     ok = found > 0 and not bad
     results.append((name, ok))
-    detail = f"{found}处全对" if ok else f"错{len(bad)}处(行{[x[1] for x in bad][:5]})"
+    detail = f"{found}处全对" if ok else f"错{len(bad)}处(行{[f'{x[1]}:{x[2]}' for x in bad][:5]})"
     print(f"{'✓' if ok else '✗'} {name}: 实际={truth} | SOP={detail}")
     if not ok:
         print(f"    修复: {hint}")
@@ -184,30 +204,31 @@ def _ref_exists(t):
 
 missing_refs = {}
 ref_total = 0
-for _ln, _line in enumerate(sop.splitlines(), 1):
-    if any(k in _line for k in REF_SKIP_KW):
-        continue
-    if re.search(r"<[^>]{1,14}>", _line):      # 模板行（collect_scrapling_<日期>_ac.json）
-        continue
-    _l = re.sub(r"https?://\S+", "", _line)
-    _l = re.sub(r"[\w.-]+\.(?:com|hk|org|net|io)/\S*", "", _l)   # 无 scheme 的域名路径
-    for _m in re.finditer(r"[\w\-./]*[\w\-]\.(?:py|js|mjs|sh|json|md|html|css|svg|xml|txt)\b", _l):
-        _t = _m.group(0)
-        if _t.startswith("/") or "xxx" in _t:
+for _rel, _text_all in DOCS:
+    for _ln, _line in enumerate(_text_all.splitlines(), 1):
+        if any(k in _line for k in REF_SKIP_KW):
             continue
-        if _l[_m.end():_m.end() + 1] == "(":   # page.css(...) 是方法调用不是文件
+        if re.search(r"<[^>]{1,14}>", _line):  # 模板行（collect_scrapling_<日期>_ac.json）
             continue
-        if len(os.path.basename(_t).split(".")[0]) <= 1:   # X.json 这类占位
-            continue
-        # `.json` 常是远程接口（Shopify 的 products.json），只有带目录前缀才算本地文件；
-        # 代码/文档类扩展名无前缀也查（如 jd_login.py）
-        _ext = _t.rsplit(".", 1)[-1].lower()
-        _hasdir = "/" in _t
-        if _ext in ("json", "png", "webp") and not _hasdir:
-            continue
-        ref_total += 1
-        if not _ref_exists(_t):
-            missing_refs.setdefault(_t, []).append(_ln)
+        _l = re.sub(r"https?://\S+", "", _line)
+        _l = re.sub(r"[\w.-]+\.(?:com|hk|org|net|io)/\S*", "", _l)   # 无 scheme 的域名路径
+        for _m in re.finditer(r"[\w\-./]*[\w\-]\.(?:py|js|mjs|sh|json|md|html|css|svg|xml|txt)\b", _l):
+            _t = _m.group(0)
+            if _t.startswith("/") or "xxx" in _t:
+                continue
+            if _l[_m.end():_m.end() + 1] == "(":   # page.css(...) 是方法调用不是文件
+                continue
+            if len(os.path.basename(_t).split(".")[0]) <= 1:   # X.json 这类占位
+                continue
+            # `.json` 常是远程接口（Shopify 的 products.json），只有带目录前缀才算本地文件；
+            # 代码/文档类扩展名无前缀也查（如 jd_login.py）
+            _ext = _t.rsplit(".", 1)[-1].lower()
+            _hasdir = "/" in _t
+            if _ext in ("json", "png", "webp") and not _hasdir:
+                continue
+            ref_total += 1
+            if not _ref_exists(_t):
+                missing_refs.setdefault(_t, []).append(f"{_rel}:{_ln}")
 
 ok_ref = not missing_refs
 results.append(("文档引用", ok_ref))
@@ -216,7 +237,11 @@ print(f"{'✓' if ok_ref else '✗'} 文档引用: 扫描 {ref_total} 处 | "
 if not ok_ref:
     print(f"    修复: 改 SOP 里的路径，或把该行标为历史（含「已清理/旧版」等字样）")
     for _t, _ls in list(missing_refs.items())[:6]:
-        print(f"      {_t} ← 行{_ls[:5]}")
+        print(f"      {_t} ← {_ls[:5]}")
+
+if MISSING_DOCS and len(MISSING_DOCS) < len(SOP_FILES):
+    results.append(("SOP 文档齐全", False))
+    print("✗ SOP 文档齐全: 缺 " + ", ".join(MISSING_DOCS))
 
 ok_n = sum(1 for _, ok in results if ok)
 print("\n" + "=" * 52)
@@ -225,11 +250,16 @@ bad = [name for name, ok in results if not ok]
 if bad:
     print("漂移项: " + " / ".join(bad))
     if FIXES:
-        lines_all = sop.splitlines()
-        for ln, newline in FIXES:
-            lines_all[ln - 1] = newline
-        io.open(SOP, "w", encoding="utf8").write("\n".join(lines_all) + "\n")
-        print(f"\n已自动修复 {len(FIXES)} 行（行号 {[x[0] for x in FIXES][:6]}），请再跑一次确认")
+        by_file = {}
+        for rel, ln, newline in FIXES:
+            by_file.setdefault(rel, {})[ln] = newline
+        for rel, changes in by_file.items():
+            lines_all = dict(DOCS)[rel].splitlines()
+            for ln, newline in changes.items():
+                lines_all[ln - 1] = newline
+            io.open(os.path.join(ROOT, rel), "w", encoding="utf8", newline="").write(
+                "\n".join(lines_all).replace("\n", "\r\n") + "\r\n")
+        print(f"\n已自动修复 {len(FIXES)} 行（{[f'{r}:{l}' for r, l, _ in FIXES][:6]}），请再跑一次确认")
     else:
         print("\n改完代码后请同步 SOP 对应章节 + 版本变更表。")
     sys.exit(1)
