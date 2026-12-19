@@ -239,6 +239,97 @@ if not ok_ref:
     for _t, _ls in list(missing_refs.items())[:6]:
         print(f"      {_t} ← {_ls[:5]}")
 
+# ── 真值 11：§ 章节引用必须指向真实章节（2026-12-19 P2） ──────────────
+# 拆成多文件后交叉引用跨文件（§8.x 在采集篇、§11.x 在数据建模篇），
+# 曾出现 §14.1 指向不存在的第十四章 —— 数字自检抓不到，只有引用断言能抓。
+CN_DIGIT = {"〇": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
+            "六": 6, "七": 7, "八": 8, "九": 9}
+
+
+def cn_num(s):
+    if s == "十":
+        return 10
+    if s.startswith("十"):
+        return 10 + CN_DIGIT.get(s[1:], 0)
+    if "十" in s:
+        a, b = s.split("十", 1)
+        return CN_DIGIT.get(a, 0) * 10 + (CN_DIGIT.get(b, 0) if b else 0)
+    return CN_DIGIT.get(s, -1)
+
+
+chap_nums, sec_nums = set(), set()
+for _rel, _text_all in DOCS:
+    for _line in _text_all.splitlines():
+        _m = re.match(r"## ([〇一二三四五六七八九十]+)、", _line)
+        if _m:
+            chap_nums.add(cn_num(_m.group(1)))
+        _m = re.match(r"### (\d+\.\d+)\s", _line)
+        if _m:
+            sec_nums.add(_m.group(1))
+
+bad_refs = []
+CH_SKIP = ("作废", "旧数据", "历史", "原记录")
+for _rel, _text_all in DOCS:
+    for _ln, _line in enumerate(_text_all.splitlines(), 1):
+        if any(k in _line for k in CH_SKIP):
+            continue
+        for _m in re.finditer(r"§(\d+(?:\.\d+)?|[〇一二三四五六七八九十]+)", _line):
+            _v = _m.group(1)
+            if _v[0].isdigit():
+                _ok = (int(_v.split(".")[0]) in chap_nums) if "." not in _v else (_v in sec_nums)
+            else:
+                _ok = cn_num(_v) in chap_nums
+            if not _ok:
+                bad_refs.append((_v, _rel, _ln))
+results.append(("章节引用", not bad_refs))
+print(f"{'✓' if not bad_refs else '✗'} 章节引用: 章{len(chap_nums)}/节{len(sec_nums)} | "
+      + ("全部有效" if not bad_refs else f"失效 {len(bad_refs)} 处 "
+         f"{[f'{v}@{r}:{l}' for v, r, l in bad_refs][:5]}"))
+if bad_refs:
+    print("    修复: 改成真实章节号，或把该行标为历史（含「历史/旧版」等字样）")
+
+# ── 真值 12：命令块 / 反引号里的脚本必须真实存在（2026-12-19 P2） ──────
+# 与「文档引用」的区别：那条整行遇到"历史/旧版"就跳过，可能漏掉失效脚本；
+# 这条只跳过命中处附近的删除标记，且专门盯用户会复制执行的脚本名。
+SCRIPT_SKIP = ("xxx",)
+bad_scripts, script_total = [], 0
+SCRIPT_RE = re.compile(r"[\w\-./]*[\w\-]\.(?:py|js)\b")
+for _rel, _text_all in DOCS:
+    in_bash = False
+    for _ln, _line in enumerate(_text_all.splitlines(), 1):
+        if _line.startswith("```"):
+            if in_bash:
+                in_bash = False
+            else:
+                in_bash = _line.strip().lower() in ("```bash", "```sh", "```shell", "```console")
+            continue
+        # 整行历史标注豁免（沿用「文档引用」的 REF_SKIP_KW：
+        # "拍立得项目的 jd_login.py"、"已清理的 fast_collect.js" 都不是本项目脚本）
+        if any(k in _line for k in REF_SKIP_KW):
+            continue
+        # 代码块整行 + 正文里反引号包裹的命令，都是用户会照抄的内容
+        _texts = [_line] if in_bash else re.findall(r"`([^`]+)`", _line)
+        for _text in _texts:
+            _text = re.sub(r"#.*$", "", _text)
+            if any(k in _text for k in SCRIPT_SKIP):
+                continue
+            for _m in SCRIPT_RE.finditer(_text):
+                _t = _m.group(0)
+                if _t.startswith("/") or "xxx" in _t:
+                    continue
+                _ext = _t.rsplit(".", 1)[-1].lower()
+                if _ext in ("json", "png", "webp"):
+                    continue
+                script_total += 1
+                if not _ref_exists(_t):
+                    bad_scripts.append((_t, _rel, _ln))
+results.append(("脚本引用", not bad_scripts))
+print(f"{'✓' if not bad_scripts else '✗'} 脚本引用: 扫描 {script_total} 处 | "
+      + ("全部存在" if not bad_scripts else f"失效 {len(bad_scripts)} 处 "
+         f"{[f'{t}@{r}:{l}' for t, r, l in bad_scripts][:5]}"))
+if bad_scripts:
+    print("    修复: 改脚本名，或在该行标「已删除/已改名/历史」")
+
 if MISSING_DOCS and len(MISSING_DOCS) < len(SOP_FILES):
     results.append(("SOP 文档齐全", False))
     print("✗ SOP 文档齐全: 缺 " + ", ".join(MISSING_DOCS))
