@@ -28,14 +28,20 @@ ROOT = os.path.dirname(HERE)
 PROF = os.path.join(ROOT, "_archive", "_tmp", "tb_profile")
 CHROME = "E:/Chrome/chrome.exe"
 OUT = os.path.join(HERE, "tb_search_result.json")
-FX = 0.85                      # HKD → CNY 近似，仅用于量级校验
+
+# 口径单一事实源：_batch1/rules.json 的 taobao 段（2026-12-20 起收口到这里，
+# 禁止在脚本里硬编码 FX / 量级区间 / 款式词 / 规格词；改口径跑 --check）
+sys.path.insert(0, HERE)
+import rules as _rules                        # noqa: E402
+_TB = _rules.load()["taobao"]
+FX = float(_TB["fx"])                 # HKD → CNY 近似，仅用于量级校验
+PRICE_LO, PRICE_HI = _TB["price_ratio"]
 
 # 不是同一款：联名/限量/礼盒/合集/套装/多支
-BAD = re.compile(r"限量|联名|礼盒|禮盒|合集|套装|套裝|双支|雙支|组合|整箱|箱装|"
-                 r"村上隆|hirst|万花筒|艺术家|纪念版|collection set", re.I)
+BAD = re.compile("|".join(_TB["bad"]), re.I)
 # 规格不符：卡都是 750ml 单瓶，大瓶/半瓶/迷你都不能直接比
-BIG = re.compile(r"1\.5\s*L|1500\s*ml|magnum|3\s*L\b|3000\s*ml|375\s*ml|半瓶|mini|迷你|200ml|2支|6支", re.I)
-MERCH = re.compile(r"酒塞|包袋|香槟杯|开瓶器|冰袋|卡牌|周边|酒刀|醒酒器|摆件|发圈|眼影", re.I)
+BIG = re.compile("|".join(_TB["big"]), re.I)
+MERCH = re.compile("|".join(_TB["merch"]), re.I)
 
 # 中文/英文别名（淘宝标题中英混写严重）
 ALIAS = {
@@ -74,11 +80,7 @@ def load_targets():
 # 款式硬区分：卡是这几类时，标题必须含对应词，否则直接丢弃（不是扣分）。
 # Rosé / Ice / Blanc de Blancs 和对应的 Brut 是完全不同的酒 ——
 # 不加这条：krug-rose 命中 Grande Cuvée、moet-ice 命中普通 Imperial、pj-bdb 命中 Grand Brut。
-STYLE_REQ = {
-    "桃红": ("桃红", "粉红", "rose", "rosé"),
-    "冰": ("冰", "ice"),
-    "白中白": ("白中白", "blanc de blancs", "bdb"),
-}
+STYLE_REQ = {k: tuple(v) for k, v in _TB["style_req"].items()}
 
 STOP_W = {"brut", "nv", "grand", "cru", "blanc", "noirs", "extra", "zero", "dosage",
           "vintage", "millesime", "reserve", "premier", "cuvee", "edition", "champagne"}
@@ -122,7 +124,7 @@ def score(card, title, price):
     for key, words in STYLE_REQ.items():
         if key in ctext and not any(w in tl for w in words):
             return 0, []
-    ROSE = ("桃红", "粉红", "rose")
+    ROSE = tuple(_TB["rose"])
     if not any(k in ctext for k in ROSE) and any(k in tl for k in ROSE):
         sc -= 20
         why.append("-桃红")
@@ -153,7 +155,7 @@ def score(card, title, price):
     hk = card.get("hk") or 0
     if hk and price:
         r = price / (hk * FX)
-        if r < 0.55 or r > 2.8:
+        if r < PRICE_LO or r > PRICE_HI:
             sc -= 12
             why.append("-量级异常")
         else:
@@ -183,7 +185,23 @@ def query_of(card):
     return q
 
 
+def check_rules():
+    """自检淘宝口径：必需键都在且非空。改 rules.json 后跑一下，确认没写坏/没删键。"""
+    keys = ("fx", "price_ratio", "big", "merch", "bad", "style_req", "rose")
+    miss = [k for k in keys if not _TB.get(k)]
+    if miss:
+        print("✗ rules.json['taobao'] 缺口径键：" + ", ".join(miss))
+        return 1
+    print("✓ 淘宝口径自检通过（来源 _batch1/rules.json → taobao）")
+    print(f"  fx={FX}  量级 {PRICE_LO}~{PRICE_HI}")
+    print(f"  款式硬规则 {len(_TB['style_req'])} 类：{list(_TB['style_req'])}")
+    print(f"  规格词 {len(_TB['big'])} · 联名/礼盒词 {len(_TB['bad'])} · 周边词 {len(_TB['merch'])}")
+    return 0
+
+
 def main():
+    if "--check" in sys.argv:
+        sys.exit(check_rules())
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()

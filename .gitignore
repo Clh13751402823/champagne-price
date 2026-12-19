@@ -38,6 +38,9 @@ _batch1/pricecomhk.json
 push_state.json
 _batch1/_push_preview.txt
 
+# 2026-12-20 推送配置（含密钥，只留本地；模板见 push_config.example.json）
+push_config.json
+
 # 2026-12-17 淘宝采集产物
 _batch1/tb_items_*.json
 

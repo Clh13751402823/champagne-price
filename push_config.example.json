@@ -1,0 +1,13 @@
+{
+  "_note": "推送配置模板。复制为 push_config.json 并回填真实值；该文件已被 .gitignore 忽略，密钥不会入库。channel=dry 表示只预览不发送。",
+  "channel": "dry",
+  "telegram": {
+    "bot_token": "",
+    "chat_id": ""
+  },
+  "wecom": {
+    "webhook": ""
+  },
+  "drop_min_pct": 3,
+  "max_items": 8
+}

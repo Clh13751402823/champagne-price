@@ -330,6 +330,67 @@ print(f"{'✓' if not bad_scripts else '✗'} 脚本引用: 扫描 {script_total
 if bad_scripts:
     print("    修复: 改脚本名，或在该行标「已删除/已改名/历史」")
 
+# ── 真值 13：check_all 项数对账（2026-12-20，现读 check_all.js STEPS） ──
+# 与卡数对账同理：SOP 里凡出现「check_all N 项 / 全量 N 项」必须等于真实步数，
+# 真值从 check_all.js 现读（STEPS 数组元素 = 缩进 2 空格 + "[" 的行），不靠人记。
+def _ca_nums(text, ca_n):
+    errs, hits = [], 0
+    for _ln, _line in enumerate(text.splitlines(), 1):
+        if any(k in _line for k in ("作废", "旧数据", "历史", "原记录")):
+            continue
+        for _m in re.finditer(r"(?:check_all|全量|快速验证)[^。\n|]{0,30}?(\d+)\s*项", _line):
+            hits += 1
+            if _m.group(1) != str(ca_n):
+                errs.append(f"{_ln} 行「{_m.group(1)} 项」")
+    return errs, hits
+
+
+_ca_src = io.open(os.path.join(ROOT, "check_all.js"), encoding="utf8").read()
+_ca_n = len(re.findall(r"^\s{2}\[", _ca_src, re.M))
+_ca_errs, _ca_hits = _ca_nums(sop, _ca_n)
+# 负向自检：写错项数必须报错、写对不报 —— 证明这项校验不会退化成"永远通过"
+_ca_neg = bool(_ca_nums(f"跑 check_all {_ca_n + 7} 项\n", _ca_n)[0]) \
+    and not _ca_nums(f"跑 check_all {_ca_n} 项\n", _ca_n)[0]
+if _ca_hits == 0:
+    results.append(("check_all 项数", True))
+    print(f"· check_all 项数: 实际={_ca_n}，文档未写「N 项」→ 跳过对账（负向自检{'✓' if _ca_neg else '✗'}）")
+else:
+    _ok_ca = not _ca_errs and _ca_neg
+    results.append(("check_all 项数", _ok_ca))
+    print(f"{'✓' if _ok_ca else '✗'} check_all 项数: 实际={_ca_n} | SOP={f'{_ca_hits}处全对' if _ok_ca else f'错{len(_ca_errs)}处'}")
+    if not _ok_ca:
+        print(f"    修复: 文档里的 check_all 项数改为 {_ca_n}")
+
+# ── 真值 14：回滚清单路径校验（2026-12-20） ────────────────────────────
+# §十「排障与回滚」区块里：cp 的源文件必须存在；_backup*.html 备份快照必须存在。
+# 目录整理后路径漂移是常态（红酒站 v1.22 白改 20 分钟的教训），照抄命令前先确认文件在。
+def _rb_paths(text):
+    errs = []
+    _rb = re.search(r"## 十、排障与回滚(.*?)(?:\n## |\Z)", text, re.S)
+    if not _rb:
+        return errs
+    _block = _rb.group(1)
+    for _m in re.finditer(r"\bcp\s+([\w./\\\-]+(?:\.[A-Za-z0-9]+)?)\s+\S+", _block):
+        _src = _m.group(1).strip("./")
+        if _src and not _ref_exists(_src):
+            errs.append(f"cp 源不存在：{_src}")
+    for _m in re.finditer(r"_backup[\w\-]*\.html", _block):
+        if not _ref_exists(_m.group(0)):
+            errs.append(f"回滚备份不存在：{_m.group(0)}")
+    return errs
+
+
+_rb_errs = _rb_paths(sop)
+# 负向自检：幽灵 cp 源、幽灵 _backup*.html 都必须报错
+_rb_neg = bool(_rb_paths("## 十、排障与回滚\n\n```bash\ncp _ghost_zz.bak data.js\n```\n")) \
+    and bool(_rb_paths("## 十、排障与回滚\n\n`_backup_gone.html`\n\n## 十一、x\n"))
+_ok_rb = not _rb_errs and _rb_neg
+results.append(("回滚清单路径", _ok_rb))
+print(f"{'✓' if _ok_rb else '✗'} 回滚清单路径: {len(_rb_errs)} 处失效" + ("" if _ok_rb else f"（负向自检{'✓' if _rb_neg else '✗'}）"))
+if _rb_errs:
+    for _e in _rb_errs[:5]:
+        print(f"    修复: {_e} —— 改成真实路径，或标「已删除/已改名」")
+
 if MISSING_DOCS and len(MISSING_DOCS) < len(SOP_FILES):
     results.append(("SOP 文档齐全", False))
     print("✗ SOP 文档齐全: 缺 " + ", ".join(MISSING_DOCS))
