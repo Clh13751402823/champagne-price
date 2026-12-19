@@ -715,7 +715,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/charles-heidsieck-brut-reserve.webp",
  cn:{sourceType:"channel",p:538, ch:"天猫 · 酒云网旗舰店", url:"https://s.taobao.com/search?q=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", spec:"750ml NV 单支", note:"2026-12-15 复核：天猫·酒云网旗舰店 ¥538 为主价（12-01，平台搜索页为来源页）｜历史：京东全站无结果，原 ¥425（京东·白雪保税仓 12-09）已下架，不再作主价"},
- hk:{p:348, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/charles-heidsieck-brut-reserve-nv-1x75cl", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 314→348（+10.8%）"},
+ hk:{p:328, m:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/charles-heidsieck-brut-reserve-nv-1x75cl", date:"2026-12-19", spec:"750ml", note:"2026-12-13 复核 314→348（+10.8%）"},
  cn_offers:[
    {sourceType:"channel",p:"¥538", ch:"天猫 · 酒云网旗舰店", spec:"750ml", tax:"含税，运费按店铺", stock:"有货", url:"https://s.taobao.com/search?q=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"平台搜索页为来源页"},
    {sourceType:"channel",p:"¥598", ch:"京东 · 威爵酒类专营店", spec:"750ml", tax:"含税", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%93%88%E9%9B%AA%E7%8F%8D%E8%97%8F%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"常卖价与现价一致"},
