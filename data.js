@@ -558,7 +558,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  styleTags:["混酿"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/perrier-jouet-grand-brut.webp",
- cn:{sourceType:"channel",p:315.84, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东登录态实测：自营 750ml，新人价 ¥369"},
+ cn:{sourceType:"channel",p:315.84, ch:"名庄葡萄酒京东自营旗舰店", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-14", spec:"750ml 单支", note:"2026-12-14 京东登录态实测：自营 750ml，新人价 ¥369；2026-12-19 淘宝核对：零售普遍 ¥439（另有 ¥321 海外裸瓶），京东 ¥315.84 属新人/促销价，非日常零售价"},
  hk:{p:296, m:"Open Bottle", url:"https://openbottle.com.hk/products/perrier-jouet-grand-brut-nv", date:"2026-12-16", spec:"750ml", note:"2026-12-13 实测 HK$295（openbottle.com.hk 直达商品页）｜历史：原 HK$318（HK Online Wine Shop，列表页）"},
  cn_offers:[
    {sourceType:"channel",p:"¥324.8 /瓶", ch:"京东全球购 · 香槟及起泡酒自营旗舰店", spec:"6×750ml", tax:"含税包邮", stock:"有货", url:"https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%89%B9%E7%BA%A7%E5%B9%B2%E5%9E%8B%E9%A6%99%E6%A7%9F", date:"2026-12-01", note:"整箱价 ¥1,949，非单瓶；平台搜索页为来源页"},
