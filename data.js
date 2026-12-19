@@ -841,7 +841,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  styleTags:["混酿", "年份"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-cristal.webp",
- cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地无该年份一手零售报价"},
+ cn:{p:2705, ch:"亿点免税 billiondf（跨境保税）", url:"https://www.billiondf.com/product/167584.html?cat1_id=all", urlType:"product", date:"2026-12-19", spec:"750ml", note:"2026-12-19 亿点免税（跨境保税）¥2705；商品名「路易王妃水晶珍藏香槟 2012 750ml ¥ 2705 2705」；跨境保税价，非内地专柜/商超零售价"},
  hk:{p:1880, m:"burgundycave.com", url:"https://burgundycave.com/products/louis-roederer-cristal-2012-1-75cl", date:"2026-12-10", spec:"750ml · 2012", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[],
@@ -1265,7 +1265,7 @@ variants:{other_years:[{kind:"year", label:"2006", p:1920, currency:"HKD", ch:"M
  styleTags:["混酿","年份"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/veuve-clicquot-la-grande-dame.webp",
- cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$1,550 可参考）"},
+ cn:{p:1104, ch:"亿点免税 billiondf（跨境保税）", url:"https://www.billiondf.com/product/1360605.html?cat1_id=all", urlType:"product", date:"2026-12-19", spec:"750ml", note:"2026-12-19 亿点免税（跨境保税）¥1104；商品名「凯歌 贵妇香槟 750毫升丨Veuve Clicquot La Grande Dame 750ml ¥ 1104.31 」；跨境保税价，非内地专柜/商超零售价"},
  hk:{p:1550, m:"Lyndhurst Wine", url:"https://lyndhurstwine.com/products/veuve-clicquot-la-grande-dame-2015", date:"2026-12-13", spec:"750ml", note:"2026-12-13 复核 2015 年份，价格未变"},
  cn_offers:[
    {p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-01", note:"已查：京东、天猫；仅见葡萄酒资讯网 1998 年参考价 ¥1,689，非售卖页"}
@@ -2186,7 +2186,8 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
      presale:{platform:"德而塔酒窖",mode:"deposit",currency:"CNY",payNow:206,serviceFee:61,prepayment:145,balance:351,shipCostMin:17,shipCostMax:36,arrive:"预计 2026年10-12月到港",orderRefundable:false,prepaymentRefundable:true,refundable:false,note:"预付款付尾款后原路退回；不支持整体退款；当前已下架，可能补货"}},
  hk:{p:329, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/deutz-brut-classic-champagne-nv-1x75cl", date:"2026-12-10", spec:"750ml", note:"原无香港报价；2026-12-10 补录"},
  cn_offers:[
-   {p:"首付款 ¥206", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥61 + 预付款 ¥145；顺丰运费约 ¥17–36", stock:"已下架，可能补货", url:"", date:"2026-12-02", note:"尾款约 ¥351；到手价约 ¥412，含运费约 ¥429–448；预计 2026年10-12月到港"}
+   {p:"首付款 ¥206", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥61 + 预付款 ¥145；顺丰运费约 ¥17–36", stock:"已下架，可能补货", url:"", date:"2026-12-02", note:"尾款约 ¥351；到手价约 ¥412，含运费约 ¥429–448；预计 2026年10-12月到港"},
+  {p:"¥317", ch:"亿点免税 billiondf（跨境保税）", spec:"750ml", tax:"跨境保税，运费按平台规则", stock:"有货", url:"https://www.billiondf.com/product/234155.html?cat1_id=all", date:"2026-12-19", note:"2026-12-19 亿点免税（跨境保税）¥317；商品名「Deutz 德茨经典香槟 750毫升 | Deutz Brut 750ml ¥ 316.74 316.74」；跨境保税价，非内地专柜/商超零售价"}
  ],
  hk_offers:[ {p:"HK$329", ch:"hkonlinewineshop.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/deutz-brut-classic-champagne-nv-1x75cl", date:"2026-12-10", note:"补 HK 空缺，2026-12-10 收录"},
    {p:"HK$268", ch:"Cellar Door Wine", spec:"375ml · NV", size:375, tax:"按页面运费规则", stock:"有货", url:"https://cellar-door.wine/products/champagne-deutz-brut-classic-nv-375ml", date:"2026-12-18", note:"375ml 装，非 750ml 标准瓶：只作明细，不参与主价与比价"},
@@ -2213,7 +2214,8 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
      presale:{platform:"德而塔酒窖",mode:"deposit",currency:"CNY",payNow:242,serviceFee:72,prepayment:170,balance:413,shipCostMin:17,shipCostMax:36,arrive:"预计 2026年10-12月到港",orderRefundable:false,prepaymentRefundable:true,refundable:false,note:"预付款付尾款后原路退回；不支持整体退款；当前已下架，可能补货"}},
  hk:{p:458, m:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/r-de-ruinart-brut-nv-1x75cl", date:"2026-12-10", spec:"750ml", note:"原无香港报价；2026-12-10 补录"},
  cn_offers:[
-   {p:"首付款 ¥242", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥72 + 预付款 ¥170；顺丰运费约 ¥17–36", stock:"已下架，可能补货", url:"", date:"2026-12-02", note:"尾款约 ¥413；到手价约 ¥485，含运费约 ¥502–521；预计 2026年10-12月到港"}
+   {p:"首付款 ¥242", ch:"德而塔酒窖", spec:"750ml", tax:"服务费 ¥72 + 预付款 ¥170；顺丰运费约 ¥17–36", stock:"已下架，可能补货", url:"", date:"2026-12-02", note:"尾款约 ¥413；到手价约 ¥485，含运费约 ¥502–521；预计 2026年10-12月到港"},
+  {p:"¥437", ch:"亿点免税 billiondf（跨境保税）", spec:"750ml", tax:"跨境保税，运费按平台规则", stock:"有货", url:"https://www.billiondf.com/product/755335.html?cat1_id=all", date:"2026-12-19", note:"2026-12-19 亿点免税（跨境保税）¥437；商品名「Ruinart 瑞纳特 乾型香槟 750 毫升 | Ruinart Brut Champagne 750ml ¥ 436」；跨境保税价，非内地专柜/商超零售价"}
  ],
  hk_offers:[ {p:"HK$458", ch:"hkonlinewineshop.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://hkonlinewineshop.com/products/r-de-ruinart-brut-nv-1x75cl", date:"2026-12-10", note:"补 HK 空缺，2026-12-10 收录"},
   {p:"HK$458", ch:"HK Online Wine Shop", spec:"750ml · NV", tax:"按页面规则", stock:"有货", url:"", date:"2026-12-19", note:"spread_hunt 补采；商品名「R de Ruinart Brut NV (1x75cl)」，规格由标题判定"},
@@ -2463,7 +2465,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  styleTags:["桃红"],
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/bollinger-special-cuvee.webp", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-13", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$1,485 可参考）"},
+ cn:{p:1495, ch:"亿点免税 billiondf（跨境保税）", url:"https://www.billiondf.com/product/1336358.html?cat1_id=all", urlType:"product", date:"2026-12-19", spec:"750ml", note:"2026-12-19 亿点免税（跨境保税）¥1495；商品名「Bollinger 堡林爵 年份桃红香槟2014年 12.5%/750ml ¥ 1495 1495」；跨境保税价，非内地专柜/商超零售价"},
  hk:{p:1485, m:"Jebsen Wines", url:"https://jebsenwinesandspirits.com/products/bollinger-la-grande-annee-rose-2014", date:"2026-12-13", spec:"750ml", note:"2026-12-13 实测；LGA 桃红版"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-13", note:"内地无一手零售"}],
  hk_offers:[{p:"HK$1,485", ch:"Jebsen Wines", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://jebsenwinesandspirits.com/products/bollinger-la-grande-annee-rose-2014", date:"2026-12-13", note:"2026-12-13 实测；LGA 桃红版"}],
@@ -2493,7 +2495,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  styleTags:["混酿"],
   dosageLevel:"Demi-Sec", producerType:"NM", bottleSize:750, special:"",
  image:"images/moet-imperial.webp", status:"ok",
- cn:{p:0, ch:"", url:"", date:"2026-12-13", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$318 可参考）"},
+ cn:{p:416, ch:"亿点免税 billiondf（跨境保税）", url:"https://www.billiondf.com/product/949252.html?cat1_id=all", urlType:"product", date:"2026-12-19", spec:"750ml", note:"2026-12-19 亿点免税（跨境保税）¥416；商品名「酩悦Ice香槟 0.75L ¥ 415.56 415.56」；跨境保税价，非内地专柜/商超零售价"},
  hk:{p:319, m:"Open Bottle", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-18", spec:"750ml", note:"2026-12-13 实测；加冰饮用法"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-13", note:"内地无一手零售"}],
  hk_offers:[{p:"HK$318", ch:"Open Bottle", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://openbottle.com.hk/products/moet-chandon-ice-imperial-nv", date:"2026-12-13", note:"2026-12-13 实测；加冰饮用法"}],
