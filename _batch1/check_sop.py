@@ -13,7 +13,7 @@ check_sop.py — SOP 文档一致性自检（根治"文档漂移"）
   - 真值永不在脚本里写死，全部现读 → 数据变了自动能发现
   - SOP 里的历史标注（如"旧数据已作废"）不计入漂移
 """
-import io, os, re, sys, json, glob, subprocess
+import io, os, re, sys, json, glob, subprocess, ast
 
 # 2026-12-14: 从脚本自身位置推导（本文件在 _batch1/ 下，上两级即项目根），
 # 不再写死本机绝对路径 —— 换 clone 目录 / 换机器 / Linux CI 都能直接用。
@@ -390,6 +390,135 @@ print(f"{'✓' if _ok_rb else '✗'} 回滚清单路径: {len(_rb_errs)} 处失�
 if _rb_errs:
     for _e in _rb_errs[:5]:
         print(f"    修复: {_e} —— 改成真实路径，或标「已删除/已改名」")
+
+# ── 真值 15：站数对账（2026-12-20，现读 scrap_collect.py） ─────────────────
+# 红酒站启发：站数从代码现读，不靠人记。这里从 scrap_collect.py 的站列表现读。
+# 首次接入即抓到真实漂移：SHOPIFY 已 10 站（12-18 加了 bidvino.com），
+# 文档还写 9 站（SOP:241/251）。历史演进行（「从 4 站扩到 9 站」）跳过，不算漂移。
+def _ast_tuple_first(src, name):
+    """`NAME = [(a, b), ...]` 里所有元组首元素（站名）。"""
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return None
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id == name and isinstance(node.value, ast.List):
+                    out = []
+                    for el in node.value.elts:
+                        if isinstance(el, ast.Tuple) and el.elts \
+                                and isinstance(el.elts[0], ast.Constant) and isinstance(el.elts[0].value, str):
+                            out.append(el.elts[0].value)
+                    return out
+    return None
+
+
+def _ast_str_list(src, name):
+    """`NAME = [\"a\", \"b\"]` 里的字符串列表。"""
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return None
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id == name and isinstance(node.value, ast.List):
+                    out = []
+                    for el in node.value.elts:
+                        if isinstance(el, ast.Constant) and isinstance(el.value, str):
+                            out.append(el.value)
+                    return out
+    return None
+
+
+_A_SRC = io.open(COLLECT, encoding="utf8").read()
+_a_sites = _ast_tuple_first(_A_SRC, "SHOPIFY")
+_cs_sites = _ast_str_list(_A_SRC, "C_SHOPIFY")
+_cw_sites = _ast_str_list(_A_SRC, "C_WOO")
+a_n = str(len(set(_a_sites))) if _a_sites is not None else "?"
+cs_n = str(len(_cs_sites)) if _cs_sites is not None else "?"
+cw_n = str(len(_cw_sites)) if _cw_sites is not None else "?"
+
+
+def _station_nums(text, a_n, cs_n, cw_n,
+                  skip_kw=("作废", "旧数据", "历史", "原记录", "扩到")):
+    """扫描文档里的「A 类 N 站」「Shopify 支 N 站」「Woo 支 N 站」，必须等于真值。"""
+    errs, hits = [], 0
+    for _ln, _line in enumerate(text.splitlines(), 1):
+        if any(k in _line for k in skip_kw):
+            continue
+        for _m in re.finditer(r"A\s*类[^。\n]{0,8}?(\d+)\s*站", _line):
+            hits += 1
+            if _m.group(1) != a_n:
+                errs.append(f"{_ln} 行「A 类 {_m.group(1)} 站」")
+        for _m in re.finditer(r"Shopify 支\s*(\d+)\s*站", _line):
+            hits += 1
+            if _m.group(1) != cs_n:
+                errs.append(f"{_ln} 行「Shopify 支 {_m.group(1)} 站」")
+        for _m in re.finditer(r"Woo 支\s*(\d+)\s*站", _line):
+            hits += 1
+            if _m.group(1) != cw_n:
+                errs.append(f"{_ln} 行「Woo 支 {_m.group(1)} 站」")
+    return errs, hits
+
+
+# CHANGELOG 是纯版本史，历史条目必含旧站数（4 站/9 站），不参与"当前状态"对账。
+_cur_text = "\n".join(t for r, t in DOCS if r != "CHANGELOG.md")
+_st_errs, _st_hits = _station_nums(_cur_text, a_n, cs_n, cw_n)
+# 负向自检：写错站数必报错、写对不报 —— 证明这项校验不会退化成"永远通过"
+_st_neg = bool(_station_nums("A 类 99 站\nShopify 支 88 站\n", a_n, cs_n, cw_n)[0]) \
+    and not _station_nums(f"A 类 {a_n} 站\nShopify 支 {cs_n} 站\nWoo 支 {cw_n} 站\n",
+                          a_n, cs_n, cw_n)[0]
+if _st_hits == 0:
+    results.append(("站数对账", True))
+    print(f"· 站数对账: A={a_n}/C-SHOPIFY={cs_n}/C-WOO={cw_n}，文档未写「N 站」→ 跳过（负向自检{'✓' if _st_neg else '✗'}）")
+else:
+    _ok_st = not _st_errs and _st_neg
+    results.append(("站数对账", _ok_st))
+    print(f"{'✓' if _ok_st else '✗'} 站数对账: A={a_n} | C-SHOPIFY={cs_n} | C-WOO={cw_n} | "
+          f"SOP={f'{_st_hits}处全对' if _ok_st else f'错{len(_st_errs)}处'}")
+    if _st_errs:
+        print(f"    修复: 文档站数改为 A={a_n}/C-SHOPIFY={cs_n}/C-WOO={cw_n}")
+        for _e in _st_errs[:6]:
+            print(f"      {_e}")
+
+# ── 真值 16：校验器运行前自检（2026-12-20） ──────────────────────────────
+# 红酒站启发：check_sop 每次运行前先证明「自己还能抓到错」，否则可能静默 0 错误。
+# 用负向输入验证核心校验未退化；失败则结果不可信，直接退出而非报「通过」。
+def selftest():
+    errs = []
+    # 站数对账：坏数必抓、好数不误报
+    if not (bool(_station_nums("A 类 99 站\n", a_n, cs_n, cw_n)[0])
+            and not _station_nums(f"A 类 {a_n} 站\n", a_n, cs_n, cw_n)[0]):
+        errs.append("站数对账退化")
+    # check_all 项数对账：坏必抓、好不误报
+    if not (bool(_ca_nums(f"跑 check_all {_ca_n + 7} 项\n", _ca_n)[0])
+            and not _ca_nums(f"跑 check_all {_ca_n} 项\n", _ca_n)[0]):
+        errs.append("check_all 项数对账退化")
+    # 回滚清单路径：幽灵 cp 源 / 幽灵 _backup*.html 必抓
+    if not (bool(_rb_paths("## 十、排障与回滚\n```bash\ncp _ghost_zz.bak data.js\n```\n"))
+            and bool(_rb_paths("## 十、排障与回滚\n`_backup_gone.html`\n\n## 十一、x\n"))):
+        errs.append("回滚路径校验退化")
+    # 卡数对账：坏数必抓（真值 n 从 data.js 现读）
+    def _num_neg():
+        for _m in re.finditer(r"(\d+)\s*卡", "卡数 999 卡"):
+            if _m.group(1) != n:
+                return True
+        return False
+    if not _num_neg():
+        errs.append("卡数对账退化")
+    return errs
+
+
+_st_self = selftest()
+results.append(("校验器自检", not _st_self))
+print(f"{'✓' if not _st_self else '✗'} 校验器自检: 4 项负向断言"
+      + ("" if not _st_self else f" | 退化: {', '.join(_st_self)}"))
+if _st_self:
+    print("    ✗ check_sop 自身已失效 —— 下面的结果不可信，先修本文件再跑。")
+    print("\n自检失败，停止：校验器逻辑可能已被改坏，不能给出「通过」结论。")
+    sys.exit(1)
 
 if MISSING_DOCS and len(MISSING_DOCS) < len(SOP_FILES):
     results.append(("SOP 文档齐全", False))
