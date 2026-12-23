@@ -8,7 +8,7 @@
 | 文件 | 规模 | 级别 | 说明 |
 |---|---|---|---|
 | `champagne-price-compare.html` | 3050 行 | **必审（最重）** | 单文件内联 CSS+JS，改一处影响全局 |
-| `data.js` | 113 卡 | **必审（数据）** | 口径错直接误导用户 |
+| `data.js` | 117 卡 | **必审（数据）** | 口径错直接误导用户 |
 | `enrich.js` | 评分/专业字段 | 必审 | 无源即编造 |
 | `history.js` | 自动生成 | 只审「是否被手改」 | 头部有 `勿手改` |
 | `_batch1/*.py` `*.js` | 30+ 脚本 | 必审（逻辑） | 错了污染数据 |
@@ -81,7 +81,7 @@
 
 ### A. 改 `data.js`
 ```
-[ ] node _validate.js            → OK 113 items
+[ ] node _validate.js            → OK 117 items
 [ ] node check.js                → 22 项通过 / 0 失败
 [ ] python _batch1/check_agents.py → 10/11 通过（L9 WARN 可接受）
 [ ] 口径三查（同源/同规格/可下单/真零售）

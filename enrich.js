@@ -111,6 +111,12 @@ const ENRICH = {
   "larmandier-bernier-vieille-vigne-du-levant": { line: "Vieille Vigne du Levant", lineTier: "旗舰", dosageRange: "0–6", region: "Côte des Blancs", cru: "Grand Cru" },
   "larmandier-bernier-rose-de-saignee": { line: "Rose de Saignee", lineTier: "一级园", dosageRange: "0–6", village: "Vertus", region: "Côte des Blancs", cru: "Premier Cru" },
   "larmandier-bernier-special-club": { line: "Special Club", lineTier: "年份", dosageRange: "0–6", region: "Côte des Blancs" },
+  /* 2026-12-24：用户指定新增 4 款 */
+  "duval-leroy-femme-de-champagne-2002": { dosageRange: "0–3", village: "Vertus", region: "Côte des Blancs", cru: "Premier Cru", ratingSrc: "2002: RP 92 / DE 96 / JS 94", ratingChip: "DE 96 · JS 94", ratingTitle: "Decanter 96 / James Suckling 94 / Robert Parker 92", ratings: { wa: 92, js: 94, dec: 96 } },
+  "henri-giraud-mv20": { dosageRange: "6–12", village: "Aÿ", region: "Montagne de Reims", cru: "Grand Cru", baseVintage: 2020, baseNote: "MV20，多多年份混酿，最年轻基酒 2020" },
+  "augustin-cuvee-gaia": { dosageRange: "0–3", village: "Avenay-Val-d'Or", region: "Vallée de la Marne", cru: "Premier Cru" },
+  "agrapart-avizoise-2019": { dosageRange: "0–6", village: "Avize", region: "Côte des Blancs", cru: "Grand Cru", ratingSrc: "2019: JS 97", ratingChip: "JS 97", ratingTitle: "James Suckling 97", ratings: { js: 97 } },
+
   /* 2026-12-23：bidvino 补采 6 款 */
   "louis-roederer-cristal-2016": { dosageRange: "6–12", region: "多产区混酿" },
   "louis-roederer-bdb-2019": { dosageRange: "0–6", region: "多产区混酿" },
@@ -135,6 +141,9 @@ const HOUSE_TIER = {
   "Savart":            { tier:"第二梯队", tag:"cult",     basis:"勃艮第式矿物感与优雅；产量极低（约七成在法国本土消化），资深圈层追捧" },
   "Pierre Péters":     { tier:"第二梯队", tag:"cult",     basis:"白丘特级村白中白标杆，家族六代传承；霞多丽风土表达稳定" },
   "Ulysse Collin":     { tier:"第二梯队", tag:"cult",     basis:"Les Pierrières / Les Maons 等单一地块的极致表达；市场热度已接近第一梯队" },
+
+  "Agrapart":          { tier:"第一梯队", tag:"硬通货",   basis:"RVF 三星（全香槟 5000+ 酒庄仅 9 家），独立酒农排名全法第三，仅次于 Selosse 与 Egly-Ouriet；Avize 特级村白中白标杆" },
+  "Augustin":          { tier:"第二梯队", tag:"cult",     basis:"Demeter 生物动力认证（产区约 1%）；Gaïa 瓶身埋回葡萄园地熟 3 年，年产约 1,000 瓶；Richard Juhlin 四星，二级市场共识尚未形成" },
 
   "Jacquesson":        { tier:"第三梯队", tag:"价值洼地", basis:"Chiquet 家族接手后复兴；以编号制无年份（700 系列）与风土精准表达重新定价，仍属价值洼地" },
   "Roger Coulon":      { tier:"第三梯队", tag:"潜力股",   basis:"Solera 系统熟化老年份基酒，基础款熟化 ≥36 个月、旗舰款可达 96 个月；价位仍在 1–2 千区间" },

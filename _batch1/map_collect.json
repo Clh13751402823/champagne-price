@@ -3,6 +3,12 @@
  "version": 1,
  "confirmed_at": "2026-12-16",
  "mapping": {
+  "henri-giraud-mv20": {
+   "by": "title",
+   "key": "Henri Giraud MV20 (1x75cl)",
+   "site": "hkonlinewineshop.com",
+   "reason": "2026-12-24 新增卡：该站现货 750ml HK$1,578"
+  },
   "louis-roederer-cristal-2016": {
    "by": "title",
    "key": "Louis Roederer Cristal Brut Vintage 2016 (Naked, no box)",

@@ -8,7 +8,7 @@
 | 项 | 值 |
 |---|---|
 | 目录 | `E:/新建文件夹 (3)/work输出的东西/spaces/香槟网站` |
-| 技术栈 | 纯静态：单 HTML（内联 CSS/JS，3050 行）+ `data.js`（113 卡）+ `history.js` |
+| 技术栈 | 纯静态：单 HTML（内联 CSS/JS，3050 行）+ `data.js`（117 卡）+ `history.js` |
 | 线上 | https://merry-elf-8b906b.netlify.app （Netlify 手动拖 zip） |
 | 本地预览 | `python -m http.server 8899` → `http://127.0.0.1:8899/champagne-price-compare.html` |
 | 每日采集 | `_batch1/daily.py`（约 2 分钟） |
@@ -17,7 +17,7 @@
 
 | 规则 | 执行器 | 备注 |
 |---|---|---|
-| 新卡必须进 `EDIT_LOG` | `node _validate.js` → `OK 113 items` | 报「新增 id 未进 EDIT_LOG」 |
+| 新卡必须进 `EDIT_LOG` | `node _validate.js` → `OK 117 items` | 报「新增 id 未进 EDIT_LOG」 |
 | 数据口径（同源/同规格/可下单/真零售） | `node _batch1/audit_price_source.js` | E1/E3 退出码 1 |
 | 整箱价必须折算成单瓶口径 | `python _batch1/check_agents.py` → L6 | 整箱 offer 的 note 必须含「折」或「/瓶」 |
 | `dosageLevel` 必须 100% 覆盖 | 同上 → L5 | 空串也算缺 |
