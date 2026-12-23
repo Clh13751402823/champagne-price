@@ -69,7 +69,7 @@ const GROUPS = {
   /* P1(2026-12-16)：B 组 41 张拆为 B1 单一园 / B2 年份顶级 */
   B1:{name:"B1 · 单一园 / 园地款", tag:"", desc:"Clos 与单一葡萄园特酿：Krug Clos d'Ambonnay / Clos du Mesnil、Salon Mesnil、Philipponnat Clos des Goisses。产量极小，价格由稀缺性主导。"},
   B2:{name:"B2 · 年份顶级", tag:"", desc:"各名庄 Prestige Cuvée 与晚除渣年份款：Cristal、Krug Vintage、DP P2、Grande Dame、Comtes de Champagne、Grand Siècle 等。年份差异极大，多个年份分别列出，不合并最低价。"},
-  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne），按酒庄分梯队。第一梯队 Selosse / Egly-Ouriet / Larmandier-Bernier（硬通货，二级市场最抗跌）；第二梯队 Georges Laval / Cédric Bouchard / Savart / Pierre Péters / Ulysse Collin（风格鲜明、各有拥趸）；第三梯队 Jacquesson / Roger Coulon（口碑上升、价格尚未被完全发掘）。梯队看共识度与流动性，不看单款价格；同一酒庄的多款归并为一个品牌块，块内按产品线层级（入门 → 一级园 → 单一地块 → 年份/旗舰）排列。受批次、除渣日与配额影响大，可比性弱。"},
+  C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne），按酒庄分梯队。第一梯队 Selosse / Egly-Ouriet / Larmandier-Bernier / Agrapart（硬通货，二级市场最抗跌）；第二梯队 Georges Laval / Cédric Bouchard / Savart / Pierre Péters / Ulysse Collin / Augustin（风格鲜明、各有拥趸）；第三梯队 Jacquesson / Roger Coulon / Charles Dufour（口碑上升、价格尚未被完全发掘）。梯队看共识度与流动性，不看单款价格；同一酒庄的多款归并为一个品牌块，块内按产品线层级（入门 → 一级园 → 单一地块 → 年份/旗舰）排列。受批次、除渣日与配额影响大，可比性弱。"},
   D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"}
 };
 /* tag 计数动态化：不再写死"5款/11款…"，按 D 数组分组实时计算，扩条目后自动跟随 */
@@ -1594,6 +1594,15 @@ function brandHeadHTML(b){
      品牌头直接写"梯队 · 短标签 — 凭什么在这一档"，比藏在 title 里可读。 */
   const tm = tierMetaOf(b.items[0] || {});
   const tierTxt = tm.tier ? tm.tier + (tm.tag ? " · " + tm.tag : "") + (tm.basis ? " — " + tm.basis : "") : "";
+  /* 2026-12-24：单卡块压成一行 —— 该酒庄全站只有 1 款时，品牌头 3 行（梯队/basis/价格）比卡片本身还高，且连续出现 9 次。完整信息收进 title。 */
+  if(b.total === 1){
+    const tip = [tierTxt, priceTxt, b.note].filter(Boolean).join(" ｜ ");
+    return '<div class="brand-head single" title="'+esc(tip)+'">'+
+      '<span class="bh-name">'+esc(b.house)+'</span>'+
+      '<span class="bh-cn">'+esc(b.cn)+'</span>'+
+      (tm.tier?'<span class="bh-tier-inline">'+esc(tm.tier+(tm.tag?" · "+tm.tag:""))+'</span>':'')+
+      '</div>';
+  }
   /* 产品线 ≠ 卡数：年份款会拆多张卡（Egly 的 2014/2016 同属 Brut Millésime）。
      line 字段由 enrich.js 提供；没有时退回 cuvee_cn，一个款算一条线。 */
   const lineKey = x => x.line || x.cuvee_cn || x.id;
@@ -1773,12 +1782,11 @@ function render(){
         html += '<p class="tnote" style="margin:2px 0 10px">本组 ' + items.length + ' 款中 <b>' + noCnCnt +
           '</b> 款仅香港有报价；内地需通过 Wine-Searcher 检索或香港代购，无稳定一手零售渠道。</p>';
       }
-      /* 2026-12-18：原来按梯队分三层 grid，会把同酒庄拆到不同层（Egly 的 Prémices 在第一梯队、
-         Crayères/Bisseuil/Vrigny 在第三梯队 → 用户看到两个欧格丽）。改为品牌块优先：
-         多产品线酒庄各成一块（块内按产品线层级排），单款酒庄最后统一平铺。 */
-      /* 2026-12-18：改成三梯队分区。梯队按「酒庄」定（enrich.js HOUSE_TIER），
-         所以一家酒庄只会出现在一个梯队里，不会再被拆成两个品牌块。
-         区内仍按品牌块聚合：多产品线酒庄各成一块，块内按产品线层级排。 */
+      /* 2026-12-24：三梯队分区 + 区内品牌块聚合（下方是唯一实现，上方历史注释已合并）。
+         梯队按「酒庄」定（enrich.js HOUSE_TIER），一家酒庄只会出现在一个梯队里，
+         不会像 2026-12-18 之前那样被拆成两个品牌块。
+         区内：多产品线酒庄各成一块（块内按产品线层级排）；单款酒庄在末尾平铺、
+         不渲染品牌头 —— 否则「3 行品牌头 + 1 张卡」比卡片本身还高。 */
       const blocks = houseBlocks(items, state.sort);
       html += '<p class="tnote" style="margin:2px 0 10px">梯队按<b>酒庄</b>分：看二级市场共识度与流动性，<b>不看单款价格</b>；'+
         '同一酒庄的多款已归并为品牌块，块内按产品线层级排列。梯队仅作展示，不参与比价。</p>';
@@ -1795,6 +1803,9 @@ function render(){
           html += brandHeadHTML(b) + '<div class="grid">'+b.items.map(cardHTML).join('')+'</div>';
         });
         if(single.length){
+          /* 2026-12-24：只有 1 家时不写这句（tsub 已给梯队信息，卡片有 badge），
+             否则「提示语 + 1 张卡」比一个正常品牌块还占地方。 */
+          if(single.length >= 2)
           html += '<p class="tnote" style="margin:6px 0 8px">单一产品线酒庄（本组仅收录 1 款，无可聚合的产品线）</p>';
           html += '<div class="grid">'+single.flatMap(b=>b.items).map(cardHTML).join('')+'</div>';
         }
