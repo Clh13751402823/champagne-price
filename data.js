@@ -427,7 +427,7 @@ const D = [
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
-variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246", p:364, currency:"HKD", ch:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/champagne-louis-roederer-collection-246-1x75cl", urlType:"product", sourceType:"channel", date:"2026-12-13", note:"750ml 已核验"},
+variants:{other_years:[], other_editions:[
    {kind:"edition", label:"Collection 245", p:398, currency:"HKD", ch:"HK Online Wine Shop", url:"https://hkonlinewineshop.com/products/champagne-louis-roederer-collection-245-1x75cl", urlType:"product", sourceType:"channel", date:"2026-12-13", note:"750ml 已核验"}], related:[]},
  notes:"Louis Roederer Brut Premier 已停产，官方以 Collection 系列（242/243…）接替其无年份标准款定位，故以 242 作为标准款锚点。"
 },
@@ -768,7 +768,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
  ws_vintages:[], /* ASTRA: WS 其他年份均价，结构 {vintage, avg, currency}，懒渲染 */
   variants:{ /* VARIANT: louis-roederer-cristal 标准/Vinothèque/Late Release */ 
    other_years:[
-   {kind:"year",label:"2016 · 标准", p:0, currency:"HKD", ch:"", url:"", date:"2026-12-11", note:"原 HK$1,780（burgundycave）经核实商品页 404、products.json/suggest 全无，为失效数据，已清"},
+   
    {kind:"year",label:"2015 · 标准（主价）", p:1950, currency:"HKD", ch:"hkonlinewineshop.com", url:"https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl",urlType:"product", date:"2026-12-10", note:"主卡片 hk.p 即此版"},
    {kind:"edition",label:"2008 · Late Release", p:4850, currency:"HKD", ch:"RNG Wine", url:"https://www.rngwine.com/",urlType:"channel",sourceType:"channel", date:"2026-12-10", note:"晚除渣；渠道页（非直达商品页）"}
   ],
@@ -818,7 +818,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"Collection 246
   dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
  image:"images/louis-roederer-cristal.webp",
  cn:{p:0, ch:"", url:"", date:"", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$1,980 可参考）"},
- hk:{p:1980, m:"price.com.hk 聚合", url:"https://www.price.com.hk/", date:"2026-12-10", spec:"750ml · 2013", note:"2026-12-13 拆卡自 louis-roederer-cristal"},
+ hk:{p:1980, m:"price.com.hk 聚合", url:"https://www.price.com.hk/product.php?p=523058", date:"2026-12-10", spec:"750ml · 2013", note:"2026-12-13 拆卡自 louis-roederer-cristal；2026-12-23 url 由站点首页补为产品页 p=523058（原首页 URL 抓不到报价，导致 fetch_pricecomhk 漏掉本卡）"},
  ws:{avg:0, currency:"USD", volume_ml:750, date:"", source:"Wine-Searcher"},
  ws_vintages:[],
  mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
@@ -2516,9 +2516,99 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  hk_offers:[{p:"HK$479", ch:"Open Bottle", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://openbottle.com.hk/products/moet-chandon-grand-vintage-2012", date:"2026-12-13", note:"2026-12-13 实测；年份款"}],
  variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
  mo_offers:[],
+},
+{
+ id:"louis-roederer-cristal-2016", group:"B2",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Cristal 2016", cuvee_cn:"水晶香槟 2016",
+ vintage:"2016", vcn:"2016", vhk:"2016",
+ styleTags:["混酿","年份"],
+  dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-cristal.webp", status:"ok",
+ cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$2,250 可参考）"},
+ hk:{p:2250, m:"bidvino.com", url:"https://bidvino.com/products/louis-roederer-cristal-brut-vintage-2017", date:"2026-12-23", spec:"750ml", note:"2026-12-23 实测；裸瓶无盒（标题与 SKU=2016，URL slug 为 2017，以标题/SKU 为准）"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售"}],
+ hk_offers:[{p:"HK$2,250", ch:"bidvino.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://bidvino.com/products/louis-roederer-cristal-brut-vintage-2017", date:"2026-12-23", note:"2026-12-23 实测；裸瓶无盒（标题与 SKU=2016，URL slug 为 2017，以标题/SKU 为准）"}],
+ variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+},
+{
+ id:"louis-roederer-bdb-2019", group:"A",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Brut Blanc de Blancs", cuvee_cn:"白中白特干型",
+ vintage:"2019", vcn:"", vhk:"2019",
+ styleTags:["白中白"],
+  dosageLevel:"Extra Brut", producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-collection-242.webp", status:"ok",
+ cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$890 可参考）"},
+ hk:{p:890, m:"bidvino.com", url:"https://bidvino.com/products/louis-roederer-brut-blanc-de-blancs-2019", date:"2026-12-23", spec:"750ml", note:"2026-12-23 实测；白中白年份款"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售"}],
+ hk_offers:[{p:"HK$890", ch:"bidvino.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://bidvino.com/products/louis-roederer-brut-blanc-de-blancs-2019", date:"2026-12-23", note:"2026-12-23 实测；白中白年份款"}],
+ variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+},
+{
+ id:"louis-roederer-vintage-2018", group:"A",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Vintage Brut 2018", cuvee_cn:"年份香槟 2018",
+ vintage:"2018", vcn:"2018", vhk:"",
+ styleTags:["混酿","年份"],
+  dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
+ image:"images/delta-louis-roederer-vintage-2015.webp", status:"ok",
+ cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$798 可参考）"},
+ hk:{p:798, m:"bidvino.com", url:"https://bidvino.com/products/louis-roederer-brut-vintage-2018", date:"2026-12-23", spec:"750ml", note:"2026-12-23 实测；裸瓶无盒"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售"}],
+ hk_offers:[{p:"HK$798", ch:"bidvino.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://bidvino.com/products/louis-roederer-brut-vintage-2018", date:"2026-12-23", note:"2026-12-23 实测；裸瓶无盒"}],
+ variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+},
+{
+ id:"louis-roederer-rose-2017", group:"A",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Brut Rosé 2017", cuvee_cn:"桃红香槟 2017",
+ vintage:"2017", vcn:"2017", vhk:"",
+ styleTags:["桃红","年份"],
+  dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
+ image:"images/placeholder.svg", status:"ok",
+ cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$740 可参考）"},
+ hk:{p:740, m:"bidvino.com", url:"https://bidvino.com/products/louis-roederer-champagne-brut-rose-2017", date:"2026-12-23", spec:"750ml", note:"2026-12-23 实测；裸瓶无盒"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售"}],
+ hk_offers:[{p:"HK$740", ch:"bidvino.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://bidvino.com/products/louis-roederer-champagne-brut-rose-2017", date:"2026-12-23", note:"2026-12-23 实测；裸瓶无盒"}],
+ variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+},
+{
+ id:"louis-roederer-carte-blanche-245", group:"A",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Carte Blanche Collection 245", cuvee_cn:"白标半干 245",
+ vintage:"NV（基年 2020）", vcn:"", vhk:"",
+ styleTags:["半干"],
+  dosageLevel:"Demi-Sec", producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-collection-242.webp", status:"ok",
+ cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"无正规零售渠道 · 内地需代购或香港购买（港价 HK$549 可参考）"},
+ hk:{p:549, m:"bidvino.com", url:"https://bidvino.com/products/louis-roederer-carte-blanche-collection-245", date:"2026-12-23", spec:"750ml", note:"2026-12-23 实测；Demi-Sec 半干型，Collection 245 基年 2020"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售"}],
+ hk_offers:[{p:"HK$549", ch:"bidvino.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://bidvino.com/products/louis-roederer-carte-blanche-collection-245", date:"2026-12-23", note:"2026-12-23 实测；Demi-Sec 半干型，Collection 245 基年 2020"}],
+ variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
+},
+{
+ id:"louis-roederer-collection-246", group:"A",
+ house_en:"Louis Roederer", house_cn:"路易王妃",
+ cuvee_en:"Collection 246", cuvee_cn:"珍藏系列 246",
+ vintage:"NV（基年 2021）", vcn:"", vhk:"",
+ styleTags:["混酿"],
+  dosageLevel:"Brut", producerType:"NM", bottleSize:750, special:"",
+ image:"images/louis-roederer-collection-242.webp", status:"ok",
+ cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"无正规渠道 · 内地需代购或香港购买（港价 HK$529 可参考）"},
+ hk:{p:529, m:"bidvino.com", url:"https://bidvino.com/products/louis-roederer-collection-246-naked-no-box", date:"2026-12-23", spec:"750ml", note:"2026-12-23 实测；裸瓶无盒"},
+ cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售"}],
+ hk_offers:[{p:"HK$529", ch:"bidvino.com", spec:"750ml", tax:"按页面运费规则", stock:"有货", url:"https://bidvino.com/products/louis-roederer-collection-246-naked-no-box", date:"2026-12-23", note:"2026-12-23 实测；裸瓶无盒"}],
+ variants:{other_years:[], other_editions:[]}, mo:{p:0, currency:"MOP", m:"", url:"", date:"", spec:"", note:"未查到"},
+ mo_offers:[],
 }
 ];
 
 /* EDIT_LOG：历史编辑备注留档（必修3 从展示字段迁出，不参与渲染） */
 const EDIT_LOG = [{"id":"pjf-charles-dufour-13","edit":"2026-12-11 新增"},{"id":"pjf-bruno-paillard-2012","edit":"2026-12-11 新增"},{"id":"krug-clos-dambonnay","edit":"2026-12-11 新增"},{"id":"jacques-selosse","edit":"2026-12-11 主价 12690→11850 (VGC)"},{"id":"egly-ouriet-les-crayeres","edit":"2026-12-11 新增"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-11 新增"},{"id":"salon-le-mesnil","edit":"2026-12-11 salon-le-mesnil 主价改 2013 7440"},{"id":"bollinger-special-cuvee","edit":"2026-12-09 聚合页去重"},{"id":"bollinger-special-cuvee","edit":"2026-12-10 bollinger-special-cuvee"},{"id":"dom-perignon-vintage","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"dom-perignon-vintage","edit":"2026-12-09 聚合页去重"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-09 价格更新 — 京东券后到手价"},{"id":"moet-imperial","edit":"2026-12-09 价格更新 — 京东平台补贴价"},{"id":"taittinger-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-09 价格更新 — 达阈值 HK offer"},{"id":"laurent-perrier-la-cuvee","edit":"2026-12-10 laurent-perrier-la-cuvee"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 京东单支价，整箱放 note"},{"id":"lanson-black-label","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"lanson-black-label","edit":"2026-12-10 lanson-black-label"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-09 价格更新 — 京东搜索卡价"},{"id":"louis-roederer-cristal","edit":"2026-12-10 louis-roederer-cristal"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡到手价"},{"id":"krug-vintage","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺，京东搜索卡新人价"},{"id":"bollinger-rd","edit":"2026-12-09 价格更新 — 补 CN 空缺 offer"},{"id":"dom-perignon-p2","edit":"2026-12-09 价格更新 — 补 HK 空缺"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-10 perrier-jouet-belle-epoque"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2007≠基线2004）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-09 价格更新 — 补充 offer（2017≠基线2004）"},{"id":"jacques-selosse-initial","edit":"2026-12-11 Initial VGC 备选"},{"id":"delta-perrier-jouet-blanc-de-blancs","edit":"2026-12-10 delta-perrier-jouet-blanc-de-blancs price.com.hk"},{"id":"krug-rose","edit":"2026-12-12 新增（Maison One 29ème HK$2,675 无货，仅占位）"},{"id":"veuve-clicquot-vintage","edit":"2026-12-12 新增（Maison One 2015 HK$560 有货）"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-12 新增（Maison One 2015 HK$605 有货）"},{"id":"veuve-clicquot-la-grande-dame-rose","edit":"2026-12-12 新增（Maison One 2012 HK$2,005 / 2006 HK$1,920）"},{"id":"taittinger-brut-reserve","edit":"2026-12-13 P0 复核旧价 325→325"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 P0 复核旧价 1550→1550"},{"id":"egly-ouriet-les-premices","edit":"2026-12-13 P0 复核旧价 530→530"},{"id":"roger-coulon-heri-hodie","edit":"2026-12-13 P0 复核旧价 450→450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 P0 复核旧价 280→318"},{"id":"veuve-clicquot-yellow-label","edit":"2026-12-13 P0 复核旧价 285→284"},{"id":"moet-imperial","edit":"2026-12-13 P0 复核旧价 268→295"},{"id":"charles-heidsieck-brut-reserve","edit":"2026-12-13 P0 复核旧价 314→348"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 P0 复核旧价 1440→1440"},{"id":"krug-rose","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"taittinger-comtes-de-champagne","edit":"2026-12-13 P1 补内地价（百度商品频道，淘宝第三方未核验）"},{"id":"bollinger-rd","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"savart-louverture","edit":"2026-12-13 复核：价格未变，渠道已售罄（OutOfStock）"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 换渠道 1190→1330（hkairportshop 验证码→Lyndhurst）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 补 2014/2017 offers（主价 2004 未复核）"},{"id":"charles-heidsieck-blanc-des-millenaires","edit":"2026-12-13 标注该年份市面无货"},{"id":"jacques-selosse-initial","edit":"2026-12-13 标注该年份市面无货"},{"id":"cedric-bouchard-roses-de-jeanne","edit":"2026-12-13 标注该年份市面无货"},{"id":"lanson-noble-cuvee","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"perrier-jouet-belle-epoque","edit":"2026-12-13 variants 补 3 个年份（suggest 抓取+人工核对）"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 variants 补 N°26 批次（从现有 offers 生成）"},{"id":"louis-roederer-collection-242","edit":"2026-12-13 variants 补 Collection 245/246（750ml 已核验；247 半瓶/244 Magnum 排除）"},{"id":"krug-vintage-2004","edit":"2026-12-13 新增（7站实测 HK$3,180，拆独立卡）"},{"id":"krug-vintage-2006","edit":"2026-12-13 新增（7站实测 HK$2,650，拆独立卡）"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2018）"},{"id":"dom-perignon-vintage-2015","edit":"2026-12-13 新增（从 dom-perignon-vintage 拆出 2015）"},{"id":"salon-le-mesnil-2015","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 2015）"},{"id":"salon-le-mesnil-1959","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1959）"},{"id":"salon-le-mesnil-1971","edit":"2026-12-13 新增（从 salon-le-mesnil 拆出 1971）"},{"id":"krug-clos-du-mesnil-2009","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2009）"},{"id":"krug-clos-du-mesnil-2003","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2003）"},{"id":"krug-clos-du-mesnil-2002","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 2002）"},{"id":"krug-clos-du-mesnil-1996","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1996）"},{"id":"krug-clos-du-mesnil-1989","edit":"2026-12-13 新增（从 krug-clos-du-mesnil 拆出 1989）"},{"id":"louis-roederer-cristal-2005","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2005）"},{"id":"louis-roederer-cristal-2006","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2006）"},{"id":"louis-roederer-cristal-2009","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2009）"},{"id":"louis-roederer-cristal-2012","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2012）"},{"id":"louis-roederer-cristal-2013","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2013）"},{"id":"louis-roederer-cristal-2014","edit":"2026-12-13 新增（从 louis-roederer-cristal 拆出 2014）"},{"id":"dom-perignon-p2-1999","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 1999）"},{"id":"dom-perignon-p2-2000","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2000）"},{"id":"dom-perignon-p2-2003","edit":"2026-12-13 新增（从 dom-perignon-p2 拆出 2003）"},{"id":"krug-grande-cuvee","edit":"2026-12-13 补 162/165/172 版本；164 改 6200（原 1100 已售罄）；174 换 lyndhurst 1450"},{"id":"perrier-jouet-grand-brut","edit":"2026-12-13 新增 Open Bottle 渠道 HK$295"},{"id":"moet-imperial","edit":"2026-12-13 新增 Open Bottle 渠道 HK$253"},{"id":"philipponnat-clos-des-goisses","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"dom-perignon-vintage-2018","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"louis-roederer-cristal-2014","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"louis-roederer-cristal-2013","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"bollinger-la-grande-annee","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-vintage","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-vintage-rose","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"veuve-clicquot-la-grande-dame","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"},{"id":"laurent-perrier-grand-siecle","edit":"2026-12-13 note 统一为「内地需代购或香港购买」"}
-,{"id":"philipponnat-royale-reserve-rose","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-les-cintres-2012","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-vindemia","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-les-hauts-partas","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-hommage-william-deutz-2015","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-amour-de-deutz-2013","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-reserve-perpetuelle","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"philipponnat-mareuil-sur-ay-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-pn-ayc21","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-lga-rose-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"louis-roederer-bdb-2016","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-ice-imperial","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-grand-vintage-2012","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"egly-ouriet-les-vignes-de-bisseuil","edit":"2026-12-14 新增（thevintageclub 整箱 6×75cl HK$3,900 折单瓶 HK$650，售罄；京东全站无）"},{"id":"egly-ouriet-les-vignes-de-vrigny","edit":"2026-12-14 新增（ginsbergchan 单瓶 HK$690 售罄 / thevintageclub 整箱 HK$3,600 折 600；京东全站无）"},{"id":"lanson-black-label","edit":"2026-12-14 note 精简 230→89 字（历次编辑历史归 EDIT_LOG，note 只留当前状态）"},{"id":"jacques-selosse-initial","edit":"2026-12-14 note 精简 176→56 字（9 站名合并）"},{"id":"*batch-note-slim","edit":"2026-12-14 批量精简 10 条超长 note（dp-vintage/lp-cuvee/lanson/lr-cristal/ch-blanc/delta×4），全部 ≤90 字"},{"id":"*dosage-level","edit":"2026-12-14 新增 dosageLevel 字段 86/86 覆盖（自动推导 29 + 酒庄默认 56 + 特例 1：酩悦Ice=Demi-Sec）"},{"id":"egly-ouriet-brut-grand-cru","edit":"2026-12-18 新增（ginsbergchan HK$850 现货 / kingswine 950 现货；thevintageclub 750 售罄）"},{"id":"egly-ouriet-brut-millesime-2016","edit":"2026-12-18 新增（ginsbergchan HK$3,050 现货，全渠道唯一 2016）"},{"id":"egly-ouriet-brut-millesime-2014","edit":"2026-12-18 新增（ginsbergchan HK$4,100 / thevintageclub 4,880，均现货）"},{"id":"egly-ouriet-vp","edit":"2026-12-18 新增（750ml 全渠道售罄，仅 1.5L Magnum HK$2,700 有货，大瓶不作主价）"},{"id":"egly-ouriet-brut-rose","edit":"2026-12-18 新增（香港 15 站 + price.com.hk 均无在售，占位卡，有货即补）"},{"id":"egly-ouriet-les-bussets","edit":"2026-12-18 新增（2026 年首发第一款白中白，香港未进，占位卡）"},{"id":"jacques-selosse-vo","edit":"2026-12-18 新增（V.O.；ginsbergchan 7 条挂单 1,900–4,500 全售罄，待补采）"},{"id":"jacques-selosse-substance","edit":"2026-12-18 新增（Substance 索雷拉；10 条挂单 2,250–6,100 全售罄，待补采）"},{"id":"jacques-selosse-rose","edit":"2026-12-18 新增（Burgundy Cave HK$6,380 现货，Disg. 2014）"},{"id":"jacques-selosse-sous-le-mont","edit":"2026-12-18 新增（Sous le Mont 单一园；4 条挂单全售罄，待补采）"},{"id":"jacques-selosse-les-chantereines","edit":"2026-12-18 新增（Lieux-Dits：Avize GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-les-carelles","edit":"2026-12-18 新增（Lieux-Dits：Le Mesnil GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-chemin-de-chalons","edit":"2026-12-18 新增（Lieux-Dits：Oger GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-la-cote-faron","edit":"2026-12-18 新增（Lieux-Dits：Ay GC BdN，香港无挂单，待补采）"},{"id":"jacques-selosse-le-bout-du-clos","edit":"2026-12-18 新增（Lieux-Dits：Ambonnay GC BdN，香港无挂单，待补采）"},{"id":"larmandier-bernier-longitude","edit":"2026-12-18 新增（Altaya HK$538 现货，5 家 538–590 均在售）"},{"id":"larmandier-bernier-terre-de-vertus","edit":"2026-12-18 新增（Lyndhurst 2017 HK$830；另 2009 / 2015 Magnum）"},{"id":"larmandier-bernier-les-chemins-davize","edit":"2026-12-18 新增（Altaya 2016 HK$1,290；另 3 家 1,380）"},{"id":"larmandier-bernier-vieille-vigne-du-levant","edit":"2026-12-18 新增（Lyndhurst 2014 HK$1,210；TVC 2015 1,300）"},{"id":"larmandier-bernier-rose-de-saignee","edit":"2026-12-18 新增（TVC HK$790 / Lyndhurst 830）"},{"id":"larmandier-bernier-special-club","edit":"2026-12-18 新增（香港无挂单，待补采）"},{"id":"larmandier-bernier-latitude","edit":"2026-12-18 主价 595→470（Lyndhurst 实测）；1.5L 3,391.5→1,190（原为 3 支箱装价）"}];
+,{"id":"philipponnat-royale-reserve-rose","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-les-cintres-2012","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-vindemia","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"roger-coulon-les-hauts-partas","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-hommage-william-deutz-2015","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"deutz-amour-de-deutz-2013","edit":"2026-12-13 新增（新站采集，见 6 站扩采集）"},{"id":"philipponnat-reserve-perpetuelle","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"philipponnat-mareuil-sur-ay-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-pn-ayc21","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"bollinger-lga-rose-2014","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"louis-roederer-bdb-2016","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-ice-imperial","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"moet-grand-vintage-2012","edit":"2026-12-13 新增（新站采集，已有酒庄新款）"},{"id":"egly-ouriet-les-vignes-de-bisseuil","edit":"2026-12-14 新增（thevintageclub 整箱 6×75cl HK$3,900 折单瓶 HK$650，售罄；京东全站无）"},{"id":"egly-ouriet-les-vignes-de-vrigny","edit":"2026-12-14 新增（ginsbergchan 单瓶 HK$690 售罄 / thevintageclub 整箱 HK$3,600 折 600；京东全站无）"},{"id":"lanson-black-label","edit":"2026-12-14 note 精简 230→89 字（历次编辑历史归 EDIT_LOG，note 只留当前状态）"},{"id":"jacques-selosse-initial","edit":"2026-12-14 note 精简 176→56 字（9 站名合并）"},{"id":"*batch-note-slim","edit":"2026-12-14 批量精简 10 条超长 note（dp-vintage/lp-cuvee/lanson/lr-cristal/ch-blanc/delta×4），全部 ≤90 字"},{"id":"*dosage-level","edit":"2026-12-14 新增 dosageLevel 字段 86/86 覆盖（自动推导 29 + 酒庄默认 56 + 特例 1：酩悦Ice=Demi-Sec）"},{"id":"egly-ouriet-brut-grand-cru","edit":"2026-12-18 新增（ginsbergchan HK$850 现货 / kingswine 950 现货；thevintageclub 750 售罄）"},{"id":"egly-ouriet-brut-millesime-2016","edit":"2026-12-18 新增（ginsbergchan HK$3,050 现货，全渠道唯一 2016）"},{"id":"egly-ouriet-brut-millesime-2014","edit":"2026-12-18 新增（ginsbergchan HK$4,100 / thevintageclub 4,880，均现货）"},{"id":"egly-ouriet-vp","edit":"2026-12-18 新增（750ml 全渠道售罄，仅 1.5L Magnum HK$2,700 有货，大瓶不作主价）"},{"id":"egly-ouriet-brut-rose","edit":"2026-12-18 新增（香港 15 站 + price.com.hk 均无在售，占位卡，有货即补）"},{"id":"egly-ouriet-les-bussets","edit":"2026-12-18 新增（2026 年首发第一款白中白，香港未进，占位卡）"},{"id":"jacques-selosse-vo","edit":"2026-12-18 新增（V.O.；ginsbergchan 7 条挂单 1,900–4,500 全售罄，待补采）"},{"id":"jacques-selosse-substance","edit":"2026-12-18 新增（Substance 索雷拉；10 条挂单 2,250–6,100 全售罄，待补采）"},{"id":"jacques-selosse-rose","edit":"2026-12-18 新增（Burgundy Cave HK$6,380 现货，Disg. 2014）"},{"id":"jacques-selosse-sous-le-mont","edit":"2026-12-18 新增（Sous le Mont 单一园；4 条挂单全售罄，待补采）"},{"id":"jacques-selosse-les-chantereines","edit":"2026-12-18 新增（Lieux-Dits：Avize GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-les-carelles","edit":"2026-12-18 新增（Lieux-Dits：Le Mesnil GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-chemin-de-chalons","edit":"2026-12-18 新增（Lieux-Dits：Oger GC BdB，香港无挂单，待补采）"},{"id":"jacques-selosse-la-cote-faron","edit":"2026-12-18 新增（Lieux-Dits：Ay GC BdN，香港无挂单，待补采）"},{"id":"jacques-selosse-le-bout-du-clos","edit":"2026-12-18 新增（Lieux-Dits：Ambonnay GC BdN，香港无挂单，待补采）"},{"id":"larmandier-bernier-longitude","edit":"2026-12-18 新增（Altaya HK$538 现货，5 家 538–590 均在售）"},{"id":"larmandier-bernier-terre-de-vertus","edit":"2026-12-18 新增（Lyndhurst 2017 HK$830；另 2009 / 2015 Magnum）"},{"id":"larmandier-bernier-les-chemins-davize","edit":"2026-12-18 新增（Altaya 2016 HK$1,290；另 3 家 1,380）"},{"id":"larmandier-bernier-vieille-vigne-du-levant","edit":"2026-12-18 新增（Lyndhurst 2014 HK$1,210；TVC 2015 1,300）"},{"id":"larmandier-bernier-rose-de-saignee","edit":"2026-12-18 新增（TVC HK$790 / Lyndhurst 830）"},{"id":"larmandier-bernier-special-club","edit":"2026-12-18 新增（香港无挂单，待补采）"},{"id":"larmandier-bernier-latitude","edit":"2026-12-18 主价 595→470（Lyndhurst 实测）；1.5L 3,391.5→1,190（原为 3 支箱装价）"},{"id":"louis-roederer-cristal-2016","edit":"2026-12-23 新增（bidvino 裸瓶 HK$2,250）"},{"id":"louis-roederer-bdb-2019","edit":"2026-12-23 新增（bidvino HK$890）"},{"id":"louis-roederer-vintage-2018","edit":"2026-12-23 新增（bidvino HK$798）"},{"id":"louis-roederer-rose-2017","edit":"2026-12-23 新增（bidvino HK$740）"},{"id":"louis-roederer-carte-blanche-245","edit":"2026-12-23 新增（bidvino HK$549，Demi-Sec）"},{"id":"louis-roederer-collection-246","edit":"2026-12-23 新增（bidvino 裸瓶 HK$529；原为 collection-242 的 variant）"}];

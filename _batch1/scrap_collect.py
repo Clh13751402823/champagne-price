@@ -102,7 +102,11 @@ C_SHOPIFY = ["lyndhurstwine.com", "burgundycave.com", "winecenturyhk.com",
 
 # 已知站点级不可采（每日默认跳过，省掉 5+ 分钟无效重试；--force-c 可强制）
 C_SKIP = {
-    "price.com.hk": "Cloudflare Turnstile managed 挑战，solve_cloudflare 3 次均失败（需本机 Chrome 或人工复核）",
+    # 2026-12-23 更新：scrap_collect 的 C_DOMAINS 路径仍无法直采（Turnstile managed 挑战），
+    # 但 price.com.hk 已由专门工具链处理，无需再走本路径：
+    #   主价卡补采 → fetch_pricecomhk.py（patchright + 本机 Chrome，headless=False）
+    #   商家报价扩展 → pc_spread.py → pc_spread_result.json → pc_apply.py
+    "price.com.hk": "站点级不可采（C_DOMAINS 路径）；主价卡与商家报价分别由 fetch_pricecomhk.py / pc_spread.py 用本机 Chrome+patchright 处理",
     "watsonswine.com": "HTTP 410 页面已删除",
     "vynluna.com": "HTTP 404 url 失效，需在 data.js 更新",
     "y18.hk": "HTTP 404 url 失效",

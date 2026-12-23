@@ -12,6 +12,7 @@
 - 不加每日采集（daily.py），只在需要时手动跑
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -31,20 +32,55 @@ CHROME = "E:/Chrome/chrome.exe"
 def load_targets():
     """只取 hk.url 里带 product.php?p= 的（去重）。
     2026-12-17 修：原来用 5000 字符窗口找 URL，会跨卡匹配到别的卡的 offer，
-    实测 3 个卡都提取成同一个 p=656013。改为精确定位 hk:{ 对象里的 url。"""
+    实测 3 个卡都提取成同一个 p=656013。改为精确定位 hk:{ 对象里的 url。
+    2026-12-23 修：定位方式改用花括号配平（find_hk_object），不再靠字符窗口。"""
     s = open(DATA, encoding="utf8").read()
     out, seen = [], set()
     for m in re.finditer(r'id:"([^"]+)"', s):
         cid = m.group(1)
-        h = s.find("hk:{", m.end())
-        if h < 0 or h - m.end() > 6000:
+        blk = find_hk_object(s, cid)
+        if not blk:
             continue
-        seg = s[h:h + 700]
+        seg = s[blk[0]:blk[1]]
         u = re.search(r'url:"(https://www\.price\.com\.hk/product\.php\?p=\d+)"', seg)
         if u and u.group(1) not in seen:
             seen.add(u.group(1))
             out.append((cid, u.group(1)))
     return out
+
+
+def find_hk_object(text, cid):
+    """返回该卡 hk:{...} 对象的 (内部内容起, 内部内容止) 下标。
+    2026-12-23 修：原来用 700/800 字符窗口盲切，会把 hk_offers 里的 date 也算进窗口。
+    改成花括号配平，只操作 hk 对象内部，替换更安全。"""
+    i = text.find('id:"%s"' % cid)
+    if i < 0:
+        return None
+    h = text.find("hk:{", i)
+    if h < 0 or h - i > 6000:
+        return None
+    k = h + 4            # 跳过 "hk:{" 本身，从 { 之后开始扫描
+    depth, q, es = 1, False, False
+    while k < len(text):
+        ch = text[k]
+        if q:
+            if es:
+                es = False
+            elif ch == "\\":
+                es = True
+            elif ch == '"':
+                q = False
+        else:
+            if ch == '"':
+                q = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return (h + 3, k)
+        k += 1
+    return None
 
 
 def grab(page, url):
@@ -96,7 +132,7 @@ def main():
                 print(f"  [{i}/{len(targets)}] {cid:<32} {st:<8} {rng:<14} {time.time()-t:.0f}s")
                 if low:
                     res.append({"id": cid, "url": url, "low": low, "high": high,
-                                "n": 0, "date": "2026-12-17"})
+                                "n": 0, "date": datetime.date.today().isoformat()})
             except Exception as e:
                 print(f"  [{i}/{len(targets)}] {cid:<32} FAIL {str(e)[:60]}")
             time.sleep(1.5)
@@ -107,22 +143,33 @@ def main():
 
     if a.write and res:
         s = open(DATA, encoding="utf8").read()
-        n = 0
+        today = datetime.date.today().isoformat()
+        written, skipped_higher, no_match = 0, 0, 0
         for r in res:
-            # 找到该卡 hk 对象，把主价替换成聚合最低价（仅当更低且原价是 price.com.hk 来源）
-            i = s.find(f'id:"{r["id"]}"')
-            if i < 0:
+            # 找到该卡 hk 对象，仅当平台聚合最低价更低时更新主价，并同步 date
+            blk = find_hk_object(s, r["id"])
+            if not blk:
                 continue
-            h = s.find("hk:{", i)
-            if h < 0 or h - i > 6000:
-                continue
-            seg = s[h:h + 800]
+            seg = s[blk[0]:blk[1]]
             if "price.com.hk" not in seg:
+                no_match += 1
                 continue
-            s = s[:h] + re.sub(r"\bp:[\d.]+", f'p:{r["low"]}', seg, count=1) + s[h + 800:]
-            n += 1
-        open(DATA, "w", encoding="utf8").write(s)
-        print(f"写回 {n} 处")
+            mp = re.search(r"\bp:([\d.]+)", seg)
+            cur = float(mp.group(1)) if mp else None
+            if cur is not None and r["low"] >= cur:
+                skipped_higher += 1
+                continue
+            # 更新主价 + 日期（只改 hk 对象内部，避免动到 hk_offers 的 date）
+            seg = re.sub(r"\bp:[\d.]+", f'p:{r["low"]}', seg, count=1)
+            if re.search(r"\bdate:\"", seg):
+                seg = re.sub(r'\bdate:"[^"]*"', f'date:"{today}"', seg, count=1)
+            else:
+                seg = seg.rstrip().rstrip(",") + f', date:"{today}"'
+            s = s[:blk[0]] + seg + s[blk[1]:]
+            written += 1
+        if written:
+            open(DATA, "w", encoding="utf8").write(s)
+        print(f"写回 {written} 处主价（跳过更高 {skipped_higher}，非 price.com.hk 来源 {no_match}）")
 
 
 if __name__ == "__main__":

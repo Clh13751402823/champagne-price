@@ -111,6 +111,13 @@ const ENRICH = {
   "larmandier-bernier-vieille-vigne-du-levant": { line: "Vieille Vigne du Levant", lineTier: "旗舰", dosageRange: "0–6", region: "Côte des Blancs", cru: "Grand Cru" },
   "larmandier-bernier-rose-de-saignee": { line: "Rose de Saignee", lineTier: "一级园", dosageRange: "0–6", village: "Vertus", region: "Côte des Blancs", cru: "Premier Cru" },
   "larmandier-bernier-special-club": { line: "Special Club", lineTier: "年份", dosageRange: "0–6", region: "Côte des Blancs" },
+  /* 2026-12-23：bidvino 补采 6 款 */
+  "louis-roederer-cristal-2016": { dosageRange: "6–12", region: "多产区混酿" },
+  "louis-roederer-bdb-2019": { dosageRange: "0–6", region: "多产区混酿" },
+  "louis-roederer-vintage-2018": { dosageRange: "6–12", region: "多产区混酿" },
+  "louis-roederer-rose-2017": { dosageRange: "6–12", region: "多产区混酿" },
+  "louis-roederer-carte-blanche-245": { dosageRange: "32–50", region: "多产区混酿", baseVintage: 2020, baseNote: "Collection 245，基年 2020（242=2017 序列）" },
+  "louis-roederer-collection-246": { dosageRange: "6–12", region: "多产区混酿", baseVintage: 2021, baseNote: "Collection 246，基年 2021（242=2017 序列）" },
 };
 
 /* 2026-12-18：C 组梯队 —— 酒庄级（按 house_en 存，不按卡存）

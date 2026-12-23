@@ -3,6 +3,42 @@
  "version": 1,
  "confirmed_at": "2026-12-16",
  "mapping": {
+  "louis-roederer-cristal-2016": {
+   "by": "title",
+   "key": "Louis Roederer Cristal Brut Vintage 2016 (Naked, no box)",
+   "site": "bidvino.com",
+   "reason": "2026-12-23 新增卡：bidvino 现货 750ml 裸瓶 HK$2,250（标题/SKU=2016，URL slug 2017）"
+  },
+  "louis-roederer-bdb-2019": {
+   "by": "title",
+   "key": "Louis Roederer Brut Blanc de Blancs 2019",
+   "site": "bidvino.com",
+   "reason": "2026-12-23 新增卡：bidvino 现货 750ml HK$890"
+  },
+  "louis-roederer-vintage-2018": {
+   "by": "title",
+   "key": "Louis Roederer Brut Vintage 2018 (naked bottle)",
+   "site": "bidvino.com",
+   "reason": "2026-12-23 新增卡：bidvino 现货 750ml 裸瓶 HK$798"
+  },
+  "louis-roederer-rose-2017": {
+   "by": "title",
+   "key": "Louis Roederer Champagne Brut Rose 2017 (Naked bottle)",
+   "site": "bidvino.com",
+   "reason": "2026-12-23 新增卡：bidvino 现货 750ml 裸瓶 HK$740"
+  },
+  "louis-roederer-carte-blanche-245": {
+   "by": "title",
+   "key": "Louis Roederer Carte Blanche Collection 245",
+   "site": "bidvino.com",
+   "reason": "2026-12-23 新增卡：bidvino 现货 750ml Demi-Sec HK$549，基年 2020"
+  },
+  "louis-roederer-collection-246": {
+   "by": "title",
+   "key": "Louis Roederer Collection 246 (Naked- no box)",
+   "site": "bidvino.com",
+   "reason": "2026-12-23 新增卡：bidvino 现货 750ml 裸瓶 HK$529，基年 2021"
+  },
   "dom-perignon-vintage-2018": {
    "by": "title",
    "key": "Dom Perignon 2018",
