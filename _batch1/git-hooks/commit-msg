@@ -19,7 +19,7 @@ LINE=$(grep -E '^验证[:：]' "$MSG_FILE" | head -1)
 if [ -z "$LINE" ]; then
   echo ""
   echo "✗ commit-msg 拦截：提交信息缺少「验证:」行。"
-  echo "  例：验证: node check_all.js 11/11 全过"
+  echo "  例：验证: node check_all.js 12/12 全过"
   echo "     验证: 无（仅文档）"
   echo "  依据：AGENTS.md 铁律2 / CODE_REVIEW_STANDARD.md R2"
   exit 1
