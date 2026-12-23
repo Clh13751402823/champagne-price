@@ -1,0 +1,379 @@
+{
+  "_note": "Agent 面向文本的规则注册表。每条规则声明：来自哪份文档、能否被机器判定、由哪个执行器强制。enforcement=code/hook 的规则，正文可以压缩成一行指针；enforcement=prose 的规则是判断力/背景，必须保留全文。改文档规则前先改这里，check_agents.py 会校验本表与执行器一致。",
+  "version": 1,
+  "updated_at": "2026-12-23",
+  "enforcers": {
+    "validate": {
+      "cmd": "node _validate.js",
+      "file": "_validate.js"
+    },
+    "check_sop": {
+      "cmd": "python _batch1/check_sop.py",
+      "file": "_batch1/check_sop.py"
+    },
+    "check_all": {
+      "cmd": "node check_all.js",
+      "file": "check_all.js"
+    },
+    "check_agents": {
+      "cmd": "python _batch1/check_agents.py",
+      "file": "_batch1/check_agents.py"
+    },
+    "audit_src": {
+      "cmd": "node _batch1/audit_price_source.js",
+      "file": "_batch1/audit_price_source.js"
+    },
+    "test_enrich": {
+      "cmd": "node _batch1/test_enrich.js",
+      "file": "_batch1/test_enrich.js"
+    },
+    "test_ratings": {
+      "cmd": "node _batch1/test_ratings.js",
+      "file": "_batch1/test_ratings.js"
+    },
+    "pre_commit": {
+      "cmd": "_batch1/git-hooks/pre-commit",
+      "file": "_batch1/git-hooks/pre-commit"
+    },
+    "commit_msg": {
+      "cmd": "_batch1/git-hooks/commit-msg",
+      "file": "_batch1/git-hooks/commit-msg"
+    },
+    "test_tools": {
+      "cmd": "node _batch1/test_tools.js",
+      "file": "_batch1/test_tools.js"
+    },
+    "test_price_pick": {
+      "cmd": "python _batch1/test_price_pick.py",
+      "file": "_batch1/test_price_pick.py"
+    },
+    "check_js_audit": {
+      "cmd": "node check.js --audit",
+      "file": "check.js"
+    },
+    "diag_overflow": {
+      "cmd": "node _batch1/diag_overflow.js",
+      "file": "_batch1/diag_overflow.js"
+    }
+  },
+  "rules": [
+    {
+      "id": "AG-1",
+      "source": "AGENTS.md#铁律1",
+      "claim": "结构化源码禁止用字符串正则改缩进/逗号/括号，必须 AST / JSON 往返 / 独立映射文件",
+      "enforcement": "prose",
+      "why_prose": "无法从产物反推过程：改完的 data.js 看不出是用 re.sub 还是 JSON.stringify 写的。属判断力约束，只能靠翻车案例教育。",
+      "keep": "full"
+    },
+    {
+      "id": "AG-2",
+      "source": "AGENTS.md#铁律2",
+      "claim": "声称通过前，本轮必须跑过对应命令并看到期望输出",
+      "enforcement": "hook",
+      "enforcer": "commit_msg",
+      "check": "commit-msg 钩子要求提交信息含 `验证:` 行且列出本轮命令名，否则拒绝提交",
+      "keep": "pointer"
+    },
+    {
+      "id": "AG-3",
+      "source": "AGENTS.md#附则",
+      "claim": "dosage:null=未知 / dosage:0=零补糖，不要混用",
+      "enforcement": "dead",
+      "why_prose": "实测 data.js 113 张卡 0 张有 `dosage` 字段（早已迁移为 dosageLevel + enrich.dosageRange）。规则描述的对象不存在。",
+      "keep": "delete"
+    },
+    {
+      "id": "AG-4",
+      "source": "AGENTS.md#附则",
+      "claim": "整箱折算价必须标 spec:\"整箱折算\"，不得混入单瓶价",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L6",
+      "keep": "pointer"
+    },
+    {
+      "id": "AG-5",
+      "source": "AGENTS.md#附则",
+      "claim": "新增卡必须进 EDIT_LOG，否则 _validate 报错",
+      "enforcement": "code",
+      "enforcer": "validate",
+      "check": "新增 id 未进 EDIT_LOG",
+      "keep": "delete"
+    },
+    {
+      "id": "AG-6",
+      "source": "AGENTS.md#附则",
+      "claim": "页面文案禁止出现未含口径的\"内地便宜 XX%\"结论",
+      "enforcement": "prose",
+      "why_prose": "措辞判断，无稳定词表；已有的 diffHTML 闸门只能保证数字口径，保证不了文案。",
+      "keep": "short"
+    },
+    {
+      "id": "AG-7",
+      "source": "AGENTS.md#附则",
+      "claim": "评分/除渣日期无可抓源，不要重试",
+      "enforcement": "prose",
+      "why_prose": "节省时间的经验，机器无法判定\"这次是否有源\"。",
+      "keep": "full"
+    },
+    {
+      "id": "AG-8",
+      "source": "AGENTS.md#提交前checklist",
+      "claim": "提交前 8 项 checklist（跑校验/图片数/打包/commit）",
+      "enforcement": "code",
+      "enforcer": "check_all",
+      "check": "check_all.js 11 步已覆盖前 6 项；打包与部署不在代码内",
+      "keep": "pointer"
+    },
+    {
+      "id": "AG-9",
+      "source": "AGENTS.md#部署",
+      "claim": "Netlify 拖 zip 部署 4 步",
+      "enforcement": "prose",
+      "why_prose": "外部平台手工操作，无法脚本化。",
+      "keep": "full"
+    },
+    {
+      "id": "CR-R1",
+      "source": "CODE_REVIEW_STANDARD.md#R1",
+      "claim": "结构化源码用正则改 → 阻断",
+      "enforcement": "prose",
+      "why_prose": "同 AG-1，产物无法反推过程。",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-R2",
+      "source": "CODE_REVIEW_STANDARD.md#R2",
+      "claim": "声称全绿但没跑对应命令 → 阻断",
+      "enforcement": "hook",
+      "enforcer": "commit_msg",
+      "check": "同 AG-2",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-R3",
+      "source": "CODE_REVIEW_STANDARD.md#R3",
+      "claim": "数据口径错（同源/同规格/可下单/真零售）→ 阻断",
+      "enforcement": "code",
+      "enforcer": "audit_src",
+      "check": "E1/E3 退出码 1；E2 警告",
+      "keep": "short"
+    },
+    {
+      "id": "CR-R4",
+      "source": "CODE_REVIEW_STANDARD.md#R4",
+      "claim": "历史序列混源（跨站价/估算值入 price_history）→ 阻断",
+      "enforcement": "code",
+      "enforcer": "test_tools",
+      "check": "rules.json historyKey 单一事实源 + test_tools.js 口径一致断言",
+      "keep": "short"
+    },
+    {
+      "id": "CR-R5",
+      "source": "CODE_REVIEW_STANDARD.md#R5",
+      "claim": "无货价当主价 → 阻断",
+      "enforcement": "code",
+      "enforcer": "audit_src",
+      "check": "E3 退出码 1",
+      "keep": "delete"
+    },
+    {
+      "id": "CR-R6",
+      "source": "CODE_REVIEW_STANDARD.md#R6",
+      "claim": "innerHTML 未过 esc()/safeUrl() → XSS",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L2",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-R7",
+      "source": "CODE_REVIEW_STANDARD.md#R7",
+      "claim": "外链缺 rel=\"noopener noreferrer\" → tabnabbing",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L1",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-R8",
+      "source": "CODE_REVIEW_STANDARD.md#R8",
+      "claim": "验证命令有失败 → 阻断",
+      "enforcement": "code",
+      "enforcer": "check_all",
+      "check": "check_all.js 退出码",
+      "keep": "delete"
+    },
+    {
+      "id": "CR-R9",
+      "source": "CODE_REVIEW_STANDARD.md#R9",
+      "claim": "改动 _archive/ 或 *.bak → 阻断",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L8",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-Y1",
+      "source": "CODE_REVIEW_STANDARD.md#Y1",
+      "claim": "对比度余量 < 0.3",
+      "enforcement": "code",
+      "enforcer": "check_js_audit",
+      "check": "node check.js --audit",
+      "keep": "delete"
+    },
+    {
+      "id": "CR-Y2",
+      "source": "CODE_REVIEW_STANDARD.md#Y2",
+      "claim": "单文件 > 2500 行仍不拆",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L9",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-Y3",
+      "source": "CODE_REVIEW_STANDARD.md#Y3",
+      "claim": "诊断脚本一次性（不固化）",
+      "enforcement": "prose",
+      "why_prose": "需要判断脚本是否可复用，无客观判据。",
+      "keep": "short"
+    },
+    {
+      "id": "CR-Y4",
+      "source": "CODE_REVIEW_STANDARD.md#Y4",
+      "claim": "文案同义不同词（四种状态措辞已统一三档）",
+      "enforcement": "prose",
+      "why_prose": "同义词集合不稳定，硬编码词表会误报。",
+      "keep": "short"
+    },
+    {
+      "id": "CR-Y5",
+      "source": "CODE_REVIEW_STANDARD.md#Y5",
+      "claim": "硬编码色值新增（#c47052×5 / #c8783c×2）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L4",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-Y6",
+      "source": "CODE_REVIEW_STANDARD.md#Y6",
+      "claim": "圆角/gap 新增档位（圆角 4 档 6/10/14/999）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L3",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-K1",
+      "source": "CODE_REVIEW_STANDARD.md#坑1",
+      "claim": "heredoc 吃反斜杠，脚本写文件再跑",
+      "enforcement": "prose",
+      "why_prose": "属于操作习惯，产物看不出来。",
+      "keep": "short"
+    },
+    {
+      "id": "CR-K2",
+      "source": "CODE_REVIEW_STANDARD.md#坑2",
+      "claim": "parseFloat 从\"首付款 ¥326\"提出 326",
+      "enforcement": "code",
+      "enforcer": "test_price_pick",
+      "check": "test_price_pick.py 已固化该反例",
+      "keep": "delete"
+    },
+    {
+      "id": "CR-K3",
+      "source": "CODE_REVIEW_STANDARD.md#坑3",
+      "claim": "CLS 测量不稳定，必须连测 3 次取多数",
+      "enforcement": "prose",
+      "why_prose": "perf_audit.js 未强制 3 次；改造成本高，暂留文本。",
+      "keep": "full"
+    },
+    {
+      "id": "CR-K4",
+      "source": "CODE_REVIEW_STANDARD.md#坑4",
+      "claim": "只查一个断点会漏",
+      "enforcement": "code",
+      "enforcer": "diag_overflow",
+      "check": "diag_overflow.js 四档 390/720/1080/1280",
+      "keep": "delete"
+    },
+    {
+      "id": "CR-K5",
+      "source": "CODE_REVIEW_STANDARD.md#坑5",
+      "claim": "数据层空 → 渲染层不显示（sourceType 填充率）",
+      "enforcement": "prose",
+      "why_prose": "需人工先查填充率；可加断言但阈值需业务判断。",
+      "keep": "short"
+    },
+    {
+      "id": "CR-K6",
+      "source": "CODE_REVIEW_STANDARD.md#坑6",
+      "claim": "报告数字过时，动手前先复现",
+      "enforcement": "prose",
+      "why_prose": "元规则（关于文档本身），只能靠 check_sop 部分兜底。",
+      "keep": "short"
+    },
+    {
+      "id": "CR-K7",
+      "source": "CODE_REVIEW_STANDARD.md#坑7",
+      "claim": "占位文件污染基线",
+      "enforcement": "prose",
+      "why_prose": "造文件是人的动作，代码无法阻止。",
+      "keep": "short"
+    },
+    {
+      "id": "CR-K8",
+      "source": "CODE_REVIEW_STANDARD.md#坑8",
+      "claim": "min-height 治不了 top 位移（CLS）",
+      "enforcement": "prose",
+      "why_prose": "浏览器行为知识，无断言形态。",
+      "keep": "short"
+    },
+    {
+      "id": "CR-K9",
+      "source": "CODE_REVIEW_STANDARD.md#坑9",
+      "claim": "中文任意字符可断行，需 word-break:keep-all + <wbr>",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L10",
+      "keep": "pointer"
+    },
+    {
+      "id": "CR-K10",
+      "source": "CODE_REVIEW_STANDARD.md#坑10",
+      "claim": "dateOrdinal 基准是 0001-01-01，锚点 739962=2026-12-12",
+      "enforcement": "code",
+      "enforcer": "test_tools",
+      "check": "rules.json dateOrdinal + test_tools.js 双向验证",
+      "keep": "delete"
+    },
+    {
+      "id": "DATA-1",
+      "source": "docs/数据建模.md#11.1",
+      "claim": "同一款多版本按 版本数/价差 选 主价卡 / 拆卡 / 条带",
+      "enforcement": "prose",
+      "why_prose": "决策树含主观阈值（>30% 价差、3-8 版），但阈值已在 versionStrip 代码里；文档负责解释为什么。",
+      "keep": "full"
+    },
+    {
+      "id": "DATA-2",
+      "source": "docs/数据建模.md#11.6",
+      "claim": "五个数据陷阱（整箱污染/下架在 note/p 语义/收藏级阈值/findall 捕获组）",
+      "enforcement": "code",
+      "enforcer": "test_price_pick",
+      "check": "陷阱 1/3/5 已进单测；2/4 在 shopSpread 内联",
+      "keep": "short"
+    },
+    {
+      "id": "SOP-1",
+      "source": "SOP_采集.md#五",
+      "claim": "映射条数/卡数/分组/站数等数字必须与真值一致",
+      "enforcement": "code",
+      "enforcer": "check_sop",
+      "check": "17 项数字对账",
+      "keep": "delete"
+    }
+  ]
+}

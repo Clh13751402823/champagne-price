@@ -26,6 +26,9 @@ SOP_FILES = (
     "docs/数据建模.md",
     "docs/部署与移动端.md",
     "CHANGELOG.md",
+    # 2026-12-23：agent 面向的两份核心规则也纳入数字对账（此前完全不设防）
+    "AGENTS.md",
+    "CODE_REVIEW_STANDARD.md",
 )
 # 文档按内部约定不入公开仓库：全部缺失（外部 clone）时只跑数据真值；
 # 部分缺失（本地误删）视为漂移并报错，避免静默漏检。

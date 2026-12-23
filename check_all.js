@@ -17,6 +17,7 @@ const QUICK = process.argv.includes("--quick");
 const STOP = process.argv.includes("--stop");
 
 const STEPS = [
+  ["Agent 规则 lint", [PY, "_batch1/check_agents.py"], false],
   ["SOP 一致性", [PY, "_batch1/check_sop.py"], false],
   ["数据规则", ["node", "_validate.js"], false],
   ["主价来源", ["node", "_batch1/audit_price_source.js"], false],

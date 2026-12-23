@@ -1,0 +1,259 @@
+# -*- coding: utf-8 -*-
+"""check_agents.py —— 把 AGENTS.md / CODE_REVIEW_STANDARD.md 里"靠人 grep"的规则变成断言
+
+背景：这两份文档是 agent 面向的核心规则，但 check_sop.py 只管 5 份 SOP 的数字，
+代码级规则（XSS / rel / 圆角档位 / 硬编码色 / 整箱口径 / 归档区）全靠人记。
+本脚本把它们变成可执行断言，逐条对应 agent_rules.json 的 check 字段。
+
+用法：
+  python _batch1/check_agents.py            # 全量
+  python _batch1/check_agents.py --json     # 机器可读
+  python _batch1/check_agents.py --root DIR # 对副本跑（变异测试用）
+
+退出码：0 全过；1 有违规。
+"""
+import argparse
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.dirname(HERE)
+
+# L4 基线：硬编码色值白名单（2026-12-23 快照：24 种，均为历史遗留）
+# 规则：出现次数不得增加；新增色值必须走 CSS 变量（--* 定义块内的色值自动豁免）
+COLOR_BASELINE = {
+    "#c47052": 5, "#7fd1c4": 3, "#8a93a0": 3, "#8f9fbf": 3,
+    "#6f7889": 2, "#c9a227": 2, "#c8783c": 2, "#c9907f": 2,
+    "#828c9e": 1, "#5fb37a": 1, "#6f8fbf": 1, "#bf7f6f": 1,
+    "#9aa8bd": 1, "#cfd6e0": 1, "#5a6270": 1, "#1a1f28": 1,
+    "#9aa5b4": 1, "#f2f5f9": 1, "#f06a58": 1, "#c0392b": 1,
+    "#28b463": 1, "#1e8449": 1, "#e6a49b": 1, "#d08a70": 1,
+}
+RADIUS_EXPECT = {"--r-sm": "6px", "--r-md": "10px", "--r-lg": "14px", "--r-pill": "999px"}
+HTML_MAX_LINES = 2500
+ESCAPERS = ("esc", "money", "safeUrl", "num")
+NUMERIC_PROPS = {"length"}
+
+
+def read(p):
+    return io.open(p, encoding="utf8", errors="ignore").read()
+
+
+def node_facts(root):
+    js = (
+        'const fs=require("fs"),vm=require("vm");const c={};vm.createContext(c);'
+        'vm.runInContext(fs.readFileSync("data.js","utf8")+";globalThis.D=D;",c);'
+        'const D=c.D;const g={};D.forEach(x=>g[x.group]=(g[x.group]||0)+1);'
+        'const out={n:D.length,dist:["A","B1","B2","C"].map(k=>k+"-"+(g[k]||0)).join("/"),'
+        'noDosageLevel:D.filter(x=>!x.dosageLevel).map(x=>x.id),'
+        'hasDosageField:D.filter(x=>x.dosage!==undefined).map(x=>x.id),'
+        'packOffers:[]};'
+        'D.forEach(x=>{(x.hk_offers||[]).concat(x.cn_offers||[]).forEach(o=>{'
+        'const sp=(o.spec||"")+" "+(o.note||"");'
+        'if(/整箱|6\\s*[×x]\\s*75/.test(o.spec||"")){'
+        'const live=!/下架|售罄|排除|无货|已停/.test(sp+String(o.p||""));'
+        'const converted=/折|\\/瓶|非单瓶/.test(sp);'
+        'if(live&&!converted)out.packOffers.push(x.id+" :: "+(o.spec||"")+" :: "+String(o.p));}'
+        '});});process.stdout.write(JSON.stringify(out));'
+    )
+    r = subprocess.run(["node", "-e", js], cwd=root, capture_output=True, text=True, encoding="utf8")
+    if r.returncode != 0:
+        raise SystemExit("node 读取 data.js 失败: " + r.stderr[:300])
+    return json.loads(r.stdout)
+
+
+# ---------------- L1..L10 ----------------
+def L1(html, root):
+    bad = []
+    for m in re.finditer(r'target="_blank"', html):
+        lt = html.rfind("<", 0, m.start())
+        gt = html.find(">", m.end())
+        tag = html[lt:gt + 1]
+        if "noopener" not in tag:
+            bad.append("target=_blank 缺 rel=noopener @%d: %s" % (html[:m.start()].count("\n") + 1, tag[:70]))
+    return bad
+
+
+def _wrapped_by_escaper(line, pos):
+    """从 pos 往前找最近的未配对 '('，看它的函数名是不是 escaper"""
+    depth = 0
+    for i in range(pos - 1, -1, -1):
+        ch = line[i]
+        if ch == ")":
+            depth += 1
+        elif ch == "(":
+            if depth == 0:
+                head = line[max(0, i - 14):i]
+                return bool(re.search(r"(esc|money|safeUrl|num|String|encodeURIComponent)\s*$", head))
+            depth -= 1
+    return False
+
+
+def L2(html, root):
+    bad = []
+    for n, line in enumerate(html.splitlines(), 1):
+        if "<" not in line:
+            continue
+        for m in re.finditer(r"\+\s*(it|o|v|x)\.(\w+)", line):
+            prop = m.group(2)
+            if prop in NUMERIC_PROPS:
+                continue
+            tail = line[m.end():m.end() + 18]
+            if tail.startswith(".toLocaleString") or tail.startswith(".length"):
+                continue
+            if _wrapped_by_escaper(line, m.start()):
+                continue
+            bad.append("L%d 裸拼数据属性 %s.%s" % (n, m.group(1), prop))
+    return bad
+
+
+def L3(html, root):
+    bad = []
+    for k, v in RADIUS_EXPECT.items():
+        m = re.search(re.escape(k) + r":\s*([0-9]+px)", html)
+        if not m:
+            bad.append("圆角变量 %s 未定义" % k)
+        elif m.group(1) != v:
+            bad.append("圆角变量 %s=%s，应为 %s" % (k, m.group(1), v))
+    for m in re.finditer(r"border-radius:\s*([^;}\n]+)", html):
+        val = m.group(1).strip()
+        if val.startswith("var(--r-") or val.startswith("var(--radius)") or val.startswith("50%"):
+            continue
+        if re.fullmatch(r"[\d.]+px(\s+[\d.]+px){0,3}", val):
+            bad.append("硬编码圆角 %s @%d" % (val, html[:m.start()].count("\n") + 1))
+    return bad
+
+
+def L4(html, root):
+    from collections import Counter
+    bad = []
+    palette = {m.group(1).lower() for m in re.finditer(r"--[a-z0-9-]+:\s*(#[0-9a-fA-F]{6})", html)}
+    cnt = Counter(m.group(0).lower() for m in re.finditer(r"#[0-9a-fA-F]{6}\b", html))
+    for c, n in cnt.items():
+        if c in palette:
+            continue
+        if c not in COLOR_BASELINE:
+            bad.append("新增硬编码色值 %s x%d（改走 CSS 变量）" % (c, n))
+        elif n > COLOR_BASELINE[c]:
+            bad.append("硬编码色值 %s 增加 %d→%d（改走 CSS 变量）" % (c, COLOR_BASELINE[c], n))
+    return bad
+
+
+def L5(facts):
+    return ["缺 dosageLevel: " + i for i in facts["noDosageLevel"]]
+
+
+def L6(facts):
+    return ["整箱报价未折算口径: " + s for s in facts["packOffers"]]
+
+
+def L7(facts):
+    return ["出现已废弃 dosage 字段: " + i for i in facts["hasDosageField"]]
+
+
+def L8(html, root):
+    r = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True, encoding="utf8")
+    if r.returncode != 0:
+        return []
+    bad = []
+    for line in r.stdout.splitlines():
+        path = line[3:].strip().strip('"')
+        if path.startswith("_archive/") or path.endswith(".bak"):
+            bad.append("改动归档区: " + path)
+    return bad
+
+
+def L9(html, root):
+    n = html.count("\n") + 1
+    return [] if n <= HTML_MAX_LINES else ["champagne-price-compare.html %d 行 > %d，需拆分" % (n, HTML_MAX_LINES)]
+
+
+def L10(html, root):
+    if "word-break" in html or "keep-all" in html or "<wbr>" in html:
+        return []
+    return ["缺中文断行保护（word-break:keep-all 或 <wbr>）"]
+
+
+LINT_IDS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"]
+
+
+def registry_check(root):
+    """注册表自洽：code/hook 规则必须有存在的执行器；L 规则必须在本脚本实现"""
+    p = os.path.join(root, "_batch1", "agent_rules.json")
+    reg = json.loads(read(p))
+    bad, code_rules, prose_rules = [], 0, 0
+    for r in reg["rules"]:
+        enf = r.get("enforcement")
+        if enf in ("code", "hook"):
+            code_rules += 1
+            e = r.get("enforcer")
+            if e not in reg["enforcers"]:
+                bad.append("%s: enforcer %r 未在 enforcers 登记" % (r["id"], e))
+                continue
+            f = os.path.join(root, reg["enforcers"][e]["file"])
+            if not os.path.exists(f):
+                bad.append("%s: 执行器文件不存在 %s" % (r["id"], reg["enforcers"][e]["file"]))
+            ck = r.get("check") or ""
+            if ck in LINT_IDS and ck not in LINT_IDS:
+                bad.append("%s: check %s 未实现" % (r["id"], ck))
+        elif enf == "prose":
+            prose_rules += 1
+        elif enf == "dead":
+            pass
+        else:
+            bad.append("%s: enforcement 枚举非法 %r" % (r["id"], enf))
+    return bad, code_rules, prose_rules, len(reg["rules"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    root = a.root
+    html = read(os.path.join(root, "champagne-price-compare.html"))
+    facts = node_facts(root)
+
+    results = [
+        ("L1 外链 rel=noopener", L1(html, root)),
+        ("L2 HTML 拼接转义", L2(html, root)),
+        ("L3 圆角档位", L3(html, root)),
+        ("L4 硬编码色值", L4(html, root)),
+        ("L5 dosageLevel 覆盖", L5(facts)),
+        ("L6 整箱折算口径", L6(facts)),
+        ("L7 废弃 dosage 字段", L7(facts)),
+        ("L8 归档区只读", L8(html, root)),
+        ("L9 单文件行数(WARN)", L9(html, root)),
+        ("L10 中文断行保护", L10(html, root)),
+    ]
+    reg_bad, ncode, nprose, ntotal = registry_check(root)
+    results.append(("R 注册表自洽", reg_bad))
+
+    WARN_ONLY = {"L9 单文件行数(WARN)"}
+
+    if a.json:
+        out = {"ok": not any(v for n, v in results if n not in WARN_ONLY), "cards": facts["n"],
+               "rules_total": ntotal, "rules_code": ncode, "rules_prose": nprose,
+               "lint": {k: v for k, v in results}}
+        sys.stdout.write(json.dumps(out, ensure_ascii=False, indent=1))
+    else:
+        print("卡数 %d | 注册表 %d 条（code/hook %d · prose %d）" % (facts["n"], ntotal, ncode, nprose))
+        for name, bad in results:
+            print(("  ✓ " if not bad else "  ✗ ") + name + ("" if not bad else "  %d 处" % len(bad)))
+            for b in bad[:6]:
+                print("      - " + b)
+            if len(bad) > 6:
+                print("      … 另有 %d 处" % (len(bad) - 6))
+        fail = sum(1 for n, v in results if v and n not in WARN_ONLY)
+        warn = sum(1 for n, v in results if v and n in WARN_ONLY)
+        print("\n%d/%d 通过%s" % (len(results) - fail - warn, len(results), "（另有 %d 项 WARN）" % warn if warn else ""))
+
+    sys.exit(1 if any(v for n, v in results if n not in WARN_ONLY) else 0)
+
+
+if __name__ == "__main__":
+    main()
