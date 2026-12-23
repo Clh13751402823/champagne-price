@@ -28,7 +28,7 @@ NEED = [
     "_batch1/agent_rules.json", "_batch1/check_agents.py", "_batch1/check_sop.py",
     "_batch1/map_collect.json", "_batch1/scrap_collect.py", "_batch1/verify_dom.py",
     "_batch1/test_price_pick.py", "_batch1/test_tools.js", "_batch1/audit_price_source.js",
-    "_batch1/diag_overflow.js", "check.js", "og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers",
+    "_batch1/diag_overflow.js", "check.js", "assets/app.js", "og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers",
     "_batch1/schema/card.schema.json", "_batch1/check_schema.py", "types/champagne.d.ts", "check_all.js", "_validate.js", "_batch1/git-hooks/commit-msg",
     "README.md", "SOP_采集.md", "CHANGELOG.md", "AGENTS.md",
     "CODE_REVIEW_STANDARD.md", "docs/数据建模.md", "docs/部署与移动端.md",
@@ -111,7 +111,7 @@ def main():
         case_lint("L1 外链 rel=noopener", "L1", lambda d: patched(
             d, "champagne-price-compare.html", "<body>", '<body>\n<a target="_blank" href="https://x.test">x</a>')),
         case_lint("L2 HTML 拼接转义", "L2", lambda d: patched(
-            d, "champagne-price-compare.html", "function detailsHTML(it){",
+            d, "assets/app.js", "function detailsHTML(it){",
             "function detailsHTML(it){\n  var __x = '<h4>' + it.cuvee_cn + '</h4>';")),
         case_lint("L3 圆角档位", "L3", lambda d: patched(
             d, "champagne-price-compare.html", "--r-md:10px", "--r-md:12px")),
@@ -126,11 +126,12 @@ def main():
         case_lint("L11 styleTags 非空", "L11", lambda d: patched(
             d, "data.js", 'styleTags:["单一园", "年份", "白中白"]', "styleTags:[]")),
         case_lint("L12 条带阈值文档==代码", "L12", lambda d: patched(
-            d, "champagne-price-compare.html", "priced.length < 3", "priced.length < 4")),
+            d, "assets/app.js", "priced.length < 3", "priced.length < 4")),
         case_lint("L13 部署前 9 项", "L13", lambda d: os.remove(os.path.join(d, "robots.txt"))),
-        case_lint("L10 中文断行保护", "L10", lambda d: (lambda h: write(os.path.join(d, "champagne-price-compare.html"),
-            h.replace("word-break", "wordbreak").replace("keep-all", "keepall").replace("<wbr>", "")))(
-            read(os.path.join(d, "champagne-price-compare.html")))),
+        case_lint("L10 中文断行保护", "L10", lambda d: [
+            write(os.path.join(d, f), read(os.path.join(d, f))
+                  .replace("word-break", "wordbreak").replace("keep-all", "keepall").replace("<wbr>", ""))
+            for f in ("champagne-price-compare.html", "assets/app.js")]),
     ]
     for name, fn in cases:
         try:

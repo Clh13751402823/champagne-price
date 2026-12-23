@@ -50,12 +50,21 @@ if(Array.isArray(D)){
   check('引用图片文件存在',missing.length===0,missing.join(', '));
 }
 
-// 1.3 内联 script 块 + data.js vm.Script 编译（不执行，只查语法）
+// 1.3 内联 script 块 + 外链 script 文件 + data.js vm.Script 编译（不执行，只查语法）
 const blocks=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+/* 2026-12-23：主体 JS 已外置到 assets/app.js。外链脚本同样必须编译，
+   否则拆分后语法错误无人拦（内联块数从 3 变 2，断言会静默放过）。 */
+const ext=[...html.matchAll(/<script[^>]+src="([^"]+)"><\/script>/g)]
+  .map(m=>m[1]).filter(s=>!/^(https?:)?\/\//.test(s) && s!=='data.js');
 let bad=0;const badNames=[];
 blocks.forEach((b,i)=>{try{new vm.Script(b);}catch(e){bad++;badNames.push('块#'+(i+1)+' '+e.message);}});
+ext.forEach(s=>{
+  const f=path.join(ROOT,s);
+  if(!fs.existsSync(f)){bad++;badNames.push(s+' 文件不存在');return;}
+  try{new vm.Script(fs.readFileSync(f,'utf8'));}catch(e){bad++;badNames.push(s+' '+e.message);}
+});
 try{new vm.Script(dataJs);}catch(e){bad++;badNames.push('data.js '+e.message);}
-check('script 编译通过（内联 '+blocks.length+' 块 + data.js）',bad===0,badNames.join('; '));
+check('script 编译通过（内联 '+blocks.length+' 块 + 外链 '+ext.length+' 个 + data.js）',bad===0,badNames.join('; '));
 
 /* ---------- [2] 渲染 / 交互（Playwright 独立 Chromium） ---------- */
 (async()=>{

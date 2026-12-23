@@ -67,16 +67,45 @@ def node_facts(root):
     return json.loads(r.stdout)
 
 
-# ---------------- L1..L10 ----------------
+def page_files(root):
+    """返回 [(显示名, 文本)]：主 HTML + 所有同源外链 js/css。
+    2026-12-23：主体 JS 外置到 assets/app.js 后，只扫 HTML 的 lint 会假绿。"""
+    html = read(os.path.join(root, "champagne-price-compare.html"))
+    out = [("champagne-price-compare.html", html)]
+    for m in re.finditer(r'<(?:script|link)[^>]+(?:src|href)="([^"]+\.(?:js|css))"', html):
+        rel = m.group(1)
+        if re.match(r"^(https?:)?//", rel):
+            continue
+        # 数据文件（data.js / history.js）不是代码，不参与代码 lint 与行数约束
+        if os.path.basename(rel) in ("data.js", "history.js"):
+            continue
+        fp = os.path.join(root, rel)
+        if os.path.exists(fp):
+            out.append((rel, read(fp)))
+    return out
+
+
+def page_text(root):
+    return "\n".join(t for _, t in page_files(root))
+
+
+# ---------------- L1..L13 ----------------
 def L1(html, root):
     bad = []
-    for m in re.finditer(r'target="_blank"', html):
+    for name, src in page_files(root):
+        for m in re.finditer(r'target="_blank"', src):
+            _l1_one(bad, name, src, m)
+    return bad
+
+
+def _l1_one(bad, name, src, m):
+    if True:
+        html = src
         lt = html.rfind("<", 0, m.start())
         gt = html.find(">", m.end())
         tag = html[lt:gt + 1]
         if "noopener" not in tag:
-            bad.append("target=_blank 缺 rel=noopener @%d: %s" % (html[:m.start()].count("\n") + 1, tag[:70]))
-    return bad
+            bad.append("%s:%d target=_blank 缺 rel=noopener: %s" % (name, html[:m.start()].count("\n") + 1, tag[:60]))
 
 
 def _wrapped_by_escaper(line, pos):
@@ -96,6 +125,13 @@ def _wrapped_by_escaper(line, pos):
 
 def L2(html, root):
     bad = []
+    for fname, src in page_files(root):
+        bad.extend(_l2_one(fname, src))
+    return bad
+
+
+def _l2_one(fname, html):
+    bad = []
     for n, line in enumerate(html.splitlines(), 1):
         if "<" not in line:
             continue
@@ -108,11 +144,12 @@ def L2(html, root):
                 continue
             if _wrapped_by_escaper(line, m.start()):
                 continue
-            bad.append("L%d 裸拼数据属性 %s.%s" % (n, m.group(1), prop))
+            bad.append("%s:%d 裸拼数据属性 %s.%s" % (fname, n, m.group(1), prop))
     return bad
 
 
 def L3(html, root):
+    html = page_text(root)
     bad = []
     for k, v in RADIUS_EXPECT.items():
         m = re.search(re.escape(k) + r":\s*([0-9]+px)", html)
@@ -130,10 +167,13 @@ def L3(html, root):
 
 
 def L4(html, root):
+    html = page_text(root)
     from collections import Counter
     bad = []
     palette = {m.group(1).lower() for m in re.finditer(r"--[a-z0-9-]+:\s*(#[0-9a-fA-F]{6})", html)}
-    cnt = Counter(m.group(0).lower() for m in re.finditer(r"#[0-9a-fA-F]{6}\b", html))
+    # 2026-12-23 修：注释里的历史色值（"原 #5a6270 / 提亮到 #828c9e"）不是实际使用，先剥离块注释
+    code = re.sub(r"/\*[\s\S]*?\*/", "", html)
+    cnt = Counter(m.group(0).lower() for m in re.finditer(r"#[0-9a-fA-F]{6}\b", code))
     for c, n in cnt.items():
         if c in palette:
             continue
@@ -169,11 +209,14 @@ def L8(html, root):
 
 
 def L9(html, root):
-    n = html.count("\n") + 1
-    return [] if n <= HTML_MAX_LINES else ["champagne-price-compare.html %d 行 > %d，需拆分" % (n, HTML_MAX_LINES)]
+    """按"单个文件"算：拆分后应看最大文件，而不是总和"""
+    worst = max(((t.count("\n") + 1, nm) for nm, t in page_files(root)), default=(0, "-"))
+    n, nm = worst
+    return [] if n <= HTML_MAX_LINES else ["%s %d 行 > %d，需拆分" % (nm, n, HTML_MAX_LINES)]
 
 
 def L10(html, root):
+    html = page_text(root)
     if "word-break" in html or "keep-all" in html or "<wbr>" in html:
         return []
     return ["缺中文断行保护（word-break:keep-all 或 <wbr>）"]
@@ -184,6 +227,7 @@ def L11(facts):
 
 
 def L12(html, root):
+    html = page_text(root)
     """docs/数据建模.md 声称的条带阈值必须等于 HTML 里的常量"""
     doc = os.path.join(root, "docs", "数据建模.md")
     if not os.path.exists(doc):
@@ -204,6 +248,7 @@ def L12(html, root):
 
 
 def L13(html, root):
+    html = page_text(root)
     """docs/部署与移动端.md §13.1 的 9 项部署前检查 → 断言"""
     bad = []
     for f in ["og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers"]:

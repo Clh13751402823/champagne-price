@@ -168,7 +168,9 @@ if raw_gc and "|" in raw_gc:
         print(f"    修复: SOP 里 Krug GC 版本范围改为 {gcrng}ème，共 {gcn} 版")
 
 # 真值 8：部署文件完整性（§13 依赖；缺一个就部署不完整）
-DEPLOY_FILES = ["og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers"]
+DEPLOY_FILES = ["og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers",
+                # 2026-12-23：主体 JS 外置，缺这个文件线上白屏
+                "assets/app.js"]
 missing = [f for f in DEPLOY_FILES if not os.path.exists(os.path.join(ROOT, f))]
 ok_dep = not missing
 results.append(("部署文件", ok_dep))
@@ -195,7 +197,7 @@ if not ok_seo:
 #   只查"路径存在"，不查内容；历史/别项目/占位符/方法调用一律排除，避免误报。
 REF_SKIP_KW = ("作废", "旧数据", "历史", "原记录", "已清理", "替代旧的", "旧方案", "旧版",
                "拍立得", "存档", "已删除", "已改名", "仅存档")
-REF_DIRS = ("", "_batch1", "tools", "images", "docs", "_archive", "_archive/_tmp")
+REF_DIRS = ("", "_batch1", "tools", "images", "docs", "assets", "_archive", "_archive/_tmp")
 
 
 def _ref_exists(t):
