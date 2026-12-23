@@ -51,6 +51,7 @@ def node_facts(root):
         'const out={n:D.length,dist:["A","B1","B2","C"].map(k=>k+"-"+(g[k]||0)).join("/"),'
         'noDosageLevel:D.filter(x=>!x.dosageLevel).map(x=>x.id),'
         'hasDosageField:D.filter(x=>x.dosage!==undefined).map(x=>x.id),'
+        'emptyTags:D.filter(x=>!x.styleTags||!x.styleTags.length).map(x=>x.id),'
         'packOffers:[]};'
         'D.forEach(x=>{(x.hk_offers||[]).concat(x.cn_offers||[]).forEach(o=>{'
         'const sp=(o.spec||"")+" "+(o.note||"");'
@@ -178,7 +179,60 @@ def L10(html, root):
     return ["缺中文断行保护（word-break:keep-all 或 <wbr>）"]
 
 
-LINT_IDS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"]
+def L11(facts):
+    return ["styleTags 为空（筛选器对该卡失效）: " + i for i in facts["emptyTags"]]
+
+
+def L12(html, root):
+    """docs/数据建模.md 声称的条带阈值必须等于 HTML 里的常量"""
+    doc = os.path.join(root, "docs", "数据建模.md")
+    if not os.path.exists(doc):
+        return []
+    d = read(doc)
+    bad = []
+    # ① 至少 3 个有价版本
+    if "priced.length >= 3" in d and "priced.length < 3" not in html:
+        bad.append("文档说 priced.length >= 3，代码里没有该判定")
+    # ② 收藏级 = 最低价 × 1.6
+    if "× 1.6" in d and "base * 1.6" not in html:
+        bad.append("文档说收藏级 × 1.6，代码里没有 base * 1.6")
+    # ③ 桌面柱高 30-86%
+    if "30-86%" in d:
+        if not re.search(r"\(narrow \? 40 : 30\)", html) or "56" not in html:
+            bad.append("文档说柱高 30-86%，代码常量不是 30 + rank*56")
+    return bad
+
+
+def L13(html, root):
+    """docs/部署与移动端.md §13.1 的 9 项部署前检查 → 断言"""
+    bad = []
+    for f in ["og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers"]:
+        if not os.path.exists(os.path.join(root, f)):
+            bad.append("缺部署资产 " + f)
+    if len(re.findall(r'property="og:', html)) < 7:
+        bad.append("OG 标签 < 7")
+    if len(re.findall(r'name="twitter:', html)) < 3:
+        bad.append("Twitter Card < 3")
+    pre = re.findall(r'<link[^>]+rel="preload"[^>]*>', html)
+    if len(pre) < 2 or not any("data.js" in x for x in pre) or not any("history.js" in x for x in pre):
+        bad.append("preload 未同时包含 data.js 与 history.js")
+    rb = os.path.join(root, "robots.txt")
+    if os.path.exists(rb) and "/_batch1/" not in read(rb):
+        bad.append("robots.txt 未屏蔽 /_batch1/")
+    sm = os.path.join(root, "sitemap.xml")
+    if os.path.exists(sm) and "changefreq" not in read(sm):
+        bad.append("sitemap.xml 缺 changefreq")
+    if "rel=\"canonical\"" not in html:
+        bad.append("缺 canonical")
+    if "免责" not in html:
+        bad.append("页脚缺图片版权免责声明")
+    hd = os.path.join(root, "_headers")
+    if os.path.exists(hd) and "Cache-Control" not in read(hd):
+        bad.append("_headers 缺 Cache-Control")
+    return bad
+
+
+LINT_IDS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13"]
 
 
 def registry_check(root):
@@ -229,6 +283,9 @@ def main():
         ("L8 归档区只读", L8(html, root)),
         ("L9 单文件行数(WARN)", L9(html, root)),
         ("L10 中文断行保护", L10(html, root)),
+        ("L11 styleTags 非空", L11(facts)),
+        ("L12 条带阈值文档==代码", L12(html, root)),
+        ("L13 部署前 9 项", L13(html, root)),
     ]
     reg_bad, ncode, nprose, ntotal = registry_check(root)
     results.append(("R 注册表自洽", reg_bad))

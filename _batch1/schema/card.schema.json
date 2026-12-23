@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://champagne.local/schema/card.schema.json",
+  "title": "ChampagneCard",
+  "description": "data.js 中单张卡片的结构（单一事实源）。改结构先改这里：_batch1/check_schema.py 会校验 113 张卡并生成 types/champagne.d.ts。",
+  "type": "object",
+  "required": [
+    "id", "group", "house_en", "house_cn", "cuvee_en", "cuvee_cn",
+    "vintage", "vcn", "vhk", "styleTags", "dosageLevel", "producerType",
+    "bottleSize", "special", "image", "status",
+    "cn", "hk", "mo", "cn_offers", "hk_offers", "mo_offers"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "卡片唯一 id（小写+连字符）" },
+    "group": { "type": "string", "enum": ["A", "B1", "B2", "C"], "description": "A 大厂标准款 / B1 单一园 / B2 年份顶级 / C 小农" },
+    "tier": { "type": ["string", "null"], "enum": ["", "第一梯队", "第二梯队", "第三梯队", null], "description": "仅 C 组使用，须与 enrich.js HOUSE_TIER 一致" },
+    "house_en": { "type": "string", "minLength": 1 },
+    "house_cn": { "type": "string", "minLength": 1 },
+    "cuvee_en": { "type": "string", "minLength": 1 },
+    "cuvee_cn": { "type": "string", "minLength": 1 },
+    "vintage": { "type": "string", "description": "年份字符串；NV 写 'NV' 或 'NV（基年 20xx）'" },
+    "vcn": { "type": "string", "description": "内地页年份核验值，空串=未核验" },
+    "vhk": { "type": "string", "description": "香港页年份核验值，空串=未核验" },
+    "vcnSource": { "type": "string", "enum": ["", "product-page", "title", "manual", "unconfirmed"] },
+    "vhkSource": { "type": "string", "enum": ["", "product-page", "title", "manual", "unconfirmed"] },
+    "styleTags": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "dosageLevel": { "type": "string", "enum": ["Brut", "Extra Brut", "Dosage Zéro", "Demi-Sec"], "description": "补糖档位；必须与 enrich.js 的 dosageRange 对应（Brut 6–12 / Extra Brut 0–6 / Dosage Zéro 0–3 / Demi-Sec 32–50）" },
+    "producerType": { "type": "string", "enum": ["NM", "RM"] },
+    "bottleSize": { "type": "number", "minimum": 187 },
+    "special": { "type": "string" },
+    "platform": { "type": "string", "description": "平台预售标记（可选）" },
+    "batchDiff": { "type": "boolean" },
+    "image": { "type": "string", "pattern": "^images/[^/]+\\.(webp|png|jpg|jpeg|svg)$", "description": "相对路径，文件必须存在" },
+    "status": { "type": "string", "enum": ["ok", "data_insufficient"] },
+    "notes": { "type": "string" },
+    "cn": { "$ref": "#/definitions/cnPrice" },
+    "hk": { "$ref": "#/definitions/hkPrice" },
+    "mo": { "$ref": "#/definitions/moPrice" },
+    "cn_offers": { "type": "array", "items": { "$ref": "#/definitions/offer" } },
+    "hk_offers": { "type": "array", "items": { "$ref": "#/definitions/offer" } },
+    "mo_offers": { "type": "array", "items": { "$ref": "#/definitions/offer" } },
+    "ws": { "$ref": "#/definitions/wsAvg" },
+    "ws_vintages": { "type": "array" },
+    "variants": { "$ref": "#/definitions/variants" }
+  },
+  "definitions": {
+    "cnPrice": {
+      "type": "object",
+      "required": ["p", "ch", "url", "date", "spec", "note"],
+      "properties": {
+        "p": { "type": "number", "minimum": 0, "description": "内地主价（CNY）；0=无价" },
+        "ch": { "type": "string" },
+        "url": { "type": "string" },
+        "date": { "type": "string" },
+        "spec": { "type": "string" },
+        "note": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["user", "platform", "official", "channel"] }
+      }
+    },
+    "hkPrice": {
+      "type": "object",
+      "required": ["p", "m", "url", "date", "spec", "note"],
+      "properties": {
+        "p": { "type": "number", "minimum": 0, "description": "香港主价（HKD）；0=无价" },
+        "m": { "type": "string", "description": "渠道名" },
+        "url": { "type": "string", "description": "p>0 时必填（_validate.js 强制）" },
+        "date": { "type": "string", "description": "p>0 时必填" },
+        "spec": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "moPrice": {
+      "type": "object",
+      "required": ["p", "currency", "m", "url", "date", "spec", "note"],
+      "properties": {
+        "p": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "enum": ["MOP", "HKD"], "description": "澳门报价：MOP 或 HKD（1:1 近似）" },
+        "m": { "type": "string" },
+        "url": { "type": "string" },
+        "date": { "type": "string" },
+        "spec": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "required": ["p", "ch", "spec", "tax", "stock", "url", "date", "note"],
+      "properties": {
+        "p": { "type": "string", "description": "字符串价（含 HK$/¥ 前缀）；4 位以上必须带千分位" },
+        "ch": { "type": "string" },
+        "spec": { "type": "string", "description": "容量与批次；整箱必须写 6×750ml 等" },
+        "tax": { "type": "string" },
+        "stock": { "type": "string" },
+        "url": { "type": "string" },
+        "date": { "type": "string" },
+        "note": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["user", "platform", "official", "channel"] }
+      }
+    },
+    "wsAvg": {
+      "type": "object",
+      "required": ["avg", "currency", "volume_ml", "date", "source"],
+      "properties": {
+        "avg": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "HKD", "CNY"] },
+        "volume_ml": { "type": "number" },
+        "date": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "properties": {
+        "other_years": { "type": "array", "items": { "$ref": "#/definitions/variantEntry" } },
+        "other_editions": { "type": "array", "items": { "$ref": "#/definitions/variantEntry" } },
+        "related": { "type": "array", "items": { "$ref": "#/definitions/variantEntry" } },
+        "pending_variants": { "type": "array", "items": { "$ref": "#/definitions/variantEntry" } }
+      }
+    },
+    "variantEntry": {
+      "type": "object",
+      "required": ["kind", "label", "p", "currency"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["year", "edition", "cuvee", "base"], "description": "必须与 label 正则同构（_validate.js 强制）" },
+        "label": { "type": "string", "minLength": 1 },
+        "p": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "enum": ["CNY", "HKD", "USD", "EUR", "MOP"] },
+        "ch": { "type": "string" },
+        "url": { "type": "string" },
+        "urlType": { "type": "string", "enum": ["product", "channel", "wechat", "login"] },
+        "sourceType": { "type": "string", "enum": ["user", "platform", "official", "channel"] },
+        "date": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

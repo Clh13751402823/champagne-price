@@ -28,7 +28,8 @@ NEED = [
     "_batch1/agent_rules.json", "_batch1/check_agents.py", "_batch1/check_sop.py",
     "_batch1/map_collect.json", "_batch1/scrap_collect.py", "_batch1/verify_dom.py",
     "_batch1/test_price_pick.py", "_batch1/test_tools.js", "_batch1/audit_price_source.js",
-    "_batch1/diag_overflow.js", "check.js", "check_all.js", "_validate.js", "_batch1/git-hooks/commit-msg",
+    "_batch1/diag_overflow.js", "check.js", "og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers",
+    "_batch1/schema/card.schema.json", "_batch1/check_schema.py", "types/champagne.d.ts", "check_all.js", "_validate.js", "_batch1/git-hooks/commit-msg",
     "README.md", "SOP_采集.md", "CHANGELOG.md", "AGENTS.md",
     "CODE_REVIEW_STANDARD.md", "docs/数据建模.md", "docs/部署与移动端.md",
 ]
@@ -122,6 +123,11 @@ def main():
             d, "data.js", "hk_offers:[", 'hk_offers:[{p:"HK$2,268", ch:"X", spec:"6×750ml 整箱", tax:"-", stock:"有货", url:"https://x.test", date:"2026-12-23", note:"整箱总价，未处理"},')),
         case_lint("L7 废弃 dosage 字段", "L7", lambda d: patched(
             d, "data.js", 'group:"A"', 'group:"A", dosage:0')),
+        case_lint("L11 styleTags 非空", "L11", lambda d: patched(
+            d, "data.js", 'styleTags:["单一园", "年份", "白中白"]', "styleTags:[]")),
+        case_lint("L12 条带阈值文档==代码", "L12", lambda d: patched(
+            d, "champagne-price-compare.html", "priced.length < 3", "priced.length < 4")),
+        case_lint("L13 部署前 9 项", "L13", lambda d: os.remove(os.path.join(d, "robots.txt"))),
         case_lint("L10 中文断行保护", "L10", lambda d: (lambda h: write(os.path.join(d, "champagne-price-compare.html"),
             h.replace("word-break", "wordbreak").replace("keep-all", "keepall").replace("<wbr>", "")))(
             read(os.path.join(d, "champagne-price-compare.html")))),
@@ -172,6 +178,26 @@ def main():
     except Exception as e:
         ok, msg = False, "用例异常：%r" % (e,)
     expect("文本数字 · CODE_REVIEW_STANDARD.md 卡数", ok, msg)
+
+    # ---- schema 与类型定义漂移 ----
+    def schema_case(dst):
+        import shutil as _sh
+        sp = os.path.join(dst, "_batch1", "schema", "card.schema.json")
+        bak = read(sp)
+        try:
+            sc = json.loads(bak)
+            sc["properties"]["bottleSize"]["description"] = "改过的描述"
+            write(sp, json.dumps(sc, ensure_ascii=False, indent=2))
+            r = subprocess.run([sys.executable, os.path.join(dst, "_batch1", "check_schema.py")],
+                               cwd=dst, capture_output=True, text=True, encoding="utf8")
+            return r.returncode != 0, ("rc=%d，已报 .d.ts 过期" % r.returncode if r.returncode else "rc=0，未捕获")
+        finally:
+            write(sp, bak)
+    try:
+        ok, msg = schema_case(tmp)
+    except Exception as e:
+        ok, msg = False, "用例异常：%r" % (e,)
+    expect("schema → types 漂移门禁", ok, msg)
 
     # ---- 不可自动化：注册表里 prose 规则必须没有执行器 ----
     reg = json.loads(read(os.path.join(tmp, "_batch1", "agent_rules.json")))

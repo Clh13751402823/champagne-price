@@ -3,23 +3,24 @@ const fs = require("fs");
 
 const html = fs.readFileSync("champagne-price-compare.html", "utf8");
 const dataJs = fs.readFileSync("data.js", "utf8");
-const inline = html.split("<script>")[1].split("</script>")[0];
-const js = dataJs + "\n" + inline;
-const stub = `
-const window={addEventListener:()=>{},scrollY:0,scrollTo:()=>{},matchMedia:()=>({matches:false,addEventListener:()=>{},addListener:()=>{}})};
-const document={getElementById:()=>({addEventListener:()=>{},appendChild:()=>{},style:{},classList:{toggle:()=>{},remove:()=>{},add:()=>{}},children:[],textContent:'',innerHTML:'',value:'',focus:()=>{},closest:()=>null,onclick:null,disabled:false,title:'',setAttribute:()=>{},querySelectorAll:()=>[]}),createElement:()=>({classList:{toggle:()=>{}},dataset:{},style:{},setAttribute:()=>{},addEventListener:()=>{},appendChild:()=>{},append:()=>{}}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{}};
-`;
-const API = new Function(stub + js + "; return { D: D, FX: FX, USD_TO_CNY: USD_TO_CNY, EUR_TO_CNY: EUR_TO_CNY, vintageMismatch: vintageMismatch };")();
-const D = API.D;
-const FX = API.FX;
-const USD = API.USD_TO_CNY;
-const EUR = API.EUR_TO_CNY;
-const vintageMismatch = API.vintageMismatch;
+/* 2026-12-23：原实现把整段 inline JS 塞进 Function 里跑，HTML 拆成 3 个 script 块后
+   DOM stub 不够用（chipsBox 未定义）。改为只读 data.js 的 D + 从 HTML 正则取汇率常量，
+   不再执行页面逻辑。 */
+const vm = require("vm");
+const ctx = {};
+vm.createContext(ctx);
+vm.runInContext(dataJs + ";globalThis.D=D;", ctx);
+const D = ctx.D;
+const pick = (re, def) => { const m = html.match(re); return m ? parseFloat(m[1]) : def; };
+const FX = pick(/const FX = ([\d.]+)/, 0.8515);
+const USD = pick(/const USD_TO_CNY = ([\d.]+)/, 6.6735);
+const EUR = pick(/const EUR_TO_CNY = ([\d.]+)/, 7.2381);
+const vintageMismatch = it => !!(it.vcn && it.vhk && it.vcn !== it.vhk);
 const host = u => { try { return new URL(u).hostname.replace(/^(www|m)\./, ""); } catch (e) { return "—"; } };
 const EXCLUDE = new Set(["am730.com.hk", "sovy-net.com"]);
 const num = n => Number(n).toLocaleString("zh-CN", { maximumFractionDigits: 1 });
 
-const G = { D: "D 德而塔预售（5款 / 首付款制 / 不参与两地比价）", A: "A 大厂标准款", B: "B 大厂进阶 / 顶级特酿（12款）", C: "C 小农香槟（三梯队 / 10款）" };
+const G = { A: "A 大厂标准款", B1: "B1 单一园", B2: "B2 年份顶级 Prestige Cuvée", C: "C 小农香槟（三梯队）" };
 
 let md = `# sources.md · 香槟价格对比数据来源
 
@@ -27,7 +28,7 @@ let md = `# sources.md · 香槟价格对比数据来源
 > 查询日期：**2026-12-01**（D 组德而塔预售为 **2026-12-02**；2026-12-07 复核 14 款，其余沿用原查询日期；页面更新时间 2026-12-07）
 > 汇率：**1 HKD = ${FX} CNY**（欧洲央行参考价 2026-12-04，HKD→CNY 0.85151，取 0.8515；2026-12-07 为周一，欧洲央行当日参考价尚未发布，故用最近交易日。实际结汇以银行牌价为准。）
 > WS 换算：**USD→CNY ${USD}、EUR→CNY ${EUR}**（欧洲央行参考价 2026-12-08）；WS 均价为 ex-tax 参考，不参与三地价差。
-> 覆盖酒款：**${D.length} 款**（D 组预售 ${D.filter(x=>x.group==="D").length} + A 组 ${D.filter(x=>x.group==="A").length} + B 组 ${D.filter(x=>x.group==="B").length} + C 组 ${D.filter(x=>x.group==="C").length}）；两地均有报价 **${D.filter(x=>x.cn.p&&x.hk.p).length} 款**，仅香港 **${D.filter(x=>!x.cn.p&&x.hk.p).length} 款**，仅内地 **${D.filter(x=>x.cn.p&&!x.hk.p).length} 款**，两地均无 **${D.filter(x=>!x.cn.p&&!x.hk.p).length} 款**，其中年份对齐、可生成价差结论的 **${D.filter(x=>x.cn.p&&x.hk.p&&!vintageMismatch(x)).length} 款**；另有 **${D.filter(x=>x.mo&&x.mo.p).length} 款**有澳门报价（MOP/HKD 按 1:1 近似，不并入内地与香港价差结论）。
+> 覆盖酒款：**${D.length} 款**（A 组 ${D.filter(x=>x.group==="A").length} + B1 ${D.filter(x=>x.group==="B1").length} + B2 ${D.filter(x=>x.group==="B2").length} + C 组 ${D.filter(x=>x.group==="C").length}）；两地均有报价 **${D.filter(x=>x.cn.p&&x.hk.p).length} 款**，仅香港 **${D.filter(x=>!x.cn.p&&x.hk.p).length} 款**，仅内地 **${D.filter(x=>x.cn.p&&!x.hk.p).length} 款**，两地均无 **${D.filter(x=>!x.cn.p&&!x.hk.p).length} 款**，其中年份对齐、可生成价差结论的 **${D.filter(x=>x.cn.p&&x.hk.p&&!vintageMismatch(x)).length} 款**；另有 **${D.filter(x=>x.mo&&x.mo.p).length} 款**有澳门报价（MOP/HKD 按 1:1 近似，不并入内地与香港价差结论）。
 
 ---
 
@@ -299,5 +300,11 @@ price.com.hk 已实测可用：搜索 Krug Grande Cuvee 返回香港格價網结
 - 前置条件：\`cn_offers\` / \`hk_offers\` 目前没有逐条 \`vintage\`，强行实现会引入更多手工数据，故先观察 10–12 的拦截效果。
 `;
 
-fs.writeFileSync("sources.md", md, "utf8");
+if (process.argv.includes("--check")) {
+  const cur = fs.existsSync("sources.md") ? fs.readFileSync("sources.md", "utf8") : "";
+  if (cur !== md) { console.error("✗ sources.md 与 data.js 不同步（跑 node make_sources.js 重建）"); process.exit(1); }
+  console.log("✓ sources.md 与 data.js 同步");
+} else {
+  fs.writeFileSync("sources.md", md, "utf8");
+}
 console.log("sources.md written:", md.length, "chars,", md.split("\n").length, "lines");

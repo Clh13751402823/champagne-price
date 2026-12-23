@@ -54,6 +54,10 @@
     "diag_overflow": {
       "cmd": "node _batch1/diag_overflow.js",
       "file": "_batch1/diag_overflow.js"
+    },
+    "check_schema": {
+      "cmd": "python _batch1/check_schema.py",
+      "file": "_batch1/check_schema.py"
     }
   },
   "rules": [
@@ -374,6 +378,42 @@
       "enforcer": "check_sop",
       "check": "17 项数字对账",
       "keep": "delete"
+    },
+    {
+      "id": "DATA-3",
+      "source": "docs/数据建模.md#字段",
+      "claim": "卡片结构（必填字段/枚举/图片格式/价格对象）",
+      "enforcement": "code",
+      "enforcer": "check_schema",
+      "check": "schema 校验 113 张 + 生成 types/champagne.d.ts",
+      "keep": "pointer"
+    },
+    {
+      "id": "DATA-4",
+      "source": "AGENTS.md#标签",
+      "claim": "每张卡必须有 styleTags（否则筛选器失效）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L11",
+      "keep": "pointer"
+    },
+    {
+      "id": "DATA-5",
+      "source": "docs/数据建模.md#11.1/11.5",
+      "claim": "条带阈值（≥3 个有价版本 / 收藏级 ×1.6 / 柱高 30-86%）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L12 文档阈值 == HTML 常量",
+      "keep": "short"
+    },
+    {
+      "id": "DEP-1",
+      "source": "docs/部署与移动端.md#13.1",
+      "claim": "部署前 9 项（SEO/OG/Twitter/preload/robots/sitemap/_headers/canonical/免责）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L13",
+      "keep": "pointer"
     }
   ]
 }

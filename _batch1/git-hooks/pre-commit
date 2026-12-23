@@ -23,6 +23,8 @@ echo "[pre-commit] node check.js --quick（数据/结构静态校验，约 0.4s�
 node check.js --quick || fail=1
 echo "[pre-commit] python _batch1/check_agents.py（Agent 规则 lint：XSS/rel/圆角/色值/口径，约 1s）"
 python _batch1/check_agents.py || fail=1
+echo "[pre-commit] node make_sources.js --check（sources.md 是否为 data.js 的同步产物，约 0.3s）"
+node make_sources.js --check || fail=1
 echo "[pre-commit] node _batch1/test_tools.js --quick（工具自检：口径一致 + 只读断言，约 1s）"
 node _batch1/test_tools.js --quick || fail=1
 

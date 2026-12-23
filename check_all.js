@@ -20,6 +20,7 @@ const STEPS = [
   ["Agent 规则 lint", [PY, "_batch1/check_agents.py"], false],
   ["SOP 一致性", [PY, "_batch1/check_sop.py"], false],
   ["数据规则", ["node", "_validate.js"], false],
+  ["结构 schema + 类型", [PY, "_batch1/check_schema.py"], false],
   ["主价来源", ["node", "_batch1/audit_price_source.js"], false],
   ["价格提取单测", [PY, "_batch1/test_price_pick.py"], false],
   ["富字段断言", ["node", "_batch1/test_enrich.js"], false],
