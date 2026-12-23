@@ -29,7 +29,7 @@
 | 中文断行保护存在 | 同上 → L10 | `keep-all` 或 `<wbr>` |
 | 文档数字与真值一致 | `python _batch1/check_sop.py` → 17/17 | 扫 7 份文档 |
 | 「跑过验证才能说通过」 | `_batch1/git-hooks/commit-msg` | 提交信息必须含 `验证:` 行 |
-| 全量回归 | `node check_all.js` → 13 步全过 | 含浏览器段 |
+| 全量回归 | `node check_all.js` → 14 步全过 | 含浏览器段 |
 
 > 以上执行器自身有变异测试：`python _batch1/test_agent_rules.py`。
 > 它逐条注入违规，验证「这条规则真的会被抓住」——而不是文档里写着。

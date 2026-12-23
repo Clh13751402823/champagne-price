@@ -22,6 +22,8 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# 用例总数：加/删用例必须同步，否则末尾断言会失败（audit_agents.py 也读这个值）
+TOTAL_CASES = 18
 ROOT = os.path.dirname(HERE)
 NEED = [
     "data.js", "champagne-price-compare.html", "enrich.js",
@@ -213,6 +215,9 @@ def main():
     fail = sum(1 for _, ok, _ in results if not ok)
     print("=" * 62)
     print("%d/%d 用例符合预期" % (len(results) - fail, len(results)))
+    if len(results) != TOTAL_CASES:
+        print("✗ 用例数 %d ≠ TOTAL_CASES %d：新增/删除用例后请同步常量" % (len(results), TOTAL_CASES))
+        fail = max(fail, 1)
     if a.keep:
         print("夹具保留：", tmp)
     else:
