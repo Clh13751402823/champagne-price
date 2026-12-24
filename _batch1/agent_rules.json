@@ -1,7 +1,7 @@
 {
   "_note": "Agent 面向文本的规则注册表。每条规则声明：来自哪份文档、能否被机器判定、由哪个执行器强制。enforcement=code/hook 的规则，正文可以压缩成一行指针；enforcement=prose 的规则是判断力/背景，必须保留全文。改文档规则前先改这里，check_agents.py 会校验本表与执行器一致。",
   "version": 1,
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "enforcers": {
     "validate": {
       "cmd": "node _validate.js",
@@ -126,7 +126,7 @@
       "claim": "提交前 8 项 checklist（跑校验/图片数/打包/commit）",
       "enforcement": "code",
       "enforcer": "check_all",
-      "check": "check_all.js 11 步已覆盖前 6 项；打包与部署不在代码内",
+      "check": "check_all.js 15 步已覆盖前 6 项；打包与部署不在代码内",
       "keep": "pointer"
     },
     {
@@ -385,7 +385,7 @@
       "claim": "卡片结构（必填字段/枚举/图片格式/价格对象）",
       "enforcement": "code",
       "enforcer": "check_schema",
-      "check": "schema 校验 113 张 + 生成 types/champagne.d.ts",
+      "check": "schema 校验 117 张 + 生成 types/champagne.d.ts",
       "keep": "pointer"
     },
     {
@@ -405,6 +405,24 @@
       "enforcer": "check_agents",
       "check": "L12 文档阈值 == HTML 常量",
       "keep": "short"
+    },
+    {
+      "id": "DATA-6",
+      "source": "AGENTS.md#规则表",
+      "claim": "每张卡必须有 dosageLevel（空串也算缺）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L5",
+      "keep": "pointer"
+    },
+    {
+      "id": "DATA-7",
+      "source": "AGENTS.md#附则",
+      "claim": "废弃的 dosage 字段不得再出现（已迁移为 dosageLevel）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L7",
+      "keep": "pointer"
     },
     {
       "id": "DEP-1",

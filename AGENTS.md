@@ -26,10 +26,15 @@
 | 圆角只用 4 档 CSS 变量 | 同上 → L3 | 6/10/14/999px |
 | 不得新增硬编码色值 | 同上 → L4 | 基线 24 种，只减不增 |
 | 不得改动 `_archive/` `*.bak` | 同上 → L8 | |
+| 单文件不得超过 2500 行 | 同上 → L9 | WARN 不阻塞（当前 app.js 2201 行） |
 | 中文断行保护存在 | 同上 → L10 | `keep-all` 或 `<wbr>` |
+| 每张卡必须有 `styleTags` | 同上 → L11 | 空数组也算缺（筛选器会静默失效） |
+| 条带阈值文档必须等于代码常量 | 同上 → L12 | ≥3 版 / 收藏级 ×1.6 / 柱高 30-86% |
+| 部署前 9 项资产与 meta 齐全 | 同上 → L13 | SEO/OG/Twitter/preload/robots/sitemap/_headers/canonical/免责 |
 | 文档数字与真值一致 | `python _batch1/check_sop.py` → 17/17 | 扫 7 份文档 |
+| 文档规则表必须与注册表一致 | `python _batch1/meditate.py` | M1-M5 五项对账；M3 注释矛盾为人工确认项 |
 | 「跑过验证才能说通过」 | `_batch1/git-hooks/commit-msg` | 提交信息必须含 `验证:` 行 |
-| 全量回归 | `node check_all.js` → 14 步全过 | 含浏览器段 |
+| 全量回归 | `node check_all.js` → 15 步全过 | 含浏览器段 |
 
 > 以上执行器自身有变异测试：`python _batch1/test_agent_rules.py`。
 > 它逐条注入违规，验证「这条规则真的会被抓住」——而不是文档里写着。

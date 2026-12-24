@@ -465,7 +465,7 @@
 #### 酩悦 冰镇帝国（Moët & Chandon Ice Impérial）· NV
 
 - 内地最低：¥416（亿点免税 billiondf（跨境保税））
-- 香港最低：HK$319（Open Bottle，约 ¥272）
+- 香港最低：HK$318（Open Bottle，约 ¥271）
 - 澳门报价：未查到
 - WS 均价：未查到
 
@@ -477,7 +477,7 @@
 #### 酩悦 年份香槟（Moët & Chandon Grand Vintage）· 2012
 
 - 内地最低：未查到
-- 香港最低：HK$481（Open Bottle，约 ¥410）
+- 香港最低：HK$479（Open Bottle，约 ¥408）
 - 澳门报价：未查到
 - WS 均价：未查到
 

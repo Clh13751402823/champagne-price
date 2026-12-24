@@ -19,6 +19,7 @@ const STOP = process.argv.includes("--stop");
 const STEPS = [
   ["Agent 规则 lint", [PY, "_batch1/check_agents.py"], false],
   ["SOP 一致性", [PY, "_batch1/check_sop.py"], false],
+  ["规则自审 meditate", [PY, "_batch1/meditate.py"], false],
   ["数据规则", ["node", "_validate.js"], false],
   ["结构 schema + 类型", [PY, "_batch1/check_schema.py"], false],
   ["审计快照对账", [PY, "_batch1/audit_agents.py", "--check"], false],
