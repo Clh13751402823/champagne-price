@@ -13,7 +13,7 @@ daily.py —— 一条命令跑完每日采集 + diff 对比 + 生成日报
   每日采集_<日期>.md                              日报（项目根目录，七节结构）
 基线：自动找 _batch1/ 下最近一次同档采集 JSON（排除当天）。
 """
-import argparse, glob, json, os, re, sys, time
+import argparse, glob, json, os, re, subprocess, sys, time
 from datetime import date as _date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -370,35 +370,73 @@ def main():
     else:
         print("[6/6] 部署：git 推送…", flush=True)
         try:
-            has_remote = subprocess.run(["git", "remote"], cwd=ROOT,
-                                        capture_output=True, text=True, timeout=10).stdout.strip()
-            if not has_remote:
-                print("      无 git remote，跳过（配置后 daily.py 会自动推送到 Cloudflare Pages）", flush=True)
-            else:
-                files = ["data.js", "history.js", os.path.basename(dpath)]
-                # 2026-12-16: 采集/历史产物也入库（原先只 add data.js/history.js/日报，
-                # 漏了这三个 → 每天要手动补）。不存在的跳过：git add 遇失配 pathspec 会整体失败。
-                for extra in ["_batch1/price_history.json",
-                              f"_batch1/_shopify_{day}.json",
-                              f"_batch1/diff_{day}.md"]:
-                    if os.path.exists(os.path.join(ROOT, extra)):
-                        files.append(extra)
-                subprocess.run(["git", "add", "--"] + files, cwd=ROOT, timeout=30)
-                # 有暂存改动才 commit，避免空提交报错
-                st = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT, timeout=30)
-                if st.returncode == 0:
-                    print("      无变更，跳过提交", flush=True)
-                else:
-                    subprocess.run(["git", "commit", "-m", f"daily update {day} ({args.tier})"],
-                                   cwd=ROOT, capture_output=True, text=True, timeout=60)
-                    pr = subprocess.run(["git", "push"], cwd=ROOT,
-                                        capture_output=True, text=True, timeout=180)
-                    print("      " + ("推送成功" if pr.returncode == 0
-                                      else "推送失败：" + (pr.stderr or "").strip()[:120]), flush=True)
+            st6 = git_deploy(day, args.tier, dpath)
+            print("      " + st6["msg"], flush=True)
         except Exception as e:
             print(f"      部署步骤异常（不影响采集）：{str(e)[:100]}", flush=True)
 
     print(f"\n完成。总耗时 {secs:.0f}s", flush=True)
+
+
+def git_deploy(day, tier, dpath, root=None):
+    """[6/6] 自动部署：add → （真跑 _validate）commit → push。
+
+    返回 {"status": ok|skip|fail, "msg": str}。2026-12-24 从 main 抽出来，
+    为了能对真实 git 仓库做回归（见 test_daily_deploy.py）。
+    """
+    root = root or ROOT
+    has_remote = subprocess.run(["git", "remote"], cwd=root,
+                                capture_output=True, text=True, timeout=10).stdout.strip()
+    if not has_remote:
+        return {"status": "skip", "msg": "无 git remote，跳过（配置后 daily.py 会自动推送）"}
+
+    files = ["data.js", "history.js", os.path.basename(dpath)]
+    # 2026-12-16: 采集/历史产物也入库（原先只 add data.js/history.js/日报，
+    # 漏了这三个 → 每天要手动补）。不存在的跳过：git add 遇失配 pathspec 会整体失败。
+    for extra in ["_batch1/price_history.json",
+                  f"_batch1/_shopify_{day}.json",
+                  f"_batch1/diff_{day}.md"]:
+        if os.path.exists(os.path.join(root, extra)):
+            files.append(extra)
+    # 2026-12-24：日报 `每日采集_*.md` 自 12-14 起在 .gitignore 里，git add 它
+    # 会让整条命令返回 1（虽然其余文件仍被暂存）。先剔掉被忽略/不存在的文件，
+    # 别让 add 的返回码变噪音；也不该 -f 硬塞被忽略的日报。
+    keep = []
+    for f in files:
+        if not os.path.exists(os.path.join(root, f)):
+            continue
+        ig = subprocess.run(["git", "check-ignore", "-q", "--", f], cwd=root, timeout=10)
+        if ig.returncode != 0:
+            keep.append(f)
+    ga = subprocess.run(["git", "add", "--"] + keep, cwd=root,
+                        capture_output=True, text=True, timeout=30)
+    if ga.returncode != 0:
+        return {"status": "fail", "msg": "暂存失败：" + (ga.stderr or "").strip()[:120]}
+
+    st = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=root, timeout=30)
+    if st.returncode == 0:
+        return {"status": "skip", "msg": "无变更，跳过提交"}
+
+    # 2026-12-24 修：commit-msg 钩子（_batch1/git-hooks）要求提交信息含「验证: <命令>」。
+    # 原信息只有标题 → 钩子拦截 rc=1，但代码不看返回码照样 push，打印「推送成功」而
+    # 实际什么都没提交（12-23 装上钩子起就断了）。钩子要求「本轮真跑过」，所以这里
+    # 真跑一次 _validate.js 再把它的输出写进提交信息，不写没跑过的命令。
+    vr = subprocess.run(["node", "_validate.js"], cwd=root,
+                        capture_output=True, text=True, timeout=120)
+    vline = (vr.stdout or "").strip().splitlines()
+    vline = vline[-1].strip() if vline else "(无输出)"
+    if vr.returncode != 0:
+        return {"status": "fail", "msg": "⚠ _validate 未通过，不提交：" + vline[:120]}
+    msg = f"daily update {day} ({tier})\n\n验证: node _validate.js → {vline}\n"
+    cm = subprocess.run(["git", "commit", "-m", msg], cwd=root,
+                        capture_output=True, text=True, encoding="utf8", timeout=60)
+    if cm.returncode != 0:
+        return {"status": "fail", "msg": "提交失败：" + (cm.stderr or cm.stdout or "").strip()[:160]}
+    pr = subprocess.run(["git", "push"], cwd=root,
+                        capture_output=True, text=True, encoding="utf8", timeout=180)
+    if pr.returncode != 0:
+        return {"status": "fail", "msg": "推送失败：" + (pr.stderr or "").strip()[:120]}
+    return {"status": "ok", "msg": "推送成功"}
 
 
 if __name__ == "__main__":

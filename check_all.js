@@ -32,6 +32,7 @@ const STEPS = [
   ["排序/筛选交互", ["node", "_batch1/test_sortfilter.js"], true],
   ["报价陈旧度", ["node", "_batch1/test_freshness.js"], true],
   ["工程工具自测", ["node", "_batch1/test_tools.js"], true],
+  ["每日自动提交回归", [PY, "_batch1/test_daily_deploy.py"], false],
 ];
 
 const results = [];

@@ -23,7 +23,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 用例总数：加/删用例必须同步，否则末尾断言会失败（audit_agents.py 也读这个值）
-TOTAL_CASES = 18
+TOTAL_CASES = 19
 ROOT = os.path.dirname(HERE)
 NEED = [
     "data.js", "champagne-price-compare.html", "enrich.js",
@@ -160,6 +160,13 @@ def main():
     expect("L9 单文件行数(WARN) 只警告不阻塞", base.get("ok") is True and len(l9) >= 0, "已按 WARN 输出")
 
     # ---- 文本数字：AGENTS.md 卡数写错 → check_sop 必须报错 ----
+    # 2026-12-24：原来写死 "113 卡"，加卡后 117 就找不到片段、两条用例静默失败。
+    # 改为从文档现读「N 卡」的 N —— 卡数再变也不会失效。
+    def _card_num(rel):
+        m = re.search(r"(\d+)\s*卡", read(os.path.join(tmp, rel)))
+        assert m, "%s 里找不到「N 卡」" % rel
+        return m.group(0)
+
     def text_case(dst, rel, old, new, label):
         p = os.path.join(dst, rel)
         bak = read(p)
@@ -171,13 +178,13 @@ def main():
             write(p, bak)
 
     try:
-        ok, msg = text_case(tmp, "AGENTS.md", "113 卡", "999 卡", "AGENTS 卡数")
+        ok, msg = text_case(tmp, "AGENTS.md", _card_num("AGENTS.md"), "999 卡", "AGENTS 卡数")
     except Exception as e:
         ok, msg = False, "用例异常：%r" % (e,)
     expect("文本数字 · AGENTS.md 卡数", ok, msg)
 
     try:
-        ok, msg = text_case(tmp, "CODE_REVIEW_STANDARD.md", "113 卡", "999 卡", "CR 卡数")
+        ok, msg = text_case(tmp, "CODE_REVIEW_STANDARD.md", _card_num("CODE_REVIEW_STANDARD.md"), "999 卡", "CR 卡数")
     except Exception as e:
         ok, msg = False, "用例异常：%r" % (e,)
     expect("文本数字 · CODE_REVIEW_STANDARD.md 卡数", ok, msg)
@@ -201,6 +208,26 @@ def main():
     except Exception as e:
         ok, msg = False, "用例异常：%r" % (e,)
     expect("schema → types 漂移门禁", ok, msg)
+
+    # ---- L14 递归：docs/features/collect/ 子目录里缺 H2 也必须被抓 ----
+    # 2026-12-24：采集侧功能地图放子目录。listdir 时代只查一层 → 子目录缺 H2 假绿。
+    # 用「改标题名」而不是删行，专测按行首 H2 匹配（子串匹配会漏）。
+    def l14_sub(dst):
+        cp = os.path.join(dst, "docs", "features", "collect", "probe.md")
+        write(cp, "# probe\n\n## Sub-features\n- x\n\n## How to get to it (user POV)\n- x\n\n"
+                  "## Driving it\n- x\n\n## Gotchas-removed\n- x\n")
+        try:
+            res = run_agents(dst)
+            bad = (res.get("lint") or {}).get("L14 feature map 四问") or []
+            hit = any("collect/probe.md" in b for b in bad)
+            return hit, ("报出 %s" % bad[0][:90] if hit else "子目录 probe 未被报（仍假绿）：%s" % bad[:1])
+        finally:
+            os.remove(cp)
+    try:
+        ok, msg = l14_sub(tmp)
+    except Exception as e:
+        ok, msg = False, "用例异常：%r" % (e,)
+    expect("L14 递归子目录（collect/）", ok, msg)
 
     # ---- 不可自动化：注册表里 prose 规则必须没有执行器 ----
     reg = json.loads(read(os.path.join(tmp, "_batch1", "agent_rules.json")))

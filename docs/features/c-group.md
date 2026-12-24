@@ -17,7 +17,7 @@
 
 ## Driving it
 ```bash
-node check.js        # 22 项含 C 组渲染
+node check.js        # 23 项含 C 组渲染
 python _batch1/check_agents.py   # L11 styleTags、L12 条带阈值
 ```
 ```js

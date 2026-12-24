@@ -130,7 +130,7 @@
       "claim": "提交前 8 项 checklist（跑校验/图片数/打包/commit）",
       "enforcement": "code",
       "enforcer": "check_all",
-      "check": "check_all.js 15 步已覆盖前 6 项；打包与部署不在代码内",
+      "check": "check_all.js 16 步已覆盖前 6 项；打包与部署不在代码内",
       "keep": "pointer"
     },
     {

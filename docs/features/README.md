@@ -44,8 +44,8 @@
 ## 与校验链的关系
 
 - `python _batch1/verify_dom.py` → 11 条 DOM 断言（跨功能区）
-- `node check.js` → 22 项（渲染/交互/断点）
-- `node _batch1/test_sortfilter.js` → 9 条（排序/筛选正确性）
+- `node check.js` → 23 项（渲染/交互/断点）
+- `node _batch1/test_sortfilter.js` → 10 条（排序/筛选正确性）
 - `python _batch1/check_agents.py` → L14 查四问是否齐全
 
 feature map 不替代测试，它告诉 agent **该跑哪条测试、该看哪个断言**。

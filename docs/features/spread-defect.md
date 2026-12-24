@@ -17,7 +17,7 @@
 ## Driving it
 ```bash
 node _batch1/test_price_pick.py   # 比价逻辑单测（含整箱/每瓶口径）
-node check.js                     # 22 项含价差条渲染
+node check.js                     # 23 项含价差条渲染
 ```
 ```js
 shopSpread(it)   // {pct, lo, hi, chans} 或 null

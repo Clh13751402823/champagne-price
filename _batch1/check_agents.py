@@ -281,20 +281,27 @@ FEATURE_HEADINGS = ["## Sub-features", "## How to get to it (user POV)", "## Dri
 
 
 def L14(html, root):
-    """docs/features/*.md 必须四问齐全（L14）
+    """docs/features/**/*.md 必须四问齐全（L14）
     2026-12-24：来源 poteto/verification-skill-example 的 feature map 约定。
-    docs/ 不入公开仓库，外部 clone 缺失时跳过。"""
+    docs/ 不入公开仓库，外部 clone 缺失时跳过。
+    2026-12-24 晚：改成递归 —— 采集侧功能地图放 docs/features/collect/，
+    原来 listdir 只看一层，子目录里缺 H2 不会被抓（假绿）。"""
     d = os.path.join(root, "docs", "features")
     if not os.path.isdir(d):
         return []
     bad = []
-    for f in sorted(os.listdir(d)):
-        if not f.endswith(".md") or f == "README.md":
-            continue
-        t = read(os.path.join(d, f))
-        miss = [h.replace("## ", "") for h in FEATURE_HEADINGS if h not in t]
-        if miss:
-            bad.append("%s 缺「%s」" % (f, " / ".join(miss)))
+    for cur, _dirs, files in os.walk(d):
+        for f in sorted(files):
+            if not f.endswith(".md") or f == "README.md":
+                continue
+            t = read(os.path.join(cur, f))
+            # 按行首 H2 匹配（整行只剩标题 + 可选尾空格）：原来 `h in t` 是子串匹配，
+            # 把「## Gotchas」改成「## Gotchas-removed」也能通过（负向验证抓到的假绿）。
+            miss = [h.replace("## ", "") for h in FEATURE_HEADINGS
+                    if not re.search(r"^" + re.escape(h) + r"[ \t]*$", t, re.M)]
+            if miss:
+                rel = os.path.relpath(os.path.join(cur, f), d).replace("\\", "/")
+                bad.append("%s 缺「%s」" % (rel, " / ".join(miss)))
     return bad
 
 

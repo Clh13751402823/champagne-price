@@ -118,7 +118,7 @@
 ## 四、自动化门槛（机器先过，人再看）
 
 ```bash
-node check_all.js                       # 15 步：Agent规则/SOP/数据/schema/主价/单测/富字段/评分×2/四档/交互/陈旧度/工具
+node check_all.js                       # 16 步：Agent规则/SOP/数据/schema/主价/单测/富字段/评分×2/四档/交互/陈旧度/工具/部署回归
 python _batch1/check_agents.py          # 11 条规则 lint（L9 为 WARN）
 python _batch1/test_agent_rules.py      # 变异测试：证明上面的 lint 真能抓住违规
 python _batch1/verify_dom.py            # 11/11（需 8899 服务）
@@ -193,7 +193,7 @@ fix(S7): 圆角 12 种收敛到 4 档(6/10/14/999)
 ### 验证结果
 | 命令 | 输出 | 判定 |
 |---|---|---|
-| node check_all.js | 15 步全过 | ✅ |
+| node check_all.js | 16 步全过 | ✅ |
 | python _batch1/check_agents.py | 10/11（L9 WARN） | ✅ |
 | verify_dom | 11/11 | ✅ |
 

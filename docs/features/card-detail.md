@@ -18,7 +18,7 @@
 
 ## Driving it
 ```bash
-node check.js                    # 22 项：含卡片总数、价格行、无横向溢出
+node check.js                    # 23 项：含卡片总数、价格行、无横向溢出
 node _batch1/test_freshness.js   # 5 条：陈旧度标记的期望集
 ```
 ```js

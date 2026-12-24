@@ -19,7 +19,7 @@
 ```bash
 # 11 条 DOM 断言（含 chips 齐全、瑕疵 chip 可点/命中）
 python _batch1/verify_dom.py
-# 村庄/级别/评分筛选的正确性（9 条）
+# 村庄/级别/评分/年份筛选的正确性（10 条）
 node _batch1/test_sortfilter.js
 ```
 ```js

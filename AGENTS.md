@@ -39,7 +39,7 @@
 | 文档数字与真值一致 | `python _batch1/check_sop.py` → 17/17 | 扫 7 份文档 |
 | 文档规则表必须与注册表一致 | `python _batch1/meditate.py` | M1-M5 五项对账；M3 注释矛盾为人工确认项 |
 | 「跑过验证才能说通过」 | `_batch1/git-hooks/commit-msg` | 提交信息必须含 `验证:` 行 |
-| 全量回归 | `node check_all.js` → 15 步全过 | 含浏览器段 |
+| 全量回归 | `node check_all.js` → 16 步全过 | 含浏览器段 |
 
 > 以上执行器自身有变异测试：`python _batch1/test_agent_rules.py`。
 > 它逐条注入违规，验证「这条规则真的会被抓住」——而不是文档里写着。

@@ -16,7 +16,7 @@
 ## Driving it
 ```bash
 node _batch1/test_sortfilter.js   # 含「排序含按评分选项」「组内严格降序，无分沉底」
-node check.js                     # 22 项，含视图切换与表格列数
+node check.js                     # 23 项，含视图切换与表格列数
 ```
 ```js
 sortList("rating")     // 返回排序后数组
