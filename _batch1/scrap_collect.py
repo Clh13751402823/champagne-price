@@ -598,14 +598,16 @@ def collect_c(day, max_urls, force=False, include_slow=False):
     all_urls = [u for u in load_c_urls(max_urls) if u["host"] not in C_SHOPIFY]
     skipped = [u for u in all_urls if u["host"] in C_SKIP and not force]
     live = [u for u in all_urls if u["host"] not in C_SKIP or force]
-    for u in skipped:  # 跳过的也记入 gaps，报告里可见
-        gaps.append({"channel": u["host"], "tier": "C", "url": u["url"],
+    # 2026-12-24：跳过的仍记入 gaps（留档可追溯），但打 kind 标记 ——
+    # daily.py 据此分成「真缺口」和「已跳过」，避免 price.com.hk 每天占 9 条假缺口
+    for u in skipped:
+        gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "kind": "skip",
                      "reason": "默认跳过（站点级限制）：" + C_SKIP[u["host"]]})
     # 慢站：实测 rngwine 两页要 317s（占全流程 88%），每日快档不跑，仅 all 档串行补
     slow = [u for u in live if u["host"] in C_SLOW] if include_slow else []
     if not include_slow:
         for u in [x for x in live if x["host"] in C_SLOW]:
-            gaps.append({"channel": u["host"], "tier": "C", "url": u["url"],
+            gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "kind": "slow",
                          "reason": "慢站（单页 50-265s），每日快档跳过；用 --tier all 或 --force-c 补采"})
     fast = [u for u in live if u["host"] not in C_SLOW]
     print(f"  [C] 并发支 {len(fast)} 页（跳过 {len(skipped)} 个不可采）｜慢站串行 {len(slow)} 页", flush=True)

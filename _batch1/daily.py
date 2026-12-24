@@ -61,9 +61,9 @@ def run_collect(tier, day, max_urls, force_c):
 
 def write_diff_md(path, day, prev_day, rows, today_n, prev_n):
     """涨跌清单 md"""
-    up, down, new, gone, flat = rows
+    up, down, new, gone, flat, tiny = rows
     L = [f"# 变动对比 · {day} vs {prev_day}", "",
-         f"> 今日 {today_n} 条 vs 基线 {prev_n} 条 ｜ 涨 {len(up)} / 跌 {len(down)} / 新增 {len(new)} / 消失 {len(gone)} / 持平 {len(flat)}", ""]
+         f"> 今日 {today_n} 条 vs 基线 {prev_n} 条 ｜ 涨 {len(up)} / 跌 {len(down)} / 新增 {len(new)} / 消失 {len(gone)} / 持平 {len(flat)} / 微调 {len(tiny)}", ""]
     L += [f"## 一、涨（{len(up)}）", ""]
     if up:
         L += ["| 渠道 | 酒款 | 旧价 → 新价 | 幅度 | url |", "|---|---|---|---|---|"]
@@ -91,6 +91,20 @@ def write_diff_md(path, day, prev_day, rows, today_n, prev_n):
         L += ["| 渠道 | 酒款 | 基线 url |", "|---|---|---|"]
         for p in gone:
             L.append(f"| {p.get('site')} | {p.get('title','')[:40]} | {p.get('url','')} |")
+    else:
+        L.append("无")
+    L += ["", f"## 五、微调（{len(tiny)}，<0.5% 不报涨跌）", ""]
+    if tiny:
+        _st = {}
+        for p, pp, tp, pct in tiny:
+            _k = p.get("site", "")
+            _st.setdefault(_k, []).append((pp, tp, pct))
+        L.append("> 价格源按汇率/含税重算导致的微小变化，**非市场变动**，不逐条列出。")
+        L += ["", "| 渠道 | 条数 | 幅度区间 |", "|---|---|---|"]
+        for _k, _v in sorted(_st.items(), key=lambda x: -len(x[1])):
+            _pcts = [x[2] for x in _v if x[2] is not None]
+            _rng = f"{min(_pcts):+.1f}% ~ {max(_pcts):+.1f}%" if _pcts else "—"
+            L.append(f"| {_k} | {len(_v)} | {_rng} |")
     else:
         L.append("无")
     with open(path, "w", encoding="utf8") as f:
@@ -155,7 +169,7 @@ def _num(v):
 
 def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, rows):
     """日报（七节，对齐 每日采集_2026-12-11.md 结构）"""
-    up, down, new, gone, flat = rows if rows else ([], [], [], [], [])
+    up, down, new, gone, flat, tiny = rows if rows else ([], [], [], [], [], [])
     by_site = {}
     for p in products:
         by_site[p["site"]] = by_site.get(p["site"], 0) + 1
@@ -164,7 +178,7 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
         m = (re.search(r"\((json-ld|inline-json|regex)\)", p.get("note", "")) or [None, "products.json"])[1]
         methods[m] = methods.get(m, 0) + 1
     L = [f"# 每日采集报告 · {day}", "",
-         f"> 档位：`--tier {tier}`（{tier_label}）｜ 耗时 {secs:.0f} 秒 ｜ 命中 {len(products)} 条 ｜ 缺口 {len(gaps)}",
+         f"> 档位：`--tier {tier}`（{tier_label}）｜ 耗时 {secs:.0f} 秒 ｜ 命中 {len(products)} 条 ｜ 缺口 {len([g for g in gaps if not g.get('kind')])}",
          f"> 基线：{prev_day or '无（首次采集，仅出当日快照）'}", "",
          "## 一、采集概览", "",
          "| 站点 | 条数 |", "|---|---|"]
@@ -182,6 +196,14 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
             L += ["", f"**确认变动：涨 {len(up)} / 跌 {len(down)}。** 完整清单见 `_batch1/diff_{day}.md`"]
         else:
             L.append(f"**本轮无涨跌**（涨 0 / 跌 0，持平/无法判 {len(flat)}）。")
+        if tiny:
+            _st = {}
+            for _p, _pp, _tp, _pct in tiny:
+                _st[_p.get("site", "")] = _st.get(_p.get("site", ""), 0) + 1
+            L.append("")
+            L.append(f"> 另有 **{len(tiny)} 条 <0.5% 微调**（"
+                     + "、".join(f"{k} {v} 条" for k, v in sorted(_st.items(), key=lambda x: -x[1]))
+                     + "），属价格源重算，不计入涨跌。")
     else:
         L.append("首次采集无基线，仅出当日快照。")
     L += ["", f"## 三、新增在售（{len(new)}）", ""]
@@ -201,13 +223,24 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
             L.append(f"| {p.get('site')} | {p.get('title','')[:40]} |")
     else:
         L.append("无")
-    L += ["", f"## 五、未采集 / 缺口（{len(gaps)}）", ""]
-    if gaps:
+    # 2026-12-24：缺口分「真失败」和「已知跳过」。原来 price.com.hk 等 C_SKIP 站点
+    # 每天都以"缺口"身份出现 9 条，把真正的采集失败淹没了。
+    _real = [g for g in gaps if not g.get("kind")]
+    _skip = [g for g in gaps if g.get("kind")]
+    L += ["", f"## 五、未采集 / 缺口（{len(_real)}）", ""]
+    if _real:
         L += ["| 渠道 | 原因 |", "|---|---|"]
-        for g in gaps:
+        for g in _real:
             L.append(f"| {g.get('channel')} | {g.get('reason','')[:80]} |")
     else:
         L.append("无缺口")
+    if _skip:
+        _by = {}
+        for g in _skip:
+            _by.setdefault(g["channel"], []).append(g.get("kind"))
+        L += ["", f"> **已跳过 {len(_skip)} 条**（不计入缺口）："
+              + "、".join(f"{k}×{len(v)}" for k, v in sorted(_by.items()))
+              + "。站点级限制见 SOP §8.20，慢站见 `--tier all`。"]
     L += ["", "## 六、原始数据留档（`_batch1/`）", "",
           f"| 文件 | 内容 |", "|---|---|",
           f"| `collect_scrapling_{day}_{tier}.json` | 今日 {len(products)} 条原始数据（次日基线） |",
@@ -263,7 +296,9 @@ def main():
                    "gaps": gaps, "products": products,
                    "disclaimer": "公开一手零售价快照；整箱/老年份标待核；价格与库存以平台页为准"},
                   f, ensure_ascii=False, indent=2)
-    print(f"\n[1/5] 采集完成：{len(products)} 条 / 缺口 {len(gaps)} / {secs:.0f}s → {os.path.basename(out)}", flush=True)
+    _rg = len([g for g in gaps if not g.get("kind")])
+    _sg = len(gaps) - _rg
+    print(f"\n[1/5] 采集完成：{len(products)} 条 / 缺口 {_rg} / 已跳过 {_sg} / {secs:.0f}s → {os.path.basename(out)}", flush=True)
 
     # diff
     prev_path, prev_day = find_prev(day, args.tier)
@@ -273,8 +308,8 @@ def main():
         rows = diff(today_l, prev_l)
         dmd = os.path.join(HERE, f"diff_{day}.md")
         write_diff_md(dmd, day, prev_day, rows, len(today_l), len(prev_l))
-        up, down, new, gone, flat = rows
-        print(f"[2/5] diff vs {prev_day}：涨{len(up)} 跌{len(down)} 新增{len(new)} 消失{len(gone)} → diff_{day}.md", flush=True)
+        up, down, new, gone, flat, tiny = rows
+        print(f"[2/5] diff vs {prev_day}：涨{len(up)} 跌{len(down)} 新增{len(new)} 消失{len(gone)} 微调{len(tiny)} → diff_{day}.md", flush=True)
     else:
         print(f"[2/5] 无 {args.tier} 档历史基线，跳过对比（下次即可对比）", flush=True)
 

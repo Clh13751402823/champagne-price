@@ -48,10 +48,16 @@ def load(path):
     return d.get("products", d if isinstance(d, list) else [])
 
 
-def diff(today, prev):
+# 2026-12-24：变动噪声阈值。实测 openbottle.com.hk 连续两天把 17/18 条商品
+# 齐步下调 0.2%~0.4%（Shopify 返回的 price 字段本身变了）——是站点按汇率重算
+# 零售价，不是市场行为。低于此阈值的变动归入 tiny 桶，不报涨跌、不列明细。
+NOISE_PCT = 0.5
+
+
+def diff(today, prev, noise_pct=NOISE_PCT):
     tmap = {key_of(p): p for p in today}
     pmap = {key_of(p): p for p in prev}
-    up, down, new, gone, flat = [], [], [], [], []
+    up, down, new, gone, flat, tiny = [], [], [], [], [], []
     for k, p in tmap.items():
         tp = parse_price(p.get("price"))
         if k not in pmap:
@@ -61,12 +67,16 @@ def diff(today, prev):
             flat.append((p, tp, pp, "价格无法解析，不判涨跌")); continue
         if abs(tp - pp) < 0.01:
             flat.append((p, tp, pp, "持平")); continue
-        row = (p, pp, tp, round((tp - pp) / pp * 100, 1) if pp else None)
+        pct = round((tp - pp) / pp * 100, 1) if pp else None
+        row = (p, pp, tp, pct)
+        if pct is not None and abs(pct) < noise_pct:
+            tiny.append(row)          # 价格源重算，非市场变动
+            continue
         (up if tp > pp else down).append(row)
     for k, p in pmap.items():
         if k not in tmap:
             gone.append(p)
-    return up, down, new, gone, flat
+    return up, down, new, gone, flat, tiny
 
 
 def fmt(p, pp, tp, pct):
@@ -92,7 +102,7 @@ def main():
 
     prev = load(args.prev)
     print(f"基线 {args.prev}: {len(prev)} 条\n")
-    up, down, new, gone, flat = diff(today, prev)
+    up, down, new, gone, flat, tiny = diff(today, prev)
 
     # 采集范围变更保护：新接入的站点，其条目不算"新增在售"（否则 4 站→9 站会误报 83 条新增）
     if args.ignore_site_change:
@@ -113,6 +123,14 @@ def main():
     print(f"\n== 跌 ({len(down)}) ==")
     for p, pp, tp, pct in sorted(down, key=lambda x: (x[3] or 0)):
         print("  " + fmt(p, pp, tp, pct))
+    if tiny:
+        _st = {}
+        for _p, _pp, _tp, _pct in tiny:
+            _k = _p.get("site", "")
+            _st[_k] = _st.get(_k, 0) + 1
+        print(f"\n== 微调 <{NOISE_PCT}%（{len(tiny)} 条，价格源重算，不报涨跌）==")
+        for _k, _n in sorted(_st.items(), key=lambda x: -x[1]):
+            print(f"  {_k}: {_n} 条")
     print(f"\n== 新增在售 ({len(new)}) ==")
     for p, tp in new:
         print(f"  {p.get('site','')} | {p.get('title','')[:44]} | {tp} | {p.get('url','')}")
