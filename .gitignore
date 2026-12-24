@@ -23,6 +23,9 @@ _mobile/
 _t.js
 _batch1/_bak_*.html
 _batch1/_cur_*.html
+# 2026-12-24：图片原始备份 / 临时图（8.9MB，产物不入库；make_images.py 只读 HTML 写 images/*.svg）
+_batch1/_pngbak/
+_batch1/_tmpimg/
 _batch1/_cat_burgundycave.com.json
 _batch1/_cat_bc2.json
 _batch1/__pycache__/

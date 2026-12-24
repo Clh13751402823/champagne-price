@@ -203,8 +203,12 @@ def L8(html, root):
     bad = []
     for line in r.stdout.splitlines():
         path = line[3:].strip().strip('"')
-        if path.startswith("_archive/") or path.endswith(".bak"):
-            bad.append("改动归档区: " + path)
+        if not (path.startswith("_archive/") or path.endswith(".bak")):
+            continue
+        # 2026-12-24：`git rm --cached` 只摘索引，文件仍在磁盘、内容没变 → 不算改归档区
+        if line[:2].strip() == "D" and os.path.exists(os.path.join(root, path)):
+            continue
+        bad.append("改动归档区: " + path)
     return bad
 
 
