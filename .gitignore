@@ -59,6 +59,10 @@ _batch1/ms_gap_result.json
 
 # 2026-12-18 链接体检产物
 _batch1/link_audit_*.json
+# 2026-12-24：报告同属产物（json 规则管不到 .md）；tb_match 是一次性淘宝匹配，
+# 只读 _archive/_tmp/cards.json，仓库内 0 引用（脚本留磁盘，不入库）
+_batch1/link_audit_report.md
+_batch1/tb_match.py
 
 # 2026-12-18 批量改档前的一次性备份（data.before_*.js，不入库）
 data.before_*.js
