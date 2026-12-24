@@ -67,7 +67,7 @@ const GROUPS = {
      历史：D 组原排第一，导致首屏全是"首付款 ¥356 / 尾款 ¥606"，2026-12-13 已挪到最后。 */
   A:{name:"A · 大厂标准款", tag:"11款", desc:"各名庄的入门主线款（以无年份为主，含入门级年份款如 DP Vintage、Roederer Vintage），风格与价格带最可比。"},
   /* P1(2026-12-16)：B 组 41 张拆为 B1 单一园 / B2 年份顶级 */
-  B1:{name:"B1 · 单一园 / 园地款", tag:"", desc:"Clos 与单一葡萄园特酿：Krug Clos d'Ambonnay / Clos du Mesnil、Salon Mesnil、Philipponnat Clos des Goisses。产量极小，价格由稀缺性主导。"},
+  B1:{name:"B1 · 单一园 / 园地款", tag:"", desc:"Clos 与单一园地名块：Krug Clos d'Ambonnay / Clos du Mesnil、Salon Le Mesnil、Philipponnat Clos des Goisses / Les Cintres。同一园地的多个年份纵向并排列出、不合并最低价——所以会看到同一款酒的多个年份并排。产量极小，价格由稀缺性主导。"},
   B2:{name:"B2 · 年份顶级", tag:"", desc:"各名庄 Prestige Cuvée 与晚除渣年份款：Cristal、Krug Vintage、DP P2、Grande Dame、Comtes de Champagne、Grand Siècle 等。年份差异极大，多个年份分别列出，不合并最低价。"},
   C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne），按酒庄分梯队。第一梯队 Selosse / Egly-Ouriet / Larmandier-Bernier / Agrapart（硬通货，二级市场最抗跌）；第二梯队 Georges Laval / Cédric Bouchard / Savart / Pierre Péters / Ulysse Collin / Augustin（风格鲜明、各有拥趸）；第三梯队 Jacquesson / Roger Coulon / Charles Dufour（口碑上升、价格尚未被完全发掘）。梯队看共识度与流动性，不看单款价格；同一酒庄的多款归并为一个品牌块，块内按产品线层级（入门 → 一级园 → 单一地块 → 年份/旗舰）排列。受批次、除渣日与配额影响大，可比性弱。"},
 };
