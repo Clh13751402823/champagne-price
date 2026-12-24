@@ -123,7 +123,7 @@ const PRICE_CHIPS = [
 
 let state = {
   f:"all", q:"", scope:"", sort:"default", view:"card", cur:"CNY", fav:false,
-  facets:{ styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"" }
+  facets:{ styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"", vintage:"" }
 };
 
 /* P0(2026-12-16)：原 D 组是"有内地预售渠道"的渠道属性，和 A/B/C（酒款档次）不同维度。
@@ -356,6 +356,29 @@ const FIELD_OPTS = (()=>{
   };
 })();
 
+/* 2026-12-24：NV / 年份 是最基础的分类轴，原来只能靠 styleTags 的「年份」标签
+   （覆盖 53/117，漏标 13 张），而 vintage 字段本身 117 张全有值。
+   判定按 vintage 字段，比标签准：
+     "2008（另有 2011 / 2013）" → 年份（以首个年份为准）
+     "—（各年份释出）"          → 年份（Krug Collection 是年份合集）
+     "N°25（多年份混酿，无年份）" → NV（Grand Siècle 明确无年份）
+     "年份版"                    → 年份
+   返回 "" 表示无法判定（当前 0 张）。 */
+function vintageKind(it){
+  const v = String(it.vintage || "").trim();
+  if(!v) return "";
+  if(/无年份/.test(v)) return "nv";
+  if(/^(19|20)\d{2}/.test(v)) return "v";
+  if(/^年份/.test(v)) return "v";
+  if(/各年份/.test(v)) return "v";
+  if(/NV/i.test(v)) return "nv";
+  return "";
+}
+
+const VINTAGE_KEYS = [
+  { k:"nv", t:"NV（无年份）" },
+  { k:"v",  t:"年份（Vintage）" }
+];
 /* 多维筛选：风格之间 AND，不同维度之间 AND；与原有 state.f/q/scope 叠加 */
 function matchesFacets(it){
   const f = state.facets;
@@ -391,6 +414,8 @@ function matchesFacets(it){
   if(f.village && (it.village || "") !== f.village) return false;
   if(f.cru && (it.cru || "") !== f.cru) return false;
   if(f.dosage && (it.dosageLevel || "") !== f.dosage) return false;
+  /* 2026-12-24：NV / 年份 轴。放在补糖后面、适饮期前面 —— 与面板行序一致 */
+  if(f.vintage && vintageKind(it) !== f.vintage) return false;
   if(f.age){
     const st = ageState(it.aging);
     if(!st) return false;
@@ -402,7 +427,7 @@ function matchesFacets(it){
 /* 分类筛选是否处于激活状态 */
 const facetsActive = () => {
   const f = state.facets;
-  return !!(f.styles.length || f.price || f.producer || f.bottle || f.special || f.region || f.village || f.cru || f.dosage || f.age);
+  return !!(f.styles.length || f.price || f.producer || f.bottle || f.special || f.region || f.village || f.cru || f.dosage || f.age || f.vintage);
 };
 
 const hkCNY = it => it.hk.p ? it.hk.p * FX : 0;
@@ -1705,7 +1730,7 @@ function render(){
     if(!noData && facetsActive()){
       const ec = $cv.querySelector(".empty-clear"), et = $tv.querySelector(".empty-clear");
       const reset = ()=>{
-        state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"" };
+        state.facets = { styles:[], price:"", producer:"", bottle:"", special:"", region:"", village:"", cru:"", dosage:"", age:"", vintage:"" };
         state.f = "all";
         state.q = ""; state.scope = ""; state.sort = "default";
         qEl.value = ""; document.getElementById("scope").value = ""; $sort.value = "default";
@@ -1983,6 +2008,8 @@ function facetRow(label, nodes){
     facetsBox.appendChild(facetRow("村庄", FIELD_OPTS.village.map(([k,c])=>facetChip("village", k, k+"（"+c+"）", false))));
   if(FIELD_OPTS.cru.length)
     facetsBox.appendChild(facetRow("级别", FIELD_OPTS.cru.map(([k,c])=>facetChip("cru", k, k+"（"+c+"）", false))));
+  /* 2026-12-24：NV / 年份。基础分类轴，放在补糖之前 */
+  facetsBox.appendChild(facetRow("年份", VINTAGE_KEYS.map(v=>facetChip("vintage", v.k, v.t, false))));
   if(FIELD_OPTS.dosage.length)
     facetsBox.appendChild(facetRow("补糖", FIELD_OPTS.dosage.map(([k,c])=>facetChip("dosage", k, k+"（"+c+"）", false))));
   if(FIELD_OPTS.age.length)

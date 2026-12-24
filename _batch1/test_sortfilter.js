@@ -160,6 +160,34 @@ async function t(name, fn) {
     await settle();
   });
 
+  // 7 NV / 年份 维度（2026-12-24 新增）
+  await t("年份筛选：NV + 年份 覆盖全部卡，且各自只出对应款", async () => {
+    /* 先验判定函数覆盖 100%：任一卡 vintage 值写空/写怪，两张 chip 都不命中，
+       这里会立刻暴露（nv + v ≠ 总数） */
+    const cnt = await ev(`(()=>{
+      const g={};D.forEach(x=>{const k=vintageKind(x);g[k||"空"]=(g[k||"空"]||0)+1;});
+      return JSON.stringify({nv:g.nv||0, v:g.v||0, other:g["空"]||0, all:D.length});
+    })()`);
+    const c = typeof cnt === "string" ? JSON.parse(cnt) : cnt;
+    assert.strictEqual(c.other, 0, `${c.other} 张卡 vintage 值无法判定 NV/年份`);
+    assert.strictEqual(c.nv + c.v, c.all, `NV ${c.nv} + 年份 ${c.v} ≠ 总数 ${c.all}`);
+
+    await expand();
+    await page.click('.chip[data-facet="vintage"][data-k="nv"]');
+    await settle();
+    const a = await ev(`${VISIBLE}.length`);
+    assert.strictEqual(a, c.nv, `NV 筛选得 ${a} 张，期望 ${c.nv}`);
+
+    await expand();
+    await page.click('.chip[data-facet="vintage"][data-k="v"]');
+    await settle();
+    const b = await ev(`${VISIBLE}.length`);
+    assert.strictEqual(b, c.v, `年份筛选得 ${b} 张，期望 ${c.v}`);
+
+    await expand();
+    await page.click('.chip[data-facet="vintage"][data-k="v"]');
+    await settle();
+  });
   await t("无 console 报错", async () => {
     assert.strictEqual(errors.length, 0, errors.slice(0, 3).join(" | "));
   });
