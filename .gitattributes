@@ -1,2 +1,5 @@
 # git-hooks 必须是 LF：CRLF 会让 #!/bin/sh 解释器行失效
 _batch1/git-hooks/* text eol=lf
+# 2026-12-24：assets/app.js 在 autocrlf=true 下反复横跳（工作区 CRLF / 入库 CRLF / 检出又转），
+# 导致每次改一行都显示"全文件重写"。锁定 LF，与 git-hooks 一致。
+assets/app.js text eol=lf
