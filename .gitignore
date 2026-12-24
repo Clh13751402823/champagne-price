@@ -64,6 +64,16 @@ _batch1/link_audit_*.json
 _batch1/link_audit_report.md
 _batch1/tb_match.py
 
+# 2026-12-24：一次性抓取/核对产物，仓库内 0 处代码引用（脚本或人工跑完留下的快照）
+# 注意：ratings_raw2.json / ratings_target.json / size_items.json / size_offers_state.json
+# 是 test_ratings*.js、apply_sizes.py 的输入，不能忽略
+_batch1/_bk_items.json
+_batch1/_bk_shop_items.json
+_batch1/_imgfix_report.json
+_batch1/_jx_champagne.json
+_batch1/_map_candidates.json
+_batch1/_stale_expect.json
+
 # 2026-12-18 批量改档前的一次性备份（data.before_*.js，不入库）
 data.before_*.js
 
