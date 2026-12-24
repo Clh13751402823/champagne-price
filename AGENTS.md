@@ -31,6 +31,7 @@
 | 每张卡必须有 `styleTags` | 同上 → L11 | 空数组也算缺（筛选器会静默失效） |
 | 条带阈值文档必须等于代码常量 | 同上 → L12 | ≥3 版 / 收藏级 ×1.6 / 柱高 30-86% |
 | 部署前 9 项资产与 meta 齐全 | 同上 → L13 | SEO/OG/Twitter/preload/robots/sitemap/_headers/canonical/免责 |
+| 功能地图必须四问齐全 | 同上 → L14 | `docs/features/*.md` 缺 H2 会报；改 UI 先读对应那份 |
 | 文档数字与真值一致 | `python _batch1/check_sop.py` → 17/17 | 扫 7 份文档 |
 | 文档规则表必须与注册表一致 | `python _batch1/meditate.py` | M1-M5 五项对账；M3 注释矛盾为人工确认项 |
 | 「跑过验证才能说通过」 | `_batch1/git-hooks/commit-msg` | 提交信息必须含 `验证:` 行 |

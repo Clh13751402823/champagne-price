@@ -277,7 +277,28 @@ def L13(html, root):
     return bad
 
 
-LINT_IDS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13"]
+FEATURE_HEADINGS = ["## Sub-features", "## How to get to it (user POV)", "## Driving it", "## Gotchas"]
+
+
+def L14(html, root):
+    """docs/features/*.md 必须四问齐全（L14）
+    2026-12-24：来源 poteto/verification-skill-example 的 feature map 约定。
+    docs/ 不入公开仓库，外部 clone 缺失时跳过。"""
+    d = os.path.join(root, "docs", "features")
+    if not os.path.isdir(d):
+        return []
+    bad = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".md") or f == "README.md":
+            continue
+        t = read(os.path.join(d, f))
+        miss = [h.replace("## ", "") for h in FEATURE_HEADINGS if h not in t]
+        if miss:
+            bad.append("%s 缺「%s」" % (f, " / ".join(miss)))
+    return bad
+
+
+LINT_IDS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14"]
 
 
 def registry_check(root):
@@ -331,6 +352,7 @@ def main():
         ("L11 styleTags 非空", L11(facts)),
         ("L12 条带阈值文档==代码", L12(html, root)),
         ("L13 部署前 9 项", L13(html, root)),
+        ("L14 feature map 四问", L14(html, root)),
     ]
     reg_bad, ncode, nprose, ntotal = registry_check(root)
     results.append(("R 注册表自洽", reg_bad))

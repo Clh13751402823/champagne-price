@@ -425,6 +425,15 @@
       "keep": "pointer"
     },
     {
+      "id": "DATA-8",
+      "source": "docs/features/README.md",
+      "claim": "每个功能区文件必须四问齐全（Sub-features / How to get to it / Driving it / Gotchas）",
+      "enforcement": "code",
+      "enforcer": "check_agents",
+      "check": "L14",
+      "keep": "pointer"
+    },
+    {
       "id": "DEP-1",
       "source": "docs/部署与移动端.md#13.1",
       "claim": "部署前 9 项（SEO/OG/Twitter/preload/robots/sitemap/_headers/canonical/免责）",
