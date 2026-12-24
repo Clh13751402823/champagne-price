@@ -8,7 +8,10 @@ _batch1/collect_*.json
 _batch1/*_raw.json
 
 # 内部工作文档，不入公开仓库
-docs/
+# 2026-12-24：写 docs/* 而不是 docs/ —— 父目录一旦被排除，Git 不会进入该目录，
+# 子目录的 ! 白名单就失效。features/ 是 agent 用的功能地图，要跟代码一起走。
+docs/*
+!docs/features/
 UI评审_98分/
 *交接提示词*.md
 每日采集_*.md
@@ -71,7 +74,7 @@ _batch1/_tbv.log
 _batch1/tb_verify_result.json
 
 # 2026-12-19 SOP 拆分后的 3 份根目录内部文档（同原 SOP，不入公开仓库）
-# docs/ 下的两份已被上面的 docs/ 规则忽略
+# docs/ 下的两份已被上面的 docs/* 规则忽略（features/ 例外，已白名单）
 README.md
 SOP_采集.md
 CHANGELOG.md
