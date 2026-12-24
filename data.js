@@ -2303,7 +2303,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  id:"pjf-bruno-paillard-2012", group:"A", platform:"品酒坊 PJFWines", tier:"", status:"ok",
  house_en:"Bruno Paillard", house_cn:"布鲁诺·帕亚尔", cuvee_en:"Brut Millésimé", cuvee_cn:"年份特干型", vintage:"2012",
  vcn:"", vcnSource:"unconfirmed", vhk:"", vhkSource:"unconfirmed",
- bottleSize:750, producerType:"RM", special:"", styleTags:["混酿","年份"],
+ bottleSize:750, producerType:"NM", special:"", styleTags:["混酿","年份"],
   dosageLevel:"Extra Brut", image:"images/pjf-bruno-paillard-2012.svg",
  cn:{p:1269, ch:"品酒坊 PJFWines · 全款预售", spec:"750ml", tax:"全款预付，跨境直邮", stock:"有货 / 库存 1 件", url:"", urlType:"wechat", sourceType:"user", date:"2026-12-11",
      note:"2026-12-14 复核：槟客生活馆同酒庄仅 Assemblage 2015 ¥1,180（年份不符，不作主价）；品酒坊 2012 预售 ¥1,269（12-11）无公开页",

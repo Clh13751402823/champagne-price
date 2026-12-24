@@ -62,15 +62,14 @@ const COVERAGE_NOTE = "复核记录：<b>6 款有变</b>（Krug Vintage 2008 HK$
 
 /* ---------- helpers ---------- */
 const GROUPS = {
-  /* 2026-12-13：D 组原排第一，导致首屏全是"首付款 ¥356 / 尾款 ¥606"的平台预售信息。
-     A 组（大厂标准款）才是最该先看的，D 组挪到最后。 */
-  A:{name:"A · 大厂标准款", tag:"11款", desc:"各名庄的无年份/入门标准款，风格与价格带最可比。"},
-  B:{name:"B · 大厂进阶 / 顶级特酿", tag:"12款", desc:"Prestige Cuvée 与晚除渣稀有款。年份差异极大，多个年份分别列出，不合并最低价。"},
+  /* 2026-12-24：删掉 GROUPS.B 与 GROUPS.D 两条死定义 —— B 组 2026-12-16 已拆为 B1/B2，
+     D 组（平台预售）功能下线后 0 张卡。它们不渲染，但留在配置里会让维护者以为还有这两个组。
+     历史：D 组原排第一，导致首屏全是"首付款 ¥356 / 尾款 ¥606"，2026-12-13 已挪到最后。 */
+  A:{name:"A · 大厂标准款", tag:"11款", desc:"各名庄的入门主线款（以无年份为主，含入门级年份款如 DP Vintage、Roederer Vintage），风格与价格带最可比。"},
   /* P1(2026-12-16)：B 组 41 张拆为 B1 单一园 / B2 年份顶级 */
   B1:{name:"B1 · 单一园 / 园地款", tag:"", desc:"Clos 与单一葡萄园特酿：Krug Clos d'Ambonnay / Clos du Mesnil、Salon Mesnil、Philipponnat Clos des Goisses。产量极小，价格由稀缺性主导。"},
   B2:{name:"B2 · 年份顶级", tag:"", desc:"各名庄 Prestige Cuvée 与晚除渣年份款：Cristal、Krug Vintage、DP P2、Grande Dame、Comtes de Champagne、Grand Siècle 等。年份差异极大，多个年份分别列出，不合并最低价。"},
   C:{name:"C · 小农香槟（三梯队）", tag:"10款", desc:"独立酒农（Grower Champagne），按酒庄分梯队。第一梯队 Selosse / Egly-Ouriet / Larmandier-Bernier / Agrapart（硬通货，二级市场最抗跌）；第二梯队 Georges Laval / Cédric Bouchard / Savart / Pierre Péters / Ulysse Collin / Augustin（风格鲜明、各有拥趸）；第三梯队 Jacquesson / Roger Coulon / Charles Dufour（口碑上升、价格尚未被完全发掘）。梯队看共识度与流动性，不看单款价格；同一酒庄的多款归并为一个品牌块，块内按产品线层级（入门 → 一级园 → 单一地块 → 年份/旗舰）排列。受批次、除渣日与配额影响大，可比性弱。"},
-  D:{name:"D · 平台预售", tag:"5款", desc:"平台跨境预售香槟，含三种模式：①首付款制（先付服务费+预付款，到港付尾款，预付款原路退回）②全款预付（下单付全款）③未税/完税（按完税到手价计）。各平台服务费、尾款、运费、到货期、退款规则不同，逐条标注于卡片。预售单列 D 组，均不参与两地价差比较。"}
 };
 /* tag 计数动态化：不再写死"5款/11款…"，按 D 数组分组实时计算，扩条目后自动跟随 */
 Object.keys(GROUPS).forEach(gk => { GROUPS[gk].tag = D.filter(x => x.group === gk).length + "款"; });
