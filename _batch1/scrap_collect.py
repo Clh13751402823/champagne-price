@@ -143,8 +143,43 @@ def verify_title(item_id, body):
 
 
 def _fmt_price(amount):
-    """统一价格展示口径：HK$X,XXX.XX（下游 data.js 依赖此格式）。"""
-    return f"HK${float(amount):,.2f}"
+    """统一价格展示口径：HK$X,XXX（整数不带小数；有小数时保留最多 2 位）。
+    2026-12-24：原实现固定 :,.2f，但 data.js 现有 266 条港币 offer 里 264 条是
+    HK$X,XXX 整数格式、仅 2 条带 .00 —— 统一成带小数会造成大面积不一致。
+    同日把 Shopify / Woo 支也接上（原来直接写原始字符串 "1248.00"）。"""
+    try:
+        v = float(str(amount).replace(",", "").replace("HK$", "").strip())
+    except (TypeError, ValueError):
+        return str(amount)
+    if abs(v - round(v)) < 0.005:
+        return f"HK${int(round(v)):,}"
+    return f"HK${v:,.2f}".rstrip("0").rstrip(".")
+
+
+def extract_title(body, fallback):
+    """从商品页取可读标题，失败回退到卡 id。
+    2026-12-24：C 类通用支与慢站原来直接把卡 id 当 title，diff 报告里显示的是
+    数据库主键（`millesima.com.hk | krug-clos-dambonnay`），用户看不懂。
+    取「最长候选」而不是「第一个命中」—— 实测 millesima 的 og:title 被站点
+    截断成 "Krug : Clos d"，而 <title> 是完整的。"""
+    pats = [
+        r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)',
+        r'<title[^>]*>([^<]+)</title>',
+        r'<h1[^>]*>([^<]{3,160})</h1>',
+    ]
+    cands = []
+    for pt in pats:
+        for m in re.finditer(pt, body, re.I | re.S):
+            t = html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))
+            t = re.sub(r"\s+", " ", t).strip()
+            if len(t) >= 3:
+                cands.append(t)
+    if not cands:
+        return fallback
+    best = max(cands, key=len)
+    # 去站点后缀（切完仍够长才用）：「Krug Clos du Mesnil 2008 - Millesima」
+    head = re.split(r"\s+[|\u2013\u2014]\s+|\s+-\s+", best)[0].strip()
+    return (head if len(head) >= 8 else best)[:80]
 
 
 def _ld_prices(body):
@@ -244,7 +279,9 @@ def extract_price(body):
             continue
         hits.append(v)
     if hits:
-        return Counter(hits).most_common(1)[0][0], "regex"
+        # 2026-12-24：兜底分支原来直接返回原始串（"HK$15,920.00"），与 json-ld
+        # 分支的 _fmt_price 输出不一致。三条分支统一格式化。
+        return _fmt_price(Counter(hits).most_common(1)[0][0]), "regex"
     return None, None
 
 # 特定站点的价格口径提示（2026-12-12 人工点开 url 确认）
@@ -298,7 +335,7 @@ def collect_a(day):
                 handle = p.get("handle", "")
                 hits.append({
                     "site": site, "title": title,
-                    "price": avail[0].get("price"),
+                    "price": _fmt_price(avail[0].get("price")),
                     "size": parse_size(title),
                     "url": f"https://{site}/products/{handle}",
                     "available": True, "sourceType": "product",
@@ -466,7 +503,7 @@ def collect_c_shopify(day):
             avail = [v for v in (p.get("variants") or []) if v.get("available")]
             if not avail:
                 continue
-            out.append({"site": host, "title": title, "price": avail[0].get("price"),
+            out.append({"site": host, "title": title, "price": _fmt_price(avail[0].get("price")),
                         "size": parse_size(title),
                         "url": f"https://{host}/products/{p.get('handle','')}",
                         "available": True, "sourceType": "product", "date": day,
@@ -535,7 +572,7 @@ def collect_c_woo(day):
                 price_val = int(pr) / (10 ** int(minor))
             except (TypeError, ValueError):
                 continue
-            out.append({"site": host, "title": html.unescape(title), "price": str(price_val),
+            out.append({"site": host, "title": html.unescape(title), "price": _fmt_price(price_val),
                         "size": parse_size(html.unescape(title)),
                         "url": p.get("permalink", ""),
                         "available": True, "sourceType": "product", "date": day,
@@ -570,7 +607,7 @@ def collect_c_generic(day, urls, concurrency=4):
                 return None, {"channel": item["host"], "tier": "C", "url": item["url"],
                               "reason": "页面无可靠价格"}
             extra = ("；" + SITE_NOTE[item["host"]]) if item["host"] in SITE_NOTE else ""
-            return ({"site": item["host"], "title": item["id"], "price": price,
+            return ({"site": item["host"], "title": extract_title(body, item["id"]), "price": price,
                      "size": 750,   # 该支 URL 来自卡的主价链接，口径固定 750ml 单瓶
                      "url": item["url"], "available": True, "sourceType": "product", "date": day,
                      "note": f"C类商品页价格({method})；{why}；多为HKD，下单前复核币种/口径{extra}"}, None)
@@ -629,7 +666,7 @@ def collect_c(day, max_urls, force=False, include_slow=False):
                 gaps.append({"channel": u["host"], "tier": "C", "url": u["url"], "reason": "页面无可靠价格"})
                 continue
             extra = ("；" + SITE_NOTE[u["host"]]) if u["host"] in SITE_NOTE else ""
-            o2.append({"site": u["host"], "title": u["id"], "price": price, "url": u["url"],
+            o2.append({"site": u["host"], "title": extract_title(body, u["id"]), "price": price, "url": u["url"],
                        "available": True, "sourceType": "product", "date": day,
                        "note": f"C类商品页价格({method})；{why}；慢站串行；下单前复核币种/口径{extra}"})
             print(f"  [C慢] {u['host']}: {price} ({time.time()-t0:.0f}s)", flush=True)

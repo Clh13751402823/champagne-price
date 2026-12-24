@@ -279,6 +279,8 @@ def main():
     ap.add_argument("--max-urls", type=int, default=40)
     ap.add_argument("--force-c", action="store_true")
     ap.add_argument("--no-push", action="store_true", help="跳过自动 git push（默认有 remote 时推送）")
+    ap.add_argument("--pricecomhk-days", type=int, default=7,
+                    help="price.com.hk 补采最小间隔天数（默认 7；0 = 每次跑）")
     ap.add_argument("--no-pricecomhk", action="store_true",
                     help="跳过 price.com.hk 补采（默认开：patchright + 本机 Chrome + headless=False + "
                          "persistent context，需 GUI，约 1 分钟/5 个 URL；见 SOP §8.11）")
@@ -326,12 +328,29 @@ def main():
     # [3.5/5] price.com.hk 补采（可选）：patchright 过 Turnstile，见 SOP §8.11
     # 放在 apply_prices 之后 —— 它只改"主价来源是 price.com.hk"的 5 个卡，幂等
     if not args.no_pricecomhk:
-        r3 = subprocess.run([sys.executable, os.path.join(HERE, "fetch_pricecomhk.py"), "--write"],
-                            capture_output=True, text=True, timeout=900)
-        tail3 = [x for x in r3.stdout.strip().split("\n") if x.strip()][-1:] or ["无输出"]
-        print(f"[3.5/5] price.com.hk 补采：{tail3[0]}", flush=True)
-        if r3.returncode != 0:
-            print(f"      ⚠ 补采失败（不影响主流程）：{r3.stderr.strip()[:160]}", flush=True)
+        # 2026-12-24：连续两天 6/6 全部价格未变（fetch_pricecomhk 只写更低价），
+        # 却占 70s/334s（21%）。改为「距上次成功 < N 天则跳过」，默认 7 天。
+        _last, _gap = "", 999
+        try:
+            with open(os.path.join(HERE, "pricecomhk.json"), encoding="utf8") as _f:
+                _last = max((x.get("date", "") for x in json.load(_f)), default="")
+        except Exception:
+            pass
+        if _last:
+            try:
+                _gap = (_date.fromisoformat(day) - _date.fromisoformat(_last)).days
+            except ValueError:
+                _gap = 999
+        if args.pricecomhk_days > 0 and _gap < args.pricecomhk_days:
+            print(f"[3.5/5] price.com.hk 补采：距上次 {_gap} 天（阈值 {args.pricecomhk_days}），跳过"
+                  f"（--pricecomhk-days 0 可强制）", flush=True)
+        else:
+            r3 = subprocess.run([sys.executable, os.path.join(HERE, "fetch_pricecomhk.py"), "--write"],
+                                capture_output=True, text=True, timeout=900)
+            tail3 = [x for x in r3.stdout.strip().split("\n") if x.strip()][-1:] or ["无输出"]
+            print(f"[3.5/5] price.com.hk 补采：{tail3[0]}", flush=True)
+            if r3.returncode != 0:
+                print(f"      ⚠ 补采失败（不影响主流程）：{r3.stderr.strip()[:160]}", flush=True)
 
     # 价格历史（append + 重建 history.js 供页面 sparkline）
     r2 = subprocess.run([sys.executable, os.path.join(HERE, "history_store.py"),
