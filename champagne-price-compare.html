@@ -491,6 +491,10 @@ footer summary:focus-visible,.ext-presale summary:focus-visible,#toTop:focus-vis
 .spread b{color:var(--txt);font-weight:600}
 .spread.hot b{color:var(--gold)}
 .spread .sp-tag{color:var(--gold);white-space:nowrap}
+/* 2026-12-24：单点依赖（只有 1 家渠道）—— 不喊"没价差"，明确说"没法比"。
+   虚线弱化，不与金色价差条争夺注意力。 */
+.spread.single{border-color:var(--line);border-style:dashed;color:var(--dim);padding:3px 7px}
+.spread.single .sp-tag-dim{color:var(--muted);white-space:nowrap}
 /* 明细里"其他容量"分组小标题 */
 .szgrp{font-size:var(--fs-2xs);color:#7fd1c4;margin:8px 0 4px;padding-top:6px;border-top:1px dashed rgba(127,209,196,.3)}
 .szgrp span{color:var(--dim);margin-left:6px}

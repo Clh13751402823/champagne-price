@@ -1007,9 +1007,37 @@ function _shopSpread(it){
 
 /* 卡面一行：同款跨店价差。≥20% 用金色标出来（这才是"值得跑一趟"的款）。
    完整报价明细不在这里展开，点卡片看「香港酒商 offer」。 */
+/* 2026-12-24：单点依赖明示。原来 shopSpread 在"只有 1 家渠道"时返回 null，
+   spreadLine 拿到 null 就返回 ""，页面什么都不显示 —— 用户会以为"这款没有价差"，
+   实际是"根本没法比价"。实测 66 张有港价的卡里 40 张属于这种情况（61%）。
+   比价站的核心承诺是"帮你比过价"，沉默等于暗示已经比过，会误导下单。 */
+function singleSourceLine(it){
+  if(!(it.hk && it.hk.p > 0)) return "";
+  const ch = new Set();
+  for(const o of (it.hk_offers || [])){
+    if(offerSize(o) !== 750 || isMultiPack(o)) continue;
+    if(!o.p || priceOf(o) <= 0) continue;
+    if(/下架|无货|售罄|缺货|已售|Sold/i.test(String(o.stock || "") + String(o.p || ""))) continue;
+    ch.add(String(o.ch || "").replace(/（price\.com\.hk）/,""));
+  }
+  ch.add(String(it.hk.m || "").replace(/（price\.com\.hk）/,""));
+  ch.delete("");
+  /* ≥2 家但 shopSpread 仍返回 null = 不同批次/规格，属另一类口径问题，这里不越界 */
+  if(ch.size > 1) return "";
+  const who = [...ch][0] || "";
+  /* 措辞要点：说的是"没法横向比价"，不是"价格不可信" —— 数据是真的，只是覆盖面窄。
+     渠道名卡片右侧已显示，这里不重复，保证窄卡一行放得下。 */
+  const tip = "该款在香港仅查到 1 家渠道的 750ml 报价" + (who ? "（" + who + "）" : "") +
+    "，没有第二家可比，因此无法形成跨店价差。价格本身是该渠道的真实报价，" +
+    "下单前建议自行核实库存与运费。";
+  return '<div class="spread single" title="' + esc(tip) + '">' +
+    '<span>仅 1 家渠道报价</span>' +
+    '<span class="sp-tag-dim">无法横向比价</span></div>';
+}
+
 function spreadLine(it){
   const s = shopSpread(it);
-  if(!s) return "";
+  if(!s) return singleSourceLine(it);
   const hot = s.pct >= 20;
   const bt = s.batch === "nv" ? " · NV"
            : (/^(19|20)\d{2}$/.test(s.batch) ? " · " + s.batch + " 版" : "");

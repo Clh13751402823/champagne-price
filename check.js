@@ -98,6 +98,13 @@ else{
         imgs.forEach(im=>{if(!im.complete||im.naturalWidth===0)bad.push(im.getAttribute('src'));});
         return JSON.stringify({n:imgs.length,bad});})()`);
       check('卡片图片加载完成（'+img.n+' 张）',img.bad.length===0,img.bad.slice(0,5).join(', '));
+      // 2.2b 单点依赖明示：有港价但只有 1 家渠道时，页面必须明说"仅 1 家渠道报价"，
+      //      不能沉默 —— 沉默会让用户以为"这款没有价差"，实际是"没法比价"（41/117 张）
+      const ss=await evJSON(`(()=>{
+        const dom=document.querySelectorAll('.spread.single').length;
+        const exp=D.filter(x=>x.hk.p>0 && singleSourceLine(x)!=="").length;
+        return JSON.stringify({dom,exp});})()`);
+      check('单点渠道卡有明示（仅 1 家报价）',ss.dom===ss.exp&&ss.exp>0,'DOM '+ss.dom+' / 期望 '+ss.exp);
 
       // 2.3 四档溢出：文档级横向滚动硬失败；卡片级溢出列出（1080/1280 存量仅告警，390/720 必须为 0）
       //     基线（2026-12-14 复测，84 卡）：1080 = 75 张 / 1280 = 8 张，明细见 UI评审_98分/overflow-2026-12-14.json
