@@ -65,9 +65,11 @@
       "id": "AG-1",
       "source": "AGENTS.md#铁律1",
       "claim": "结构化源码禁止用字符串正则改缩进/逗号/括号，必须 AST / JSON 往返 / 独立映射文件",
-      "enforcement": "prose",
+      "enforcement": "code",
       "why_prose": "无法从产物反推过程：改完的 data.js 看不出是用 re.sub 还是 JSON.stringify 写的。属判断力约束，只能靠翻车案例教育。",
-      "keep": "full"
+      "keep": "full",
+      "enforcer": "check_agents",
+      "check": "L15"
     },
     {
       "id": "AG-2",
@@ -108,9 +110,11 @@
       "id": "AG-6",
       "source": "AGENTS.md#附则",
       "claim": "页面文案禁止出现未含口径的\"内地便宜 XX%\"结论",
-      "enforcement": "prose",
+      "enforcement": "code",
       "why_prose": "措辞判断，无稳定词表；已有的 diffHTML 闸门只能保证数字口径，保证不了文案。",
-      "keep": "short"
+      "keep": "short",
+      "enforcer": "check_agents",
+      "check": "L16"
     },
     {
       "id": "AG-7",
@@ -141,9 +145,11 @@
       "id": "CR-R1",
       "source": "CODE_REVIEW_STANDARD.md#R1",
       "claim": "结构化源码用正则改 → 阻断",
-      "enforcement": "prose",
+      "enforcement": "code",
       "why_prose": "同 AG-1，产物无法反推过程。",
-      "keep": "pointer"
+      "keep": "pointer",
+      "enforcer": "check_agents",
+      "check": "L15"
     },
     {
       "id": "CR-R2",
@@ -307,9 +313,11 @@
       "id": "CR-K5",
       "source": "CODE_REVIEW_STANDARD.md#坑5",
       "claim": "数据层空 → 渲染层不显示（sourceType 填充率）",
-      "enforcement": "prose",
+      "enforcement": "code",
       "why_prose": "需人工先查填充率；可加断言但阈值需业务判断。",
-      "keep": "short"
+      "keep": "short",
+      "enforcer": "check_agents",
+      "check": "L18"
     },
     {
       "id": "CR-K6",
@@ -323,9 +331,11 @@
       "id": "CR-K7",
       "source": "CODE_REVIEW_STANDARD.md#坑7",
       "claim": "占位文件污染基线",
-      "enforcement": "prose",
+      "enforcement": "code",
       "why_prose": "造文件是人的动作，代码无法阻止。",
-      "keep": "short"
+      "keep": "short",
+      "enforcer": "check_agents",
+      "check": "L17"
     },
     {
       "id": "CR-K8",
@@ -359,7 +369,8 @@
       "claim": "同一款多版本按 版本数/价差 选 主价卡 / 拆卡 / 条带",
       "enforcement": "prose",
       "why_prose": "决策树含主观阈值（>30% 价差、3-8 版），但阈值已在 versionStrip 代码里；文档负责解释为什么。",
-      "keep": "full"
+      "keep": "full",
+      "routed_to": "docs/features/version-strip.md#Gotchas"
     },
     {
       "id": "DATA-2",

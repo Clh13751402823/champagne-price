@@ -138,6 +138,43 @@ def M5(reg):
                 bad.append("%s: check 写「%s 步」，真值 %s" % (x["id"], n, steps))
     return bad
 
+# ---------------- M6：prose 路由表（reflect 的核心判断） ----------------
+# 来源 poteto/brainmaxxing 的 reflect：把教训路由到 lint / skill / 笔记 / 待办。
+# 判断顺序 = 先问「能不能变成断言」，不能才退回文本。
+
+ROUTE_RULES = [
+    # (去处, 依据关键词, 说明)
+    ("external", r"部署|上传|zip|Netlify|拖 |人工", "外部手工操作 → 归部署手册，agent 不执行"),
+    ("measure", r"CLS|连测|测量|不稳定|取多数", "环境不稳，一次测量不可信 → 留 prose（必须实测多次）"),
+    ("toolquirk", r"heredoc|反斜杠|shell|重试|无源|抓不到", "工具/数据源怪癖 → 留 prose（下次遇到还会踩）"),
+    ("lint", r"正则|结构化源码|文案|措辞|结论|占位|填充率|千分位|不得出现|必须含", "可写成断言 → 下沉为 lint"),
+    ("feature", r"筛选|排序|渲染|条带|价差|明细|品牌块|状态", "某功能区的坑 → 归 docs/features/ 的 Gotchas"),
+]
+
+
+def M6(reg):
+    """给每条 prose 规则一条去处建议。返回 (路由列表, 仍留 prose 的条数)。"""
+    routes = []
+    for x in reg["rules"]:
+        if x["enforcement"] != "prose":
+            continue
+        claim = x.get("claim") or ""
+        if x.get("routed_to"):
+            routes.append({"id": x["id"], "dest": "done", "why": "已归位 " + x["routed_to"], "claim": claim})
+            continue
+        dest, why = "prose", "判断力/过程，无可判定信号"
+        for d, pat, note in ROUTE_RULES:
+            m = re.search(pat, claim)
+            if m:
+                dest, why = d, "%s（命中「%s」）" % (note, m.group(0))
+                # 注册表里已写明「为什么不能自动化」的，尊重原判断，不再重复建议
+                if dest == "lint" and x.get("why_prose"):
+                    dest, why = "evaluated", "已评估：%s" % x["why_prose"]
+                break
+        routes.append({"id": x["id"], "dest": dest, "why": why, "claim": claim})
+    return routes
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -153,6 +190,7 @@ def main():
     m3, n_lines = M3()
     m4, days = M4(reg)
     m5 = M5(reg)
+    m6 = M6(reg)
 
     blocking = bool(m1 or m2 or m4 or m5)
     warn = bool(m3)
@@ -161,6 +199,7 @@ def main():
         sys.stdout.write(json.dumps({
             "ok": not blocking and (not warn or not a.strict),
             "M1": m1, "M2": m2, "M3": m3, "M4": m4, "M5": m5,
+            "M6": [{"id": r["id"], "dest": r["dest"], "why": r["why"]} for r in m6],
             "stats": {"rules": len(reg["rules"]), "lints": len(ids),
                       "lint_in_registry": n_reg, "lint_in_doc": n_doc,
                       "app_lines": n_lines, "stale_days": days},
@@ -179,6 +218,14 @@ def main():
         print("      - " + b)
     if len(m3) > 8:
         print("      … 另有 %d 处" % (len(m3) - 8))
+    print()
+    cnt = {}
+    for r in m6:
+        cnt[r["dest"]] = cnt.get(r["dest"], 0) + 1
+    print("M6 prose 路由（%d 条）：%s" % (len(m6), " · ".join("%s×%d" % (k, v) for k, v in sorted(cnt.items(), key=lambda kv: -kv[1]))))
+    for r in m6:
+        if r["dest"] != "prose":
+            print("      %-8s → %-9s %s" % (r["id"], r["dest"], r["why"][:56]))
     print()
     print("结论：%s" % ("有不一致，需修" if blocking else ("一致（M3 有可疑项，人工看一眼）" if warn else "一致")))
     sys.exit(1 if (blocking or (warn and a.strict)) else 0)

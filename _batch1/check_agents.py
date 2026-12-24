@@ -52,7 +52,7 @@ def node_facts(root):
         'noDosageLevel:D.filter(x=>!x.dosageLevel).map(x=>x.id),'
         'hasDosageField:D.filter(x=>x.dosage!==undefined).map(x=>x.id),'
         'emptyTags:D.filter(x=>!x.styleTags||!x.styleTags.length).map(x=>x.id),'
-        'packOffers:[]};'
+        'packOffers:[],fillRate:{},phPriced:D.filter(x=>/placeholder/.test(x.image)&&x.hk&&x.hk.p>0&&!(x.hk_offers||[]).length).map(x=>x.id)};''D.forEach(x=>{for(const k of Object.keys(x))out.fillRate[k]=(out.fillRate[k]||0)+1;});'
         'D.forEach(x=>{(x.hk_offers||[]).concat(x.cn_offers||[]).forEach(o=>{'
         'const sp=(o.spec||"")+" "+(o.note||"");'
         'if(/整箱|6\\s*[×x]\\s*75/.test(o.spec||"")){'
@@ -298,7 +298,86 @@ def L14(html, root):
     return bad
 
 
-LINT_IDS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14"]
+
+# ---------------- L15..L18：把 4 条 prose 规则下沉为断言（2026-12-24） ----------------
+
+STRUCT_SUB = re.compile(r"re\.sub\(\s*r?['\"]([^'\"]+)['\"]")
+FIELDS_CORE = {
+    "id", "group", "house_en", "house_cn", "cuvee_en", "cuvee_cn", "vintage", "image",
+    "bottleSize", "producerType", "special", "styleTags", "dosageLevel", "vcn", "vhk",
+    "cn", "hk", "cn_offers", "hk_offers", "mo", "mo_offers", "status",
+}
+LOW_FILL = 0.05
+
+
+def L15(html, root):
+    """AG-1 / CR-R1：结构化源码禁止用正则改缩进/逗号/括号。
+    只拦「对 data.js 做 re.sub 且 pattern 含结构字符」——改标量值（p: / date:）是允许的。"""
+    bad = []
+    d = os.path.join(root, "_batch1")
+    if not os.path.isdir(d):
+        return bad
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".py"):
+            continue
+        src = read(os.path.join(d, f))
+        # 只查「会写回 data.js」的脚本；纯读脚本（check_*/audit_*）不在此列
+        if "data.js" not in src:
+            continue
+        if not (re.search(r'(data\.js|DATA)\s*,\s*["\']w', src)
+                or re.search(r'writeFileSync\(\s*["\']?data\.js', src)):
+            continue
+        for m in STRUCT_SUB.finditer(src):
+            pat = m.group(1)
+            # 正则量词 {2} {1,3} 不是结构字符，先剔除
+            bare = re.sub(r"\{\d+(,\d*)?\}", "", pat)
+            if re.search(r"[{}]", bare) or re.search(r",\\s", bare) or re.search(r"\^\\s", bare):
+                bad.append("%s 用正则改 data.js 结构: r'%s'（改走 AST/JSON 往返）" % (f, pat[:40]))
+    return bad
+
+
+def L16(html, root):
+    """AG-6：「谁更便宜」结论必须带口径声明，否则误导下单。"""
+    bad = []
+    concl = re.compile(r"(香港|内地)\s*更?便宜")
+    for name, src in page_files(root):
+        hits = concl.findall(src)
+        if not hits:
+            continue
+        if not any(d in src for d in ("未含运费", "不生成", "仅供横向参考", "不参与两地比价")):
+            bad.append("%s 有 %d 处「便宜」结论但无口径声明（未含运费 / 不生成 / 仅供横向参考）" % (name, len(hits)))
+    return bad
+
+
+def L17(facts):
+    """CR-K7：占位图卡不得污染「有价」基线 —— 有主价必须带报价溯源。"""
+    return ["占位图卡有主价但无 hk_offers 溯源: " + i for i in facts["phPriced"]]
+
+
+def L18(facts, root):
+    """CR-K5：低填充字段（<5%）被前端消费时必须有守卫，否则渲染出空白。"""
+    bad = []
+    n = facts["n"]
+    fr = facts["fillRate"]
+    src = page_text(root)
+    for k, c in sorted(fr.items()):
+        if k in FIELDS_CORE or c >= n * LOW_FILL or c == n:
+            continue
+        used = list(re.finditer(r"\." + re.escape(k) + r"\b", src))
+        if not used:
+            continue
+        guarded = False
+        for m in used:
+            win = src[max(0, m.start() - 60):m.end() + 90]
+            if "||" in win or "?" in win or "&&" in win or "if(" in win:
+                guarded = True
+                break
+        if not guarded:
+            bad.append("低填充字段 %s（%d/%d）被前端直接消费且无守卫" % (k, c, n))
+    return bad
+
+
+LINT_IDS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "L15", "L16", "L17", "L18"]
 
 
 def registry_check(root):
@@ -353,6 +432,10 @@ def main():
         ("L12 条带阈值文档==代码", L12(html, root)),
         ("L13 部署前 9 项", L13(html, root)),
         ("L14 feature map 四问", L14(html, root)),
+        ("L15 禁正则改结构源码", L15(html, root)),
+        ("L16 便宜结论带口径", L16(html, root)),
+        ("L17 占位卡带溯源", L17(facts)),
+        ("L18 低填充字段守卫", L18(facts, root)),
     ]
     reg_bad, ncode, nprose, ntotal = registry_check(root)
     results.append(("R 注册表自洽", reg_bad))
