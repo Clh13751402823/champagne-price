@@ -187,6 +187,19 @@ async function t(name, fn) {
     await expand();
     await page.click('.chip[data-facet="vintage"][data-k="v"]');
     await settle();
+
+    /* 2026-12-24：清空按钮必须把 vintage 一起重置。v2.35 只改了初始值那处，
+       漏了清空按钮的字面量 —— 点了清空，其他维度都重置，vintage 仍在生效，
+       页面停在筛选状态但 chip 全灰。这条断言专门守这个坑。 */
+    await expand();
+    await page.click('.chip[data-facet="vintage"][data-k="nv"]');
+    await settle();
+    await page.click(".fclear");
+    await settle();
+    const after = await ev(`${VISIBLE}.length`);
+    assert.strictEqual(after, c.all, `清空分类筛选后 ${after} 张，期望全部 ${c.all} 张`);
+    const stillOn = await ev(`document.querySelectorAll('.chip[data-facet="vintage"].on').length`);
+    assert.strictEqual(stillOn, 0, "清空后 vintage chip 仍处于选中态");
   });
   await t("无 console 报错", async () => {
     assert.strictEqual(errors.length, 0, errors.slice(0, 3).join(" | "));
