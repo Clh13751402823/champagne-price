@@ -1,0 +1,27 @@
+{
+  "_note": "自动化配置快照 —— 本项目「每天/每周到底在跑什么」的真值。check_sop.py 用它和 SOP 对账（§五 声称的个数、任务是否被文档漏记）。同步方式：agent 用 automation list + view 读实际配置后更新本文件，不要手工猜 script 字段。",
+  "_why": "2026-12-26 发现：SOP §五 写「已配置两个自动化」，实际有 3 个 ACTIVE 任务，其中 09:00 的 daily_auto.py 完全没被 §五 记录，导致每天两次重复采同一批 5 站而无人察觉。配置在项目外，原来的 17 项检查全都看不到。",
+  "_staleness_days": 45,
+  "synced_at": "2026-12-28",
+  "tasks": [
+    {
+      "id": "1ff5dceb-5a7d-4ea8-9ff9-d3b80279e2f4",
+      "name": "香槟比价站每日采集（ac档+diff+日报）",
+      "rrule": "FREQ=DAILY;BYHOUR=8;BYMINUTE=0",
+      "status": "ACTIVE",
+      "script": "daily.py",
+      "cwd": "_batch1",
+      "note": "ac 档，回写 data.js 主价"
+    },
+    {
+      "id": "46f53f0b-b90b-41be-9d0b-23bed23f49cd",
+      "name": "香槟比价站·每周全量采集（含B类渠道参考价）",
+      "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=9;BYMINUTE=0",
+      "status": "ACTIVE",
+      "script": "daily.py",
+      "cwd": "_batch1",
+      "note": "--tier all，B 类渠道参考价"
+    }
+  ],
+  "_merged_note": "2026-12-28 合并：daily_auto.py 定时任务已删除，其职责（5 站 Shopify + 历史点）并入 08:00 daily.py 的 ac 档（collect_c 内含 collect_c_shopify，且 daily.py 第 4 步跑 history_store --record）。现仅 2 个 ACTIVE。"
+}

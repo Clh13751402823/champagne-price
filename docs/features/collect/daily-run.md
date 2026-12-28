@@ -52,5 +52,5 @@ node _validate.js                 # 回写后数据合法性
 - **首次跑 / 换 tier 时无基线**：`find_prev` 返回 None → 跳过 diff，只出当日快照（第 1 次无对比是正常的）
 - **`--date` 用未来日期会让 `find_prev` 找不到基线？不会** —— 它只排除 `>= day`；但用历史日期重跑会覆盖当天 JSON
 - **第 3 步 `apply_prices` 失败不阻塞**：只打印 `⚠ 回写失败`，采集/日报照常 —— 所以「日报出了」不等于「回写成功」，要看那一行
-- **`_shopify_<日期>.json` 是 `daily_auto.py`（最小采集，09:00 automation）的产物**，与 daily.py 的 `collect_scrapling_*` 是两套；`history_store.record` 两个都读（合并后去重）
+- **`_shopify_<日期>.json` 是 `daily_auto.py`（最小采集，手动兜底；2026-12-28 起不再定时）的产物**，与 daily.py 的 `collect_scrapling_*` 是两套；`history_store.record` 两个都读（合并后去重）
 - `detect_new_items` 的匹配是启发式（id 分词命中），会漏（改名的款）也会多报（同酒庄不同款）—— 只作「待看」不做自动加卡

@@ -36,7 +36,7 @@
 | 「谁更便宜」结论必须带口径声明 | 同上 → L16 | 未含运费 / 不生成 / 仅供横向参考 |
 | 占位图卡有主价必须带报价溯源 | 同上 → L17 | 否则污染「有价」基线 |
 | 低填充字段（<5%）被前端消费必须有守卫 | 同上 → L18 | 否则渲染出空白 |
-| 文档数字与真值一致 | `python _batch1/check_sop.py` → 17/17 | 扫 7 份文档 |
+| 文档数字与真值一致 | `python _batch1/check_sop.py` → 18/18 | 扫 7 份文档 + 自动化调度对账 |
 | 文档规则表必须与注册表一致 | `python _batch1/meditate.py` | M1-M5 五项对账；M3 注释矛盾为人工确认项 |
 | 「跑过验证才能说通过」 | `_batch1/git-hooks/commit-msg` | 提交信息必须含 `验证:` 行 |
 | 全量回归 | `node check_all.js` → 16 步全过 | 含浏览器段 |
@@ -83,7 +83,8 @@
 ## 部署
 
 ```
-1. 打包 champagne-site.zip（9 个根文件 + `assets/app.js` + images/*.webp|png|jpg|svg）
+1. 打包：`"$SYS" _batch1/pack_site.py` → 生成 `champagne-site.zip`
+   （9 个根文件 + `assets/app.js` + 被引用的 59 张图片；缺文件直接 exit 1，未引用图片不进包）
    ⚠ 漏了 assets/app.js 线上会白屏（HTML 只剩骨架，逻辑全在 app.js）
 2. https://app.netlify.com/projects/merry-elf-8b906b/manage
 3. 拖 zip → "Rename and deploy" → "Publish new version"

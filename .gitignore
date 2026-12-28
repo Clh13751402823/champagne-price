@@ -96,3 +96,7 @@ _batch1/tb_verify_result.json
 /README.md
 /SOP_采集.md
 /CHANGELOG.md
+
+# 2026-12-28：部署包与生成的清单不入库（pack_site.py / stale_report.py 产物）
+champagne-site.zip
+_batch1/陈旧主价清单_*.md

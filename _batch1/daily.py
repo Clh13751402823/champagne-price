@@ -262,12 +262,38 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
             L.append(f"| … | | | 另有 {len(_new)-20} 条 |")
     else:
         L.append("无（所有有货的款都已在 data.js 里）")
-    L += ["", "## 八、待人工复核", "",
-          "1. 第四节的「消失/疑似下架」逐条核实（是下架还是采集失败）",
-          "2. `regex` 兜底提取的价格（note 已标注）下单前复核",
-          "3. 第七节列出的新款，有货且有一手商品页的，按改酒款提示词加卡",
-          "4. C 类缺口（price.com.hk Turnstile 等）如需补采，见 SOP §八",
-          ]
+    # 第八节：数据驱动的待办（2026-12-28 起自动列真实条目，不再写死模板）
+    _regex_items = [p for p in products if "(regex)" in (p.get("note") or "")]
+    todo = []
+    if gone:
+        todo.append(f"**下架/疑似下架 {len(gone)} 条**（第四节）：逐条核实是下架还是采集失败 —— "
+                    + "、".join(f"{p.get('site')} {p.get('title','')[:24]}" for p in gone[:6])
+                    + (" 等" if len(gone) > 6 else ""))
+    else:
+        todo.append("下架/疑似下架：今日无")
+    if _regex_items:
+        todo.append(f"**regex 兜底价 {len(_regex_items)} 条**：下单前复核 —— "
+                    + "、".join(f"{p.get('site')} {p.get('title','')[:20]} {p.get('price')}" for p in _regex_items[:6])
+                    + (" 等" if len(_regex_items) > 6 else ""))
+    else:
+        todo.append("regex 兜底价：今日无")
+    if _new:
+        todo.append(f"**待加卡候选 {len(_new)} 条**（第七节）：有货且有一手商品页的按 `改酒款提示词_给自己.md` 加卡 —— "
+                    + "、".join(f"{o['house']} {o['title'][:26]}（{o['site']}）" for o in _new[:6])
+                    + (" 等" if len(_new) > 6 else ""))
+    else:
+        todo.append("待加卡候选：今日无")
+    if _real:
+        todo.append(f"**真缺口 {len(_real)} 条**（第五节）："
+                    + "；".join(f"{g.get('channel')}：{str(g.get('reason',''))[:40]}" for g in _real[:6])
+                    + (" 等" if len(_real) > 6 else ""))
+    else:
+        todo.append("真缺口：今日无")
+    L += ["", "## 八、待人工复核（自动列出）", ""]
+    for i, t in enumerate(todo, 1):
+        L.append(f"{i}. {t}")
+    if _skip:
+        L += ["", f"> 另有 {len(_skip)} 条属站点级限制已跳过，不算缺口（见第五节）。"]
     with open(path, "w", encoding="utf8") as f:
         f.write("\n".join(L) + "\n")
 

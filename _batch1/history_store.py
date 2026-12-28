@@ -115,7 +115,6 @@ def backfill():
             h[cid] = arr
             seen.add((cid, day))
             n += 1
-    # 用 data.js 当前价补一个最新点（若历史里没有今天）
     save(h)
     print(f"回填 {n} 个数据点，覆盖 {len(h)} 张卡")
     return h
