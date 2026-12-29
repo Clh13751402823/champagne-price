@@ -69,6 +69,7 @@ const ENRICH = {
   "pierre-peters-reserve-oger": { lineTier: "单一地块", dosageRange: "6–12", village: "Oger", region: "Côte des Blancs", cru: "Grand Cru", ratingNote: "该款（Réserve Oger 特级园永续珍藏）无独立公开评分；同酒庄 Réserve Oubliée 有 WA 93/Vinous 94，但非同款不予套用" },
   "ulysse-collin-les-pierrieres": { lineTier: "单一地块", dosageRange: "0–6", village: "Congy", region: "Côte des Bar", ratingNote: "2019 基年版未见独立公开分；该园 2021 基年版 WA 97、2017 基年版 WA 96-97，非同批次不予套用" },
   "jacquesson-cuvee-743": { lineTier: "入门", dosageRange: "0–6", village: "Dizy", region: "Vallée de la Marne", cru: "Premier Cru", baseNote: "743 号基于 2015，2019年8月除渣", ratingSrc: "743: WA 91 / Vinous 92 / Burghound 91 / JS 93", ratingChip: "JS 93 · Vinous 92", ratingTitle: "James Suckling 93 / Vinous 92 / Wine Advocate 91 / Burghound 91", baseVintage: 2015, ratings: { wa: 91, ag: 92, bh: 91, js: 93 } },
+  "jacquesson-ay-vauzelle-terme-2008": { dosageRange: "0–6", village: "Aÿ", region: "Vallée de la Marne", cru: "Grand Cru", ratingSrc: "2008: AG 96（Kerry Wines 商品页）；WS 全系列 95/100", ratingChip: "AG 96", ratingTitle: "Antonio Galloni 96（2008）", ratings: { ag: 96 } },
   "roger-coulon-heri-hodie": { lineTier: "入门", dosageRange: "0–6", village: "Vrigny", region: "Vallée de la Marne", cru: "Premier Cru" },
   "delta-delamotte-blanc-de-blancs": { dosageRange: "0–6", village: "Le Mesnil-sur-Oger", region: "Côte des Blancs", cru: "Grand Cru" },
   "delta-deutz-brut-classic": { dosageRange: "6–12", village: "Aÿ", region: "Vallée de la Marne", cru: "Grand Cru" },

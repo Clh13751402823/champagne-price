@@ -79,6 +79,9 @@ else{
       p=await pw.openPage(pathToFileURL(HTML).href,{waitMs:2500});
       const evJSON=async expr=>{const v=await p.ev(expr);return typeof v==='string'?JSON.parse(v):v;};
       await pw.sleep(500);
+      /* 2026-12-29：B2 年份梯行默认折叠、卡片按需生成；断言前先展开所有行，
+         让「DOM 卡片数 = 数据条数」等存量断言继续覆盖全量卡（同时顺带验证懒加载展开） */
+      await p.ev("document.querySelectorAll('.vl-item:not(.open) .vl-row').forEach(r=>r.click())");
 
       // 2.1 卡片数 / 页头计数
       const head=await evJSON(`(()=>({cards:document.querySelectorAll('.card').length,

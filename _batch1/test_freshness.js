@@ -28,6 +28,8 @@ async function t(name, fn) {
 
 (async () => {
   const { ev, close, errors } = await openPage(HTML, { waitMs: 2200 });
+  /* B2 年份梯默认折叠，先展开行让全量 .card 进入 DOM */
+  await ev("document.querySelectorAll('.vl-item:not(.open) .vl-row').forEach(r=>r.click())");
 
   await t(`陈旧卡集合与期望一致（期望 ${expectStale.length} 款）`, async () => {
     const got = await ev(`[...document.querySelectorAll('.card')]

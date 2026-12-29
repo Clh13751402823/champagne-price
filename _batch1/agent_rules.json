@@ -396,7 +396,7 @@
       "claim": "卡片结构（必填字段/枚举/图片格式/价格对象）",
       "enforcement": "code",
       "enforcer": "check_schema",
-      "check": "schema 校验 117 张 + 生成 types/champagne.d.ts",
+      "check": "schema 校验 118 张 + 生成 types/champagne.d.ts",
       "keep": "pointer"
     },
     {

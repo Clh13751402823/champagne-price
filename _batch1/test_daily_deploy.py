@@ -74,7 +74,7 @@ def main():
             fails.append("HEAD 不是 daily update 提交：" + log[:120])
         if "验证:" not in log:
             fails.append("提交信息缺「验证:」行：" + log[:120])
-        if "OK 117 items" not in log:
+        if "OK 118 items" not in log:
             fails.append("验证行不是本轮真跑的 _validate 输出：" + log[:160])
         # 远端必须收到
         rl = sh("git", "log", "-1", "--format=%s", "HEAD", cwd=work).stdout.strip()

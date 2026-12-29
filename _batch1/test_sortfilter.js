@@ -22,7 +22,11 @@ async function t(name, fn) {
 
 (async () => {
   const { page, ev, close, errors } = await openPage(HTML, { waitMs: 2500 });
-  const settle = () => new Promise(r => setTimeout(r, 350));
+  /* B2 年份梯行默认折叠、卡片按需生成；每次渲染后展开所有行再统计 .card */
+  const settle = async () => {
+    await ev("document.querySelectorAll('.vl-item:not(.open) .vl-row').forEach(r=>r.click())");
+    await new Promise(r => setTimeout(r, 350));
+  };
 
   // 折叠状态下 chip 不可点（header.folded 时 max-height:0），先按真实用户动作展开
   async function expand(){
