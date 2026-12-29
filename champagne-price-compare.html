@@ -53,7 +53,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* HIG: A4 尊重系统"减少动态"设置——WCAG 2.3.3；accessibility.md›Cognitive："People who are prone to these effects can turn on the Reduce Motion accessibility setting. When this setting is active, ensure your app or game responds by reducing automatic and repetitive animations" */
 @media (prefers-reduced-motion: reduce){
-  *{ transition:none!important; }
+  /* 2026-12-30：原来只关了 transition，漏了 animation（.card.flash 的 cardflash 闪烁高亮）
+     与 JS 里 behavior:"smooth" 的滚动（toTop 已自带兜底，另两处走 motionOK()）。 */
+  *{ transition:none!important; animation:none!important; scroll-behavior:auto!important; }
 }
 /* HIG: H2 尊重系统"减少透明度"设置——liquid-glass.md›Review checklist #5 给毛玻璃一个不透明兜底 */
 @media (prefers-reduced-transparency: reduce){
@@ -317,6 +319,13 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .vl-detail{display:none;padding:0 10px 10px;border-top:1px dashed var(--line)}
 .vl-item.open .vl-detail{display:block}
 .vl-detail .card{border-color:var(--gold-dim)}
+/* 2026-12-30：A 组名庄折叠——8 列（无价差/无横条），款名列占余量 */
+.vl-a .vl-cols,.vl-a .vl-row{grid-template-columns:minmax(96px,1.4fr) 46px 46px 104px 88px 62px 62px 46px}
+.vl-a .vl-cols span:nth-child(3),.vl-a .vl-cols span:nth-child(4),
+.vl-a .vl-cols span:nth-child(5),.vl-a .vl-cols span:nth-child(6){text-align:right}
+.vl-a .vl-cols span:nth-child(1),.vl-a .vl-cols span:nth-child(2){text-align:left}
+.vl-nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vl-a .vl-y,.vl-a .vl-rt{text-align:left}
 @media (max-width:900px){
   .vl-cols{display:none}
   .vl-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:9px 10px}

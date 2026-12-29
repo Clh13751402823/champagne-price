@@ -61,6 +61,9 @@ const COVERAGE_NOTE = "复核记录：<b>6 款有变</b>（Krug Vintage 2008 HK$
 
 
 /* ---------- helpers ---------- */
+/* 2026-12-30：prefers-reduced-motion 下的滚动兜底（CSS 已关 transition/animation）。
+   媒体查询每次现读，用户切换系统设置后无需刷新。 */
+const motionOK = () => !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const GROUPS = {
   /* 2026-12-24：删掉 GROUPS.B 与 GROUPS.D 两条死定义 —— B 组 2026-12-16 已拆为 B1/B2，
      D 组（平台预售）功能下线后 0 张卡。它们不渲染，但留在配置里会让维护者以为还有这两个组。
@@ -1782,6 +1785,72 @@ function vintageLadderHTML(items, opts){
   return h;
 }
 
+/* ========== 2026-12-30：A 组「名庄主线」按酒庄折叠 ==========
+   A 组 32 张卡里 6 家多款酒庄占 21 张（Roederer 一家 8 张 ≈ 3,831px）。
+   多款酒庄收成「块头 + 款行」，行点开懒加载完整卡片（复用 .vl-item/.vl-row 的点击委托与 Esc 逻辑）；
+   单款酒庄仍平铺成卡，保持原顺序不重排（Krug GC 这类入口款不能被挤到末尾）。
+   A 组不画相对价格横条：NV / 年份 / 桃红混排，横条会被误读成「同款年份价差」。 */
+function houseFoldHTML(items){
+  const byKey = new Map();
+  for(const it of items){
+    const k = it.house_en || it.id;
+    if(!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push(it);
+  }
+  let h = '<p class="tnote" style="margin:0 0 8px">按酒庄聚合、块内按香港价升序；单款酒庄仍平铺成卡。'+
+    '点任一行展开完整卡片与渠道明细。</p>';
+  let chunk = [];
+  const flush = () => {
+    if(!chunk.length) return;
+    h += '<div class="grid">' + chunk.map(it => cardHTML(it)).join("") + '</div>';
+    chunk = [];
+  };
+  byKey.forEach(arr => {
+    if(arr.length === 1){ chunk.push(arr[0]); return; }
+    flush();
+    const ps = arr.map(x => x.hk.p || 0).filter(v => v > 0);
+    const lo = ps.length ? Math.min.apply(null, ps) : 0;
+    const hi = ps.length ? Math.max.apply(null, ps) : 0;
+    const span = lo ? (hi > lo ? "HK$"+money(lo)+"–"+money(hi) : "HK$"+money(lo)) : "暂无香港报价";
+    h += '<div class="vl-block vl-a"><div class="vl-head"><span class="vl-name">'+esc(arr[0].house_en)+'</span>'+
+      '<span class="vl-cn">'+esc(arr[0].house_cn)+'</span>'+
+      '<span class="vl-cnt">'+arr.length+' 款 · '+esc(span)+'</span></div>'+
+      '<div class="vl-cols"><span>款名</span><span>年份</span><span>评分</span><span>香港最低</span>'+
+      '<span>内地最低</span><span>报价</span><span>核实</span><span></span></div>';
+    arr.forEach(it => {
+      const cid = esc(it.id);
+      const vn = vlVintageNum(it);
+      const yr = vn > 0 ? String(vn) : "NV";
+      const nm = vlSeries(it) || it.cuvee_cn || it.cuvee_en || "";
+      const rating = maxRating(it);
+      const ratingTip = it.ratingChip
+        ? "专业评分：" + it.ratingChip + (it.ratingTitle ? "（" + it.ratingTitle + "）" : "")
+        : (it.ratingNote || "暂无公开评分");
+      const hkP = it.hk.p || 0, cnP = it.cn.p || 0;
+      const offs = (it.hk_offers || []).length;
+      const dt = it.hk.date || it.cn.date || "";
+      const tip = [it.house_cn + " " + it.cuvee_cn, it.vintage,
+        hkP ? "香港 HK$" + money(hkP) : "香港无报价",
+        cnP ? "内地 ¥" + money(cnP) : "",
+        offs + " 家渠道报价", dt ? "核实 " + dt : ""].filter(Boolean).join(" ｜ ");
+      h += '<div class="vl-item" data-id="'+cid+'">'+
+        '<button class="vl-row" type="button" aria-expanded="false" aria-controls="vl-d-'+cid+'" title="'+esc(tip)+'">'+
+          '<span class="vl-nm">'+esc(nm)+'</span>'+
+          '<span class="vl-y">'+esc(yr)+'</span>'+
+          '<span class="vl-rt" title="'+esc(ratingTip)+'">'+(rating !== null ? Math.round(rating) : "—")+'</span>'+
+          '<span class="vl-hk">'+(hkP ? "HK$"+money(hkP) : "—")+'</span>'+
+          '<span class="vl-cn" title="'+(cnP?'内地最低到手价':'')+'">'+(cnP ? "¥"+money(cnP) : "")+'</span>'+
+          '<span class="vl-of" title="'+(offs<=1?'仅 1 家渠道报价，无法横向比价':'香港 '+offs+' 家渠道报价')+'">'+offs+' 家</span>'+
+          '<span class="vl-dt'+(dt && daysSince(dt)>7?' old':'')+'" title="'+(dt?'核实 '+dt+dateAge(dt):'无核实日期')+'">'+esc(vlShortDate(dt))+'</span>'+
+          '<span class="vl-exp">展开 ▾</span>'+
+        '</button><div class="vl-detail" id="vl-d-'+cid+'"></div></div>';
+    });
+    h += '</div>';
+  });
+  flush();
+  return h;
+}
+
 function render(){
   saveState();
   $sort.disabled = state.f === "gap";
@@ -1921,6 +1990,10 @@ function render(){
       (spTop?'<span class="badge tier">本组最高 '+Math.round(spTop.pct)+'%</span>':'')+
       '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2>'+
       '<p>'+esc(tierCtx ? (TIER_DESC[tierCtx]||"")+" · 当前仅显示该梯队；点「小农香槟」可看全部三档。" : meta.desc)+'</p></div>';
+    if(g==="A" && state.sort==="default" && state.view==="card"){
+      html += houseFoldHTML(items);
+      return;
+    }
     if((g==="B2"||g==="B1") && state.sort==="default" && state.view==="card"){
       const noCn = items.filter(i => !i.cn.p).length;
       const one = items.filter(i => (i.hk_offers||[]).length <= 1).length;
@@ -2057,7 +2130,7 @@ syncChipState();   /* 初始态按 state.f 同步：默认 all → 梯队子分�
   if(!btn) return;
   btn.addEventListener("click",function(){
     var t=[].slice.call(chipsBox.children).filter(function(c){return c.dataset.k==="cmp";})[0];
-    if(t){ t.click(); window.scrollTo({top:document.getElementById("chips").offsetTop-80,behavior:"smooth"}); }
+    if(t){ t.click(); window.scrollTo({top:document.getElementById("chips").offsetTop-80,behavior: motionOK() ? "smooth" : "auto"}); }
   });
 })();
 
@@ -2319,7 +2392,7 @@ $cv.addEventListener("click", e=>{
     const m = card.querySelector(".card-main");
     if(m) toggleCard(m);
   }
-  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" });
   card.classList.add("flash");
   setTimeout(()=>card.classList.remove("flash"), 1500);
 });

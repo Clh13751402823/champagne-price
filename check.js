@@ -79,6 +79,20 @@ else{
       p=await pw.openPage(pathToFileURL(HTML).href,{waitMs:2500});
       const evJSON=async expr=>{const v=await p.ev(expr);return typeof v==='string'?JSON.parse(v):v;};
       await pw.sleep(500);
+      /* 2026-12-30：A 组名庄折叠默认收起——多款酒庄（≥2 款）必须是「块 + 行」而非平铺卡，
+         单款酒庄仍平铺成卡。断言取默认态快照，必须在下面展开行之前。 */
+      const aFold=await evJSON(`(()=>{const a=[...document.querySelectorAll('.vl-a')];
+        const rows=[...document.querySelectorAll('.vl-a .vl-row')];
+        const A=D.filter(x=>x.group==='A');
+        const by={};A.forEach(x=>{(by[x.house_en]=by[x.house_en]||[]).push(x);});
+        const multi=Object.values(by).filter(v=>v.length>1);
+        return JSON.stringify({blocks:a.length, rows:rows.length,
+          expBlocks:multi.length, expRows:multi.reduce((n,v)=>n+v.length,0),
+          singleCards:A.filter(x=>by[x.house_en].length===1).length,
+          openRows:rows.filter(r=>r.getAttribute('aria-expanded')==='true').length});})()`);
+      check('A 组多款酒庄默认折叠（块/行数 = 数据聚合）',
+        aFold.blocks===aFold.expBlocks&&aFold.rows===aFold.expRows&&aFold.openRows===0,
+        JSON.stringify(aFold));
       /* 2026-12-29：B2 年份梯行默认折叠、卡片按需生成；断言前先展开所有行，
          让「DOM 卡片数 = 数据条数」等存量断言继续覆盖全量卡（同时顺带验证懒加载展开） */
       await p.ev("document.querySelectorAll('.vl-item:not(.open) .vl-row').forEach(r=>r.click())");
