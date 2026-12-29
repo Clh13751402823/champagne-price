@@ -63,11 +63,20 @@ FIX = "--fix" in sys.argv
 FIXES = []   # [(相对路径, 行号, 新行内容)]
 
 
-def check_all(name, truth, capture_re, hint, skip_kw=("作废", "旧数据", "历史", "原记录")):
+def check_all(name, truth, capture_re, hint,
+              skip_kw=("作废", "旧数据", "原记录", "历史版本", "历史记录", "历史数据", "历史轨迹"),
+              skip_files=("CHANGELOG.md",)):
     """全量检查：SOP 里所有该类数字都必须等于真值（排除标注历史的行）。
-    负向测试证明：只查'真值存在'不够，改坏一处仍会通过。"""
+    负向测试证明：只查'真值存在'不够，改坏一处仍会通过。
+
+    2026-12-26：skip_kw 原为「历史」，会把「历史只能靠时间累积」这类正常句子
+    整行跳过 —— 实测漏掉 map_collect 27 条映射的真漂移。改为只匹配
+    「历史版本/记录/数据/轨迹」这类明确的历史标注。
+    CHANGELOG.md 是版本史，条目记的是当时的值，不该按当前真值对账（skip_files）。"""
     found, bad = 0, []
     for rel, text_all in DOCS:
+        if rel in skip_files:
+            continue
         for ln, line in enumerate(text_all.splitlines(), 1):
             orig_line = line
             if any(k in line for k in skip_kw):
@@ -108,13 +117,20 @@ raw = node_eval(
     'process.stdout.write(c.__D.length+"|"+["A","B1","B2","C"].map(k=>k+"-"+(g[k]||0)).join("/"));'
 )
 n, dist = raw.split("|") if raw and "|" in raw else ("?", "?")
-check_all("卡数", n, r"(\d+)\s*卡", f"全文卡数改为 {n}")
+# 2026-12-26：加 `总 N` 变体 —— §8.17 写「（总 107 不变）」而卡数是 117，
+# 原正则 `(\d+)\s*卡` 抓不到（实测只多抓这一处，零误报）。
+RE_CARD_N = r"(\d+)\s*卡|总\s*(\d+)"
+check_all("卡数", n, RE_CARD_N, f"全文卡数改为 {n}")
 check("分组分布", dist, re.escape(dist), f"全文分组改为 {dist}")
 
 # 真值 2：映射条数
 m = json.load(io.open(MAP, encoding="utf8"))
 nmap = str(len(m.get("mapping", {})))
-check_all("映射条数", nmap, r"映射[^。\n|]{0,12}?(\d+)\s*条|(\d+)\s*条映射",
+# 2026-12-26：加 `N 条**已确认口径` 分支（§五 L184 那种写法绕过了旧正则）；
+# 中间允许 ** 强调标记，所以用 [*\s]{0,4} 而不是 \s*。
+RE_MAP_N = r"映射[^。\n|]{0,20}?(\d+)\s*条|(\d+)\s*条映射|(\d+)\s*条[*\s]{0,4}已确认口径"
+check_all("映射条数", nmap,
+          RE_MAP_N,
           f"SOP 映射数改为 {nmap}")
 
 # 真值 3：校验期望
@@ -488,6 +504,83 @@ else:
         for _e in _st_errs[:6]:
             print(f"      {_e}")
 
+# ── 真值 17：自动化调度对账（2026-12-26） ────────────────────────────────
+# 起因：§五 写「已配置两个自动化」，实际 3 个 ACTIVE —— 09:00 的 daily_auto.py
+# 从未被 §五 记录，于是每天两次重复采同一批 5 站而无人察觉。
+# 配置存在项目之外（WorkBuddy 自动化），原来 17 项检查全都看不到，这条补「指令层」。
+# 真值来源：_batch1/schedule_snapshot.json（配置的人工镜像，带 synced_at 防腐化）。
+SCHED = os.path.join(ROOT, "_batch1", "schedule_snapshot.json")
+
+
+def _sec5(text):
+    """切 §五「每日流程」正文（## 五、… 到下一个 ## 六、）"""
+    mm = re.search(r"^##\s*五、.*?(?=^##\s*六、)", text, re.S | re.M)
+    return mm.group(0) if mm else ""
+
+
+def _at_label(t):
+    """rrule → 「每天 09:00」这种报错可读标签"""
+    r = t.get("rrule", "")
+    hh, mi = re.search(r"BYHOUR=(\d+)", r), re.search(r"BYMINUTE=(\d+)", r)
+    if not hh:
+        return "?"
+    clock = "%02d:%02d" % (int(hh.group(1)), int(mi.group(1)) if mi else 0)
+    pre = "每天 " if "FREQ=DAILY" in r else ("每周 " if "FREQ=WEEKLY" in r else "")
+    return pre + clock
+
+
+def _sched_errs(sec5, sched):
+    """三条断言：①§五 声称的个数 == ACTIVE 数 ②无任务被 §五 漏记 ③快照未过期"""
+    errs = []
+    act = [t for t in sched.get("tasks", []) if t.get("status") == "ACTIVE"]
+    for mm in re.finditer(r"已配置\s*([一二三四五六七八九十两\d]+)\s*个自动化", sec5):
+        raw = mm.group(1).replace("两", "二")
+        claimed = int(raw) if raw.isdigit() else cn_num(raw)
+        if claimed != len(act):
+            errs.append(f"§五 称已配置 {claimed} 个自动化，快照 ACTIVE 实为 {len(act)} 个")
+    for t in act:
+        sc = t.get("script") or ""
+        if sc and not re.search(re.escape(sc), sec5):
+            errs.append(f"§五 漏记 {sc}（「{t.get('name', '')}」{_at_label(t)} 在跑）")
+    try:
+        from datetime import date as _date
+        age = (_date.today() - _date.fromisoformat(str(sched.get("synced_at", "")))).days
+        lim = int(sched.get("_staleness_days", 45))
+        if age > lim:
+            errs.append(f"快照已 {age} 天未同步（限 {lim} 天），配置可能已变，"
+                        f"需重新 list 后更新 schedule_snapshot.json")
+    except (ValueError, TypeError) as e:
+        errs.append(f"快照 synced_at 缺失或不可解析（{e}）")
+    return errs, act
+
+
+_sop_text = next((t for r, t in DOCS if r == "SOP_采集.md"), "")
+_sec5_text = _sec5(_sop_text)
+try:
+    _sched = json.load(io.open(SCHED, encoding="utf8"))
+    _sched_load = None
+except (OSError, ValueError) as e:
+    _sched, _sched_load = None, f"读不到 schedule_snapshot.json（{e}）"
+
+if _sched is None:
+    results.append(("调度对账", False))
+    print(f"✗ 调度对账: {_sched_load}")
+    print("    修复: 建 _batch1/schedule_snapshot.json（用 automation list/view 读实际配置后写）")
+elif not _sec5_text:
+    results.append(("调度对账", True))
+    print("· 调度对账: 未找到 §五 每日流程 → 跳过对账")
+else:
+    _sc_errs, _sc_act = _sched_errs(_sec5_text, _sched)
+    _ok_sc = not _sc_errs
+    results.append(("调度对账", _ok_sc))
+    _sc_list = " / ".join(f"{t.get('script')}@{_at_label(t)}" for t in _sc_act)
+    print(f"{'✓' if _ok_sc else '✗'} 调度对账: ACTIVE {len(_sc_act)} 个（{_sc_list}）| "
+          + ("§五 全部覆盖" if _ok_sc else f"错 {len(_sc_errs)} 处"))
+    if _sc_errs:
+        for _e in _sc_errs:
+            print(f"      {_e}")
+        print("    修复: 改 §五 每日流程补记；若该自动化本就该停，停掉后同步快照")
+
 # ── 真值 16：校验器运行前自检（2026-12-20） ──────────────────────────────
 # 红酒站启发：check_sop 每次运行前先证明「自己还能抓到错」，否则可能静默 0 错误。
 # 用负向输入验证核心校验未退化；失败则结果不可信，直接退出而非报「通过」。
@@ -506,19 +599,56 @@ def selftest():
             and bool(_rb_paths("## 十、排障与回滚\n`_backup_gone.html`\n\n## 十一、x\n"))):
         errs.append("回滚路径校验退化")
     # 卡数对账：坏数必抓（真值 n 从 data.js 现读）
+    # 2026-12-26：连同「总 N」变体一起测 —— §8.17 的「总 107」就是靠它才被抓到
     def _num_neg():
-        for _m in re.finditer(r"(\d+)\s*卡", "卡数 999 卡"):
-            if _m.group(1) != n:
-                return True
-        return False
+        for _s in ("卡数 999 卡", "分组（总 999 不变）"):
+            _hit = False
+            for _m in re.finditer(RE_CARD_N, _s):
+                _v = next((g for g in _m.groups() if g is not None), None)
+                if _v != n:
+                    _hit = True
+            if not _hit:
+                return False
+        return True
     if not _num_neg():
         errs.append("卡数对账退化")
+
+    # 映射条数对账：三种写法都要能抓到坏值（2026-12-26 加）
+    # 旧正则漏了「N 条**已确认口径」，skip_kw 的「历史」又误伤了「有 N 条映射」
+    def _map_neg():
+        _bad = str(int(nmap) + 7)
+        for _s in (f"固化映射（**{_bad} 条**，x",
+                   f"里 **{_bad} 条**已确认口径的卡",
+                   f"有 {_bad} 条映射，每天"):
+            _hit = False
+            for _m in re.finditer(RE_MAP_N, _s):
+                _v = next((g for g in _m.groups() if g is not None), None)
+                if _v == _bad:
+                    _hit = True
+            if not _hit:
+                return False
+        return True
+    if not _map_neg():
+        errs.append("映射条数对账退化")
+
+    # 调度对账：漏记必抓、个数不符必抓、覆盖齐全不误报（2026-12-26 加）
+    def _sched_neg():
+        _fake = {"synced_at": "2999-01-01", "_staleness_days": 45,
+                 "tasks": [{"name": "x", "rrule": "FREQ=DAILY;BYHOUR=9;BYMINUTE=0",
+                            "status": "ACTIVE", "script": "ghost_zz.py"}]}
+        # _sched_errs 返回 (errs, act)，断言只看 errs —— 否则元组非空会假通过
+        _bad = _sched_errs("## 五、每日流程\n已配置一个自动化，跑 `daily.py`\n## 六、x\n", _fake)[0]
+        _good = _sched_errs("## 五、每日流程\n已配置一个自动化，跑 `ghost_zz.py`\n## 六、x\n", _fake)[0]
+        _cnt = _sched_errs("## 五、每日流程\n已配置三个自动化，跑 `ghost_zz.py`\n## 六、x\n", _fake)[0]
+        return bool(_bad) and not _good and bool(_cnt)
+    if not _sched_neg():
+        errs.append("调度对账退化")
     return errs
 
 
 _st_self = selftest()
 results.append(("校验器自检", not _st_self))
-print(f"{'✓' if not _st_self else '✗'} 校验器自检: 4 项负向断言"
+print(f"{'✓' if not _st_self else '✗'} 校验器自检: 6 项负向断言"
       + ("" if not _st_self else f" | 退化: {', '.join(_st_self)}"))
 if _st_self:
     print("    ✗ check_sop 自身已失效 —— 下面的结果不可信，先修本文件再跑。")
