@@ -100,3 +100,12 @@ _batch1/tb_verify_result.json
 # 2026-12-28：部署包与生成的清单不入库（pack_site.py / stale_report.py 产物）
 champagne-site.zip
 _batch1/陈旧主价清单_*.md
+
+# 2026-12-29：.workbuddy/memory 日志入库。仅根目录的 memory/*.md；applications.yaml（系统注册）、
+# memory/automations（自动化状态）、_batch1/.workbuddy（第 38 行已忽略）均不入库。
+# 注意：! 规则须逐层重新包含父目录；带 / 前缀只匹配根目录，避免误重新包含 _batch1/.workbuddy。
+!/.workbuddy/
+!/.workbuddy/memory/
+!/.workbuddy/memory/*.md
+/.workbuddy/applications.yaml
+/.workbuddy/memory/automations/
