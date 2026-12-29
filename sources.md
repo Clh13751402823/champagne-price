@@ -129,12 +129,12 @@
 | 香港 | price.com.hk 聚合 | HK$1,270 | 750ml · 2015 | 按页面运费规则 | 有货 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-10 | 来自原卡 variants |
 | 香港 | HK Online Wine Shop | HK$1,638 | 750ml · 2015 | 按页面规则 | 有货 | — | 2026-12-19 | spread_hunt 补采；商品名「Dom Perignon 2015 (1x75cl)」，规格由标题判定 |
 | 香港 | Two More Glasses | HK$1,780 | 750ml · 2015 | 按页面规则 | 有货 | — | 2026-12-19 | spread_hunt 补采；商品名「Dom Perignon 2015 (1x75cl)」，规格由标题判定 |
-| 香港 | 順悅洋酒（price.com.hk） | HK$1,000 | 750ml · 2015 | 按页面规则 | 少量 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-19 | price.com.hk 平台报价；商家自更新 2026-12-19；价格来自平台聚合列表 |
-| 香港 | 文熙酒業（price.com.hk） | HK$1,270 | 750ml · 2015 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-19 | price.com.hk 平台报价；商家自更新 2026-12-19；价格来自平台聚合列表 |
-| 香港 | Wine Galaxy 酒海（price.com.hk） | HK$1,280 | 750ml · 2015 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-15 | price.com.hk 平台报价；商家自更新 2026-12-15；价格来自平台聚合列表 |
-| 香港 | 保森國際（price.com.hk） | HK$1,380 | 750ml · 2015 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-10-14 | price.com.hk 平台报价；商家自更新 2026-10-14；价格来自平台聚合列表 |
-| 香港 | Star4U 傳聲精品（price.com.hk） | HK$1,400 | 750ml · 2015 | 按页面规则 | 大量 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-11-14 | price.com.hk 平台报价；商家自更新 2026-11-14；价格来自平台聚合列表 |
-| 香港 | Leighton Wine（price.com.hk） | HK$1,450 | 750ml · 2015 | 按页面规则 | 大量 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-18 | price.com.hk 平台报价；商家自更新 2026-12-18；价格来自平台聚合列表 |
+| 香港 | 順悅洋酒（price.com.hk） | HK$1,000 | 750ml · 2015 | 按页面规则 | 少量 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-29 | price.com.hk 平台报价；商家自更新 2026-12-29；价格来自平台聚合列表 |
+| 香港 | 文熙酒業（price.com.hk） | HK$1,270 | 750ml · 2015 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-29 | price.com.hk 平台报价；商家自更新 2026-12-29；价格来自平台聚合列表 |
+| 香港 | Wine Galaxy 酒海（price.com.hk） | HK$1,280 | 750ml · 2015 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-28 | price.com.hk 平台报价；商家自更新 2026-12-28；价格来自平台聚合列表 |
+| 香港 | 保森國際（price.com.hk） | HK$1,380 | 750ml · 2015 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-10-14 | price.com.hk 平台报价；商家自更新 2026-10-14；价格来自平台聚合列表；2026-12-30 复核仍在列，商家未更新 |
+| 香港 | Star4U 傳聲精品（price.com.hk） | HK$1,400 | 750ml · 2015 | 按页面规则 | 大量 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-19 | price.com.hk 平台报价；商家自更新 2026-12-19；价格来自平台聚合列表 |
+| 香港 | Leighton Wine（price.com.hk） | HK$1,450 | 750ml · 2015 | 按页面规则 | 大量 | [price.com.hk](https://www.price.com.hk/product.php?p=656013) | 2026-12-28 | price.com.hk 平台报价；商家自更新 2026-12-28；价格来自平台聚合列表 |
 
 #### 路易王妃 珍藏系列 242（Louis Roederer Collection 242）· NV（基年 2017）
 
@@ -286,7 +286,7 @@
 | 内地 | 京东国际 · 广州保税仓直发 | ¥373 起 | 750ml | 保税，含税 | 需确认 | [search.jd.com](https://search.jd.com/Search?keyword=%E7%BD%97%E5%85%B0%E7%99%BE%E6%82%A6%20%E9%A6%99%E6%A7%9F750ml) | 2026-12-01 | 第三方保税报价，未逐店核验库存 |
 | 内地 | 京东 · 名庄酒 | ¥344 | 750ml | 含税 | 有货 | [item.jd.com](https://item.jd.com/100125088662.html) | 2026-12-09 | 搜索卡 DOM 价，非详情页 |
 | 香港 | 崇光 Freshmart（SOGO） | HK$398 | 750ml | 门店自取/送货 | 有货 | [sogo.com.hk](https://www.sogo.com.hk/tc/catalog/freshmart/wine-sake/champagne-and-sparkling-wine/champagne) | 2026-12-01 | 非直达商品页 |
-| 香港 | 燕子皇酒行（price.com.hk） | HK$315 | 750ml | 按页面运费规则 | 庫存：查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=555857) | 2026-11-27 | 低于主价 HK$398（-20.9%）  |
+| 香港 | 燕子皇酒行（price.com.hk） | HK$315 | 750ml | 按页面运费规则 | 庫存：查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=555857) | 2026-12-14 | price.com.hk 平台报价；商家自更新 2026-12-14；价格来自平台聚合列表 |
 | 香港 | Lyndhurst Wine | HK$360 | 750ml | 按页面运费规则 | 有货 | [lyndhurstwine.com](https://lyndhurstwine.com/products/laurent-perrier-la-cuvee) | 2026-12-10 | 原记录 HK$398（2026-12-01），现价 HK$360（2026-12-10） |
 
 #### 朗颂 黑标香槟（Lanson Le Black Label Brut）· NV
@@ -302,7 +302,7 @@
 | 内地 | 京东 · 玖香四季酒类旗舰店 | ¥5,880 /6瓶 | 6×750ml | 含税包邮 | 有货 | [search.jd.com](https://search.jd.com/Search?keyword=%E5%85%B0%E9%A2%82%E9%BB%91%E8%89%B2%E7%8F%8D%E8%97%8F%E9%A6%99%E6%A7%9F) | 2026-12-01 | 折合 ¥980/瓶；单瓶渠道未查到稳定报价；平台搜索页为来源页 |
 | 香港 | Enoteca（香港） | HK$686（1.5L） | 1500ml Magnum | 按页面运费规则 | 仅余 3 支 | [eshop.enoteca.com.hk](https://eshop.enoteca.com.hk/03ls50912400n-lanson-le-black-label-brut-champagne-nv-1500ml.html) | 2026-12-01 | 非 750ml，容量不同不参与最低价比较 |
 | 香港 | Two More Glasses | HK$1,158（1.5L） | 1500ml Magnum | 含税 | 有货 | [twomoreglasses.com](https://www.twomoreglasses.com/products/champagne-lanson-le-black-label-brut-nv-1x150cl) | 2026-12-01 | 非 750ml，不参与最低价比较 |
-| 香港 | 燕子皇酒行（price.com.hk） | HK$315 | 750ml NV | 按页面运费规则 | 庫存：查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=240071) | 2026-11-27 | 补空缺（原 HK 主价 0）；达阈值  |
+| 香港 | 燕子皇酒行（price.com.hk） | HK$315 | 750ml NV | 按页面运费规则 | 庫存：查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=240071) | 2026-12-14 | 补空缺（原 HK 主价 0）；达阈值  |
 | 香港 | Two More Glasses | HK$423 | 750ml | 按页面运费规则 | 有货 | [twomoreglasses.com](https://twomoreglasses.com/products/champagne-lanson-le-black-label-brut-nv-1x75cl) | 2026-12-10 | 补 HK 空缺，2026-12-10 收录 |
 | 香港 | HK Online Wine Shop | HK$320 | 375ml · NV | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/champagne-lanson-le-black-label-brut-nv-1x37-5cl) | 2026-12-18 | 375ml 装，非 750ml 标准瓶：只作明细，不参与主价与比价 |
 | 香港 | HK Online Wine Shop | HK$2,064 | 3L · NV | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/champagne-lanson-le-black-label-brut-nv-1x300cl) | 2026-12-18 | 3L 装，非 750ml 标准瓶：只作明细，不参与主价与比价 |
