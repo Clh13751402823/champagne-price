@@ -59,13 +59,13 @@
   },
   "krug-clos-dambonnay": {
    "by": "title",
-   "key": "krug-clos-dambonnay",
+   "key": "Krug : Clos d'Ambonnay 2006 Champagne",
    "site": "millesima.com.hk",
    "reason": "C类通用支 title 即卡 id，精确命中"
   },
   "krug-clos-du-mesnil": {
    "by": "title",
-   "key": "krug-clos-du-mesnil",
+   "key": "Krug : Clos du Mesnil 2008 Champagne",
    "site": "millesima.com.hk",
    "reason": "精确命中"
   },
@@ -77,7 +77,7 @@
   },
   "georges-laval-les-chenes": {
    "by": "title",
-   "key": "georges-laval-les-chenes",
+   "key": "Georges Laval Premier Cru Brut Nature Les Chênes 2018",
    "site": "cuvees.com",
    "reason": "精确命中（Cuvees 直达页，标题 4/4 校验通过）"
   },
@@ -217,7 +217,7 @@
    "by": "title",
    "key": "Louis Roederer Cristal 2006 (1*75cl)",
    "site": "burgundycave.com",
-    "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 1850 与卡 HK 价 1850 差 0%（≤3% 视为同源同款）"
+   "reason": "2026-12-14 标题+价格双重校验：标题命中卡 id，价格 1850 与卡 HK 价 1850 差 0%（≤3% 视为同源同款）"
   },
   "salon-le-mesnil-2015": {
    "by": "title",
@@ -251,9 +251,9 @@
   },
   "egly-ouriet-les-vignes-de-bisseuil": {
    "by": "title",
-   "key": "egly-ouriet-les-vignes-de-bisseuil",
+   "key": "Egly Ouriet 1er Cru Les Vignes de Bisseuil Champagne",
    "site": "hkonlinewineshop.com",
-   "reason": "2026-12-18 补：hkonlinewineshop 单瓶现货 HK$748（NV，Dig. 2026）。该站走 C 类通用支（title 即卡 id），故 key 用卡 id；hkonline 商品数超 250，A 类 products.json 首屏抓不到"
+   "reason": "2026-12-18 补：C 类通用支 HK$748，与卡一致"
   },
   "delta-delamotte-blanc-de-blancs": {
    "by": "title",
@@ -275,7 +275,7 @@
   },
   "veuve-clicquot-yellow-label": {
    "by": "title",
-   "key": "veuve-clicquot-yellow-label",
+   "key": "Veuve Clicquot Yellow Label NV Champagne",
    "site": "hkonlinewineshop.com",
    "reason": "2026-12-18 补：C 类通用支（title=卡 id）HK$284，与卡一致。历史：excluded 曾记「A 类匹配到 1990s 老酒 2000」，那是标题模糊匹配的问题，走 cid 后不存在"
   },
@@ -293,7 +293,7 @@
   },
   "perrier-jouet-belle-epoque": {
    "by": "title",
-   "key": "perrier-jouet-belle-epoque",
+   "key": "Perrier-Jouët Belle Epoque 2013 Champagne",
    "site": "hkonlinewineshop.com",
    "reason": "2026-12-18 补：C 类通用支 HK$1,349（2013 GreenBox + 2 杯），与卡一致"
   },
@@ -305,7 +305,7 @@
   },
   "savart-louverture": {
    "by": "title",
-   "key": "savart-louverture",
+   "key": "Savart : L'Ouverture Premier Cru Brut Blanc de Noirs Champagne",
    "site": "millesima.com.hk",
    "reason": "2026-12-18 补：C 类通用支 HK$620（75CL 现货），与卡一致"
   },
@@ -338,12 +338,6 @@
    "key": "Egly-Ouriet Les Vignes de Vrigny 1er Cru",
    "site": "lyndhurstwine.com",
    "reason": "2026-12-18 主价由 0 恢复为 HK$680，改用 Lyndhurst 现货；此前映射缺位导致长期停在 0"
-  },
-  "egly-ouriet-les-vignes-de-bisseuil": {
-   "by": "title",
-   "key": "egly-ouriet-les-vignes-de-bisseuil",
-   "site": "hkonlinewineshop.com",
-   "reason": "2026-12-18 补：C 类通用支 HK$748，与卡一致"
   }
  },
  "excluded": {
