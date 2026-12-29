@@ -1702,19 +1702,28 @@ const vlShortDate = d => {
 };
 /* 系列名（去年份/括注）：同酒庄下多产品线才显示副行，避免「水晶香槟 2015/2014…」重复 8 次 */
 const vlSeries = it => String(it.cuvee_cn || it.cuvee_en || "").replace(/(19|20)\d{2}/g, "").replace(/[（(].*$/, "").trim();
-function vintageLadderHTML(items){
-  const byHouse = new Map();
+/* 园地名（英文、去年份）：B1 单一园/园地款的分组 key —— 园地才是可比单位，
+   Krug 的 Ambonnay / Mesnil、Philipponnat 的 Goisses / Cintres 是不同园地，不混成一个块
+   （B1 无独立 estate 字段，园地混在 cuvee 名里，需去年份/括注提取） */
+const vlEstate = it => String(it.cuvee_en || it.cuvee_cn || "").replace(/(19|20)\d{2}/g, "").replace(/[（(].*$/, "").trim();
+function vintageLadderHTML(items, opts){
+  opts = opts || {};
+  /* 分组 key 与块头可定制：B2 按酒庄聚合，B1 按「酒庄 · 园地」聚合（单一园语义） */
+  const keyOf = opts.keyOf || (it => it.house_en || it.id);
+  const headOf = opts.head || (arr => ({ name: arr[0].house_en, cn: arr[0].house_cn }));
+  const byKey = new Map();
   for(const it of items){
-    const h = it.house_en || it.id;
-    if(!byHouse.has(h)) byHouse.set(h, []);
-    byHouse.get(h).push(it);
+    const k = keyOf(it);
+    if(!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push(it);
   }
-  const blocks = [...byHouse.entries()].map(([house, arr])=>{
+  const blocks = [...byKey.entries()].map(([key, arr])=>{
     /* 年份倒序（新→旧，NV 垫底）；同年份按 cuvee 名称稳定排 */
     arr.sort((a,b)=> vlVintageNum(b)-vlVintageNum(a)
       || String(a.cuvee_en||"").localeCompare(String(b.cuvee_en||"")));
     const ps = arr.map(x=>x.hk.p||0).filter(v=>v>0);
-    return { house, cn: arr[0].house_cn, items: arr,
+    const hd = headOf(arr);
+    return { house: hd.name, cn: hd.cn, items: arr,
              lo: ps.length ? Math.min.apply(null, ps) : 0,
              hi: ps.length ? Math.max.apply(null, ps) : 0,
              multiCuvee: new Set(arr.map(vlSeries)).size > 1 };
@@ -1912,13 +1921,23 @@ function render(){
       (spTop?'<span class="badge tier">本组最高 '+Math.round(spTop.pct)+'%</span>':'')+
       '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2>'+
       '<p>'+esc(tierCtx ? (TIER_DESC[tierCtx]||"")+" · 当前仅显示该梯队；点「小农香槟」可看全部三档。" : meta.desc)+'</p></div>';
-    if(g==="B2" && state.sort==="default" && state.view==="card"){
+    if((g==="B2"||g==="B1") && state.sort==="default" && state.view==="card"){
       const noCn = items.filter(i => !i.cn.p).length;
       const one = items.filter(i => (i.hk_offers||[]).length <= 1).length;
-      html += '<p class="tnote" style="margin:0 0 8px">按酒庄聚合、年份倒序（NV 垫底）；'+
-        items.length+' 款中 <b>'+noCn+'</b> 款仅香港有报价、<b>'+one+'</b> 款仅 1 家渠道报价（无法横向比价）。'+
+      /* B2 按酒庄聚合；B1 单一园按「酒庄 · 园地」聚合（园地才是可比单位，
+         Krug 的 Ambonnay/Mesnil、Philipponnat 的 Goisses/Cintres 不混块） */
+      const ladder = g==="B1"
+        ? { agg:"按园地聚合（酒庄 · 园地）",
+            opts:{ keyOf: it => it.house_en + "·" + vlEstate(it),
+                   head: arr => ({ name: vlEstate(arr[0]), cn: arr[0].house_en + " · " + arr[0].house_cn }) } }
+        : { agg:"按酒庄聚合", opts:null };
+      const cnTxt = noCn===items.length ? '全部仅香港有报价' : '<b>'+noCn+'</b> 款仅香港有报价';
+      /* noCn===N 时不再写「N 款中 N 款…」（重复），改为「N 款全部…」 */
+      const cnLead = noCn===items.length ? items.length+' 款' : items.length+' 款中 ';
+      html += '<p class="tnote" style="margin:0 0 8px">'+ladder.agg+'、年份倒序（NV 垫底）；'+
+        cnLead+cnTxt+'、<b>'+one+'</b> 款仅 1 家渠道报价（无法横向比价）。'+
         '点任一年份行展开完整卡片与渠道明细。</p>';
-      html += vintageLadderHTML(items);
+      html += vintageLadderHTML(items, ladder.opts);
       return;
     }
     if(g==="C"){
