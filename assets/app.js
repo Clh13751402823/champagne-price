@@ -1688,6 +1688,91 @@ function siblingsHTML(it){
     }).join("")+'</div>';
 }
 
+/* ========== 2026-12-29：B2「年份顶级」系列块 + 年份梯 ==========
+   32 张高矮不一（501–936px）的 3 列卡 → 13 个酒庄块 + 32 行等高的年份行，
+   行内相对价格横条让价格曲线可竖扫；点行展开仍是原来那张完整卡片。
+   只接管 B2 默认卡片视图；表格/搜索聚合/用户主动价格排序沿用原逻辑。 */
+const vlVintageNum = it => {
+  const m = String(it.vintage || "").match(/(19|20)\d{2}/);
+  return m ? Number(m[0]) : -1;               // NV / 无年份垫底
+};
+const vlShortDate = d => {
+  const s = String(d || "");
+  return s.length >= 10 ? s.slice(5) : s;
+};
+/* 系列名（去年份/括注）：同酒庄下多产品线才显示副行，避免「水晶香槟 2015/2014…」重复 8 次 */
+const vlSeries = it => String(it.cuvee_cn || it.cuvee_en || "").replace(/(19|20)\d{2}/g, "").replace(/[（(].*$/, "").trim();
+function vintageLadderHTML(items){
+  const byHouse = new Map();
+  for(const it of items){
+    const h = it.house_en || it.id;
+    if(!byHouse.has(h)) byHouse.set(h, []);
+    byHouse.get(h).push(it);
+  }
+  const blocks = [...byHouse.entries()].map(([house, arr])=>{
+    /* 年份倒序（新→旧，NV 垫底）；同年份按 cuvee 名称稳定排 */
+    arr.sort((a,b)=> vlVintageNum(b)-vlVintageNum(a)
+      || String(a.cuvee_en||"").localeCompare(String(b.cuvee_en||"")));
+    const ps = arr.map(x=>x.hk.p||0).filter(v=>v>0);
+    return { house, cn: arr[0].house_cn, items: arr,
+             lo: ps.length ? Math.min.apply(null, ps) : 0,
+             hi: ps.length ? Math.max.apply(null, ps) : 0,
+             multiCuvee: new Set(arr.map(vlSeries)).size > 1 };
+  });
+  blocks.sort((a,b)=> b.items.length - a.items.length
+    || (a.lo||Infinity)-(b.lo||Infinity)
+    || a.house.localeCompare(b.house));
+
+  let h = '<div class="vl-cols"><span>年份</span><span>评分</span><span>香港最低</span>'+
+    '<span>内地最低</span><span>价差</span><span>报价</span><span>核实</span><span>价格曲线</span><span></span></div>';
+  blocks.forEach(b=>{
+    const span = b.lo
+      ? (b.hi > b.lo ? "HK$"+money(b.lo)+"–"+money(b.hi) : "HK$"+money(b.lo))
+      : "暂无香港报价";
+    h += '<div class="vl-block"><div class="vl-head"><span class="vl-name">'+esc(b.house)+'</span>'+
+      '<span class="vl-cn">'+esc(b.cn)+'</span>'+
+      '<span class="vl-cnt">'+b.items.length+' 个年份 · '+esc(span)+'</span></div>';
+    b.items.forEach(it=>{
+      const cid = esc(it.id);
+      const vn = vlVintageNum(it);
+      const yr = vn > 0 ? String(vn)
+        : (String(it.vintage || "NV").replace(/[（(].*$/, "").trim().replace(/^—+$/, "") || "NV");
+      const rating = maxRating(it);
+      const ratingTip = it.ratingChip
+        ? "专业评分：" + it.ratingChip + (it.ratingTitle ? "（" + it.ratingTitle + "）" : "")
+        : (it.ratingNote || "暂无公开评分");
+      const hkP = it.hk.p || 0, cnP = it.cn.p || 0;
+      const mm = vintageMismatch(it);
+      const gp = mm ? null : gapPct(it);
+      const gpTxt = gp === null ? "—" : (gp > 0 ? "+" : "") + Math.round(gp) + "%";
+      const gpCls = gp === null ? "na" : (gp > 0 ? "hi" : "lo");
+      const gpTip = mm ? ("价差口径：" + mm)
+        : (gp === null ? "两地价差" : "内地相对香港 " + (gp > 0 ? "高" : "低") + Math.abs(Math.round(gp)) + "%");
+      const offs = (it.hk_offers || []).length;
+      const dt = it.hk.date || it.cn.date || "";
+      const pct = b.hi > 0 && hkP > 0 ? Math.max(5, Math.round(hkP / b.hi * 100)) : 0;
+      const tip = [it.house_cn + " " + it.cuvee_cn, it.vintage,
+        hkP ? "香港 HK$" + money(hkP) : "香港无报价",
+        cnP ? "内地 ¥" + money(cnP) : "",
+        offs + " 家渠道报价", dt ? "核实 " + dt : ""].filter(Boolean).join(" ｜ ");
+      h += '<div class="vl-item'+(hkP && hkP===b.lo ? ' low':'')+'" data-id="'+cid+'">'+
+        '<button class="vl-row" type="button" aria-expanded="false" aria-controls="vl-d-'+cid+'" title="'+esc(tip)+'">'+
+          '<span class="vl-y">'+esc(yr)+(b.multiCuvee?'<small>'+esc(it.cuvee_cn)+'</small>':'')+'</span>'+
+          '<span class="vl-rt" title="'+esc(ratingTip)+'">'+(rating !== null ? Math.round(rating) : "—")+'</span>'+
+          '<span class="vl-hk">'+(hkP ? "HK$"+money(hkP) : "—")+'</span>'+
+          '<span class="vl-cn" title="'+(cnP?'内地最低到手价':'')+'">'+(cnP ? "¥"+money(cnP) : "")+'</span>'+
+          '<span class="vl-gp '+gpCls+'" title="'+esc(gpTip)+'">'+gpTxt+'</span>'+
+          '<span class="vl-of" title="'+(offs<=1?'仅 1 家渠道报价，无法横向比价':'香港 '+offs+' 家渠道报价')+'">'+offs+' 家</span>'+
+          '<span class="vl-dt'+(dt && daysSince(dt)>7?' old':'')+'" title="'+(dt?'核实 '+dt+dateAge(dt):'无核实日期')+'">'+esc(vlShortDate(dt))+'</span>'+
+          '<span class="vl-bar"><i style="width:'+pct+'%"></i></span>'+
+          '<span class="vl-exp">展开 ▾</span>'+
+        '</button><div class="vl-detail" id="vl-d-'+cid+'"></div></div>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+
 function render(){
   saveState();
   $sort.disabled = state.f === "gap";
@@ -1827,6 +1912,15 @@ function render(){
       (spTop?'<span class="badge tier">本组最高 '+Math.round(spTop.pct)+'%</span>':'')+
       '<span class="badge" style="margin-left:auto">'+items.length+' 款</span></h2>'+
       '<p>'+esc(tierCtx ? (TIER_DESC[tierCtx]||"")+" · 当前仅显示该梯队；点「小农香槟」可看全部三档。" : meta.desc)+'</p></div>';
+    if(g==="B2" && state.sort==="default" && state.view==="card"){
+      const noCn = items.filter(i => !i.cn.p).length;
+      const one = items.filter(i => (i.hk_offers||[]).length <= 1).length;
+      html += '<p class="tnote" style="margin:0 0 8px">按酒庄聚合、年份倒序（NV 垫底）；'+
+        items.length+' 款中 <b>'+noCn+'</b> 款仅香港有报价、<b>'+one+'</b> 款仅 1 家渠道报价（无法横向比价）。'+
+        '点任一年份行展开完整卡片与渠道明细。</p>';
+      html += vintageLadderHTML(items);
+      return;
+    }
     if(g==="C"){
       /* 2026-12-13：C 组 11/12 无内地价，卡内不再逐张渲染"国内最低 无正规零售渠道"，改由组头统一说明 */
       const noCnCnt = items.filter(i => !i.cn.p).length;
@@ -2156,6 +2250,26 @@ document.getElementById("cardview").addEventListener("click", e=>{
     if(state.fav) render();
     return;
   }
+  /* 2026-12-29：B2 年份梯行——首次展开才生成那张完整卡片（图/渠道/Wine-Searcher/备注全在） */
+  const vlRow = e.target.closest(".vl-row");
+  if(vlRow){
+    const item = vlRow.closest(".vl-item");
+    if(!item) return;
+    const open = item.classList.toggle("open");
+    vlRow.setAttribute("aria-expanded", open ? "true" : "false");
+    const exp = vlRow.querySelector(".vl-exp");
+    if(exp) exp.textContent = open ? "收起 ▴" : "展开 ▾";
+    if(open && !item.dataset.loaded){
+      const it = D.find(x => x.id === item.dataset.id);
+      const box = item.querySelector(".vl-detail");
+      if(it && box){
+        box.innerHTML = cardHTML(it);
+        item.dataset.loaded = "1";
+        if(window.__foldNotes) window.__foldNotes();
+      }
+    }
+    return;
+  }
   /* 2026-12-18：点长 note 只展开这段文字，不连带展开整张卡的明细（原来两个一起开，页面会跳） */
   if(e.target.closest(".dnote.long")) return;
   if(e.target.closest("a, button")) return;
@@ -2170,7 +2284,16 @@ $cv.addEventListener("click", e=>{
   const a = e.target.closest("[data-target]");
   if(!a) return;
   const tgt = String(a.dataset.target || "").replace(/["'\\]/g, "");
-  const card = $cv.querySelector('.card[data-id="'+tgt+'"]');
+  let card = $cv.querySelector('.card[data-id="'+tgt+'"]');
+  /* 2026-12-29：B2 年份梯的行卡片是按需生成的，目标未展开时先展开该行 */
+  if(!card){
+    const vlItem = $cv.querySelector('.vl-item[data-id="'+tgt+'"]');
+    if(vlItem){
+      const row = vlItem.querySelector(".vl-row");
+      if(row && !vlItem.classList.contains("open")) row.click();
+      card = vlItem.querySelector(".card");
+    }
+  }
   if(!card) return;
   e.preventDefault();
   if(!card.classList.contains("open")){
@@ -2187,6 +2310,14 @@ document.getElementById("cardview").addEventListener("keydown", e=>{
   /* A5 (2026-12-15)：Esc 关闭已展开的卡片，焦点还给 .card-main。
      放在守卫之前：焦点已移入展开区（链接/按钮）时也必须能退出，否则键盘用户没有退路。 */
   if(e.key === "Escape"){
+    const vlItem = e.target.closest(".vl-item.open");
+    if(vlItem){
+      const row = vlItem.querySelector(".vl-row");
+      vlItem.classList.remove("open");
+      if(row){ row.setAttribute("aria-expanded","false"); row.focus(); }
+      e.preventDefault();
+      return;
+    }
     const card = e.target.closest(".card");
     if(card && card.classList.contains("open")){
       const main = card.querySelector(".card-main");

@@ -280,6 +280,51 @@ main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 0}
 .sb-p.na{color:var(--dim)}
 .card.flash{animation:cardflash 1.5s ease-out}
 @keyframes cardflash{0%{box-shadow:0 0 0 2px var(--gold)}100%{box-shadow:0 0 0 2px transparent}}
+/* 2026-12-29：B2「年份顶级」系列块 + 年份梯（32 张高矮卡 → 13 个酒庄块 + 32 行紧凑年份行） */
+.vl-block{margin:0 0 10px}
+.vl-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 4px;padding:5px 10px;
+  border-left:2px solid var(--gold-dim);background:rgba(217,180,106,.05);border-radius:var(--r-sm)}
+.vl-name{font-weight:650;font-size:var(--fs-base)}
+.vl-cn{color:var(--muted);font-size:var(--fs-xs)}
+.vl-cnt{margin-left:auto;font-size:var(--fs-2xs);color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:var(--r-sm);padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vl-cols,.vl-row{display:grid;grid-template-columns:86px 52px 112px 104px 62px 74px 72px minmax(64px,1fr) 46px;
+  align-items:center;gap:8px;padding:0 10px}
+.vl-cols{height:22px;font-size:var(--fs-2xs);color:var(--dim);letter-spacing:.3px}
+.vl-cols span:nth-child(n+3):nth-child(-n+7){text-align:right}
+.vl-cols span:nth-child(8){padding-left:4px}
+.vl-item{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);margin-bottom:3px;overflow:hidden}
+.vl-row{width:100%;min-height:34px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  transition:background .15s}
+.vl-row:hover{background:rgba(217,180,106,.07)}
+.vl-row:focus-visible{outline:2px solid var(--gold-dim);outline-offset:-2px}
+.vl-item.open .vl-row{background:rgba(217,180,106,.10)}
+.vl-item.open{border-color:var(--gold-dim)}
+.vl-y{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vl-y small{display:block;font-size:11px;font-weight:400;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:78px}
+.vl-rt{font-variant-numeric:tabular-nums;color:var(--muted)}
+.vl-hk,.vl-cn,.vl-gp,.vl-of,.vl-dt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vl-hk{color:var(--gold);font-weight:600}
+.vl-cn:empty{visibility:hidden}
+.vl-gp.hi{color:var(--red)}.vl-gp.lo{color:var(--muted)}.vl-gp.na{color:var(--dim)}
+.vl-of,.vl-dt{font-size:var(--fs-2xs);color:var(--dim)}
+.vl-dt.old{color:var(--gold)}
+.vl-bar{height:6px;background:var(--card2);border-radius:var(--r-pill);overflow:hidden;min-width:30px;margin-left:4px}
+.vl-bar i{display:block;height:100%;border-radius:var(--r-pill);background:var(--gold-dim);min-width:4px}
+.vl-item.low .vl-bar i{background:var(--gold)}
+.vl-exp{font-size:var(--fs-2xs);color:var(--dim);text-align:right;white-space:nowrap}
+.vl-item.open .vl-exp{color:var(--gold)}
+.vl-detail{display:none;padding:0 10px 10px;border-top:1px dashed var(--line)}
+.vl-item.open .vl-detail{display:block}
+.vl-detail .card{border-color:var(--gold-dim)}
+@media (max-width:900px){
+  .vl-cols{display:none}
+  .vl-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:9px 10px}
+  .vl-row>span:not(.vl-bar){text-align:left}
+  .vl-cn:empty{display:none}
+  .vl-bar{flex:1 1 100%;order:9}
+  .vl-exp{margin-left:auto}
+}
 /* C(2026-12-16)：礼盒比主价便宜时的提示行 */
 .gift-save{font-size:var(--fs-2xs);color:var(--gold);margin-top:4px}
 /* UI: #3 9px→10px */
