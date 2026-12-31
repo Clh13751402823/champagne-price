@@ -117,7 +117,7 @@ raw = node_eval(
     'process.stdout.write(c.__D.length+"|"+["A","B1","B2","C"].map(k=>k+"-"+(g[k]||0)).join("/"));'
 )
 n, dist = raw.split("|") if raw and "|" in raw else ("?", "?")
-# 2026-12-26：加 `总 N` 变体 —— §8.17 写「（总 107 不变）」而卡数是 117，
+# 2026-12-26：加 `总 N` 变体 —— §8.16 写「（总 107 不变）」而卡数是 117，
 # 原正则 `(\d+)\s*卡` 抓不到（实测只多抓这一处，零误报）。
 RE_CARD_N = r"(\d+)\s*卡|总\s*(\d+)"
 check_all("卡数", n, RE_CARD_N, f"全文卡数改为 {n}")
@@ -359,7 +359,9 @@ def _ca_nums(text, ca_n):
     for _ln, _line in enumerate(text.splitlines(), 1):
         if any(k in _line for k in ("作废", "旧数据", "历史", "原记录")):
             continue
-        for _m in re.finditer(r"(?:check_all|全量|快速验证)[^。\n|]{0,30}?(\d+)\s*项", _line):
+        # 2026-12-31：加「步」—— CODE_REVIEW_STANDARD / AGENTS.md 写的是「check_all.js → 16 步」，
+        # 只认「项」的话 16→17 的漂移一直没被发现
+        for _m in re.finditer(r"(?:check_all|全量|快速验证)[^。\n|]{0,30}?(\d+)\s*(?:项|步)", _line):
             hits += 1
             if _m.group(1) != str(ca_n):
                 errs.append(f"{_ln} 行「{_m.group(1)} 项」")
@@ -368,7 +370,9 @@ def _ca_nums(text, ca_n):
 
 _ca_src = io.open(os.path.join(ROOT, "check_all.js"), encoding="utf8").read()
 _ca_n = len(re.findall(r"^\s{2}\[", _ca_src, re.M))
-_ca_errs, _ca_hits = _ca_nums(sop, _ca_n)
+# CHANGELOG 是版本史（记的是当时的步数），不参与「当前步数」对账
+_ca_errs, _ca_hits = _ca_nums(
+    "\n".join(t for r, t in DOCS if r != "CHANGELOG.md"), _ca_n)
 # 负向自检：写错项数必须报错、写对不报 —— 证明这项校验不会退化成"永远通过"
 _ca_neg = bool(_ca_nums(f"跑 check_all {_ca_n + 7} 项\n", _ca_n)[0]) \
     and not _ca_nums(f"跑 check_all {_ca_n} 项\n", _ca_n)[0]
@@ -581,6 +585,200 @@ else:
             print(f"      {_e}")
         print("    修复: 改 §五 每日流程补记；若该自动化本就该停，停掉后同步快照")
 
+# ── 真值 18：全流程耗时/条数区间对账（2026-12-31） ───────────────────────
+# 起因：ac 档在 README/SOP/AGENTS 三处各写一个数（118 秒 / 132 条），停了 18 天没人发现。
+# 改法：文档只允许写**区间**，真值从最近日报头部现读（ac 取近 7 次、all 取近 3 次），
+# 文档里的数字必须落在实测区间内（端点各放宽 ±25% 余量）；写单个旧值必然落在区间外被抓住。
+# 只看带档位锚点的行（ac 档 / --tier ac / all 档 / --tier all / 每周全量 / 默认档的 daily.py），
+# 条数只取行内第一个「约 N 条」—— 免得把「A 约 210 + C 约 80」的拆分误当总数。
+PERF_RECENT = {"ac": 7, "all": 3}
+PERF_TOL = 0.25
+
+
+def _perf_truth(reports_):
+    """日报头部 → 每档最近 N 次的 (耗时秒, 命中条数) 区间。
+    只取「最新日报往前 14 天」内的，否则会把 12-13 那种 A 类只有 4 站时的 all 档
+    （132 秒 / 214 条）算进区间，区间被拉宽成什么都能过。"""
+    buckets = {"ac": [], "all": []}
+    try:
+        from datetime import date as _d, timedelta as _td
+        _newest = max(_d.fromisoformat(re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(f)).group(1))
+                      for f in reports_)
+        _cut = _newest - _td(days=14)
+    except (ValueError, AttributeError):
+        _cut = None
+    for _f in reports_:
+        _day = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(_f))
+        if _cut and _day:
+            from datetime import date as _d2
+            if _d2.fromisoformat(_day.group(1)) < _cut:
+                continue
+        _head = "\n".join(io.open(_f, encoding="utf8").read().splitlines()[:5])
+        _m = re.search(r"档位：`--tier (\w+)`.*?耗时 (\d+) 秒.*?命中 (\d+) 条", _head)
+        if _m and _m.group(1) in buckets:
+            buckets[_m.group(1)].append((int(_m.group(2)), int(_m.group(3))))
+    out = {}
+    for _k, _v in buckets.items():
+        # reports 是「新 → 旧」排序，取前 N 份 = 最近 N 次
+        _v = _v[:PERF_RECENT[_k]]
+        if _v:
+            out[_k] = (min(s for s, _ in _v), max(s for s, _ in _v),
+                       min(c for _, c in _v), max(c for _, c in _v), len(_v))
+    return out
+
+
+_PERF = _perf_truth(reports)
+
+
+def _perf_in(v, lo, hi, tol=PERF_TOL):
+    return lo * (1 - tol) <= v <= hi * (1 + tol)
+
+
+def _perf_errs(docs, perf, skip_files=("CHANGELOG.md",)):
+    """扫描文档里的 ac/all 全流程耗时/条数，返回 (errs, hits)。docs = [(文件名, 全文)]。"""
+    errs, hits = [], 0
+    for _rel, _text_all in docs:
+        if _rel in skip_files:
+            continue
+        for _ln, _line in enumerate(_text_all.splitlines(), 1):
+            if any(k in _line for k in ("作废", "旧数据", "历史", "原记录")):
+                continue
+            # 行内讲的是**子环节**耗时（B 类并发、单站、daily_auto），不是全流程 → 不参与对账
+            if any(k in _line for k in ("并发", "daily_auto", "每站", "ThreadPoolExecutor")):
+                continue
+            _is_all = bool(re.search(r"all\s*档|--tier\s+all|每周全量", _line))
+            _is_ac = bool(re.search(r"ac\s*档|--tier\s+ac|每日采集（ac", _line)) or (
+                "daily.py" in _line and not _is_all
+                and "check_all" not in _line and "管线" not in _line)
+            if not (_is_ac or _is_all):
+                continue
+            _tiers = [perf[t] for t in ("ac", "all") if perf.get(t)
+                      and ((t == "ac" and _is_ac) or (t == "all" and _is_all))]
+            # (取值, 量纲, 原文片段)；秒 与 条数 各算一种量纲，分钟换算成秒
+            _vals = []
+            for _a, _b in re.findall(r"(\d+)\s*[–—~-]\s*(\d+)\s*分钟", _line):
+                _vals += [(int(_a) * 60, "秒", f"{_a}–{_b} 分钟"),
+                          (int(_b) * 60, "秒", f"{_a}–{_b} 分钟")]
+            for _a in re.findall(r"约\s*\*{0,2}\s*(\d+)\s*分钟", _line):
+                _vals.append((int(_a) * 60, "秒", f"约 {_a} 分钟"))
+            for _a in re.findall(r"(\d+)\s*秒", _line):
+                _vals.append((int(_a), "秒", f"{_a} 秒"))
+            _cm = re.search(r"约\s*\*{0,2}\s*(\d+)\s*条", _line)
+            # 「命中约 N 条」是某一档的分档条数（A 类约 210 条），不是全流程总数 → 不算
+            if _cm and not ("命中" in _line and _line.index("命中") < _cm.start()):
+                _vals.append((int(_cm.group(1)), "条", f"约 {_cm.group(1)} 条"))
+            for _v, _unit, _raw in _vals:
+                hits += 1
+                if _unit == "秒":
+                    _ok = any(_perf_in(_v, t[0], t[1]) for t in _tiers)
+                else:
+                    _ok = any(_perf_in(_v, t[2], t[3]) for t in _tiers)
+                if not _ok:
+                    errs.append(f"{_rel}:{_ln} 「{_raw}」不在区间内")
+    return errs, hits
+
+
+_PERF_ERR, _PERF_HITS = _perf_errs(DOCS, _PERF)
+
+
+def _perf_good():
+    """拿真值造一句「应该通过」的样本（下限向下取整、上限向上取整到分钟）。"""
+    lo, hi, lc, _hc = _PERF["ac"][:4]
+    return "ac 档约 **%d–%d 分钟 / 约 %d 条**\n" % (int(lo // 60), -(-hi // 60), lc)
+
+
+# 负向自检：写回单个旧值（118 秒 / 132 条）必报错；写实测区间不报 —— 证明不会退化成「永远通过」
+_PERF_NEG = bool(_perf_errs([("t.md", "ac 档约 **118 秒 / 132 条**\n")], _PERF)[0]) \
+    and not _perf_errs([("t.md", _perf_good())], _PERF)[0]
+if not _PERF:
+    results.append(("耗时/条数区间", False))
+    print("✗ 耗时/条数区间: 没有可用的 ac/all 日报，无法取真值")
+elif _PERF_HITS == 0:
+    results.append(("耗时/条数区间", True))
+    print(f"· 耗时/条数区间: 文档未写 ac/all 耗时 → 跳过（负向自检{'✓' if _PERF_NEG else '✗'}）")
+else:
+    _ok_perf = not _PERF_ERR and _PERF_NEG
+    results.append(("耗时/条数区间", _ok_perf))
+    _ptxt = " | ".join(f"{k} {v[0]}–{v[1]}秒/{v[2]}–{v[3]}条(n={v[4]})" for k, v in _PERF.items())
+    print(f"{'✓' if _ok_perf else '✗'} 耗时/条数区间: {_ptxt} | "
+          f"SOP={f'{_PERF_HITS}处全对' if _ok_perf else f'错{len(_PERF_ERR)}处'}")
+    if _PERF_ERR:
+        for _e in _PERF_ERR[:8]:
+            print(f"      {_e}")
+        print("    修复: 写成区间（如「约 4–6 分钟 / 约 290 条」），不要写单个旧值")
+
+# ── 真值 19：§八 小节索引对账（2026-12-31） ──────────────────────────────
+# 起因：§八 21 个小节混用三种编号（8.9–8.22 / 13.x–13.z / 干脆不编号），960 行没目录，
+# 新读者看不出「哪节是每天跑的」。统一成 8.1–8.21 + 开头一张索引表（每节带【每日】等标签）。
+# 索引表本身也会腐烂，所以两边对账，四条断言：
+#   ① 每个 `### 8.N` 标题带且只带一个合法标签
+#   ② 小节号必须 8.1…8.N 连续、无重号（加小节忘了改号会被抓）
+#   ③ 索引表每个号都在正文存在（表里写了、正文没建）
+#   ④ 正文每节在索引表出现恰好一次（建了节、忘进表）
+SEC8_TAGS = ("【每日】", "【每周】", "【按需】", "【只读】")
+
+
+def _sec8_errs(text):
+    """返回 (errs, 正文小节数, 索引表行数)。text = SOP_采集.md 全文。"""
+    _m = re.search(r"^## 八、.*$", text, re.M)
+    _e = re.search(r"^## 九、.*$", text, re.M)
+    if not _m or not _e or _e.start() < _m.start():
+        return (["未找到 §八（## 八、…## 九、）"], 0, 0)
+    body = text[_m.end():_e.start()]
+    _cut = body.find("\n### ")
+    idx_part = "" if _cut < 0 else body[:_cut]      # 索引表在第一个 ### 之前
+    heads = re.findall(r"^### (\d+\.\d+)(.*)$", body, re.M)
+    rows = re.findall(r"^\|\s*(\d+\.\d+)\s*\|", idx_part, re.M)
+    errs = []
+    nums = [h[0] for h in heads]
+    for num, tail in heads:
+        _tags = [t for t in SEC8_TAGS if t in tail]
+        if len(_tags) != 1:
+            errs.append(f"§8.{num} 标题缺标签或多标签（找到 {_tags}）")
+    want = ["8.%d" % i for i in range(1, len(nums) + 1)]
+    if nums != want:
+        errs.append(f"小节号不连续或有重号: 实为 {nums}")
+    for num in rows:
+        if num not in nums:
+            errs.append(f"索引表有 {num}，正文没有该小节")
+    for num in nums:
+        if rows.count(num) != 1:
+            errs.append(f"正文 {num} 在索引表出现 {rows.count(num)} 次（应为 1）")
+    return (errs, len(nums), len(rows))
+
+
+def _sec8_good():
+    """造一份「应该通过」的最小样本，供结果段与负向自检共用。"""
+    return ("## 八、采集脚本\n\n| 小节 | 干什么 |\n|---|---|\n| 8.1 | a |\n| 8.2 | b |\n\n"
+            "### 8.1 【每日】a\n\nx\n\n### 8.2 【按需】b\n\ny\n\n## 九、配套文档\n")
+
+
+def _sec8_neg():
+    """负向自检：建了节没进表 / 表多一行 / 标题没标签 / 重号 —— 四种都必须被抓。"""
+    _g = _sec8_good()
+    return (not _sec8_errs(_g)[0]
+            and bool(_sec8_errs(_g.replace("| 8.2 | b |\n", ""))[0])
+            and bool(_sec8_errs(_g.replace("| 8.2 | b |", "| 8.2 | b |\n| 8.3 | c |"))[0])
+            and bool(_sec8_errs(_g.replace("### 8.2 【按需】b", "### 8.2 b"))[0])
+            and bool(_sec8_errs(_g.replace("### 8.2 【按需】b", "### 8.1 【按需】b"))[0]))
+
+
+_SOP_TEXT = dict(DOCS).get("SOP_采集.md")
+if _SOP_TEXT is None:
+    print("· §八 索引: 未找到 SOP_采集.md → 跳过")
+else:
+    _s8_err, _s8_nh, _s8_nr = _sec8_errs(_SOP_TEXT)
+    _s8_neg = _sec8_neg()
+    _ok_s8 = (not _s8_err) and _s8_neg
+    results.append(("§八 索引", _ok_s8))
+    print(f"{'✓' if _ok_s8 else '✗'} §八 索引: 正文 {_s8_nh} 节 / 索引表 {_s8_nr} 行 | "
+          + ("编号连续、标签齐全、两边一致" if _ok_s8 else f"错 {len(_s8_err)} 处"
+             + ("" if _s8_neg else " | 负向自检退化")))
+    for _e in _s8_err[:8]:
+        print(f"      {_e}")
+    if _s8_err:
+        print("    修复: 同步 §八 开头的索引表与 `### 8.N` 标题（编号 8.1 起连续 + 每节一个【】标签）")
+
 # ── 真值 16：校验器运行前自检（2026-12-20） ──────────────────────────────
 # 红酒站启发：check_sop 每次运行前先证明「自己还能抓到错」，否则可能静默 0 错误。
 # 用负向输入验证核心校验未退化；失败则结果不可信，直接退出而非报「通过」。
@@ -643,12 +841,28 @@ def selftest():
         return bool(_bad) and not _good and bool(_cnt)
     if not _sched_neg():
         errs.append("调度对账退化")
+
+    # 耗时/条数区间：单个旧值必抓、区间不误报（2026-12-31 加）
+    def _perf_neg():
+        if not _PERF:
+            return True
+        _bad = _perf_errs([("t.md", "ac 档约 **118 秒 / 132 条**\n")], _PERF)[0]
+        _good = _perf_errs([("t.md", _perf_good())], _PERF)[0]
+        # 没锚点的行（如 B 类 81 条）不该被误抓
+        _skip = _perf_errs([("t.md", "B 类 VGC 命中 81 条，约 51 秒\n")], _PERF)[0]
+        return bool(_bad) and not _good and not _skip
+    if not _perf_neg():
+        errs.append("耗时/条数区间对账退化")
+
+    # §八 索引：建了节没进表 / 表多一行 / 没标签 / 重号 必抓（2026-12-31 加）
+    if not _sec8_neg():
+        errs.append("§八 索引对账退化")
     return errs
 
 
 _st_self = selftest()
 results.append(("校验器自检", not _st_self))
-print(f"{'✓' if not _st_self else '✗'} 校验器自检: 6 项负向断言"
+print(f"{'✓' if not _st_self else '✗'} 校验器自检: 8 项负向断言"
       + ("" if not _st_self else f" | 退化: {', '.join(_st_self)}"))
 if _st_self:
     print("    ✗ check_sop 自身已失效 —— 下面的结果不可信，先修本文件再跑。")

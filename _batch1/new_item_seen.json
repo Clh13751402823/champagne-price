@@ -1,0 +1,158 @@
+{
+  "_doc": "第七节候选的连续在列计数；daily.py 自动维护，不用手改",
+  "items": {
+    "delamotte brut nv (6x75cl)": {
+      "house": "Delamotte",
+      "title": "Delamotte Brut NV (6x75cl)",
+      "site": "twomoreglasses.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "6-bottle champagne case (3 bottles of ea": {
+      "house": "Delamotte",
+      "title": "6-Bottle Champagne Case (3 Bottles of Each) | Delamotte Brut",
+      "site": "hkonlinewineshop.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "moët & chandon nectar impérial nv": {
+      "house": "Moët & Chandon",
+      "title": "Moët & Chandon Nectar Impérial NV",
+      "site": "openbottle.com.hk",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "moët & chandon brut impérial nv": {
+      "house": "Moët & Chandon",
+      "title": "Moët & Chandon Brut Impérial NV",
+      "site": "openbottle.com.hk",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "moët & chandon brut impérial nv (6-bottl": {
+      "house": "Moët & Chandon",
+      "title": "Moët & Chandon Brut Impérial NV (6-Bottle Set)",
+      "site": "openbottle.com.hk",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "[best seller] moët & chandon brut impéri": {
+      "house": "Moët & Chandon",
+      "title": "[Best Seller] Moët & Chandon Brut Impérial NV (6-Bottle Set)",
+      "site": "openbottle.com.hk",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "moët & chandon rosé impérial nv": {
+      "house": "Moët & Chandon",
+      "title": "Moët & Chandon Rosé Impérial NV",
+      "site": "openbottle.com.hk",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "champagne philipponnat 'blanc de noirs e": {
+      "house": "Philipponnat",
+      "title": "Champagne Philipponnat 'Blanc de Noirs Extra-Brut' 2019",
+      "site": "thevintageclub.hk",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "champagne deutz, brut rosé nv": {
+      "house": "Deutz",
+      "title": "Champagne Deutz, Brut Rosé NV",
+      "site": "cellar-door.wine",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "champagne deutz, brut rosé nv (half bott": {
+      "house": "Deutz",
+      "title": "Champagne Deutz, Brut Rosé NV (Half bottle - 375ml)",
+      "site": "cellar-door.wine",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "champagne deutz, blanc de blancs brut 20": {
+      "house": "Deutz",
+      "title": "Champagne Deutz, Blanc de Blancs Brut 2018",
+      "site": "cellar-door.wine",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "philipponnat blanc de noirs 2019": {
+      "house": "Philipponnat",
+      "title": "Philipponnat Blanc de Noirs 2019",
+      "site": "lyndhurstwine.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "philipponnat cuvée 1522 grand cru 2018": {
+      "house": "Philipponnat",
+      "title": "Philipponnat Cuvée 1522 Grand Cru 2018",
+      "site": "lyndhurstwine.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "philipponnat réserve perpétuelle brut": {
+      "house": "Philipponnat",
+      "title": "Philipponnat Réserve Perpétuelle Brut",
+      "site": "lyndhurstwine.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "delamotte rose non-vintage": {
+      "house": "Delamotte",
+      "title": "Delamotte Rose Non-Vintage",
+      "site": "altayawines.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "delamotte brut non-vintage": {
+      "house": "Delamotte",
+      "title": "Delamotte Brut Non-vintage",
+      "site": "altayawines.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    },
+    "delamotte brut nv": {
+      "house": "Delamotte",
+      "title": "Delamotte Brut NV",
+      "site": "msquarewine.com",
+      "first": "2026-12-18",
+      "last": "2026-12-31",
+      "days": 12,
+      "arch": true
+    }
+  }
+}

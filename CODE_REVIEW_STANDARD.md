@@ -110,7 +110,7 @@
 
 ### D. 改文档 / SOP
 ```
-[ ] python _batch1/check_sop.py  → 17/17
+[ ] python _batch1/check_sop.py  → 20/20
 [ ] 文档里的数字必须来自本轮实测，不能引用历史
 [ ] 改了数字 → 版本变更表补一行
 ```
@@ -118,7 +118,7 @@
 ## 四、自动化门槛（机器先过，人再看）
 
 ```bash
-node check_all.js                       # 16 步：Agent规则/SOP/数据/schema/主价/单测/富字段/评分×2/四档/交互/陈旧度/工具/部署回归
+node check_all.js                       # 17 步：Agent规则/SOP/规则自审/数据/schema/审计快照/主价/单测/富字段/评分×2/四档/交互/陈旧度/工具/自动提交回归/日报降噪
 python _batch1/check_agents.py          # 11 条规则 lint（L9 为 WARN）
 python _batch1/test_agent_rules.py      # 变异测试：证明上面的 lint 真能抓住违规
 python _batch1/verify_dom.py            # 11/11（需 8899 服务）

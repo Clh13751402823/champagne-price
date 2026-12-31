@@ -11,7 +11,7 @@
 | 技术栈 | 纯静态：单 HTML（内联 CSS/JS，3050 行）+ `data.js`（118 卡）+ `history.js` |
 | 线上 | https://merry-elf-8b906b.netlify.app （Netlify 手动拖 zip） |
 | 本地预览 | `python -m http.server 8899` → `http://127.0.0.1:8899/champagne-price-compare.html` |
-| 每日采集 | `_batch1/daily.py`（约 2 分钟） |
+| 每日采集 | `_batch1/daily.py`（约 4–6 分钟 / 约 290 条；区间见 `SOP_采集.md` §五） |
 
 ## 规则 → 执行器
 
@@ -36,10 +36,10 @@
 | 「谁更便宜」结论必须带口径声明 | 同上 → L16 | 未含运费 / 不生成 / 仅供横向参考 |
 | 占位图卡有主价必须带报价溯源 | 同上 → L17 | 否则污染「有价」基线 |
 | 低填充字段（<5%）被前端消费必须有守卫 | 同上 → L18 | 否则渲染出空白 |
-| 文档数字与真值一致 | `python _batch1/check_sop.py` → 18/18 | 扫 7 份文档 + 自动化调度对账 |
+| 文档数字与真值一致 | `python _batch1/check_sop.py` → 20/20 | 扫 7 份文档 + 自动化调度对账 + 耗时/条数区间 |
 | 文档规则表必须与注册表一致 | `python _batch1/meditate.py` | M1-M5 五项对账；M3 注释矛盾为人工确认项 |
 | 「跑过验证才能说通过」 | `_batch1/git-hooks/commit-msg` | 提交信息必须含 `验证:` 行 |
-| 全量回归 | `node check_all.js` → 16 步全过 | 含浏览器段 |
+| 全量回归 | `node check_all.js` → 17 步全过 | 含浏览器段 |
 
 > 以上执行器自身有变异测试：`python _batch1/test_agent_rules.py`。
 > 它逐条注入违规，验证「这条规则真的会被抓住」——而不是文档里写着。

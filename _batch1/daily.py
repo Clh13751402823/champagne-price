@@ -155,11 +155,90 @@ def detect_new_items(products):
     # 同款去重（保留最低价那条）
     best = {}
     for o in out:
-        k = re.sub(r"\s+", " ", o["title"].lower())[:40]
+        k = _new_key(o)
         if k not in best or (o["price"] and best[k]["price"] and
                              _num(o["price"]) < _num(best[k]["price"])):
             best[k] = o
     return list(best.values())
+
+
+# ── 第七节候选的「连续在列」计数 + 自动归档（2026-12-31） ────────────────
+# 起因：12-23 起第七节每天都是同一批 17 条，第八节也被这 17 条占满，
+# 真正新出现的 1-2 条被淹掉。规则：连续 NEW_ITEM_DAYS 次采集都在列、
+# 且没人建卡 → 写进 new_item_ignore.json（款名 + 原因 + 起始日），
+# 日报只展开「新出现」的，其余折叠成一行。删掉 json 里对应条目即可恢复。
+NEW_ITEM_SEEN = os.path.join(HERE, "new_item_seen.json")
+NEW_ITEM_IGNORE = os.path.join(HERE, "new_item_ignore.json")
+NEW_ITEM_DAYS = 3
+# 第四节：同站消失 ≥N 条就归为「疑似采集失败/限流」，不再逐条列（见 write_daily_md）
+GONE_SITE_MIN = 3
+
+
+def _new_key(o):
+    """同款去重键：标题压空白后取前 40 字（与 detect_new_items 的去重口径一致）"""
+    return re.sub(r"\s+", " ", (o.get("title") or "").lower())[:40]
+
+
+def _load_json(path, default):
+    try:
+        with open(path, encoding="utf8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def _dump_json(path, obj):
+    with open(path, "w", encoding="utf8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+
+
+def update_new_item_state(day, prev_day, new_items, write=True):
+    """更新候选的连续在列计数，返回 (fresh, archived)。
+
+    fresh    = 新出现（days < NEW_ITEM_DAYS 且不在忽略表）→ 第七节展开列出
+    archived = 已归档（连续 ≥3 次在列，或已在忽略表）→ 第七节只计数
+    同日重跑不重复计数；中间断了一天（基线不是上一次快照）则从头数。
+    """
+    st = _load_json(NEW_ITEM_SEEN, {})
+    seen = st.get("items", {}) if isinstance(st, dict) else {}
+    ig = _load_json(NEW_ITEM_IGNORE, {})
+    if not isinstance(ig, dict):
+        ig = {}
+    ign = ig.setdefault("items", {})
+    fresh, archived, today = [], [], set()
+    for o in new_items:
+        k = _new_key(o)
+        today.add(k)
+        old = seen.get(k) or {}
+        if old.get("last") == day:                       # 同日重跑：沿用，不累加
+            days, first = old.get("days", 1), old.get("first", day)
+        elif old.get("arch") and k not in ign:           # 人工从忽略表删掉 → 恢复候选，重新计数
+            days, first = 1, day
+        elif old and prev_day and old.get("last") == prev_day:
+            days, first = old.get("days", 1) + 1, old.get("first", day)
+        else:
+            days, first = 1, day
+        seen[k] = {"house": o.get("house", ""), "title": (o.get("title") or "")[:60],
+                   "site": o.get("site", ""), "first": first, "last": day, "days": days,
+                   "arch": k in ign}
+        if k in ign or days >= NEW_ITEM_DAYS:
+            if k not in ign:
+                ign[k] = {"house": o.get("house", ""), "title": (o.get("title") or "")[:60],
+                          "since": first,
+                          "reason": f"连续 {days} 次采集在列未建卡（{first} 起），自动归档"}
+            archived.append(o)
+        else:
+            fresh.append(o)
+    seen = {k: v for k, v in seen.items() if k in today}   # 不在列的重新计数
+    if write:
+        _dump_json(NEW_ITEM_SEEN, {"_doc": "第七节候选的连续在列计数；daily.py 自动维护，不用手改",
+                                   "items": seen})
+        if ign:
+            _dump_json(NEW_ITEM_IGNORE, {
+                "_doc": "第七节「未收录但有货」的归档表：连续 3 次在列且未建卡自动写入。"
+                        "删掉某条即恢复为待加卡候选；也可手工加条目（键=标题前 40 字小写）。",
+                "items": ign})
+    return fresh, archived
 
 
 def _num(v):
@@ -215,18 +294,34 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
             L.append(f"| … | 其余 {len(new)-40} 条见 diff 文件 | | |")
     else:
         L.append("无")
-    L += ["", f"## 四、下架 / 无货（{len(gone)}）", "",
-          "> 基线有今日无，**需人工复核**（可能下架，也可能采集失败，对照第五节缺口）。", ""]
-    if gone:
-        L += ["| 渠道 | 酒款 |", "|---|---|"]
-        for p in gone[:30]:
-            L.append(f"| {p.get('site')} | {p.get('title','')[:40]} |")
-    else:
-        L.append("无")
     # 2026-12-24：缺口分「真失败」和「已知跳过」。原来 price.com.hk 等 C_SKIP 站点
     # 每天都以"缺口"身份出现 9 条，把真正的采集失败淹没了。
     _real = [g for g in gaps if not g.get("kind")]
     _skip = [g for g in gaps if g.get("kind")]
+    # 2026-12-31：第四节按站聚合。gone 里同一站 ≥3 条，基本是整站采集失败/限流
+    # （12-25 hkonline 12 条、12-31 kingswine 5 条），逐条列会让人以为大批下架。
+    _gsite = {}
+    for p in gone:
+        _gsite.setdefault(p.get("site", ""), []).append(p)
+    _susp = {s: v for s, v in _gsite.items() if len(v) >= GONE_SITE_MIN}
+    _scat = [p for s, v in _gsite.items() if s not in _susp for p in v]
+    _gap_ch = {g.get("channel") for g in _real}
+    L += ["", f"## 四、下架 / 无货（{len(gone)}）", "",
+          "> 基线有今日无，**需人工复核**（可能下架，也可能采集失败，对照第五节缺口）。", ""]
+    if _susp:
+        L += ["**⚠ 疑似采集失败 / 限流（同站 ≥%d 条，先别当市场判断）**" % GONE_SITE_MIN, "",
+              "| 渠道 | 条数 | 该站在第五节 |", "|---|---|---|"]
+        for s, v in sorted(_susp.items(), key=lambda x: -len(x[1])):
+            L.append(f"| {s} | {len(v)} | {'已报缺口' if s in _gap_ch else '无缺口 → 看是否限流'} |")
+        L.append("")
+    if _scat:
+        L += [f"**零散消失（{len(_scat)} 条，逐条核实）**", "", "| 渠道 | 酒款 |", "|---|---|"]
+        for p in _scat[:30]:
+            L.append(f"| {p.get('site')} | {p.get('title','')[:40]} |")
+        if len(_scat) > 30:
+            L.append(f"| … | 其余 {len(_scat)-30} 条 |")
+    elif not _susp:
+        L.append("无")
     L += ["", f"## 五、未采集 / 缺口（{len(_real)}）", ""]
     if _real:
         L += ["| 渠道 | 原因 |", "|---|---|"]
@@ -240,7 +335,7 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
             _by.setdefault(g["channel"], []).append(g.get("kind"))
         L += ["", f"> **已跳过 {len(_skip)} 条**（不计入缺口）："
               + "、".join(f"{k}×{len(v)}" for k, v in sorted(_by.items()))
-              + "。站点级限制见 SOP §8.20，慢站见 `--tier all`。"]
+              + "。站点级限制见 SOP §八 开头的「C 类已知缺口」表，慢站见 `--tier all`。"]
     L += ["", "## 六、原始数据留档（`_batch1/`）", "",
           f"| 文件 | 内容 |", "|---|---|",
           f"| `collect_scrapling_{day}_{tier}.json` | 今日 {len(products)} 条原始数据（次日基线） |",
@@ -248,10 +343,14 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
           "", ]
     # 第七节：未收录但有货（等货自动补卡的入口）
     try:
-        _new = detect_new_items(products)
+        _new_all = detect_new_items(products)
     except Exception:
-        _new = []
-    L += [f"## 七、未收录但有货（{len(_new)}）", "",
+        _new_all = []
+    try:
+        _new, _arch = update_new_item_state(day, prev_day, _new_all)
+    except Exception:                      # 状态文件写失败不能拖垮日报
+        _new, _arch = _new_all, []
+    L += [f"## 七、未收录但有货（新 {len(_new)} · 已归档 {len(_arch)}）", "",
           "> 已知酒庄的新款/新批次，有货但 data.js 还没有对应卡。要加卡按 `改酒款提示词_给自己.md` 走。",
           ""]
     if _new:
@@ -261,14 +360,29 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
         if len(_new) > 20:
             L.append(f"| … | | | 另有 {len(_new)-20} 条 |")
     else:
-        L.append("无（所有有货的款都已在 data.js 里）")
+        L.append("今日无新出现（所有有货的款都已在 data.js 或归档表里）")
+    if _arch:
+        _ah = {}
+        for o in _arch:
+            _ah[o["house"]] = _ah.get(o["house"], 0) + 1
+        L += ["", f"> **已归档 {len(_arch)} 条**（连续 ≥{NEW_ITEM_DAYS} 次采集在列未建卡，不再逐条列出）："
+                  + "、".join(f"{k}×{v}" for k, v in sorted(_ah.items(), key=lambda x: -x[1]))
+                  + "。明细见 `_batch1/new_item_ignore.json`，删掉条目即恢复为候选。"]
     # 第八节：数据驱动的待办（2026-12-28 起自动列真实条目，不再写死模板）
     _regex_items = [p for p in products if "(regex)" in (p.get("note") or "")]
     todo = []
     if gone:
-        todo.append(f"**下架/疑似下架 {len(gone)} 条**（第四节）：逐条核实是下架还是采集失败 —— "
-                    + "、".join(f"{p.get('site')} {p.get('title','')[:24]}" for p in gone[:6])
-                    + (" 等" if len(gone) > 6 else ""))
+        _t = f"**下架/疑似下架 {len(gone)} 条**（第四节）："
+        if _susp:
+            _t += ("先看站点级波动 —— "
+                   + "、".join(f"{s} {len(v)} 条" for s, v in sorted(_susp.items(), key=lambda x: -len(x[1])))
+                   + ("（该站第五节已报缺口）" if _gap_ch & set(_susp) else "（对照第五节缺口判断是否限流）")
+                   + "；")
+        if _scat:
+            _t += (f"零散 {len(_scat)} 条逐条核实 —— "
+                   + "、".join(f"{p.get('site')} {p.get('title','')[:24]}" for p in _scat[:4])
+                   + (" 等" if len(_scat) > 4 else ""))
+        todo.append(_t.rstrip("；"))
     else:
         todo.append("下架/疑似下架：今日无")
     if _regex_items:
@@ -278,11 +392,12 @@ def write_daily_md(path, day, tier, tier_label, products, gaps, secs, prev_day, 
     else:
         todo.append("regex 兜底价：今日无")
     if _new:
-        todo.append(f"**待加卡候选 {len(_new)} 条**（第七节）：有货且有一手商品页的按 `改酒款提示词_给自己.md` 加卡 —— "
+        todo.append(f"**待加卡候选 {len(_new)} 条**（第七节·新出现）：有货且有一手商品页的按 `改酒款提示词_给自己.md` 加卡 —— "
                     + "、".join(f"{o['house']} {o['title'][:26]}（{o['site']}）" for o in _new[:6])
                     + (" 等" if len(_new) > 6 else ""))
     else:
-        todo.append("待加卡候选：今日无")
+        todo.append("待加卡候选：今日无新出现"
+                    + (f"（{len(_arch)} 条连续在列已归档，见 `_batch1/new_item_ignore.json`）" if _arch else ""))
     if _real:
         todo.append(f"**真缺口 {len(_real)} 条**（第五节）："
                     + "；".join(f"{g.get('channel')}：{str(g.get('reason',''))[:40]}" for g in _real[:6])
@@ -309,7 +424,7 @@ def main():
                     help="price.com.hk 补采最小间隔天数（默认 7；0 = 每次跑）")
     ap.add_argument("--no-pricecomhk", action="store_true",
                     help="跳过 price.com.hk 补采（默认开：patchright + 本机 Chrome + headless=False + "
-                         "persistent context，需 GUI，约 1 分钟/5 个 URL；见 SOP §8.11）")
+                         "persistent context，需 GUI，约 1 分钟/5 个 URL；见 SOP §8.10）")
     args = ap.parse_args()
     day = args.date
     label = {"ac": "A+C 并行·每日主价快档", "all": "A+B+C 全量", "A": "A 类 Shopify",
@@ -351,7 +466,7 @@ def main():
     if r.returncode != 0:
         print(f"      ⚠ 回写失败：{r.stderr.strip()[:160]}", flush=True)
 
-    # [3.5/5] price.com.hk 补采（可选）：patchright 过 Turnstile，见 SOP §8.11
+    # [3.5/5] price.com.hk 补采（可选）：patchright 过 Turnstile，见 SOP §8.10
     # 放在 apply_prices 之后 —— 它只改"主价来源是 price.com.hk"的 5 个卡，幂等
     if not args.no_pricecomhk:
         # 2026-12-24：连续两天 6/6 全部价格未变（fetch_pricecomhk 只写更低价），
