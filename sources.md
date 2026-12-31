@@ -208,7 +208,7 @@
 #### 巴黎之花 特级干型香槟（Perrier-Jouët Grand Brut）· NV
 
 - 内地最低：¥315.8（京东 · 名庄葡萄酒自营旗舰店）
-- 香港最低：HK$294（Open Bottle，约 ¥250）
+- 香港最低：HK$293（Open Bottle，约 ¥249）
 - 澳门报价：未查到
 - WS 均价：未查到
 
@@ -489,7 +489,7 @@
 #### 酩悦 年份香槟（Moët & Chandon Grand Vintage）· 2012
 
 - 内地最低：未查到
-- 香港最低：HK$478（Open Bottle，约 ¥407）
+- 香港最低：HK$477（Open Bottle，约 ¥406）
 - 澳门报价：未查到
 - WS 均价：未查到
 
