@@ -46,8 +46,10 @@ async function t(name, fn) {
   await t("评分排序：组内严格降序，无分沉底", async () => {
     await page.selectOption("#sort", "rating");
     await settle();
-    /* 排序语义是「组内」（A/B/C/D 价格可信度分组），故按 div.grid 分段校验 */
-    const groups = await ev(`(()=>[...document.querySelectorAll('main div.grid')].map(g=>
+    /* 排序语义是「组内」（A/B/C/D 价格可信度分组），故按 div.grid 分段校验。
+       2027-01-01：C 组「暂无报价」折叠区（.npfold）不参与排序 —— 里面是无主价的卡，
+       按酒庄块收纳、不按评分排，断言只看主列表的 grid。 */
+    const groups = await ev(`(()=>[...document.querySelectorAll('main div.grid')].filter(g=>!g.closest('.npfold')).map(g=>
       [...g.querySelectorAll('.card')].filter(c=>c.offsetParent!==null).map(c=>{
         const b=c.querySelector('.badge.rt');
         if(!b) return null;

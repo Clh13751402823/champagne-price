@@ -123,6 +123,17 @@ else{
         return JSON.stringify({dom,exp});})()`);
       check('单点渠道卡有明示（仅 1 家报价）',ss.dom===ss.exp&&ss.exp>0,'DOM '+ss.dom+' / 期望 '+ss.exp);
 
+      // 2.2c 2027-01-01：C 组无价卡收纳 —— 无主价的卡全部收在 .npfold 折叠区内、默认收起
+      const nf=await evJSON(`(()=>{
+        const exp=D.filter(x=>x.group==="C" && !(x.hk.p>0) && !(x.cn.p>0)).length;
+        const folds=[...document.querySelectorAll('.npfold')];
+        const inFold=[...document.querySelectorAll('.npfold .card')].map(c=>c.dataset.id);
+        return JSON.stringify({exp,inFold:inFold.length,folds:folds.length,open0:folds.filter(f=>f.open).length});})()`);
+      check('C 组无价卡全部收进折叠区',nf.inFold===nf.exp,'折叠区内 '+nf.inFold+' / 期望 '+nf.exp);
+      check('无价折叠区默认收起',nf.folds>0&&nf.open0===0,'折叠区 '+nf.folds+' 个 / 默认展开 '+nf.open0+' 个');
+      // 展开折叠区，让后续的图片/溢出断言也覆盖折叠区内的卡（display:none 的卡不参与溢出检测）
+      await p.ev("document.querySelectorAll('.npfold:not([open])').forEach(f=>f.open=true)");
+
       // 2.3 四档溢出：文档级横向滚动硬失败；卡片级溢出列出（1080/1280 存量仅告警，390/720 必须为 0）
       //     基线（2026-12-14 复测，84 卡）：1080 = 75 张 / 1280 = 8 张，明细见 UI评审_98分/overflow-2026-12-14.json
       //     此处只列出实测 ID，不比对固定张数——数据变动时告警文案自然跟着变，不会误报

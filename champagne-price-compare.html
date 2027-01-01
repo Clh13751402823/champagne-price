@@ -505,6 +505,16 @@ footer a{color:var(--gold);text-decoration:none}
 .tsub .tname{font-size:13px;font-weight:650;color:var(--gold);letter-spacing:.5px} /* F2-fix: 组标签语义位，与 .group-head .tag 一致 */
 .tsub .tdesc{font-size:var(--fs-2xs);color:var(--dim)}
 .tsub .tcount{font-size:var(--fs-2xs);color:var(--dim);margin-left:auto}
+/* 2027-01-01：C 组无价卡收纳 —— 每梯队末尾一个折叠区（默认收起），点开才显示缺货/下架/无渠道的卡 */
+.npfold{margin:10px 0 4px;border:1px dashed var(--line);border-radius:var(--r-md);background:rgba(111,120,137,.04)}
+.npfold>summary{cursor:pointer;padding:9px 12px;font-size:var(--fs-2xs);color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.npfold>summary::-webkit-details-marker{display:none}
+.npfold>summary::before{content:"＋";color:var(--gold-dim);font-size:12px}
+.npfold[open]>summary::before{content:"－"}
+.npfold[open]>summary{border-bottom:1px solid var(--line)}
+.npfold .np-sum{color:var(--dim)}
+.npfold .np-body{padding:10px 12px}
+.npfold .np-lead{font-size:var(--fs-2xs);color:var(--dim);line-height:1.6;margin:0 0 10px}
 /* F2-fix2: badge 非交互文本金色收敛（同上：仅降文字，保留金框+淡金底） */
 .badge.tier{color:var(--muted);border-color:var(--gold-dim);background:rgba(217,180,106,.08)}
 /* 2026-12-14 dosageLevel 徽章：补糖等级（Brut / Extra Brut / Dosage Zéro / Demi-Sec） */
@@ -610,7 +620,7 @@ footer .fnote{margin:0}
 /* P1: 触控目标 ≥44px 改为指针类型判定——720px+ 触屏设备（iPad 等）此前不达标 (2026-12-10)
    HIG: A3——accessibility.md›Mobility 控件尺寸表原文 "iOS, iPadOS | 44×44 pt | 28×28 pt" */
 @media (pointer: coarse){
-  .chip,.fclear,.clr,select,footer summary,.ext-presale summary,.var-defect>summary{min-height:44px}
+  .chip,.fclear,.clr,select,footer summary,.ext-presale summary,.var-defect>summary,.npfold>summary{min-height:44px}
   .prow .btn,.pexp,.seg button,.wslink{min-height:44px;display:inline-flex;align-items:center}
   .prow .btn,.pexp{justify-content:center}
 }

@@ -1673,9 +1673,13 @@ function brandHeadHTML(b){
      line 字段由 enrich.js 提供；没有时退回 cuvee_cn，一个款算一条线。 */
   const lineKey = x => x.line || x.cuvee_cn || x.id;
   const linesAll = new Set(D.filter(x => x.group === "C" && (x.house_en || x.id) === b.house).map(lineKey)).size;
-  const cntTxt = b.items.length === b.total
-    ? linesAll + " 条产品线" + (b.total > linesAll ? " · " + b.total + " 款" : "")
-    : "可见 " + b.items.length + " / 共 " + b.total + " 款";
+  /* 2027-01-01：无价卡收进折叠区后，品牌头按「有报价 / 全站」说清，
+     否则 Selosse 3 张卡配「11 条产品线」读者会以为漏渲染 */
+  const cntTxt = b.np
+    ? b.items.length + " / 共 " + b.total + " 款有报价"
+    : b.items.length === b.total
+      ? linesAll + " 条产品线" + (b.total > linesAll ? " · " + b.total + " 款" : "")
+      : "可见 " + b.items.length + " / 共 " + b.total + " 款";
   return '<div class="brand-head">'+
     '<div class="bh-top"><span class="bh-name">'+esc(b.house)+'</span><span class="bh-cn">'+esc(b.cn)+'</span>'+
       '<span class="bh-cnt">'+esc(cntTxt)+'</span></div>'+
@@ -2037,6 +2041,12 @@ function render(){
          区内：多产品线酒庄各成一块（块内按产品线层级排）；单款酒庄在末尾平铺、
          不渲染品牌头 —— 否则「3 行品牌头 + 1 张卡」比卡片本身还高。 */
       const blocks = houseBlocks(items, state.sort);
+      /* 2027-01-01：无价卡收纳 —— 每梯队把「无主价」的卡收到末尾折叠区（默认收起）。
+         主价 = 港价或内地价；_validate 已守卫「status 非 ok 的卡必定无主价」，这里按有无主价判定即可。
+         搜索词在时整组展开（用户要的是「有没有这款」，不是「先折叠」）。 */
+      const hasMain = x => (x.hk && x.hk.p > 0) || (x.cn && x.cn.p > 0);
+      const foldOn = !state.q;
+      const NP_LABEL = { out_of_stock:"暂无在售", delisted:"已下架", no_listing:"暂无零售渠道", data_insufficient:"数据不足" };
       html += '<p class="tnote" style="margin:2px 0 10px">梯队按<b>酒庄</b>分：看二级市场共识度与流动性，<b>不看单款价格</b>；'+
         '同一酒庄的多款已归并为品牌块，块内按产品线层级排列。梯队仅作展示，不参与比价。</p>';
       ["第一梯队","第二梯队","第三梯队"].forEach(tier=>{
@@ -2046,8 +2056,18 @@ function render(){
         html += '<div class="tsub"><span class="tname">'+esc(tier+(TIER_ALIAS[tier]?' · '+TIER_ALIAS[tier]:''))+'</span>'+
           '<span class="tdesc">'+esc(TIER_DESC[tier]||"")+'</span>'+
           '<span class="tcount">'+tb.length+' 家 · '+cnt+' 款</span></div>';
-        const multi  = tb.filter(b => b.total > 1);
-        const single = tb.filter(b => b.total <= 1);
+        /* 拆：有主价的块留在上方；无主价的卡收进本梯队末尾的折叠区 */
+        const priced = [], np = [];
+        tb.forEach(b=>{
+          const pk = b.items.filter(hasMain);
+          b.items.filter(x=>!hasMain(x)).forEach(x=>np.push(x));
+          if(!pk.length) return;
+          const ps = pk.map(i=>i.hk.p||0).filter(v=>v>0);
+          priced.push(Object.assign({}, b, { items: pk, np: b.items.length - pk.length,
+            lo: ps.length ? Math.min(...ps) : 0, hi: ps.length ? Math.max(...ps) : 0 }));
+        });
+        const multi  = priced.filter(b => b.items.length > 1);
+        const single = priced.filter(b => b.items.length <= 1);
         multi.forEach(b=>{
           html += brandHeadHTML(b) + '<div class="grid">'+b.items.map(cardHTML).join('')+'</div>';
         });
@@ -2057,6 +2077,15 @@ function render(){
           if(single.length >= 2)
           html += '<p class="tnote" style="margin:6px 0 8px">单一产品线酒庄（本组仅收录 1 款，无可聚合的产品线）</p>';
           html += '<div class="grid">'+single.flatMap(b=>b.items).map(cardHTML).join('')+'</div>';
+        }
+        if(np.length){
+          const st = {};
+          np.forEach(x=>{ st[x.status] = (st[x.status]||0)+1; });
+          const sum = Object.keys(NP_LABEL).filter(k=>st[k]).map(k=>NP_LABEL[k]+" "+st[k]).join(" · ");
+          html += '<details class="npfold"'+(foldOn?'':' open')+'><summary>暂无报价 · '+np.length+' 款'+
+            (sum?'<span class="np-sum">'+esc(sum)+'</span>':'')+'</summary>'+
+            '<div class="np-body"><p class="np-lead">以下 '+np.length+' 款当前没有可核验的在售主价（缺货 / 下架 / 无零售渠道），仍保留卡片供查年份、规格与历史记录；补到主价后会自动回到上方。</p>'+
+            '<div class="grid">'+np.map(cardHTML).join('')+'</div></div></details>';
         }
       });
       return;
@@ -2398,6 +2427,9 @@ $cv.addEventListener("click", e=>{
     }
   }
   if(!card) return;
+  /* 2027-01-01：目标卡若在「暂无报价」折叠区里，先展开折叠区再滚过去 */
+  const fold = card.closest("details.npfold");
+  if(fold && !fold.open) fold.open = true;
   e.preventDefault();
   if(!card.classList.contains("open")){
     const m = card.querySelector(".card-main");
