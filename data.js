@@ -1368,7 +1368,7 @@ variants:{other_years:[{kind:"year", label:"2017", p:1400, currency:"HKD", ch:"W
  notes:"不同年份分别列示。"
 },
 {
- id:"lanson-noble-cuvee", group:"B2", tier:"", status:"ok",
+ id:"lanson-noble-cuvee", group:"B2", tier:"", status:"out_of_stock",
  house_en:"Lanson", house_cn:"朗颂",
  cuvee_en:"Noble Cuvée Brut Millésimé", cuvee_cn:"贵族特酿年份香槟", vintage:"2008",
  vcn:"", vcnSource:"unconfirmed", vhk:"2008", vhkSource:"product-page",
@@ -1472,7 +1472,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-14 新增卡。Les Vignes de Bisseuil 为 1er Cru 单一园（Bisseuil 村），70% Chardonnay + 15% Pinot Noir + 15% Meunier。与 Les Prémices / Les Vignes de Vrigny / Les Crayères 均非同一酒款，不可混用。"
  },
  {
-  id:"jacques-selosse-vo", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-vo", group:"C", tier:"第一梯队", status:"out_of_stock",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"Version Originale (V.O.) Blanc de Blancs Grand Cru", cuvee_cn:"原版白中白",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1495,7 +1495,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。V.O. = Version Originale，葡萄来自 Avize 坡度更高的地块，风格比 Initial 更内敛、更追求纯粹；香港无现货，仅有历史挂单。"
  },
  {
-  id:"jacques-selosse-substance", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-substance", group:"C", tier:"第一梯队", status:"out_of_stock",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"Substance Grand Cru (Solera)", cuvee_cn:"本质特级园",
   vintage:"NV（索雷拉）", vcn:"", vhk:"NV（索雷拉）",
@@ -1539,7 +1539,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。Selosse 桃红被行内视作最稀有的粉红香槟之一（Ambonnay 黑皮诺为主）；补糖按 Extra Brut 记（酒庄整体低补糖），商品页标 Brut，待官方页核实。"
  },
  {
-  id:"jacques-selosse-sous-le-mont", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-sous-le-mont", group:"C", tier:"第一梯队", status:"out_of_stock",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"Sous le Mont (Lieu-Dit) Extra Brut", cuvee_cn:"山麓单一园",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1561,7 +1561,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。Sous le Mont 位于 Mareuil-sur-Ay，黑皮诺为主的黑中白；渠道标题对级别写法不一（Grand Cru / Premier Cru），本卡按地块所在村记 Premier Cru。"
  },
  {
-  id:"jacques-selosse-les-chantereines", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-les-chantereines", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"Les Chantereines (Lieu-Dit) Blanc de Blancs", cuvee_cn:"尚特琳单一园",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1579,7 +1579,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。Avize 特级园单一地块（白中白），2010 年起推出的 6 款 Lieux-Dits 之一；香港无零售渠道。"
  },
  {
-  id:"jacques-selosse-les-carelles", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-les-carelles", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"Les Carelles (Lieu-Dit) Blanc de Blancs", cuvee_cn:"卡雷勒单一园",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1597,7 +1597,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。Le Mesnil-sur-Oger 特级园单一地块（白中白），6 款 Lieux-Dits 之一。同名地块另有 Leclerc-Briant 出品，非 Selosse，不可混用。"
  },
  {
-  id:"jacques-selosse-chemin-de-chalons", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-chemin-de-chalons", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"Chemin de Chalons (Lieu-Dit) Blanc de Blancs", cuvee_cn:"沙隆之路单一园",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1615,7 +1615,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。Oger 特级园单一地块（白中白），6 款 Lieux-Dits 之一；香港无零售渠道。"
  },
  {
-  id:"jacques-selosse-la-cote-faron", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-la-cote-faron", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"La Cote Faron (Lieu-Dit) Blanc de Noirs", cuvee_cn:"法隆坡单一园",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1633,7 +1633,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。Ay 特级园单一地块（黑中白），6 款 Lieux-Dits 之一；香港无零售渠道。"
  },
  {
-  id:"jacques-selosse-le-bout-du-clos", group:"C", tier:"第一梯队", status:"ok",
+  id:"jacques-selosse-le-bout-du-clos", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Jacques Selosse", house_cn:"雅克·瑟洛斯",
   cuvee_en:"Le Bout du Clos (Lieu-Dit) Blanc de Noirs", cuvee_cn:"园末单一园",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1737,7 +1737,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。2014 年份特级园；与 2016 分列两张卡（年份差异大，不合并最低价）。"
  },
  {
-  id:"egly-ouriet-vp", group:"C", tier:"第一梯队", status:"ok",
+  id:"egly-ouriet-vp", group:"C", tier:"第一梯队", status:"out_of_stock",
   house_en:"Egly-Ouriet", house_cn:"欧格丽",
   cuvee_en:"V.P. (Vieillissement Prolonge) Grand Cru", cuvee_cn:"延长陈酿特级园",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1758,7 +1758,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。V.P. = Vieillissement Prolonge，超长酒泥陈酿（约 88 个月）的无年份特级园，定位在 Les Crayeres 之上；香港 750ml 长期缺货，仅有 Magnum。"
  },
  {
-  id:"egly-ouriet-brut-rose", group:"C", tier:"第一梯队", status:"ok",
+  id:"egly-ouriet-brut-rose", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Egly-Ouriet", house_cn:"欧格丽",
   cuvee_en:"Brut Rose Grand Cru", cuvee_cn:"特级园桃红",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1776,7 +1776,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增。Brut Rose Grand Cru 为黑皮诺+霞多丽混酿的特级园桃红；2026-12 香港无任何渠道在售，暂无报价。"
  },
  {
-  id:"egly-ouriet-les-bussets", group:"C", tier:"第一梯队", status:"ok",
+  id:"egly-ouriet-les-bussets", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Egly-Ouriet", house_cn:"欧格丽",
   cuvee_en:"Les Bussets Blanc de Blancs Grand Cru", cuvee_cn:"布塞白中白",
   vintage:"NV", vcn:"", vhk:"NV",
@@ -1933,7 +1933,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
   notes:"2026-12-18 新增卡。放血法（Saignée）酿造的桃红，Vertus 一级村黑皮诺，产量极少，果味鲜活、结构严谨。"
  },
  {
-  id:"larmandier-bernier-special-club", group:"C", tier:"第一梯队", status:"ok",
+  id:"larmandier-bernier-special-club", group:"C", tier:"第一梯队", status:"no_listing",
   house_en:"Larmandier-Bernier", house_cn:"拉芒迪-贝尼耶",
   cuvee_en:"Special Club (Trait d'Union)", cuvee_cn:"特别俱乐部",
   vintage:"年份版", vcn:"", vhk:"",
@@ -1981,7 +1981,7 @@ variants:{other_years:[], other_editions:[{kind:"edition", label:"2025 除渣", 
  vcn:"", vhk:"2018",
  styleTags:["黑中白","年份"],
   dosageLevel:"Dosage Zéro", producerType:"RM", bottleSize:750, special:"",
- image:"images/cedric-bouchard-roses-de-jeanne.webp", status:"ok",
+ image:"images/cedric-bouchard-roses-de-jeanne.webp", status:"out_of_stock",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 内地由红樽坊代理，公开渠道无标价现货页"},
  hk:{p:0, m:"Vintage Grand Cru", url:"https://www.vintagegrandcru.com/zh-HK/producers/608-cedric-bouchard", date:"2026-12-01", spec:"750ml · 2018", note:"2026-12-15 复核：2018 年份无货（2026-12-13 复核 lyndhurst 仅有 VV 2023 HK$1,850），原主价 HK$1,620 为 2026-12-01 最后报价，不作香港主价；原记录见卡片明细「香港酒商 offer」"},
  cn_offers:[
@@ -2053,7 +2053,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  vcn:"", vhk:"2019",
  styleTags:["白中白","年份"],
   dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
- image:"images/ulysse-collin-les-pierrieres.svg", status:"ok",
+ image:"images/ulysse-collin-les-pierrieres.svg", status:"delisted",
  cn:{p:0, ch:"", url:"", date:"2026-12-01", spec:"", note:"无正规零售渠道 · 本次未取得可核验的内地现货商品页"},
  hk:{p:0, m:"", url:"", date:"2026-12-12", spec:"", note:"已下架：2026-12-12 核实 y18.hk / Vynluna 两个 url 均 404，站内搜索无此商品，不作在售价"},
  cn_offers:[
@@ -2644,7 +2644,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  vintage:"NV", vcn:"", vhk:"",
  styleTags:["桃红", "零补糖", "老藤"],
  dosageLevel:"Dosage Zéro", producerType:"RM", bottleSize:750, special:"",
- image:"images/placeholder.svg", status:"ok",
+ image:"images/placeholder.svg", status:"data_insufficient",
  cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"内地淘宝第三方 ¥1,988 起，非直达商品页，不作主价"},
  hk:{p:0, m:"", url:"", date:"2026-12-23", spec:"", note:"香港零挂单（2026-12-23 实测 18 站无货）；台湾/内地有零星配额"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售深链"}],
@@ -2659,7 +2659,7 @@ variants:{other_years:[{kind:"year", label:"2023", p:1850, currency:"HKD", ch:"L
  vintage:"2019", vcn:"2019", vhk:"",
  styleTags:["白中白", "特级园", "单一园"],
  dosageLevel:"Extra Brut", producerType:"RM", bottleSize:750, special:"",
- image:"images/placeholder.svg", status:"ok",
+ image:"images/placeholder.svg", status:"data_insufficient",
  cn:{p:0, ch:"", url:"", date:"2026-12-23", spec:"", note:"内地有赞 PJF WINES 有 2018，未见 2019；不作主价"},
  hk:{p:0, m:"", url:"", date:"2026-12-23", spec:"", note:"香港零挂单（2026-12-23 实测）；台湾 iCheers NT$6,800（约 HK$1,650）、法国 finestwine €152.5/瓶（6 瓶箱）"},
  cn_offers:[{p:"未查到", ch:"—", spec:"750ml", tax:"—", stock:"—", url:"", date:"2026-12-23", note:"内地无一手零售深链"}],

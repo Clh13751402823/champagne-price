@@ -31,7 +31,7 @@
     "platform": { "type": "string", "description": "平台预售标记（可选）" },
     "batchDiff": { "type": "boolean" },
     "image": { "type": "string", "pattern": "^images/[^/]+\\.(webp|png|jpg|jpeg|svg)$", "description": "相对路径，文件必须存在" },
-    "status": { "type": "string", "enum": ["ok", "data_insufficient"] },
+    "status": { "type": "string", "enum": ["ok", "out_of_stock", "delisted", "no_listing", "data_insufficient"], "description": "报价状态：ok 有主价 / out_of_stock 曾售罄 / delisted 已下架 / no_listing 无零售渠道 / data_insufficient 数据不足；非 ok 只允许出现在无主价的卡上" },
     "notes": { "type": "string" },
     "cn": { "$ref": "#/definitions/cnPrice" },
     "hk": { "$ref": "#/definitions/hkPrice" },

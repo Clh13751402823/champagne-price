@@ -13,7 +13,8 @@
  *   bottleSize 单瓶容量 ml（375 / 750 / 1500）
  *   special   特色酒款："" / 静态红 / 静态白 / Ratafia / 其他
  *   image     相对路径占位图；加载失败回退 initials 占位
- *   status    ok / data_insufficient
+ *   status    报价状态：ok 有主价 / out_of_stock 曾售罄 / delisted 已下架 / no_listing 无零售渠道 / data_insufficient 数据不足
+ *             非 ok 只允许出现在无主价的卡上（_validate.js 守卫），卡片徽章直接读它
  *   cn / hk   {p 价格, ch|m 渠道, url, date 查询日, spec 规格, note 备注,
  *              direct 可选(true=直达商品页,false=来源页,缺省按 URL 推断),
  *              presale 可选(true=预售，价格按“服务费+尾款”的到手价),
@@ -1331,6 +1332,16 @@ function cardHTML(it, opts){
   /* ASTRA: 仅做 Wine-Searcher 深链接，不下载或嵌入其图片 */
   const wsParts = String(it.house_en+" "+it.cuvee_en).trim().split(/\s+/).filter(Boolean);
   const wsUrl = "https://www.wine-searcher.com/find/" + wsParts.map(encodeURIComponent).join("+");
+  /* 2027-01-01：无价卡不再一律写「数据不足」——按 status 说清是缺货、下架还是本来就没渠道
+     （status 由 _validate 守卫：非 ok 只允许出现在无主价的卡上） */
+  const NONE_BADGE = {
+    out_of_stock: ['暂无在售', '曾经有售，近期复核已售罄，当前暂无在售'],
+    delisted: ['已下架', '原有商品页已下架，不再作为在售报价'],
+    no_listing: ['暂无零售渠道', '内地与香港均无零售渠道，暂无可比报价'],
+    data_insufficient: ['数据不足', '公开渠道暂无可核验报价']
+  };
+  const nb = NONE_BADGE[it.status] || NONE_BADGE.data_insufficient;
+  const noneBadge = '<span class="badge none" title="'+esc(nb[1])+'">'+nb[0]+'</span>';
   return '<article class="'+cls+'" id="card-'+cid+'" data-id="'+cid+'">'+
     '<div class="card-main" tabindex="0" role="button" aria-expanded="false" aria-controls="d-'+cid+'" aria-label="'+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'">'+
       '<div class="thumbwrap"><button class="fav" type="button" data-fav="'+cid+'" aria-pressed="'+(isFav(it.id)?'true':'false')+'" aria-label="收藏 '+esc(it.house_cn)+' '+esc(it.cuvee_cn)+'">'+(isFav(it.id)?'★':'☆')+'</button><div class="thumb"><img src="'+esc(it.image)+'" alt="'+altTxt+'" loading="lazy" decoding="async"></div>'+
@@ -1355,7 +1366,7 @@ function cardHTML(it, opts){
          '<span class="badge">'+esc(it.group)+' 组</span>')+
         ((both||isD)?'':(onlyHk?'<span class="badge">仅香港有价</span>':
                           onlyCn?'<span class="badge">仅内地有价</span>':
-                          '<span class="badge none">数据不足</span>'))+chgBadge+'</div>'+
+                          noneBadge))+chgBadge+'</div>'+
         priceRows(it)+
         spreadLine(it)+
         /* 2026-12-13：C 组无内地价时不生成价差块（组头已统一说明，避免每张卡都写"数据不足"） */

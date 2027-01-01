@@ -109,6 +109,7 @@ export interface ChampagneCard {
   batchDiff?: boolean;
   /** 相对路径，文件必须存在 */
   image: string;
+  /** 报价状态：ok 有主价 / out_of_stock 曾售罄 / delisted 已下架 / no_listing 无零售渠道 / data_insufficient 数据不足；非 ok 只允许出现在无主价的卡上 */
   status: string;
   notes?: string;
   cn: cnPrice;
