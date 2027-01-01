@@ -13,7 +13,7 @@ check_sop.py — SOP 文档一致性自检（根治"文档漂移"）
   - 真值永不在脚本里写死，全部现读 → 数据变了自动能发现
   - SOP 里的历史标注（如"旧数据已作废"）不计入漂移
 """
-import io, os, re, sys, json, glob, subprocess, ast
+import io, os, re, sys, json, glob, subprocess, ast, datetime as dt
 
 # 2026-12-14: 从脚本自身位置推导（本文件在 _batch1/ 下，上两级即项目根），
 # 不再写死本机绝对路径 —— 换 clone 目录 / 换机器 / Linux CI 都能直接用。
@@ -779,6 +779,204 @@ else:
     if _s8_err:
         print("    修复: 同步 §八 开头的索引表与 `### 8.N` 标题（编号 8.1 起连续 + 每节一个【】标签）")
 
+# ── 真值 20–24：命令前缀 / 核对日期 / §8.17 快照 / 台账条数 / §八 类型列（2027-01-01）
+# 起因（SOP 评分 82 → 120 改造）：
+#   ① 14 处 `python _batch1/xxx.py` 与 §一 约定的 `"$SYS"` 前缀混用 —— 本机 python 不在 PATH 直接挂
+#   ② §8.17 的「41/107、中位 30%」是一次性快照，没人复算、早过期了 → 接 spread_report.js 现算
+#   ③ 头部没有「最后核对」日期 → 加字段并校验
+#   ④ gap_hunt.TARGETS 写 11 张、实际 25 张 → 对账
+#   ⑤ §八 索引表第 4 列改成「类型」后没人管 → 断言 🔁 每日链路 恰好是 8.1 / 8.2 / 8.8
+SOP_FAMILY = ("SOP_采集.md", "README.md", "docs/数据建模.md", "docs/部署与移动端.md")
+
+
+def _sec(text, start, end):
+    """切出 [start, end) 之间的片段；找不到就返回空串。"""
+    a = re.search(start, text, re.M)
+    b = re.search(end, text, re.M)
+    return "" if (not a or not b or b.start() <= a.start()) else text[a.start():b.start()]
+
+
+def _bare_py_errs(docs):
+    """SOP 家族里出现行首 `python _batch1/...` → 必须统一成 "$SYS"。"""
+    errs = []
+    for rel, text in docs:
+        if rel not in SOP_FAMILY:
+            continue
+        for ln, line in enumerate(text.splitlines(), 1):
+            if re.match(r"^\s*python\s+_batch1/", line):
+                errs.append(f"{rel}:{ln} 裸 python 命令（应写 \"$SYS\"）")
+    return errs
+
+
+def _lastchk_errs(text, today=None):
+    """头部「最后核对：YYYY-MM-DD」必须存在、合法、不是未来日期。
+    比最新日报旧只提示不判错 —— 日报天天新增，否则每天都会误报。"""
+    head = "\n".join(text.splitlines()[:12])
+    m = re.search(r"最后核对：\**(\d{4}-\d{2}-\d{2})\**", head)
+    if not m:
+        return (["头部缺「最后核对：YYYY-MM-DD」"], "", "")
+    raw = m.group(1)
+    try:
+        d = dt.date(*map(int, raw.split("-")))
+    except ValueError:
+        return ([f"「最后核对」不是合法日期: {raw}"], raw, "")
+    reps = sorted(glob.glob(os.path.join(ROOT, "每日采集_*.md")))
+    latest = os.path.basename(reps[-1])[len("每日采集_"):-3] if reps else ""
+    errs = []
+    if d > (today or dt.date.today()):
+        errs.append(f"「最后核对」{raw} 是未来日期")
+    return (errs, raw, latest)
+
+
+def _spread_truth():
+    """现算 §8.17 的六个数字（data.js + app.js 的 shopSpread 口径）。"""
+    p = os.path.join(ROOT, "_batch1", "spread_report.js")
+    if not os.path.exists(p):
+        return None
+    r = subprocess.run(["node", p, "--machine"], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf8")
+    line = (r.stdout or "").strip().splitlines()[-1] if (r.stdout or "").strip() else ""
+    return line if r.returncode == 0 and line.count("|") == 6 else None
+
+
+def _spread_errs(text, line):
+    """§8.17 正文里的数字必须等于 spread_report.js 现算值（`98|42|18|19|56|44|A-..`）。"""
+    try:
+        t, sp, med, ge, ns, so, dist = line.split("|")
+    except ValueError:
+        return ["spread_report.js 输出格式变了（期望 7 段）"]
+    want = (f"{sp} 张可算", f"中位 {med}%", f"{ge} 张 ≥20%", f"{sp}/{t}", dist,
+            f"剩下 {ns} 张里 {so} 张只有 1 条香港报价")
+    return [f"§8.17 缺/错「{w}」" for w in want if w not in text]
+
+
+def _targets_len():
+    """gap_hunt.py 里 TARGETS 的条数（AST 读，不执行脚本）。"""
+    p = os.path.join(ROOT, "_batch1", "gap_hunt.py")
+    try:
+        tree = ast.parse(io.open(p, encoding="utf8").read())
+    except Exception:
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(x, "id", "") == "TARGETS" for x in node.targets):
+            return len(node.value.keys) if isinstance(node.value, ast.Dict) else len(node.value.elts)
+    return None
+
+
+def _targets_errs(text, n):
+    vals = re.findall(r"当前台账\s*\**(\d+)\s*张", text)
+    if not vals:
+        return ["SOP 未写「当前台账 N 张」"]
+    return [f"当前台账写 {v} 张，实际 TARGETS = {n}" for v in vals if int(v) != n]
+
+
+SEC8_KINDS = ("🔁 每日链路", "📖 口径", "🛠 工具")
+SEC8_DAILY = ("8.1", "8.2", "8.8")
+
+
+def _sec8_kind_errs(text):
+    """§八 索引表最后一列「类型」：标签合法 + 🔁 每日链路 恰好是 8.1/8.2/8.8。返回 (errs, 行数, 每日)"""
+    _m = re.search(r"^## 八、.*$", text, re.M)
+    _e = re.search(r"^## 九、.*$", text, re.M)
+    if not _m or not _e or _e.start() < _m.start():
+        return (["未找到 §八（## 八、…## 九、）"], 0, ())
+    body = text[_m.end():_e.start()]
+    _cut = body.find("\n### ")
+    idx = "" if _cut < 0 else body[:_cut]
+    errs, daily, n = [], [], 0
+    for line in re.findall(r"^\|.*$", idx, re.M):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not cells or not re.match(r"^\d+\.\d+$", cells[0]):
+            continue                      # 表头 / 分隔行
+        n += 1
+        kind = cells[-1] if len(cells) >= 2 else ""
+        if not kind.startswith(SEC8_KINDS):
+            errs.append(f"索引表 {cells[0]} 的「类型」列不合法: {kind!r}")
+        elif kind.startswith("🔁"):
+            daily.append(cells[0])
+    if tuple(daily) != SEC8_DAILY:
+        errs.append(f"标 🔁 每日链路 的应为 {SEC8_DAILY}，实为 {tuple(daily)}")
+    return (errs, n, tuple(daily))
+
+
+_SOP_TXT = dict(DOCS).get("SOP_采集.md")
+
+# ① 命令前缀
+_bp_err = _bare_py_errs(DOCS)
+_ok_bp = not _bp_err
+results.append(("命令前缀", _ok_bp))
+print(f"{'✓' if _ok_bp else '✗'} 命令前缀: 裸 `python _batch1/` 0 处 | "
+      + ("SOP 家族统一 \"$SYS\"" if _ok_bp else f"错 {len(_bp_err)} 处"))
+for _e in _bp_err[:6]:
+    print(f"      {_e}")
+if _bp_err:
+    print("    修复: 命令块里统一写成 \"$SYS\" _batch1/xxx.py（与 §一 同一个变量）")
+
+# ② 头部最后核对日期
+if _SOP_TXT is None:
+    print("· 最后核对日期: 未找到 SOP_采集.md → 跳过")
+else:
+    _lc_err, _lc_d, _lc_latest = _lastchk_errs(_SOP_TXT)
+    _ok_lc = not _lc_err
+    results.append(("最后核对日期", _ok_lc))
+    _stale = f"（比最新日报 {_lc_latest} 旧，仅提示）" if (_lc_d and _lc_latest and _lc_d < _lc_latest) else ""
+    print(f"{'✓' if _ok_lc else '✗'} 最后核对日期: {_lc_d or '—'}{_stale} | "
+          + ("合法且非未来" if _ok_lc else f"错 {len(_lc_err)} 处"))
+    for _e in _lc_err[:4]:
+        print(f"      {_e}")
+    if _lc_err:
+        print("    修复: 头部写 `> **最后核对：YYYY-MM-DD**（数据日 …）`")
+
+# ③ §8.17 快照数字 ↔ spread_report.js
+if _SOP_TXT is None:
+    print("· §8.17 价差快照: 未找到 SOP_采集.md → 跳过")
+else:
+    _spr_line = _spread_truth()
+    if _spr_line is None:
+        _ok_spr = False
+        print("✗ §8.17 价差快照: spread_report.js 跑不起来（node 报错或输出不是 7 段）")
+        results.append(("§8.17 价差快照", False))
+    else:
+        _s817 = _sec(_SOP_TXT, r"^### 8\.17 ", r"^### 8\.18 ")
+        _spr_err = _spread_errs(_s817, _spr_line)
+        _ok_spr = not _spr_err
+        results.append(("§8.17 价差快照", _ok_spr))
+        print(f"{'✓' if _ok_spr else '✗'} §8.17 价差快照: 现算 {_spr_line} | "
+              + ("6 个数字全对" if _ok_spr else f"错 {len(_spr_err)} 处"))
+        for _e in _spr_err[:6]:
+            print(f"      {_e}")
+        if _spr_err:
+            print("    修复: 重跑 `node _batch1/spread_report.js` 按输出改 §8.17 的数字")
+
+# ④ gap_hunt 台账条数
+_tg_n = _targets_len()
+if _tg_n is None or _SOP_TXT is None:
+    print("· 待补采台账: gap_hunt.py 无 TARGETS 或未找到 SOP → 跳过")
+else:
+    _tg_err = _targets_errs(_SOP_TXT, _tg_n)
+    _ok_tg = not _tg_err
+    results.append(("待补采台账", _ok_tg))
+    print(f"{'✓' if _ok_tg else '✗'} 待补采台账: TARGETS {_tg_n} 条 | "
+          + ("SOP 一致" if _ok_tg else f"错 {len(_tg_err)} 处"))
+    for _e in _tg_err[:4]:
+        print(f"      {_e}")
+    if _tg_err:
+        print("    修复: 改 §8.15 的「当前台账 N 张」，或删掉 TARGETS 里过期的条目")
+
+# ⑤ §八 索引表「类型」列
+if _SOP_TXT is None:
+    print("· §八 类型列: 未找到 SOP_采集.md → 跳过")
+else:
+    _sk_err, _sk_n, _sk_daily = _sec8_kind_errs(_SOP_TXT)
+    _ok_sk = not _sk_err
+    results.append(("§八 类型列", _ok_sk))
+    print(f"{'✓' if _ok_sk else '✗'} §八 类型列: {_sk_n} 行 / 每日链路 {list(_sk_daily)} | "
+          + ("标签合法、🔁 恰好 8.1/8.2/8.8" if _ok_sk else f"错 {len(_sk_err)} 处"))
+    for _e in _sk_err[:6]:
+        print(f"      {_e}")
+    if _sk_err:
+        print("    修复: 索引表最后一列只能是 🔁 每日链路 / 📖 口径 / 🛠 工具，且只有 8.1/8.2/8.8 标 🔁")
+
 # ── 真值 16：校验器运行前自检（2026-12-20） ──────────────────────────────
 # 红酒站启发：check_sop 每次运行前先证明「自己还能抓到错」，否则可能静默 0 错误。
 # 用负向输入验证核心校验未退化；失败则结果不可信，直接退出而非报「通过」。
@@ -857,12 +1055,52 @@ def selftest():
     # §八 索引：建了节没进表 / 表多一行 / 没标签 / 重号 必抓（2026-12-31 加）
     if not _sec8_neg():
         errs.append("§八 索引对账退化")
+
+    # 命令前缀：行首裸 python 必抓、行内 `python _batch1/...`（表格里的引用）不误报（2027-01-01 加）
+    if not (bool(_bare_py_errs([("SOP_采集.md", '```bash\npython _batch1/daily.py\n```\n')]))
+            and not _bare_py_errs([("SOP_采集.md", '```bash\n"$SYS" _batch1/daily.py\n```\n')])
+            and not _bare_py_errs([("README.md", "| x | `python _batch1/check_sop.py` → 25/25 |\n")])):
+        errs.append("命令前缀对账退化")
+
+    # 最后核对日期：缺失 / 未来 / 非法日期必抓，正常不误报（2027-01-01 加）
+    _T = dt.date(2027, 1, 1)
+    if not (not _lastchk_errs("> **最后核对：2027-01-01**\n", _T)[0]
+            and bool(_lastchk_errs("# 标题\n没有日期\n", _T)[0])
+            and bool(_lastchk_errs("> 最后核对：2999-01-01\n", _T)[0])
+            and bool(_lastchk_errs("> 最后核对：2027-13-40\n", _T)[0])):
+        errs.append("最后核对日期对账退化")
+
+    # §8.17 快照：改坏一个数必抓、原样不误报（2027-01-01 加）
+    if _spr_line:
+        _t, _sp, _med, _ge, _ns, _so, _dist = _spr_line.split("|")
+        _spr_good = (f"{_sp} 张可算，中位 {_med}%，{_ge} 张 ≥20%；已知覆盖 {_sp}/{_t}（{_dist}）；"
+                     f"剩下 {_ns} 张里 {_so} 张只有 1 条香港报价")
+        if not (not _spread_errs(_spr_good, _spr_line)
+                and bool(_spread_errs(_spr_good.replace(f"{_sp} 张可算", f"{int(_sp) - 1} 张可算"), _spr_line))):
+            errs.append("§8.17 快照对账退化")
+
+    # 台账条数：写错必抓（2027-01-01 加）
+    if _tg_n is not None:
+        if not (not _targets_errs(f"当前台账 **{_tg_n} 张**", _tg_n)
+                and bool(_targets_errs(f"当前台账 **{_tg_n + 9} 张**", _tg_n))):
+            errs.append("待补采台账对账退化")
+
+    # §八 类型列：8.8 标成 📖 / 类型写自由文本 必抓（2027-01-01 加）
+    _k_good = ("## 八、x\n\n| 小节 | 干什么 | 何时 | 类型 |\n|---|---|---|---|\n"
+               "| 8.1 | a | 每天 | 🔁 每日链路 |\n| 8.2 | b | 每天 | 🔁 每日链路 |\n"
+               "| 8.8 | c | 每天 | 🔁 每日链路 |\n\n### 8.1 【每日】a\n\nx\n\n## 九、y\n")
+    if not (not _sec8_kind_errs(_k_good)[0]
+            and bool(_sec8_kind_errs(_k_good.replace("| 8.8 | c | 每天 | 🔁 每日链路 |",
+                                                    "| 8.8 | c | 每天 | 📖 口径 |"))[0])
+            and bool(_sec8_kind_errs(_k_good.replace("| 8.2 | b | 每天 | 🔁 每日链路 |",
+                                                    "| 8.2 | b | 每天 | 每日 |"))[0])):
+        errs.append("§八 类型列对账退化")
     return errs
 
 
 _st_self = selftest()
 results.append(("校验器自检", not _st_self))
-print(f"{'✓' if not _st_self else '✗'} 校验器自检: 8 项负向断言"
+print(f"{'✓' if not _st_self else '✗'} 校验器自检: 13 项负向断言"
       + ("" if not _st_self else f" | 退化: {', '.join(_st_self)}"))
 if _st_self:
     print("    ✗ check_sop 自身已失效 —— 下面的结果不可信，先修本文件再跑。")

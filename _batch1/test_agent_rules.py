@@ -23,7 +23,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 用例总数：加/删用例必须同步，否则末尾断言会失败（audit_agents.py 也读这个值）
-TOTAL_CASES = 19
+TOTAL_CASES = 20
 ROOT = os.path.dirname(HERE)
 NEED = [
     "data.js", "champagne-price-compare.html", "enrich.js",
@@ -32,6 +32,8 @@ NEED = [
     "_batch1/test_price_pick.py", "_batch1/test_tools.js", "_batch1/audit_price_source.js",
     "_batch1/diag_overflow.js", "check.js", "assets/app.js", "og-cover.png", "favicon.svg", "robots.txt", "sitemap.xml", "_headers",
     "_batch1/schema/card.schema.json", "_batch1/check_schema.py", "types/champagne.d.ts", "check_all.js", "_validate.js", "_batch1/git-hooks/commit-msg",
+    # 2027-01-01：check_sop 新增「§8.17 价差快照 / 待补采台账」两项要现读这两个文件
+    "_batch1/spread_report.js", "_batch1/gap_hunt.py",
     "README.md", "SOP_采集.md", "CHANGELOG.md", "AGENTS.md",
     "CODE_REVIEW_STANDARD.md", "docs/数据建模.md", "docs/部署与移动端.md",
 ]
@@ -188,6 +190,14 @@ def main():
     except Exception as e:
         ok, msg = False, "用例异常：%r" % (e,)
     expect("文本数字 · CODE_REVIEW_STANDARD.md 卡数", ok, msg)
+
+    # ---- 命令前缀：SOP 里注入裸 python → check_sop 必须报错（2027-01-01 加） ----
+    try:
+        ok, msg = text_case(tmp, "SOP_采集.md", '"$SYS" _batch1/daily.py --tier all',
+                            'python _batch1/daily.py --tier all', "SOP 裸 python")
+    except Exception as e:
+        ok, msg = False, "用例异常：%r" % (e,)
+    expect("命令前缀 · SOP 裸 python", ok, msg)
 
     # ---- schema 与类型定义漂移 ----
     def schema_case(dst):

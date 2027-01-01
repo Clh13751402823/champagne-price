@@ -110,7 +110,7 @@
 
 ### D. 改文档 / SOP
 ```
-[ ] python _batch1/check_sop.py  → 20/20
+[ ] python _batch1/check_sop.py  → 25/25
 [ ] 文档里的数字必须来自本轮实测，不能引用历史
 [ ] 改了数字 → 版本变更表补一行
 ```

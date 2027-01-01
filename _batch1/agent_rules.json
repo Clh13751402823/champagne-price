@@ -405,7 +405,7 @@
       "claim": "映射条数/卡数/分组/站数等数字必须与真值一致",
       "enforcement": "code",
       "enforcer": "check_sop",
-      "check": "17 项数字对账",
+      "check": "25 项数字对账",
       "keep": "delete"
     },
     {
