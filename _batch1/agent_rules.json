@@ -1,7 +1,7 @@
 {
   "_note": "Agent 面向文本的规则注册表。每条规则声明：来自哪份文档、能否被机器判定、由哪个执行器强制。enforcement=code/hook 的规则，正文可以压缩成一行指针；enforcement=prose 的规则是判断力/背景，必须保留全文。改文档规则前先改这里，check_agents.py 会校验本表与执行器一致。",
   "version": 1,
-  "updated_at": "2026-12-24",
+  "updated_at": "2027-01-01",
   "enforcers": {
     "validate": {
       "cmd": "node _validate.js",
@@ -104,6 +104,24 @@
       "enforcement": "code",
       "enforcer": "validate",
       "check": "新增 id 未进 EDIT_LOG",
+      "keep": "delete"
+    },
+    {
+      "id": "AG-6",
+      "source": "AGENTS.md#附则",
+      "claim": "status 只能是 ok / out_of_stock / delisted / no_listing / data_insufficient，非 ok 只允许出现在无主价的卡上",
+      "enforcement": "code",
+      "enforcer": "validate",
+      "check": "status 枚举",
+      "keep": "delete"
+    },
+    {
+      "id": "AG-7",
+      "source": "AGENTS.md#附则",
+      "claim": "用户可见备注（notes / cn.note / hk.note / mo.note）不得夹带内部标记或运维指令，如待补采前缀、gap_hunt 命令、hk_offers、cn_offers、_batch1/ 路径",
+      "enforcement": "code",
+      "enforcer": "validate",
+      "check": "含内部标记",
       "keep": "delete"
     },
     {

@@ -2478,12 +2478,8 @@ document.getElementById("coverageNote").innerHTML =
   if(max && max > UPDATED) console.warn("[数据] 最新报价日期 " + max + " 晚于 UPDATED=" + UPDATED + "，请同步修改");
 })();
 
-/* 分类待核对清单：数据里带 [分类待核对] 的条目在控制台汇总一次 */
-(function(){
-  const pending = D.filter(it => /\[分类待核对/.test(it.notes || ""));
-  if(pending.length){
-    console.info("[分类] 待核对 " + pending.length + " 款：" + pending.map(it => it.id).join(", "));
-  }
-})();
+/* 2027-01-01：原「分类待核对」控制台清单已删。
+   该标记不再写进用户可见备注（分类依据直接写成陈述句留在备注里），
+   构建期由 _validate.js 的 INTERNAL_RE 拦截，写回来自动报错。 */
 
 render();

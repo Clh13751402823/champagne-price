@@ -92,4 +92,27 @@ D.forEach(it=>{
 });
 /* 必修3：展示字段不得包含块注释标记（斜杠星号） */
 if(JSON.stringify(D).includes("/*")||JSON.stringify(D).includes("*/")) e.push("display field contains block comment marker");
+/* 2026-12-31：status 是「卡片报价状态」，前端徽章直接读它 —— 非 ok 只允许出现在无主价的卡上 */
+const ST_OK=['ok','out_of_stock','delisted','no_listing','data_insufficient'];
+D.forEach(it=>{
+ if(!ST_OK.includes(it.status)) e.push(it.id+': status 枚举（'+it.status+'）');
+ else if(it.status!=='ok' && (it.cn.p>0||it.hk.p>0)) e.push(it.id+': status='+it.status+' 但仍有主价（有价即 ok）');
+});
+/* 2026-12-31：用户可见文本不得夹带内部标记 / 运维指令。
+   notes → 卡片明细「备注」；cn.note / hk.note / mo.note → 主价行下的 .dnote，页面原样渲染；
+   cn_offers[].note / hk_offers[].note / mo_offers[].note → 明细里每条 offer 的「备注：」（offerHTML）。
+   历史上 [分类待核对]、【待补采】、gap_hunt.py 命令行、「见 hk_offers」就是这样漏到前台的。 */
+const VIS_FIELDS=[['notes',it=>it.notes],['cn.note',it=>it.cn&&it.cn.note],['hk.note',it=>it.hk&&it.hk.note],['mo.note',it=>it.mo&&it.mo.note]];
+const INTERNAL_RE=/\[分类待核对|【待补采|补采：|gap_hunt|_batch1\/|EDIT_LOG|\bhk_offers\b|\bcn_offers\b|python\s/i;
+D.forEach(it=>{
+ VIS_FIELDS.forEach(([k,get])=>{
+  const m=String(get(it)||'').match(INTERNAL_RE);
+  if(m) e.push(it.id+' '+k+' 含内部标记「'+m[0]+'」');
+ });
+ /* 2027-01-01：明细级 offer.note 也会被 offerHTML 渲染成「备注：」，同样要扫 */
+ ['cn_offers','hk_offers','mo_offers'].forEach(k=>(it[k]||[]).forEach((o,i)=>{
+  const m=String(o.note||'').match(INTERNAL_RE);
+  if(m) e.push(it.id+' '+k+'['+i+'].note 含内部标记「'+m[0]+'」');
+ }));
+});
 console.log(e.length?e.join('\n'):'OK '+D.length+' items');process.exit(e.length?1:0);

@@ -18,6 +18,8 @@
 | 规则 | 执行器 | 备注 |
 |---|---|---|
 | 新卡必须进 `EDIT_LOG` | `node _validate.js` → `OK 118 items` | 报「新增 id 未进 EDIT_LOG」 |
+| `status` 枚举合法，且非 ok 只允许出现在无主价的卡上 | 同上 → 报「status 枚举」 | 有价即 `ok`，徽章直接读它 |
+| 用户可见备注不得夹带内部标记 / 运维指令 | 同上 → 报「含内部标记」 | 扫 `notes` / `cn.note` / `hk.note` / `mo.note` + 明细 `cn_offers[].note` / `hk_offers[].note` / `mo_offers[].note`；拦 `【待补采`、`gap_hunt`、`_batch1/`、`EDIT_LOG`、`hk_offers`、`cn_offers`、`python ` |
 | 数据口径（同源/同规格/可下单/真零售） | `node _batch1/audit_price_source.js` | E1/E3 退出码 1 |
 | 整箱价必须折算成单瓶口径 | `python _batch1/check_agents.py` → L6 | 整箱 offer 的 note 必须含「折」或「/瓶」 |
 | `dosageLevel` 必须 100% 覆盖 | 同上 → L5 | 空串也算缺 |

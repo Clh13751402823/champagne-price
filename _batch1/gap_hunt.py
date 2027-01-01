@@ -48,10 +48,10 @@ TARGETS = {
     "delta-louis-roederer-vintage-2015": (["roederer", "2015"], "Vintage 2015"),
     "pjf-charles-dufour-13": (["dufour"], "Bulles de Comptoir"),
     "pjf-bruno-paillard-2012": (["paillard"], "Brut Millésimé 2012"),
-    # 2026-12-18：香港暂无在售，卡上标了【待补采】，进港后这里能第一时间扫到
+    # 2026-12-18：香港暂无在售（台账只记在这里，不写进用户可见的 hk.note），进港后这里能第一时间扫到
     "egly-ouriet-brut-rose": (["egly", "rose"], "Brut Rosé Grand Cru"),
     "egly-ouriet-les-bussets": (["egly", "bussets"], "Les Bussets BdB"),
-    # 2026-12-18 Selosse：香港暂无在售，卡上标【待补采】
+    # 2026-12-18 Selosse：香港暂无在售（台账只记在这里，不写进用户可见的 hk.note）
     "jacques-selosse-vo": (["selosse", "v.o."], "V.O. Version Originale"),
     "jacques-selosse-substance": (["selosse", "substance"], "Substance (Solera)"),
     "jacques-selosse-sous-le-mont": (["selosse", "sous le mont"], "Sous le Mont"),
