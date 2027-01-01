@@ -1,7 +1,7 @@
 # sources.md · 香槟价格对比数据来源
 
 > 交付物：`champagne-price-compare.html`（单页网站）、`images/`（占位图）、`sources.md`（本文件）
-> 查询日期：**2026-12-01**（D 组德而塔预售为 **2026-12-02**；2026-12-07 复核 14 款，其余沿用原查询日期；页面更新时间 2026-12-07）
+> 查询日期：**2026-12-01**（首批；后续逐批复核，逐条报价日期见下方各卡表格；页面更新时间 **2026-12-31** = 全表最新报价日，与页面 UPDATED 同口径自动取最大 date）
 > 汇率：**1 HKD = 0.8515 CNY**（欧洲央行参考价 2026-12-04，HKD→CNY 0.85151，取 0.8515；2026-12-07 为周一，欧洲央行当日参考价尚未发布，故用最近交易日。实际结汇以银行牌价为准。）
 > WS 换算：**USD→CNY 6.6735、EUR→CNY 7.2381**（欧洲央行参考价 2026-12-08）；WS 均价为 ex-tax 参考，不参与三地价差。
 > 覆盖酒款：**118 款**（A 组 32 + B1 14 + B2 32 + C 组 40）；两地均有报价 **22 款**，仅香港 **76 款**，仅内地 **2 款**，两地均无 **18 款**，其中年份对齐、可生成价差结论的 **20 款**；另有 **4 款**有澳门报价（MOP/HKD 按 1:1 近似，不并入内地与香港价差结论）。
@@ -95,10 +95,6 @@
 ---
 
 ## 3. 逐款数据与来源链接
-
-### undefined
-
-> 德而塔酒窖为内地有赞 / 微信小程序店铺，跨境预售、首付款制。到手价 = 服务费 + 尾款（预付款在付尾款后原路退回，不计入成本）；不含运费，快递预计 ¥17–36/瓶，含运费总价 = 到手价 + ¥17~¥36。无香港报价，不参与内地 vs 香港价差比较；小程序链接非 http(s)，页面不提供外链。
 
 ### A 大厂标准款
 
@@ -328,7 +324,7 @@
 
 #### 德乐梦 白中白极干型香槟（Delamotte Blanc de Blancs Brut）· NV
 
-- 内地最低：¥476（德而塔酒窖 · 有赞预售）
+- 内地最低：¥476（德而塔酒窖 · 有赞预售）；含运费约 ¥493–512（运费 ¥17–36/瓶）
 - 香港最低：HK$613（HK Online Wine Shop，约 ¥522）
 - 澳门报价：未查到
 - WS 均价：未查到
@@ -342,7 +338,7 @@
 
 #### 蒂姿 经典干型起泡葡萄酒（Deutz Brut Classic）· NV
 
-- 内地最低：未查到
+- 内地最低：未查到；含运费约 ¥17–36（运费 ¥17–36/瓶）
 - 香港最低：HK$329（HK Online Wine Shop，约 ¥280）
 - 澳门报价：未查到
 - WS 均价：未查到
@@ -360,7 +356,7 @@
 
 #### 汝纳特 R 香槟（Ruinart R de Ruinart Brut）· NV
 
-- 内地最低：未查到
+- 内地最低：未查到；含运费约 ¥17–36（运费 ¥17–36/瓶）
 - 香港最低：HK$458（HK Online Wine Shop，约 ¥390）
 - 澳门报价：未查到
 - WS 均价：未查到
@@ -376,7 +372,7 @@
 
 #### 巴黎之花 白中白香槟（Perrier-Jouët Blanc de Blancs Brut）· NV
 
-- 内地最低：¥652（德而塔酒窖 · 有赞预售）
+- 内地最低：¥652（德而塔酒窖 · 有赞预售）；含运费约 ¥669–688（运费 ¥17–36/瓶）
 - 香港最低：HK$500（price.com.hk 聚合，约 ¥426）
 - 澳门报价：未查到
 - WS 均价：未查到
@@ -391,7 +387,7 @@
 
 #### 路易王妃 年份香槟 2015（Louis Roederer Vintage Brut 2015）· 2015
 
-- 内地最低：¥712（德而塔酒窖 · 有赞预售）
+- 内地最低：¥712（德而塔酒窖 · 有赞预售）；含运费约 ¥729–748（运费 ¥17–36/瓶）
 - 香港最低：HK$1,019（Millesima Hong Kong，约 ¥868）
 - 澳门报价：未查到
 - WS 均价：未查到
@@ -571,7 +567,641 @@
 | 香港 | HK Online Wine Shop | HK$1,578 | 750ml · NV | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/henri-giraud-mv20-1x75cl) | 2026-12-23 | 裸瓶 |
 | 香港 | Two More Glasses | HK$1,650 | 750ml · 礼盒 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://twomoreglasses.com/products/henri-giraud-mv20-with-giftbox-1x75cl) | 2026-12-23 | 礼盒装 |
 
-### undefined
+### B1 单一园
+
+#### 库克 安博奈园（Krug Clos d'Ambonnay）· 2006
+
+- 内地最低：未查到
+- 香港最低：HK$24,528（Millesima Hong Kong，约 ¥20,886）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：Clos d'Ambonnay 为 Krug 黑中白单一园旗舰，产量极低；2006 为本次唯一查到的一手零售在售年份；其余年份全渠道无货，不编拍卖价。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Millesima Hong Kong | HK$24,528 | 750ml · 2006（礼盒） | 按页面运费规则 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-krug-clos-d-ambonnay-2006.html) | 2026-12-11 | 主价；单瓶 75cl |
+
+#### 菲丽宝娜 高士园（Philipponnat Clos des Goisses）· 2015
+
+- 内地最低：未查到
+- 香港最低：HK$2,050（Lyndhurst Wine，约 ¥1,746）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：L.V. 为 Long Vieillissement 长陈年版，与普通年份分开列示；Millesima 2014 HK$2,288.50 / 2015 HK$2,273.50 为备选，未计入最低价；2012 Millesima 页面为 Jeroboam 3L 容量门不过，RNG HK$2,350 已售罄。2008/2003 全渠道无货。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Lyndhurst Wine | HK$2,050 | 750ml · 2015 | 按页面运费规则 | 有货 | [lyndhurstwine.com](https://lyndhurstwine.com/products/philipponnat-clos-des-goisses-extra-brut-2015) | 2026-12-11 | 主价：2015 HK$2,050（lyndhurst，同价年份取较新） |
+| 香港 | Lyndhurst Wine | HK$2,050 | 750ml · 2014 | 按页面运费规则 | 有货 | [lyndhurstwine.com](https://lyndhurstwine.com/products/philipponnat-clos-des-goisses-extra-brut-2014) | 2026-12-11 | 2014 同价，主价取较新 2015 |
+| 香港 | Millesima Hong Kong | HK$2,273.50 | 750ml · 2015 | 按页面运费规则 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-philipponnat-clos-des-goisses-2015.html) | 2026-12-11 | Millesima 2015 单瓶 75cl，备选，未计入最低价 |
+| 香港 | Millesima Hong Kong | HK$2,288.50 | 750ml · 2014 | 按页面运费规则 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-philipponnat-clos-des-goisses-2014.html) | 2026-12-11 | Millesima 2014 单瓶 75cl，备选，未计入最低价 |
+
+#### 沙龙 梅斯尼尔白中白 2013（Salon Le Mesnil 2013）· 2013
+
+- 内地最低：未查到
+- 香港最低：HK$7,440（HK Online Wine Shop，约 ¥6,335）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：Salon 仅单一年份单一 cuvée，老年份主要在拍卖/二手流通；1964/1976 为 Magnum 容量不符未收录；1983/1988/1996/1997/1999/2002/2004/2006/2007 有售罄报价留档；1990/1995 全渠道查无。1971 为 Low Level 瑕疵品，单列瑕疵块不参与比价。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | HK Online Wine Shop | HK$7,440 | 750ml · 2013 | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/salon-2013-1x75cl) | 2026-12-11 | 主价：当前有货年份中最低 |
+| 香港 | Two More Glasses | HK$8,350 | 750ml · 2013 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://twomoreglasses.com/products/salon-2013-1x75cl) | 2026-12-11 | 2013 备选渠道；高于主价 HK$7,440，主价不动 |
+
+#### 库克 梅斯尼尔园白中白 2008（Krug Clos du Mesnil 2008）· 2008
+
+- 内地最低：未查到
+- 香港最低：HK$15,920（Millesima Hong Kong，约 ¥13,556）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：2008 主价 Millesima HK$15,920；ginsbergchan URL 含 -2010 为 Shopify 遗留 slug，页面实际为 2008。2026-12-11 VGC 补入 1989/1996/2002/2003 四个年份单瓶现货（均 Bottle/Normal condition/ADD TO CART 三关通过，评分与库存见各行 note）；1985/1998/2000/2004/2006 仍无现货故 p:0 显示无（ginsbergchan/kingswine 历史售罄留档）；price.com.hk/Enoteca/RNG 年份分类页均无该款现货。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Millesima Hong Kong | HK$15,920 | 750ml · 2008（礼盒） | 按页面运费规则 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2008.html) | 2026-12-11 | 2008 主价 |
+| 香港 | Ginsberg Chan | HK$17,300 | 750ml · 2008 | 按页面运费规则 | 有货（仅 2 瓶） | [ginsbergchan.com](https://ginsbergchan.com/products/krug-clos-du-mesnil-2010) | 2026-12-11 | ginsbergchan URL 含 -2010 为 Shopify 遗留 slug，页面实际为 2008 |
+| 香港 | Two More Glasses | HK$17,888 | 750ml · 2008（礼盒） | 按页面运费规则 | 有货 | [twomoreglasses.com](https://www.twomoreglasses.com/products/krug-clos-du-mesnil-brut-blanc-de-blancs-2008-with-gift-box-1x75cl) | 2026-12-11 | 2008 备选 |
+| 香港 | Lyndhurst Wine | HK$18,800 | 750ml · 2008 | 按页面运费规则 | 有货 | [lyndhurstwine.com](https://lyndhurstwine.com/products/krug-clos-du-mesnil-2008) | 2026-12-11 | 2008 备选 |
+
+#### 库克 梅斯尼尔园白中白 1989（Krug Clos du Mesnil 1989）· 1989
+
+- 内地最低：未查到
+- 香港最低：HK$19,760（Vintage Grand Cru，约 ¥16,826）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：库克 梅斯尼尔园白中白 1989 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Vintage Grand Cru | HK$19,760 | 750ml · 1989 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1989) | 2026-12-12 | 不同年份 1989；渠道参考价 |
+
+#### 库克 梅斯尼尔园白中白 1996（Krug Clos du Mesnil 1996）· 1996
+
+- 内地最低：未查到
+- 香港最低：HK$23,480（Vintage Grand Cru，约 ¥19,993）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：库克 梅斯尼尔园白中白 1996 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Vintage Grand Cru | HK$23,480 | 750ml · 1996 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-1996) | 2026-12-12 | 不同年份 1996；渠道参考价｜2026-12-18 体检：原商品页 404，改指香槟目录页 |
+
+#### 库克 梅斯尼尔园白中白 2002（Krug Clos du Mesnil 2002）· 2002
+
+- 内地最低：未查到
+- 香港最低：HK$14,870（Vintage Grand Cru，约 ¥12,662）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：库克 梅斯尼尔园白中白 2002 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Vintage Grand Cru | HK$14,870 | 750ml · 2002 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2002) | 2026-12-12 | 不同年份 2002；渠道参考价 |
+
+#### 库克 梅斯尼尔园白中白 2003（Krug Clos du Mesnil 2003）· 2003
+
+- 内地最低：未查到
+- 香港最低：HK$10,090（Vintage Grand Cru，约 ¥8,592）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：库克 梅斯尼尔园白中白 2003 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Vintage Grand Cru | HK$10,090 | 750ml · 2003 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/525-krug-clos-du-mesnil-2003) | 2026-12-12 | 不同年份 2003；渠道参考价 |
+
+#### 库克 梅斯尼尔园白中白 2009（Krug Clos du Mesnil 2009）· 2009
+
+- 内地最低：未查到
+- 香港最低：HK$11,400（Ginsberg Chan，约 ¥9,707）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：库克 梅斯尼尔园白中白 2009 独立卡（2026-12-13 从 krug-clos-du-mesnil 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Ginsberg Chan | HK$11,400 | 750ml · 2009 | 按页面运费规则 | 有货 | [ginsbergchan.com](https://ginsbergchan.com/products/krug-clos-de-mesnil-2009) | 2026-12-11 | 2009 最低 |
+| 香港 | Millesima Hong Kong | HK$11,446 | 750ml · 2009（礼盒） | 按页面运费规则 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-krug-clos-du-mesnil-2009.html) | 2026-12-11 | 2009 备选 |
+
+#### 沙龙 梅斯尼尔白中白 2015（Salon Le Mesnil 2015）· 2015
+
+- 内地最低：未查到
+- 香港最低：HK$9,900（Ginsberg Chan，约 ¥8,430）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：沙龙 梅斯尼尔白中白 2015 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Ginsberg Chan | HK$7,500 | 750ml · 2015 | 按页面运费规则 | 有货 | [ginsbergchan.com](https://ginsbergchan.com/products/salon-2031) | 2026-12-11 | 2015 年份，非主价（主价取 2013 HK$7,440） |
+| 香港 | Two More Glasses | HK$9,190 | 750ml · 2015 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://www.twomoreglasses.com/products/salon-2015-1x75cl) | 2026-12-11 | 2015 备选 |
+
+#### 沙龙 梅斯尼尔白中白 1959（Salon Le Mesnil 1959）· 1959
+
+- 内地最低：未查到
+- 香港最低：HK$74,700（Two More Glasses，约 ¥63,607）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：沙龙 梅斯尼尔白中白 1959 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Two More Glasses | HK$74,700 | 750ml · 1959 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://www.twomoreglasses.com/products/salon-1959-1x75cl) | 2026-12-11 | 老年份 |
+
+#### 沙龙 梅斯尼尔白中白 1971（Salon Le Mesnil 1971）· 1971
+
+- 内地最低：未查到
+- 香港最低：HK$31,350（Two More Glasses，约 ¥26,695）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：沙龙 梅斯尼尔白中白 1971 独立卡（2026-12-13 从 salon-le-mesnil 拆出，原卡见同系列）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Two More Glasses | HK$31,350 | 750ml · 1971 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://www.twomoreglasses.com/products/salon-1971-low-level-1x75cl) | 2026-12-11 | 来自原卡 variants |
+
+#### 菲丽宝娜 辛特园（Philipponnat Les Cintres）· 2012
+
+- 内地最低：未查到
+- 香港最低：HK$4,400（The Vintage Club，约 ¥3,747）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-13 | 内地无一手零售 |
+| 香港 | The Vintage Club | HK$4,400 | 750ml | 按页面运费规则 | 有货 | [thevintageclub.hk](https://thevintageclub.hk/products/champagne-philipponnat-les-cintres-2012) | 2026-12-13 | 2026-12-13 实测；Clos des Goisses 内单一地块 |
+
+#### 雅克松 阿依·瓦泽尔园特干 2008（Jacquesson Aÿ Vauzelle Terme Extra Brut 2008）· 2008
+
+- 内地最低：未查到
+- 香港最低：HK$1,688（Kerry Wines，约 ¥1,437）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-29 | 内地无一手零售深链 |
+| 香港 | Kerry Wines | HK$1,688 | 750ml · 2008 | 按页面运费规则 | 有货 | [kerrywines.com](https://www.kerrywines.com/w4k471cf8ca8.html) | 2026-12-29 | 直达商品页；Product Code W4K471CF8CA8；AG 96 |
+
+### B2 年份顶级 Prestige Cuvée
+
+#### 路易王妃 水晶香槟 2015（Louis Roederer Cristal 2015）· 2015
+
+- 内地最低：¥2,303（京东 · 香槟京东自营旗舰店）
+- 香港最低：HK$1,950（HK Online Wine Shop，约 ¥1,660）
+- 澳门报价：MOP 2,480（ERV Wine，≈ ¥2,112）
+- WS 均价：未查到
+- 备注：不同年份分别列示，不合并为单一最低价。Vinothèque 为晚除渣版本，与标准版同年份并存；2004 有货，2012/2008 无公开零售。ginsbergchan 2002 Vinothèque Magnum 售罄且 1500ml 容量门不过，未收录。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | 京东 · 名庄葡萄酒自营旗舰店 | ¥2,688 | 750ml · 2016 礼盒 | 含税包邮 | 有货 | [search.jd.com](https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F) | 2026-12-01 | 平台搜索页为来源页 |
+| 内地 | 京东 · 香槟京东自营旗舰店 | ¥2,699 | 750ml · 2016 礼盒 | 含税包邮 | 有货 | [search.jd.com](https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F) | 2026-12-01 | 常卖价 ¥2,479 |
+| 内地 | 京东 · 樾熠旗舰店 | ¥4,759 | 750ml · 2012 | 含税 | 有货 | [search.jd.com](https://search.jd.com/Search?keyword=%E8%B7%AF%E6%98%93%E7%8E%8B%E5%A6%83%20%E6%B0%B4%E6%99%B6%E9%A6%99%E6%A7%9F) | 2026-12-01 | 2012 老年份，不作为同年份最低价比较 |
+| 内地 | 京东（2026-11-11 促销记录） | ¥2,898.6 | 750ml · 2015 礼盒 | 含税 | 促销已结束 | [smzdm.com](https://m.smzdm.com/p/185888717) | 2026-12-01 | 历史促销价，未计入最低价 |
+| 香港 | msquarewine.com | HK$2,180 | 750ml · 2016 礼盒 | 按页面运费规则 | 有货 | [msquarewine.com](https://msquarewine.com/product/louis-roederer-cristal-brut-2016-gift-box/) | 2026-12-16 | 礼盒装（2016，非本卡 2015；不参与主价） |
+| 香港 | Millesima Hong Kong | HK$2,270 | 750ml · 2015 | 不含运费 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/bottle-champagne.html?page=4) | 2026-12-01 | 非直达商品页 |
+| 香港 | RNG Wine | HK$4,850 | 750ml · 2008 Late Release | 按页面运费规则 | 有货 | [rngwine.com](https://www.rngwine.com/categories/2008) | 2026-12-01 | 不同年份，单独列示不与 2015 合并 |
+| 香港 | HK Online Wine Shop | HK$1,950 | 750ml · 2015 | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/louis-roederer-cristal-2015-with-gift-box-1x75cl) | 2026-12-10 | 礼盒装；价格低于原普通版记录 HK$2,270（2026-12-01），包装状态待复核（hkonline 429 限流未核实） |
+| 香港 | Burgundy Cave | HK$3,300 | 750ml · 1999 礼盒 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/louis-roederer-cristal-gift-box-1999-1-75cl-1) | 2026-12-12 | 不同年份 1999 |
+| 澳门 | ERV Wine | MOP 2,480 | 750ml · 2015 礼盒 | 澳门本地配送，运费未计 | 有货 | — | 2026-12-09 | 用户提供样本；澳门本地线上酒商 |
+
+#### 路易王妃 水晶香槟 2014（Louis Roederer Cristal 2014）· 2014
+
+- 内地最低：未查到
+- 香港最低：HK$1,890（Burgundy Cave，约 ¥1,609）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：路易王妃 水晶香槟 2014 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Burgundy Cave | HK$1,890 | 750ml · 2014 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/louis-roederer-cristal-2014-1-75cl-1) | 2026-12-10 | 来自原卡 variants |
+| 香港 | HK Online Wine Shop | HK$1,980 | 750ml · 2014 | 按页面规则 | 有货 | — | 2026-12-19 | spread_hunt 补采；商品名「Louis Roederer Cristal Brut 2014 (1x75cl)」，规格由标题判定 |
+| 香港 | Two More Glasses | HK$2,480 | 750ml · 2014 | 按页面规则 | 有货 | — | 2026-12-19 | spread_hunt 补采；商品名「Louis Roederer Cristal 2014 (1x75cl)」，规格由标题判定 |
+| 香港 | Star4U 傳聲精品（price.com.hk） | HK$2,280 | 750ml · 2014 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=554076) | 2026-11-14 | price.com.hk 平台报价；商家自更新 2026-11-14；价格来自平台聚合列表；2026-12-30 复核仍在列，商家未更新 |
+| 香港 | Leighton Wine（price.com.hk） | HK$2,400 | 750ml · 2014 | 按页面规则 | 少量 | [price.com.hk](https://www.price.com.hk/product.php?p=554076) | 2026-12-28 | price.com.hk 平台报价；商家自更新 2026-12-28；价格来自平台聚合列表 |
+
+#### 路易王妃 水晶香槟 2013（Louis Roederer Cristal 2013）· 2013
+
+- 内地最低：未查到
+- 香港最低：HK$1,980（price.com.hk 聚合，约 ¥1,686）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：路易王妃 水晶香槟 2013 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | price.com.hk 聚合 | HK$1,980 | 750ml · 2013 | 按页面运费规则 | 有货 | [price.com.hk](https://www.price.com.hk/) | 2026-12-10 | 来自原卡 variants |
+| 香港 | 天玥酒莊 Moonlight Wine（price.com.hk） | HK$1,980 | 750ml · 2013 | 按页面规则 | 少量 | [price.com.hk](https://www.price.com.hk/product.php?p=523058) | 2026-12-02 | price.com.hk 平台报价；商家自更新 2026-12-02；价格来自平台聚合列表 |
+| 香港 | Opak Cellar（price.com.hk） | HK$2,380 | 750ml · 2013 | 按页面规则 | 查詢 | [price.com.hk](https://www.price.com.hk/product.php?p=523058) | 2026-08-27 | price.com.hk 平台报价；商家自更新 2026-08-27；价格来自平台聚合列表；2026-12-30 复核仍在列，商家未更新 |
+
+#### 路易王妃 水晶香槟 2012（Louis Roederer Cristal 2012）· 2012
+
+- 内地最低：¥2,705（亿点免税 billiondf）
+- 香港最低：HK$1,880（Burgundy Cave，约 ¥1,601）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：路易王妃 水晶香槟 2012 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Burgundy Cave | HK$1,880 | 750ml · 2012 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/louis-roederer-cristal-2012-1-75cl) | 2026-12-10 | 来自原卡 variants |
+
+#### 路易王妃 水晶香槟 2009（Louis Roederer Cristal 2009）· 2009
+
+- 内地最低：未查到
+- 香港最低：HK$1,900（Burgundy Cave，约 ¥1,618）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：路易王妃 水晶香槟 2009 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Burgundy Cave | HK$1,900 | 750ml · 2009 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/louis-roederer-cristal-2009-1-75cl) | 2026-12-10 | 来自原卡 variants |
+
+#### 路易王妃 水晶香槟 2006（Louis Roederer Cristal 2006）· 2006
+
+- 内地最低：未查到
+- 香港最低：HK$1,850（Burgundy Cave，约 ¥1,575）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：路易王妃 水晶香槟 2006 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Burgundy Cave | HK$1,850 | 750ml · 2006 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/louis-roederer-cristal-2006-1-75cl-4) | 2026-12-12 | 不同年份 2006 |
+
+#### 路易王妃 水晶香槟 2005（Louis Roederer Cristal 2005）· 2005
+
+- 内地最低：未查到
+- 香港最低：HK$2,050（Burgundy Cave，约 ¥1,746）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：路易王妃 水晶香槟 2005 独立卡（2026-12-13 从 louis-roederer-cristal 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Burgundy Cave | HK$2,050 | 750ml · 2005 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/louis-roederer-cristal-2005-1-75cl-2) | 2026-12-12 | 不同年份 2005 |
+
+#### 库克 年份香槟 2008（Krug Vintage 2008）· 2008（另有 2011 / 2013）
+
+- 内地最低：未查到
+- 香港最低：HK$3,780（East Power Vins 力東貿易，约 ¥3,219）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：按年份分别列示；内地无稳定公开一手零售渠道。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | 京东 | ¥4,499 | 750ml · 2008 单支 | 含税包邮 | 已售400+ | [item.jd.com](https://item.jd.com/10239082325739.html) | 2026-12-09 | 到手价（¥4,769−满减）；搜索卡 DOM，建议复核  |
+| 香港 | East Power Vins 力東貿易 | HK$3,780 | 750ml · 2008 | 按页面规则 | 4 支 | [eastpowerhk.com](http://www.eastpowerhk.com/product_detail.php?id=3425) | 2026-12-07 | 直达商品页；2026-12-07 复核涨价 HK$100 |
+| 香港 | Maison One | HK$3,080 起 | 750ml · 2013 | 按页面规则 | 有货 | [hk.maisonone.com](https://hk.maisonone.com/) | 2026-12-01 | 不同年份，单独列示 |
+| 香港 | Millesima Hong Kong | HK$2,650 | 750ml · 2011 | 不含运费 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-krug-oaxaca.html) | 2026-12-01 | 不同年份；2006 年 HK$2,801、2008 年 HK$4,242 |
+| 香港 | Burgundy Cave | HK$2,395 | 750ml · 2013 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/krug-vintage-brut-2013-1-75cl-1) | 2026-12-12 | 不同年份 2013；低于现有「3,080 起」 |
+| 香港 | Burgundy Cave | HK$2,390 | 750ml · 2011 礼盒 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/krug-vintage-brut-gift-box-2011-1-75cl) | 2026-12-12 | 不同年份 2011；低于现有 2,650 |
+
+#### 库克 年份香槟 2004（Krug Vintage 2004）· 2004
+
+- 内地最低：未查到
+- 香港最低：HK$3,180（HK Online Wine Shop，约 ¥2,708）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：Krug Vintage 2004 独立卡；同系列其他年份见 Krug Vintage 2004 / 2006 / 2008 卡。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | HK Online Wine Shop | HK$3,180 | 750ml · 2004 | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/krug-vintage-2004-1x75cl?_pos=1&_psq=Krug+Vintage+2004&_psid=6f01f8998&_ss=e) | 2026-12-13 | 2026-12-13 实测 |
+| 香港 | Two More Glasses | HK$3,180 | 750ml · 2004 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://twomoreglasses.com/products/krug-2004-brut-1x75cl?_pos=1&_psq=Krug+Vintage+2004&_psid=645f2d113&_ss=e) | 2026-12-13 | 2026-12-13 实测 |
+
+#### 库克 年份香槟 2006（Krug Vintage 2006）· 2006
+
+- 内地最低：未查到
+- 香港最低：HK$2,650（Burgundy Cave，约 ¥2,256）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：Krug Vintage 2006 独立卡；同系列其他年份见 Krug Vintage 2004 / 2006 / 2008 卡。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Burgundy Cave | HK$2,650 | 750ml · 2006 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/krug-vintage-brut-2006-1-75cl-2?_pos=1&_psq=Krug+Vintage+2006&_psid=4d4089b34&_ss=e) | 2026-12-13 | 主价：7 站实测最低 |
+| 香港 | HK Online Wine Shop | HK$3,380 | 750ml · 2006 | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/krug-vintage-2006-1x75cl?_pos=1&_psq=Krug+Vintage+2006&_psid=1cf413737&_ss=e) | 2026-12-13 | 2026-12-13 实测 |
+| 香港 | Two More Glasses | HK$4,280 | 750ml · 2006 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://twomoreglasses.com/products/krug-vintage-2006-1x75cl?_pos=1&_psq=Krug+Vintage+2006&_psid=f32b17e1e&_ss=e) | 2026-12-13 | 2026-12-13 实测 |
+
+#### 库克 桃红香槟（Krug Rosé）· NV · 29ème Édition
+
+- 内地最低：¥1,599（淘宝 · EFW世界名庄甄选）
+- 香港最低：HK$2,250（msquarewine.com，约 ¥1,916）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-12 | 京东 / 天猫站内检索未见可核验现货页 |
+| 香港 | Millesima Hong Kong | HK$2,801 | 750ml · 29ème Édition | 不含运费 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-krug-rose-29eme-edition-0000-c-cc-1.html) | 2026-12-18 | 2026-12-18 实测 75CL 现货；单瓶非礼盒 |
+| 香港 | msquarewine.com | HK$2,380 | 750ml · 29ème 礼盒 | 按页面运费规则 | 有货 | [msquarewine.com](https://msquarewine.com/product/krug-rose-29eme-edition-gift-box/) | 2026-12-18 | 礼盒装（单瓶 750ml + 礼盒）；2026-12-18 起作主价 |
+| 香港 | Maison One | HK$2,675（无货） | 750ml · 29ème Édition | 按页面运费规则 | 无货 | [hk.maisonone.com](https://hk.maisonone.com/products/krug-rose-29eme-edition) | 2026-12-12 | 无货，不计入最低价；2026-12-12 实测 products.json |
+
+#### 库克 窖藏系列（晚除渣）（Krug Collection）· —（各年份释出）
+
+- 内地最低：未查到
+- 香港最低：HK$8,420（Vintage Grand Cru，约 ¥7,170）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：Krug Collection 为酒庄晚除渣窖藏释出（非 P2；P2 属唐培里侬）。2026-12-11 VGC 核验 Collection 1995 单瓶 750ml 现货 HK$8,420（Bottle/Normal condition/库存 1/ADD TO CART，CT94），作香港主价；内地仍无可核验现货页。友誠酒藏 HK$1,504.8 未标年份且远低于常规价位，仍判疑似异常不作数；Acker 为 1.5L 且非香港本地库存，仅参考。（图为同酒庄相近款示意）
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-01 | 已查：京东、天猫、酒窝网、亿点免税，均无 Collection 现货页 |
+| 香港 | Vintage Grand Cru | HK$8,420 | 750ml · Collection 1995 | 按页面运费规则 | 1 瓶 In Stock | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/809-krug-collection-1995) | 2026-12-11 | Bottle/Normal condition/ADD TO CART 三关通过；CT94；晚除渣窖藏 Collection 1995 |
+| 香港 | 友誠酒藏 YCS Cellars | HK$1,504.8（疑似异常） | 750ml | 按页面规则 | 香港现货 | [ycscellars.com](https://www.ycscellars.com/products/krug-collection-8) | 2026-12-01 | 远方低于 Collection 常规价位（国际市场约 US$1,000+），版面信息简略且未标年份，判为疑似异常/需人工确认，不作为最低价 |
+| 香港 | Acker Hong Kong | HK$54,211 | 1979 · 1.5L | 按页面规则 | 纽约库存 | [hk.ackerwines.com](https://hk.ackerwines.com/shop-wine/producer/krug?add-to-cart=476633) | 2026-12-01 | 大瓶装且非香港本地库存，仅作参考，不参与最低价 |
+
+#### 堡林爵 伟大年份香槟（Bollinger La Grande Année）· 2015（另有 2018）
+
+- 内地最低：未查到
+- 香港最低：HK$1,330（Lyndhurst Wine，约 ¥1,132）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：按年份分别列示；内地无稳定公开一手零售渠道。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-01 | 已查：京东、天猫、酒窝网，未见表价明确的 LGA 现货 |
+| 香港 | HKairport Shop | HK$1,190（原价 HK$1,400） | 750ml · 2015 | 机场店，离港自取 | 有货 | [hkairportshop.com](https://hkairportshop.com/eshop_en/mgs_bollinger) | 2026-12-01 | 非直达商品页（品牌页） |
+| 香港 | 屈臣氏酒窖 Watson's Wine（媒体稿标注） | HK$1,500 | 750ml · 2018 | — | 限量礼盒 2026-07 起门店发售 | — | 2026-12-01 | 不同年份；媒体稿标注售价，未取得商品页，需人工确认｜2026-12-18 体检：链接不可达（连接超时），链接已移除 |
+| 香港 | Vintage Grand Cru | HK$2,860 | 750ml · 1990 | 按页面规则 | 11 支 | [vintagegrandcru.com](http://www.vintagegrandcru.com/portfolio/others) | 2026-12-01 | 老年份，单独列示 |
+
+#### 堡林爵 晚除渣年份香槟（Bollinger R.D. (Récemment Dégorgé)）· 2008
+
+- 内地最低：未查到
+- 香港最低：HK$3,000（Jebsen Wines & Spirits 捷成，约 ¥2,555）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | 京东 | ¥2,269 | 750ml · 2008 单支 | 含税包邮 | 有货 | [item.jd.com](https://item.jd.com/10136065567947.html) | 2026-12-09 | 新人价（¥2,399−首购礼金10−每500减30）；搜索卡 DOM，建议复核  |
+| 香港 | Jebsen Wines & Spirits 捷成 | HK$3,000 | 750ml · 2008 · 3rd Disgorgement | 按页面运费规则 | 有货 | [jebsenwinesandspirits.com](https://jebsenwinesandspirits.com/products/bollinger-r-d-2008-3rd-disgorgement-750ml) | 2026-12-18 | 2026-12-18 补采，全站搜索命中 |
+| 香港 | RNG Wine | HK$2,350 | 750ml · 2008 | 按页面运费规则 | 有货 | [rngwine.com](https://www.rngwine.com/categories/2008) | 2026-12-01 | 非直达商品页 |
+| 香港 | The Club（HKTV 会员平台） | HK$1,968 | 750ml · 2008 | 按平台运费 | 有货 | [shop.theclub.com.hk](https://shop.theclub.com.hk/bollinger-r-d-extra-brut-2008-cr-jb-bol-rdeb) | 2026-12-01 | 需指定信用卡/The Club 会员资格，属会员价，未计入最低价 |
+| 香港 | HKairport Shop | HK$2,980 | 750ml · 2008 | 机场店自取 | 有货 | [hkairportshop.com](https://hkairportshop.com/eshop_en/mgs_bollinger) | 2026-12-01 | 非直达商品页 |
+| 香港 | Vintage Grand Cru | HK$3,400 | 750ml · 1996 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/portfolio?region=champagne) | 2026-12-12 | 不同年份 1996；渠道参考价｜2026-12-18 体检：原商品页 404，改指香槟目录页 |
+| 香港 | Vintage Grand Cru | HK$2,650 | 750ml · 1997 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/portfolio?region=champagne) | 2026-12-12 | 不同年份 1997；渠道参考价｜2026-12-18 体检：原商品页 404，改指香槟目录页 |
+
+#### 唐培里侬 P2 二度绽放 2008（Dom Pérignon P2 · Plénitude 2 2008）· 2008
+
+- 内地最低：未查到
+- 香港最低：HK$3,850（msquarewine.com，约 ¥3,278）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：P2（Deuxième Plénitude）为唐培里侬的晚除渣系列；库克并无官方 P2 产品线，库克对应款为 Krug Collection。（图为同酒庄相近款示意）
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | 亿点免税 billiondf | ¥3,052.37（无货） | 750ml 礼盒 · P2 | 包邮包税 | 无货 | [billiondf.com](https://www.billiondf.com/brand/brand_skus?brand_id=376) | 2026-12-01 | 无货，不计入最低价 |
+| 内地 | 亿点免税 billiondf | ¥3,385 | 750ml · P2 | 包邮包税 | 库存待确认 | [billiondf.com](https://www.billiondf.com/brand/brand_skus?brand_id=376) | 2026-12-01 | 页面未明确现货，需人工确认后使用 |
+| 内地 | 亿点免税 billiondf | ¥3,180（无货） | 750ml · P2 | 包邮包税 | 无货 | [billiondf.com](https://www.billiondf.com/brand/brand_skus?brand_id=376) | 2026-12-01 | 无货 |
+| 香港 | 屈臣氏酒窖 Watson's Wine | 已下架 | 750ml · 2006 礼盒 | — | 已下架（Item No Longer Available） | — | 2026-12-07 | 2026-12-07 复核：商品已停售｜2026-12-18 体检：原页 410 永久删除，链接已移除 |
+| 香港 | Millesima Hong Kong | HK$3,855 | 750ml · 2008 | 不含运费 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-2008.html) | 2026-12-01 | 2008 礼盒装 HK$3,939；2000 年 HK$4,432 |
+| 香港 | RNG Wine | HK$3,880 | 750ml · 2008 | 按页面运费规则 | 有货 | [rngwine.com](https://www.rngwine.com/categories/2008) | 2026-12-01 | 原价 HK$4,380，现价 HK$3,880 |
+| 香港 | Burgundy Cave | HK$4,080 | 750ml · 2008 礼盒 | 按页面运费规则 | 有货 | [burgundycave.com](https://burgundycave.com/products/dom-perignon-p2-plenitude-brut-gift-box-2008-1-75cl) | 2026-12-09 | 2008 礼盒装，补空缺；直达商品页  |
+| 香港 | msquarewine.com | HK$3,850 | 750ml · 2008 礼盒 | 按页面运费规则 | 有货 | [msquarewine.com](https://msquarewine.com/product/dom-perignon-plenitude-p2-2008-gift-box/) | 2026-12-16 | 礼盒装（非单瓶，不参与主价） |
+| 香港 | Vintage Grand Cru | HK$3,710 | 750ml · 2008 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2008) | 2026-12-12 | 渠道参考价（B 类） |
+
+#### 唐培里侬 P2 二度绽放 2003（Dom Pérignon P2 · Plénitude 2 2003）· 2003
+
+- 内地最低：未查到
+- 香港最低：HK$3,300（Vintage Grand Cru，约 ¥2,810）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：唐培里侬 P2 二度绽放 2003 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Vintage Grand Cru | HK$3,300 | 750ml · 2003 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2003) | 2026-12-12 | 不同年份 2003；渠道参考价 |
+
+#### 唐培里侬 P2 二度绽放 2000（Dom Pérignon P2 · Plénitude 2 2000）· 2000
+
+- 内地最低：未查到
+- 香港最低：HK$3,520（Vintage Grand Cru，约 ¥2,997）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：唐培里侬 P2 二度绽放 2000 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Vintage Grand Cru | HK$3,520 | 750ml · 2000 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/wines/1372-dom-perignon-p2-2000) | 2026-12-12 | 不同年份 2000；渠道参考价 |
+
+#### 唐培里侬 P2 二度绽放 1999（Dom Pérignon P2 · Plénitude 2 1999）· 1999
+
+- 内地最低：未查到
+- 香港最低：HK$5,050（Ginsberg Chan，约 ¥4,300）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：唐培里侬 P2 二度绽放 1999 独立卡（2026-12-13 从 dom-perignon-p2 拆出）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 香港 | Ginsberg Chan | HK$5,050 | 750ml · 1999（标题1999 / handle 2001，年份存疑） | 按页面运费规则 | 有货 | [ginsbergchan.com](https://ginsbergchan.com/products/dom-perignon-p2-2001) | 2026-12-12 | 不同年份 1999；标题与 handle 年份不 |
+
+#### 巴黎之花 美丽时光年份香槟（Perrier-Jouët Belle Époque）· 2013
+
+- 内地最低：¥1,333.4（京东 · 名庄葡萄酒自营旗舰店）
+- 香港最低：HK$1,349（HK Online Wine Shop，约 ¥1,149）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：不同年份（2013/2014）分别列示。内地主价 1,333.44 为京东自营 2014 版（2026-12-14）；明细 ¥1,680（樾熠旗舰店，2026-12-01，未标年份）与 ¥2,079（自营 2014 礼盒）分属不同店铺/包装，价差不代表同款。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | 京东 · 樾熠旗舰店 | ¥1,680 | 750ml | 含税 | 有货 | [search.jd.com](https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89) | 2026-12-01 | 平台搜索页为来源页；年份未标（仅 750ml），仅参考、不参与主价判定 |
+| 内地 | 京东 · 名庄葡萄酒自营旗舰店 | ¥2,079 | 750ml · 2014 礼盒 | 含税包邮 | 有货 | [search.jd.com](https://search.jd.com/Search?keyword=%E5%B7%B4%E9%BB%8E%E4%B9%8B%E8%8A%B1%20%E7%BE%8E%E4%B8%BD%E6%97%B6%E5%85%89) | 2026-12-01 | 常卖价 ¥2,168；自营礼盒装 |
+| 香港 | msquarewine.com | HK$1,430 | 750ml · 2014 Rosé 礼盒 | 按页面运费规则 | 有货 | [msquarewine.com](https://msquarewine.com/product/perrier-jouet-belle-epoque-rose-gift-box-2014/) | 2026-12-16 | 礼盒装（Rosé 2014，非本卡 2013 普通版；不参与主价） |
+| 香港 | Millesima Hong Kong | HK$1,891 | 750ml · 2013 GreenBox + 2 杯 | 不含运费 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/bottle-champagne.html?page=4) | 2026-12-01 | 非直达商品页 |
+| 香港 | HK Online Wine Shop | HK$1,349 | 750ml · 2013 | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/perrier-jouet-belle-epoque-2013-1x75cl) | 2026-12-15 | 直达商品页；2026-12-15 复核 HK$1,349（12-10 为 1,249，已上调） |
+
+#### 凯歌 年份香槟（Veuve Clicquot Vintage Brut）· 2015
+
+- 内地最低：未查到
+- 香港最低：HK$560（Maison One，约 ¥477）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：年份香槟，2015 年（另有其他年份分别列示）。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-12 | 京东 / 天猫站内检索未见可核验现货页 |
+| 香港 | Maison One | HK$560 | 750ml · 2015 | 按页面运费规则 | 有货 | [hk.maisonone.com](https://hk.maisonone.com/products/veuve-clicquot-vintage-2015) | 2026-12-12 | 2026-12-12 实测 |
+
+#### 凯歌 年份桃红（Veuve Clicquot Vintage Rosé）· 2015
+
+- 内地最低：未查到
+- 香港最低：HK$605（Maison One，约 ¥515）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：年份桃红。桃红无对应 styleTag，按既有约定归入「混酿」。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-12 | 京东 / 天猫站内检索未见可核验现货页 |
+| 香港 | Maison One | HK$605 | 750ml · 2015 | 按页面运费规则 | 有货 | [hk.maisonone.com](https://hk.maisonone.com/products/veuve-clicquot-vintage-rose-2015) | 2026-12-12 | 2026-12-12 实测 |
+
+#### 凯歌 贵妇桃红（Veuve Clicquot La Grande Dame Rosé）· 2012（另有 2006）
+
+- 内地最低：未查到
+- 香港最低：HK$2,005（Maison One，约 ¥1,707）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：不同年份分别列示。2012 为主价口径，2006 在 offers。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-12 | 京东 / 天猫站内检索未见可核验现货页 |
+| 香港 | Maison One | HK$2,005 | 750ml · 2012 | 按页面运费规则 | 有货 | [hk.maisonone.com](https://hk.maisonone.com/products/veuve-clicquot-la-grande-dame-2012-rose) | 2026-12-12 | 2026-12-12 实测 |
+| 香港 | Maison One | HK$1,920 | 750ml · 2006 | 按页面运费规则 | 有货 | [hk.maisonone.com](https://hk.maisonone.com/products/veuve-clicquot-la-grande-dame-2006-rose) | 2026-12-12 | 2026-12-12 实测；不同年份 |
+
+#### 凯歌 贵妇年份香槟（Veuve Clicquot La Grande Dame）· 2015（另有 2018）
+
+- 内地最低：¥1,104（亿点免税 billiondf）
+- 香港最低：HK$1,550（Lyndhurst Wine，约 ¥1,320）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：不同年份分别列示。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-01 | 已查：京东、天猫；仅见葡萄酒资讯网 1998 年参考价 ¥1,689，非售卖页 |
+| 香港 | Lyndhurst Wine | HK$1,550 | 750ml · 2015 | 满 HK$1,000 免运 | 有货 | [lyndhurstwine.com](https://lyndhurstwine.com/collections/veuve-clicquot) | 2026-12-01 | 直达系列页 |
+| 香港 | HK Liquor Store | HK$1,588 | 750ml · 2018 无盒 | 按页面运费规则 | 有货 | [hkliquorstore.com](https://hkliquorstore.com/shop?order=name+desc&category=102) | 2026-12-01 | 2018 带盒 HK$1,648；不同年份单独列示 |
+| 香港 | Maison One | HK$1,600 | 750ml · 2018 | 按页面规则 | 有货 | [hk.maisonone.com](https://hk.maisonone.com/) | 2026-12-01 | 非直达商品页 |
+
+#### 泰亭哲 香槟伯爵白中白（Taittinger Comtes de Champagne Blanc de Blancs）· 2015（另有 2012 / 2006）
+
+- 内地最低：¥1,598（淘宝 · Wine Beacon白月光）
+- 香港最低：HK$1,130（Lyndhurst Wine，约 ¥962）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：不同年份分别列示，不合并最低价。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-01 | 已查：京东、天猫；仅见 2024 年 ¥2,260 促销记录与淘宝“¥3,480 起”无法核验 |
+| 香港 | Lyndhurst Wine | HK$1,200 | 750ml · 2015 | 满 HK$1,000 免运 | 有货 | [lyndhurstwine.com](https://lyndhurstwine.com/collections/taittinger/products/taittinger-champagne-comtes-de-champagne-blanc-de-blancs-2015) | 2026-12-07 | 直达商品页；2026-12-07 复核价 |
+| 香港 | Major Cellar | HK$1,380 | 750ml · 2006 | 按页面运费规则 | 有货 | [majorcellar.com](https://majorcellar.com/product/default/lastest?category=5&page=62&per-page=12&show=12) | 2026-12-01 | 老年份，单独列示 |
+| 香港 | Millesima Hong Kong | HK$9,755 | 750ml · 2012 | 不含运费 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/bottle-champagne.html?page=4) | 2026-12-01 | 2014 年 HK$9,027；该渠道定价显著偏高，仅作参考 |
+| 香港 | Vintage Grand Cru | HK$2,920 | 750ml · 1995 | 按页面运费规则 | 有货 | [vintagegrandcru.com](https://www.vintagegrandcru.com/portfolio?region=champagne) | 2026-12-12 | 不同年份 1995；渠道参考价｜2026-12-18 体检：原商品页 404，改指香槟目录页 |
+
+#### 罗兰百悦 盛世香槟（Laurent-Perrier Grand Siècle）· N°25（多年份混酿，无年份）
+
+- 内地最低：未查到
+- 香港最低：HK$1,440（Two More Glasses，约 ¥1,226）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：本款为无年份顶级款（多年份混酿），按需求注明“顶级款 / 多年份混酿”；N°25 与 N°26 为不同 Iteration，分别列示。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-01 | 已查：京东、天猫、酒窝网，无 Grand Siècle 现货页 |
+| 香港 | Two More Glasses | HK$1,440 | 750ml · N°25 | 含税 | 有货 | [twomoreglasses.com](https://www.twomoreglasses.com/products/laurent-perrier-grand-siecle-n25-nv-1x75cl) | 2026-12-01 | 直达商品页 |
+| 香港 | Lyndhurst Wine | HK$1,780 | 750ml · N°26 | 满 HK$1,000 免运 | 有货 | [lyndhurstwine.com](https://lyndhurstwine.com/) | 2026-12-01 | N°26 较新批次，单独列示 |
+| 香港 | HK Online Wine Shop | HK$1,798 | 750ml · N°26 | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/zh/products/laurent-perrier-grand-siecle-n26-nv-1x75cl) | 2026-12-01 | 直达商品页 |
+
+#### 哈雪 千年白中白年份香槟（Charles Heidsieck Blanc des Millénaires）· 2004（另有 2017）
+
+- 内地最低：未查到
+- 香港最低：HK$1,714（HK Online Wine Shop，约 ¥1,459）
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：不同年份分别列示。
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-01 | 已查：京东、天猫，无 Blanc des Millénaires 现货页 |
+| 香港 | HK Online Wine Shop | HK$1,714 | 750ml · 2004 | 按页面运费规则 | 有货 | [hkonlinewineshop.com](https://hkonlinewineshop.com/products/charles-heidsieck-blanc-des-millenaires-2004-1x75cl) | 2026-12-13 | 2026-12-13 复核直达商品页 |
+| 香港 | Wine Please HK | HK$1,750 | 750ml · 2017 | 按页面运费规则 | 有货 | [winepleasehk.com](https://winepleasehk.com/collections/new) | 2026-12-01 | 带礼盒 HK$2,050；不同年份单独列示 |
+| 香港 | Sovy（二级市场） | HK$5,524 | 750ml · 1990 | 香港免税 | 已售出 | [sovy-net.com](http://sovy-net.com/winesrv/salesitem/6a74b7646faeb04a0656ae11/Charles-Heidsieck/La-Collection-Crayeres-Blanc-des-Millenaires/1990) | 2026-12-01 | 二手/已售，按规则排除，不参与最低价 |
+| 香港 | Wine Please HK | HK$1,240 | 750ml · 2007 | 按页面运费规则 | 有货 | [winepleasehk.com](https://winepleasehk.com/products/charles-heidsieck-blanc-des-millenaires-2007) | 2026-12-09 | 不同年份，单独列示  |
+| 香港 | Wine Please HK | HK$1,400 | 750ml · 2017 | 按页面运费规则 | 有货 | [winepleasehk.com](https://winepleasehk.com/products/charles-heidsieck-blanc-des-millenaires-2017) | 2026-12-09 | 不同年份，单独列示  |
+| 香港 | Two More Glasses | HK$1,746 | 750ml · 2017 | 按页面运费规则 | 有货 | [twomoreglasses.com](https://twomoreglasses.com/products/charles-heidsieck-blanc-des-millenaires-2017-1x75cl) | 2026-12-11 | 2017 备选渠道；主价为 2004 HK$1,680，主价不动 |
+| 香港 | Wine Please HK | HK$1,400 | 750ml · 2017 | 按页面运费规则 | 有货 | [winepleasehk.com](https://winepleasehk.com/products/charles-heidsieck-blanc-des-millenaires-2017) | 2026-12-13 | 2026-12-13 实测；不同年份 |
+| 香港 | Wine Please HK | HK$1,451 | 750ml · 2014 | 按页面运费规则 | 有货 | [winepleasehk.com](https://winepleasehk.com/products/charles-heidsieck-blanc-des-millenaires-2014) | 2026-12-13 | 2026-12-13 实测；不同年份 |
+
+#### 朗颂 贵族特酿年份香槟（Lanson Noble Cuvée Brut Millésimé）· 2008
+
+- 内地最低：未查到
+- 香港最低：未查到
+- 澳门报价：未查到
+- WS 均价：未查到
+- 备注：按需求优先查 Noble Cuvée Brut；Clos Lanson 未查到可核验公开报价。（图为同酒庄相近款示意）
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-01 | 已查：京东、天猫，无 Noble Cuvée 现货页 |
+| 香港 | RNG Wine | HK$1,280 | 750ml · 2008 | 按页面运费规则 | 有货 | [rngwine.com](https://www.rngwine.com/categories/2008) | 2026-12-01 | 非直达商品页；Clos Lanson 未查到公开一手报价 |
+
+#### 蒂姿 致敬威廉·蒂姿（Deutz Hommage à William Deutz）· 2015
+
+- 内地最低：未查到
+- 香港最低：HK$1,415（Cellar Door Wine，约 ¥1,205）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-13 | 内地无一手零售 |
+| 香港 | Cellar Door Wine | HK$1,415 | 750ml | 按页面运费规则 | 有货 | [cellar-door.wine](https://cellar-door.wine/products/champagne-deutz-cuvee-hommage-a-william-deutz-pinot-noir-cote-glaciere-brut-2015) | 2026-12-13 | 2026-12-13 实测；同庄顶级款 |
+
+#### 蒂姿 蒂姿之爱白中白（Deutz Amour de Deutz Blanc de Blancs）· 2013
+
+- 内地最低：未查到
+- 香港最低：HK$1,920（Cellar Door Wine，约 ¥1,635）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-13 | 内地无一手零售 |
+| 香港 | Cellar Door Wine | HK$1,920 | 750ml | 按页面运费规则 | 有货 | [cellar-door.wine](https://cellar-door.wine/search?q=Amour+de+Deutz) | 2026-12-13 | 2026-12-13 实测；同庄白中白年份款 |
+
+#### 菲丽宝娜 永恒珍藏特干型（Philipponnat Reserve Perpetuelle Brut）· NV
+
+- 内地最低：未查到
+- 香港最低：HK$450（The Vintage Club，约 ¥383）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-13 | 内地无一手零售 |
+| 香港 | The Vintage Club | HK$450 | 750ml | 按页面运费规则 | 有货 | [thevintageclub.hk](https://thevintageclub.hk/products/philipponnat-reserve-perpetuelle-brut) | 2026-12-13 | 2026-12-13 实测；同庄入门款 |
+
+#### 路易王妃 水晶香槟 2016（Louis Roederer Cristal 2016）· 2016
+
+- 内地最低：未查到
+- 香港最低：HK$2,250（bidvino.com，约 ¥1,916）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-23 | 内地无一手零售 |
+| 香港 | bidvino.com | HK$2,250 | 750ml | 按页面运费规则 | 有货 | [bidvino.com](https://bidvino.com/products/louis-roederer-cristal-brut-vintage-2017) | 2026-12-23 | 2026-12-23 实测；裸瓶无盒（标题与 SKU=2016，URL slug 为 2017，以标题/SKU 为准） |
+
+#### 杜洛儿 香妃 2002（Duval-Leroy Femme de Champagne 2002）· 2002
+
+- 内地最低：未查到
+- 香港最低：HK$2,308（Millesima Hong Kong，约 ¥1,965）
+- 澳门报价：未查到
+- WS 均价：未查到
+
+| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 内地 | — | 未查到 | 750ml | — | — | — | 2026-12-23 | 内地无一手零售深链 |
+| 香港 | Millesima Hong Kong | HK$2,308 | 750ml · 2002 | 按页面运费规则 | 有货 | [millesima.com.hk](https://www.millesima.com.hk/champagne-duval-leroy-femme-de-champagne-grand-cru-2002.html) | 2026-12-23 | 直达商品页 In-Stock；Brut Nature 0 补糖 |
 
 ### C 小农香槟（三梯队）
 
@@ -1140,13 +1770,13 @@
 
 ### 4.1 C 组三梯队划分与“待确认”品牌核对
 
-C 组 10 条按用户指定的三个梯队展示（数据字段 tier），梯队只是展示标签，**不改变比价逻辑**：小农香槟仍只做“同一酒款两地对比”，不跨品牌比谁更便宜。
+C 组 40 条按用户指定的三个梯队展示（数据字段 tier），梯队只是展示标签，**不改变比价逻辑**：小农香槟仍只做“同一酒款两地对比”，不跨品牌比谁更便宜。
 
 | 梯队 | 定位 | 本页收录 |
 |---|---|---|
-| 第一梯队 | 硬通货 / 蓝筹股 | 雅克·瑟洛斯、欧格丽、拉芒迪-贝尼耶 |
-| 第二梯队 | 八仙过海，各显神通 | 乔治拉瓦、珍妮玫瑰、赛万、皮埃尔·皮特、尤利西斯·科林 |
-| 第三梯队 | 潜力概念股 | 雅克松、罗杰古龙 |
+| 第一梯队 | 硬通货 / 蓝筹股 | 雅克·瑟洛斯、欧格丽、拉芒迪-贝尼耶、阿格帕特（29 款） |
+| 第二梯队 | 八仙过海，各显神通 | 乔治拉瓦、珍妮玫瑰、赛万、皮埃尔·皮特、尤利西斯·科林、奥古斯丁（6 款） |
+| 第三梯队 | 潜力概念股 | 雅克松、罗杰古龙、夏尔·杜福（5 款） |
 
 **用户清单中两个“中文名待确认”品牌的核对结果：**
 
@@ -1245,7 +1875,7 @@ C 组 10 条按用户指定的三个梯队展示（数据字段 tier），梯队
 
 ## 10. 页面功能自检清单
 
-- [x] 118 款全部出现，D/A/B/C = 0/32/0/40，默认按组展示（D 组置顶）
+- [x] 118 款全部出现，A 32 / B1 14 / B2 32 / C 40，默认按组展示（A → B1 → B2 → C）
 - [x] 每张卡片正反两行：国内最低（金额 · 渠道 · 去购买 · 域名 · 日期）/ 香港最低（HK$ · 约¥ · 酒商 · 查看酒商 · 域名 · 日期）
 - [x] 未查到时显示“未查到可点击购买链接”/“未查到稳定公开报价”，不显示 0
 - [x] 点击卡片展开全部渠道 offer（价格、规格、税费运费、库存、链接、日期、备注）

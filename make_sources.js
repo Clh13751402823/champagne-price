@@ -22,10 +22,52 @@ const num = n => Number(n).toLocaleString("zh-CN", { maximumFractionDigits: 1 })
 
 const G = { A: "A 大厂标准款", B1: "B1 单一园", B2: "B2 年份顶级 Prestige Cuvée", C: "C 小农香槟（三梯队）" };
 
+/* 2027-01-01 修：这里原来硬编码 ["D","A","B","C"]，而 data.js 的实际分组是 A / B1 / B2 / C：
+   → G["D"]、G["B"] 都是 undefined，输出两处 "### undefined"；
+   → B1(14) + B2(32) 共 46 款整组缺失（sources.md §3 只剩 A-32 + C-40 = 72 款）。
+   现在改为：分组顺序集中在 ORDER，生成前先跟数据对账，未登记 / 0 款的分组直接报错退出 ——
+   宁可生成失败，也不能静默漏掉一整组。 */
+const ORDER = ["A", "B1", "B2", "C"];
+const inData = [...new Set(D.map(x => x.group))];
+const unknown = inData.filter(g => !ORDER.includes(g));
+if (unknown.length) {
+  console.error(`✗ data.js 出现未登记分组：${unknown.join("、")} —— 请在 make_sources.js 的 ORDER 与 G 中登记后再生成`);
+  process.exit(1);
+}
+const empty = ORDER.filter(g => !inData.includes(g));
+if (empty.length) {
+  console.error(`✗ ORDER 中的分组在 data.js 里 0 款：${empty.join("、")} —— 请从 ORDER / G 中移除`);
+  process.exit(1);
+}
+
+/* 页面「更新时间」：与 app.js 的 UPDATED 同口径（取 D 里 cn/hk/mo 的最大 date），不再写死 */
+const UPDATED = (() => {
+  let m = "";
+  D.forEach(it => ["cn", "hk", "mo"].forEach(k => {
+    const d = it && it[k] && it[k].date;
+    if (d && String(d) > m) m = String(d);
+  }));
+  return m || "—";
+})();
+
+/* C 组梯队表：梯队清单从数据推导（原来写死「C 组 10 条」+ 手工品牌名，数据早就不一致了） */
+const TIER_DEF = { "第一梯队": "硬通货 / 蓝筹股", "第二梯队": "八仙过海，各显神通", "第三梯队": "潜力概念股" };
+const cTierRows = (() => {
+  const map = new Map();
+  D.filter(x => x.group === "C").forEach(x => {
+    const k = x.tier || "未分梯队";
+    if (!map.has(k)) map.set(k, { n: 0, houses: [] });
+    const v = map.get(k); v.n++;
+    if (!v.houses.includes(x.house_cn)) v.houses.push(x.house_cn);
+  });
+  const keys = [...Object.keys(TIER_DEF).filter(k => map.has(k)), ...[...map.keys()].filter(k => !(k in TIER_DEF))];
+  return keys.map(k => `| ${k} | ${TIER_DEF[k] || "—"} | ${map.get(k).houses.join("、")}（${map.get(k).n} 款） |`).join("\n");
+})();
+
 let md = `# sources.md · 香槟价格对比数据来源
 
 > 交付物：\`champagne-price-compare.html\`（单页网站）、\`images/\`（占位图）、\`sources.md\`（本文件）
-> 查询日期：**2026-12-01**（D 组德而塔预售为 **2026-12-02**；2026-12-07 复核 14 款，其余沿用原查询日期；页面更新时间 2026-12-07）
+> 查询日期：**2026-12-01**（首批；后续逐批复核，逐条报价日期见下方各卡表格；页面更新时间 **${UPDATED}** = 全表最新报价日，与页面 UPDATED 同口径自动取最大 date）
 > 汇率：**1 HKD = ${FX} CNY**（欧洲央行参考价 2026-12-04，HKD→CNY 0.85151，取 0.8515；2026-12-07 为周一，欧洲央行当日参考价尚未发布，故用最近交易日。实际结汇以银行牌价为准。）
 > WS 换算：**USD→CNY ${USD}、EUR→CNY ${EUR}**（欧洲央行参考价 2026-12-08）；WS 均价为 ex-tax 参考，不参与三地价差。
 > 覆盖酒款：**${D.length} 款**（A 组 ${D.filter(x=>x.group==="A").length} + B1 ${D.filter(x=>x.group==="B1").length} + B2 ${D.filter(x=>x.group==="B2").length} + C 组 ${D.filter(x=>x.group==="C").length}）；两地均有报价 **${D.filter(x=>x.cn.p&&x.hk.p).length} 款**，仅香港 **${D.filter(x=>!x.cn.p&&x.hk.p).length} 款**，仅内地 **${D.filter(x=>x.cn.p&&!x.hk.p).length} 款**，两地均无 **${D.filter(x=>!x.cn.p&&!x.hk.p).length} 款**，其中年份对齐、可生成价差结论的 **${D.filter(x=>x.cn.p&&x.hk.p&&!vintageMismatch(x)).length} 款**；另有 **${D.filter(x=>x.mo&&x.mo.p).length} 款**有澳门报价（MOP/HKD 按 1:1 近似，不并入内地与香港价差结论）。
@@ -96,25 +138,22 @@ md += `
 
 `;
 
-["D", "A", "B", "C"].forEach(g => {
+ORDER.forEach(g => {
   md += `### ${G[g]}\n\n`;
-  if (g === "D") {
-    md += `> 德而塔酒窖为内地有赞 / 微信小程序店铺，跨境预售、首付款制。到手价 = 服务费 + 尾款（预付款在付尾款后原路退回，不计入成本）；不含运费，快递预计 ¥17–36/瓶，含运费总价 = 到手价 + ¥17~¥36。无香港报价，不参与内地 vs 香港价差比较；小程序链接非 http(s)，页面不提供外链。\n\n`;
-  }
   let lastTier = "";
   D.filter(i => i.group === g).forEach((it, idx) => {
     if (g === "C" && it.tier && it.tier !== lastTier) {
       md += `**${it.tier}**\n\n`;
       lastTier = it.tier;
     }
-    const isD = it.group === "D";
     const cn = it.cn.p ? `¥${num(it.cn.p)}（${it.cn.ch}）` : "未查到";
+    /* 运费区间改为按字段判断（原来靠 group==="D"）：D 组已并入 A 组，
+       5 张德而塔预售卡（cn.ch 含「有赞预售」）仍带 shipCostRange，判断改为看数据不看分组 */
     const [shipLo, shipHi] = String(it.cn.shipCostRange || "").split("-").map(Number);
-    const cnShip = (isD && shipLo && shipHi)
+    const cnShip = (shipLo && shipHi)
       ? `；含运费约 ¥${num(it.cn.p + shipLo)}–${num(it.cn.p + shipHi)}（运费 ¥${num(shipLo)}–${num(shipHi)}/瓶）`
       : "";
-    const hk = isD ? "不适用（内地预售商品，无香港报价）"
-      : (it.hk.p ? `HK$${num(it.hk.p)}（${it.hk.m}，约 ¥${num(Math.round(it.hk.p * FX))}）` : "未查到");
+    const hk = it.hk.p ? `HK$${num(it.hk.p)}（${it.hk.m}，约 ¥${num(Math.round(it.hk.p * FX))}）` : "未查到";
     const mo = it.mo || { p: 0 };
     const moTxt = mo.p
       ? `${mo.currency === "HKD" ? "HK$" : "MOP "}${num(mo.p)}（${mo.m}，≈ ¥${num(Math.round(mo.p * FX))}）`
@@ -123,7 +162,7 @@ md += `
       ? `≈ ¥${num(Math.round(it.ws.avg * (it.ws.currency === "USD" ? USD : it.ws.currency === "EUR" ? EUR : it.ws.currency === "HKD" ? FX : 1)))}（${it.ws.currency} ${num(it.ws.avg)}，ex-tax）`
       : "未查到";
     md += `#### ${it.house_cn} ${it.cuvee_cn}（${it.house_en} ${it.cuvee_en}）· ${it.vintage}\n\n`;
-    md += `- ${isD ? "预售到手" : "内地最低"}：${cn}${cnShip}\n- 香港最低：${hk}\n- 澳门报价：${moTxt}\n- WS 均价：${wsTxt}\n`;
+    md += `- 内地最低：${cn}${cnShip}\n- 香港最低：${hk}\n- 澳门报价：${moTxt}\n- WS 均价：${wsTxt}\n`;
     if (it.notes) md += `- 备注：${it.notes}\n`;
     md += `\n| 市场 | 渠道 / 酒商 | 价格 | 规格 | 税费 / 运费 | 库存 | 链接 | 查询日期 | 备注 |\n|---|---|---|---|---|---|---|---|---|\n`;
     it.cn_offers.forEach(o => {
@@ -154,13 +193,11 @@ md += `---
 
 ### 4.1 C 组三梯队划分与“待确认”品牌核对
 
-C 组 10 条按用户指定的三个梯队展示（数据字段 tier），梯队只是展示标签，**不改变比价逻辑**：小农香槟仍只做“同一酒款两地对比”，不跨品牌比谁更便宜。
+C 组 ${D.filter(x=>x.group==="C").length} 条按用户指定的三个梯队展示（数据字段 tier），梯队只是展示标签，**不改变比价逻辑**：小农香槟仍只做“同一酒款两地对比”，不跨品牌比谁更便宜。
 
 | 梯队 | 定位 | 本页收录 |
 |---|---|---|
-| 第一梯队 | 硬通货 / 蓝筹股 | 雅克·瑟洛斯、欧格丽、拉芒迪-贝尼耶 |
-| 第二梯队 | 八仙过海，各显神通 | 乔治拉瓦、珍妮玫瑰、赛万、皮埃尔·皮特、尤利西斯·科林 |
-| 第三梯队 | 潜力概念股 | 雅克松、罗杰古龙 |
+${cTierRows}
 
 **用户清单中两个“中文名待确认”品牌的核对结果：**
 
@@ -258,7 +295,7 @@ ${D.map(x=>({x,vm:vintageMismatch(x)})).filter(o=>o.vm).map(o=>`- **${o.x.house_
 
 ## 10. 页面功能自检清单
 
-- [x] ${D.length} 款全部出现，D/A/B/C = ${D.filter(x=>x.group==="D").length}/${D.filter(x=>x.group==="A").length}/${D.filter(x=>x.group==="B").length}/${D.filter(x=>x.group==="C").length}，默认按组展示（D 组置顶）
+- [x] ${D.length} 款全部出现，${ORDER.map(g=>g+" "+D.filter(x=>x.group===g).length).join(" / ")}，默认按组展示（A → B1 → B2 → C）
 - [x] 每张卡片正反两行：国内最低（金额 · 渠道 · 去购买 · 域名 · 日期）/ 香港最低（HK$ · 约¥ · 酒商 · 查看酒商 · 域名 · 日期）
 - [x] 未查到时显示“未查到可点击购买链接”/“未查到稳定公开报价”，不显示 0
 - [x] 点击卡片展开全部渠道 offer（价格、规格、税费运费、库存、链接、日期、备注）
